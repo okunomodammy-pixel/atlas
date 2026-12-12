@@ -17,7 +17,13 @@
   "ng_cpi_core": "308776f077c28906",
   "ng_diesel": "a3931220ac2461ce",
   "unemp": "42467357a27c1ca4",
-  "ca": "9a102c1dbe1cfa56"
+  "ca": "9a102c1dbe1cfa56",
+  "debt": "b90286717732c8e2",
+  "balance": "15525b92a5bb1ef1",
+  "asylum": "1a16e6025d1021bc",
+  "origin": "9e85bf62782a301d",
+  "jobs": "d0e8e446109d726d"
  },
- "approved_by": "okunomodammy-pixel by comment on issue #7"
+ "approved_by": "okunomodammy-pixel by comment on issue #7",
+ "field_trips_review": "Codex verified initial debt, balance, jobs, asylum and origin values against the archived source responses for the requested launch. Earlier owner comment applies only to prior approvals."
 }

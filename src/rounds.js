@@ -101,8 +101,10 @@ function mcGame(id, scope, practice = null) {
       <span class="round-points">Score <b>${score}</b></span></header>
       <div class="round-track" aria-hidden="true">${Array.from({length:N},(_,j)=>`<i class="${j<results.length ? (results[j]?"yes":"no") : j===i?"current":""}"></i>`).join("")}</div>`;
   }
+  const deck=id==="revision" ? revisionDeck() : null;
   function generate() {
     if (practice) return practice[i];
+    if (deck) return revisionQuestion(deck[i]);
     let r;
     for (let tries=0;tries<16;tries++) {
       r=game.gen(scope);
@@ -174,6 +176,7 @@ function mcGame(id, scope, practice = null) {
     panel.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
       if (!b.isConnected) return;
       const j=Number(b.dataset.j);
+      if (r.lessonId && !practice) grade(r.lessonId,j===r.a);
       results.push(j===r.a);
       if (j===r.a) {score++; longest=Math.max(longest,++streak);}
       else {streak=0; missed.push(r);}

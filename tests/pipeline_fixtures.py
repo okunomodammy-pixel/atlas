@@ -52,4 +52,9 @@ def make_root():
     shutil.copytree(os.path.join(R, "pipeline", "config"), os.path.join(t, "pipeline", "config"))
     os.makedirs(os.path.join(t, "src", "data")); shutil.copy(os.path.join(R, "src", "data", "facts.json"), os.path.join(t, "src", "data"))
     shutil.copytree(os.path.join(R, "data", "extracted"), os.path.join(t, "data", "extracted"))
+    # Replay only the feeds present in this historical recording.
+    path = os.path.join(t, "pipeline", "config", "indicators.json")
+    cfg = json.load(open(path))
+    cfg["indicators"] = [i for i in cfg["indicators"] if i["id"] not in {"debt", "balance", "asylum", "origin", "jobs"}]
+    json.dump(cfg, open(path, "w"))
     return t

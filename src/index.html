@@ -444,6 +444,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 /* __FAMILY_CSS__ */
 /* __ROUNDS_CSS__ */
 /* __FILM_CSS__ */
+/* __LAB_CSS__ */
 </style>
 
 <div class="app" id="app">
@@ -888,7 +889,7 @@ function countryPanel(k) {
   const seen = saved.seen.length;
   const vsNg = f.c3 === "NGA" ? "the reference size" : ratio >= 1 ? (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + "× Nigeria" : (1 / ratio >= 100 ? fmt(1 / ratio) : (1 / ratio).toFixed(1)) + "× smaller than Nigeria";
   return `${backLink()}<div class="eyebrow">${esc(f.sub || cont || "")}</div>
-  <h2>${esc(f.flag)} ${esc(f.n)}</h2>${filmInvite(f.c3)}<div class="sub">${esc(f.o)}</div>${status}${statusNote}
+  <h2>${esc(f.flag)} ${esc(f.n)}</h2>${labLink(f.c3)}${filmInvite(f.c3)}<div class="sub">${esc(f.o)}</div>${status}${statusNote}
   ${filmScenes.some(s=>s.id===f.c3)?"":countryArgument(f)}
   <div class="tiles">
     <div class="tile"><small>Capital</small><b>${esc((f.cap || []).join(", ") || "—")}</b></div>
@@ -944,7 +945,7 @@ function onCountryClick(k) {
 function selectCountry(k, fly = true, keepMode = false) {
   if (!keepMode && S.mode !== "explore") { const prev = S.mode; setMode("explore", true); S.back = prev; }
   if (!keepMode || S.mode === "explore") setHash(countryHash(k));
-  S.sel = k; paint(); setPins([]);
+  S.sel = k; paint(); setPins([]); setRoutes([]);
   if (fly && featByKey.has(k)) flyTo(featByKey.get(k));
   else if (fly && centroid.has(k)) flyToPoint(centroid.get(k), 14);
   markSeen(k); setPanel(countryPanel(k)); }
@@ -1216,7 +1217,7 @@ function quizHome() {
   <button data-act="qnb"><b>Neighbour challenge</b><br><span class="src">Tap every country that borders the one shown.</span></button>
   <button data-act="qmc"><b>Reading the map</b><br><span class="src">6 questions on lesson 1 and Nigeria.</span></button>
   <button data-act="qstates"><b>Nigeria's states</b><br><span class="src">Tap 10 states on a blank map of Nigeria.</span></button></div>
-  <h3>Ten-question rounds</h3><p class="src">Choose a region. Clues are available in selected games. Try a round without clues to set a personal best.</p>
+  ${labTools()}<h3>Ten-question rounds</h3><p class="src">Choose a region. Clues are available in selected games. Try a round without clues to set a personal best.</p>
   <div class="game-list">${Object.entries(GAMES).map(([id,g])=>`<article><b>${esc(g.name)}</b><p>${esc(g.desc)}</p>
     <div>${(g.single?["World"]:g.only?["Africa"]:["Africa","World"]).map(scope=>{
       const best=saved.best[id+":"+scope];
@@ -1316,12 +1317,10 @@ function aboutPanel() {
   <p class="src">Counting convention: 193 UN members plus 2 observer states (Holy See (mapped as Vatican City) and Palestine). Taiwan, Kosovo, Western Sahara, Somaliland and Northern Cyprus are shown with notes on their status. Some boundaries are drawn as controlled on the ground, which is not a judgement on any claim.</p>
 
   ${catalogueHTML()}
-  <h3>What is coming, in order of usefulness</h3>
-  <ol><li><b>More figures kept up to date automatically:</b> trade balances, unemployment and government debt join the GDP, growth and inflation figures that already refresh themselves from the IMF and World Bank.</li>
-  <li><b>Trade:</b> who each country buys from and sells to, and refugees alongside migrants.</li>
-  <li><b>More of Nigeria by state:</b> schooling, health and where people live.</li>
-  <li>Lesson checks extended into the games, and teacher-friendly printouts.</li></ol>
-  <p class="src">Flags use your device's emoji; some Windows computers show letters instead. Built in October 2026.</p>`); }
+  <h3>Field trips</h3>
+  <p>Investigate trade and migration, tour Nigeria or print a lesson. Partner shares are dated snapshots from the archived World Factbook. The IMF and World Bank series go through automatic checks and review. Coverage and reporting years vary.</p>
+  ${labCover()}${labTools()}
+  <p class="src">Flags use your device’s emoji. Some computers show letters instead.</p>`); }
 
 /* ---------- batch 2: West Africa profiles ---------- */
 const PROFILES = {
@@ -3168,7 +3167,7 @@ function snapshot() { return { html: panel.innerHTML, scroll: panel.scrollTop, l
 function openProfile(k) {
   hidePeek();
   if (!VIEW.length) { const s = snapshot(); try { history.pushState({mmaView: 1}, "", location.href); s.pushed = true; } catch (e) {} VIEW.push(s); }
-  S.sel = k; paint(); setPins([]); setRoutes([]); legend(null);
+  S.sel = k; paint(); setPins([]); setRoutes([]); setRoutes([]); legend(null);
   if (featByKey.has(k)) flyTo(featByKey.get(k)); else if (centroid.has(k)) flyToPoint(centroid.get(k), 14);
   markSeen(k); setPanel(countryPanel(k)); }
 function popView() { const v = VIEW.pop(); VIEW.length = 0; if (!v) return; hidePeek();
@@ -4014,7 +4013,7 @@ function stateProfileHTML(k) {
   const sharePoor = d ? r.poor / N.poor_m * 100 : null, popShare = d ? d.pop_share : null;
   const outCount = d && d.school ? d.school.children_m * d.school.out_of_school_pct / 100 : null;
   const line = s => `<li><b>${esc(s.i.name)}.</b> ${pctS(s.v)} of people are poor and ${esc(DEP_PHRASE[s.i.key])}, against ${pctS(s.n)} nationally.</li>`;
-  return `${backLink()}<div class="eyebrow">${esc(z)} zone, Nigeria</div><h2>${esc(stTitle(k))}</h2>${filmInvite(k) || stateArgument(k)}
+  return `${backLink()}<div class="eyebrow">${esc(z)} zone, Nigeria</div><h2>${esc(stTitle(k))}</h2>${stateDispatch(k)}${filmInvite(k) || stateArgument(k)}
   <p class="lede">${k === "FCT" ? `Not a state: the Federal Capital Territory is run by the federal government through a minister, and is divided into six area councils rather than local government areas. Abuja has been Nigeria's capital since 1991.` : `Capital: <b>${esc(ST_CAP[k] || "")}</b>.`} Covering about ${fmt(round2(area))} km², it is ${sizeTxt}${k === "FCT" ? " states and territories" : ""}.${cs.length ? ` Other places on this map: ${cs.slice(0, 4).map(c => esc(c.n)).join(", ")}.` : ""}</p>
   ${d ? `<div class="tiles">
     <div class="tile"><small>Multidimensionally poor</small><b>${pctS(r.h)}</b><em>${pctS(d.h_ci[0])}–${pctS(d.h_ci[1])} with sampling error · Nigeria ${pctS(N.h)}</em></div>
@@ -4375,6 +4374,7 @@ const DECLUTTER = [["stateslabels", null], ["cities", null, d => d.force], ["cou
   ["cities", (a, b) => (b.cap ? 1 : 0) - (a.cap ? 1 : 0), d => !d.force], ["seas", (a, b) => a.minz - b.minz || (a.c === "ocean" ? -1 : 0)], ["phys", (a, b) => a.minz - b.minz]];
 function declutter() { const placed = [], box = el => { const t = el.tagName === "g" ? el.querySelector("text") || el : el, r = t.getBoundingClientRect(); return r.width ? [r.left - 2, r.top - 1, r.right + 2, r.bottom + 1] : null; };
   const hit = r => placed.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+  G.pinlab?.selectAll("text").each(function(){const r=box(this);if(r)placed.push(r);});
   DECLUTTER.forEach(([g, order, only]) => { const grp = G[g]; if (!grp || grp.attr("display") === "none") return;
     let items = grp.selectAll(g === "cities" ? "g" : "text").nodes().filter(n => n.getAttribute("display") !== "none" && (!only || only(n.__data__ || {})));
     if (order) items = items.map(n => [n, n.__data__ || {}]).sort((x, y) => order(x[1], y[1])).map(x => x[0]);
@@ -4437,6 +4437,7 @@ function routeHash(initial) {
   let h = ""; try { h = decodeURIComponent((location.hash || "").slice(1)); } catch (e) {}
   routing = true;
   try {
+    if (h==="field") { ACT.field(); return; }
     if (h.startsWith("c/")) { const id = h.slice(2), k = byC3.has(id) ? byC3.get(id) : featByKey.has(id) || byKey.has(id) ? id : null;
       if (k) { if (S.mode !== "explore" || initial) { setMode("explore", true); MODES.explore(); } selectCountry(k, true); return; } }
     setMode(MODES[h] ? h : "explore");
@@ -4468,7 +4469,7 @@ MODES.explore = () => { resetView();
   const cd = countryOfDay(), cf = cd && byKey.get(cd), cp = cf && PROFILES[cf.c3];
   const li = saved.lastLesson ? COURSE_IDS.indexOf(saved.lastLesson) : -1;
   const games = Object.keys(saved.best).length;
-  setPanel(`${journeyHomeCard()}${filmInvite()}
+  setPanel(`${labCover()}${journeyHomeCard()}${filmInvite()}
   <button class="trail-invite" data-act="trails"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span><b>Border trails</b>Can you get to Ghana from Nigeria in three moves?</span><strong aria-hidden="true">→</strong></button>
   <h2>Explore the map</h2>
   <p>Tap any country on the map, or search above. Every country opens a page with its neighbours, so you can walk across the world one border at a time.</p>
@@ -4494,7 +4495,7 @@ MODES.explore = () => { resetView();
 MODES.course = () => { resetView();
   const next = COURSE.find(([id]) => saved.checks[id] == null), done = COURSE.filter(([id]) => saved.lessons[id]).length, passed = COURSE.filter(([id]) => saved.checks[id] != null).length;
   const go = next ? next[0] : saved.lastLesson || COURSE_IDS[0];
-  setPanel(`<h2>The course</h2>
+  setPanel(`<h2>The course</h2>${labTools()}
   <p>Eleven short lessons. Each one changes the map beside you as you read, so the picture builds in your head. Each ends with a three-question check; what you miss comes back in a daily review until it sticks.</p>
   ${reviewCard()}
   <div class="progress"><i style="width:${passed / COURSE.length * 100}%"></i></div><p class="src" style="margin-top:-8px">${passed} of ${COURSE.length} checks passed · ${done} lessons opened · ${COURSE.filter(([id]) => remembered(id)).length} remembered later</p>
@@ -4612,6 +4613,7 @@ async function boot() {
     try { D.wpp = await get("wpp"); } catch (e) { D.wpp = null; }
     try { D.econ = await get("econ"); } catch (e) { D.econ = null; }
     try { D.now = await get("now"); } catch (e) { D.now = null; }
+    D.partners = await get("partners");
     try { D.pl = await get("pipeline"); } catch (e) { D.pl = null; }
     try { D.journeys = await get("journeys"); } catch (e) { D.journeys = null; }
   } catch (e) { $("#loading").textContent = "The map data did not load. Reload the page to try again."; return; }
@@ -4650,6 +4652,7 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
 /* __JOURNEYS_JS__ */
 /* __TRAILS_JS__ */
 /* __FILM_JS__ */
+/* __LAB_JS__ */
 /* __OFFLINE_JS__ */
 /* __CONTENT_JS__ */
 boot();
