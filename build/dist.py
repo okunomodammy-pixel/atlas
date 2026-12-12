@@ -22,6 +22,8 @@ s=s.replace("/* __CONTENT_JS__ */", open(f"{R}/src/content.js").read())
 s=s.replace("/* __TRAILS_JS__ */", open(f"{R}/src/trails.js").read())
 s=s.replace("/* __ROUNDS_JS__ */", open(f"{R}/src/rounds.js").read())
 s=s.replace("/* __ROUNDS_CSS__ */", open(f"{R}/src/rounds.css").read())
+s=s.replace("/* __FILM_JS__ */", open(f"{R}/src/film.js").read())
+s=s.replace("/* __FILM_CSS__ */", open(f"{R}/src/film.css").read())
 blocks="".join(f'<script type="application/json" id="d-{n}">'+open(f"{R}/src/data/{n}.json").read().replace("</","<\\/")+'</script>\n' for n in ["world","facts","physical","cities","nigeria","hist","wpp","econ","now","journeys"])
 # figures from the automatic pipeline (pipeline/run.py); optional: the app falls back without it
 PL=os.path.join(R,"data","atlas","pipeline.json")

@@ -443,6 +443,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 /* __JOURNEYS_CSS__ */
 /* __FAMILY_CSS__ */
 /* __ROUNDS_CSS__ */
+/* __FILM_CSS__ */
 </style>
 
 <div class="app" id="app">
@@ -668,6 +669,7 @@ let lastLevel = -1;
 function updateLabelScale() {
   const k = S.proj === "globe" ? 1 : S.k;
   [["countrylabels", 11.5], ["tzlabels", 12], ["histlabels", 11], ["seas", 11], ["phys", 10], ["cities", 11], ["stateslabels", 11], ["pinlab", 12]].forEach(([g, b]) => G[g] && G[g].style("font-size", (b / k) + "px"));
+  G.cities.selectAll("text").attr("x",4/k).attr("y",-3/k);
   G.pins.selectAll("circle").attr("r", 5 / k); G.cities.selectAll("circle").attr("r", d => (d.cap ? 2.6 : 2) / k);
   G.tiny.selectAll("circle").attr("r", 4 / k);
   if (typeof drawJourneyMarkers === "function") drawJourneyMarkers();
@@ -886,7 +888,8 @@ function countryPanel(k) {
   const seen = saved.seen.length;
   const vsNg = f.c3 === "NGA" ? "the reference size" : ratio >= 1 ? (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + "× Nigeria" : (1 / ratio >= 100 ? fmt(1 / ratio) : (1 / ratio).toFixed(1)) + "× smaller than Nigeria";
   return `${backLink()}<div class="eyebrow">${esc(f.sub || cont || "")}</div>
-  <h2>${esc(f.flag)} ${esc(f.n)}</h2><div class="sub">${esc(f.o)}</div>${status}${statusNote}
+  <h2>${esc(f.flag)} ${esc(f.n)}</h2>${filmInvite(f.c3)}<div class="sub">${esc(f.o)}</div>${status}${statusNote}
+  ${filmScenes.some(s=>s.id===f.c3)?"":countryArgument(f)}
   <div class="tiles">
     <div class="tile"><small>Capital</small><b>${esc((f.cap || []).join(", ") || "—")}</b></div>
     <div class="tile"><small>Population</small><b>${f.pop ? shortNum(f.pop) : "—"}</b>${f.pop ? `<em>${f.w ? "UN, mid-2026" : f.popY + " estimate"}</em>` : ""}</div>
@@ -903,6 +906,7 @@ function countryPanel(k) {
     ${capPt && f.c3 !== "NGA" ? `<dt>From Lagos</dt><dd>${fmt(km(lagos, capPt))} km to ${esc(capCity.n)}, heading ${COMPASS_W[compass(bearing(lagos, capPt))]}</dd>` : ""}
   </dl>
   ${demographyHTML(f)}
+  ${f.c3==="CHN"?`<button class="lnk" data-act="familyFilm" data-scene="6">See the projection with Uncle Bayo’s 100 chairs →</button>`:""}
   ${econHTML(f)}
   ${nowHTML(f)}
   <h4>Neighbours by land</h4>
@@ -4010,7 +4014,7 @@ function stateProfileHTML(k) {
   const sharePoor = d ? r.poor / N.poor_m * 100 : null, popShare = d ? d.pop_share : null;
   const outCount = d && d.school ? d.school.children_m * d.school.out_of_school_pct / 100 : null;
   const line = s => `<li><b>${esc(s.i.name)}.</b> ${pctS(s.v)} of people are poor and ${esc(DEP_PHRASE[s.i.key])}, against ${pctS(s.n)} nationally.</li>`;
-  return `${backLink()}<div class="eyebrow">${esc(z)} zone, Nigeria</div><h2>${esc(stTitle(k))}</h2>
+  return `${backLink()}<div class="eyebrow">${esc(z)} zone, Nigeria</div><h2>${esc(stTitle(k))}</h2>${filmInvite(k) || stateArgument(k)}
   <p class="lede">${k === "FCT" ? `Not a state: the Federal Capital Territory is run by the federal government through a minister, and is divided into six area councils rather than local government areas. Abuja has been Nigeria's capital since 1991.` : `Capital: <b>${esc(ST_CAP[k] || "")}</b>.`} Covering about ${fmt(round2(area))} km², it is ${sizeTxt}${k === "FCT" ? " states and territories" : ""}.${cs.length ? ` Other places on this map: ${cs.slice(0, 4).map(c => esc(c.n)).join(", ")}.` : ""}</p>
   ${d ? `<div class="tiles">
     <div class="tile"><small>Multidimensionally poor</small><b>${pctS(r.h)}</b><em>${pctS(d.h_ci[0])}–${pctS(d.h_ci[1])} with sampling error · Nigeria ${pctS(N.h)}</em></div>
@@ -4464,7 +4468,7 @@ MODES.explore = () => { resetView();
   const cd = countryOfDay(), cf = cd && byKey.get(cd), cp = cf && PROFILES[cf.c3];
   const li = saved.lastLesson ? COURSE_IDS.indexOf(saved.lastLesson) : -1;
   const games = Object.keys(saved.best).length;
-  setPanel(`${journeyHomeCard()}
+  setPanel(`${journeyHomeCard()}${filmInvite()}
   <button class="trail-invite" data-act="trails"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span><b>Border trails</b>Can you get to Ghana from Nigeria in three moves?</span><strong aria-hidden="true">→</strong></button>
   <h2>Explore the map</h2>
   <p>Tap any country on the map, or search above. Every country opens a page with its neighbours, so you can walk across the world one border at a time.</p>
@@ -4538,6 +4542,7 @@ function showWelcome(isHelp) {
       <div class="eyebrow">Mental Map Atlas</div>
       <h2 id="dlgT">Where shall we start?</h2>
       <button class="cardbtn wide" data-dlg="journeys"><b>Meet Nigeria again</b><span>From the Lagos lagoon to the Obudu highlands, explore five places through stories and map challenges.</span></button>
+      <button class="cardbtn" data-dlg="family"><b>Mummy Is Not in This Group</b><span>Join the family chat. Edit a surprise birthday film.</span></button>
       <button class="cardbtn" data-dlg="trails"><b>Play Border trails</b><span>Which countries lie between Nigeria and Ghana?</span></button>
       <button class="btn primary" data-dlg="close">Explore the map</button>
       <p>Tap a country or search for a place. Open Help (?) for map controls.</p>
@@ -4566,7 +4571,7 @@ function showWelcome(isHelp) {
     <div class="btnrow" style="justify-content:flex-end;margin:0"><button class="btn primary" data-dlg="close">${isHelp ? "Got it" : "Start exploring"}</button></div></div>`;
   openOverlay("[data-dlg=close]"); }
 $("#overlay").addEventListener("click", e => { const b = e.target.closest("[data-dlg]");
-  if (b) { const v = b.dataset.dlg; closeOverlay(); if (v === "trails") trailMenu(); else if (v !== "close") setMode(v); return; }
+  if (b) { const v = b.dataset.dlg; closeOverlay(); if (v === "family") renderFilm(filmNext()); else if (v === "trails") trailMenu(); else if (v !== "close") setMode(v); return; }
   if (e.target.id === "overlay") closeOverlay(); });
 $("#helpbtn").addEventListener("click", () => showWelcome(true));
 $("#explorersbtn").addEventListener("click", () => explorerSheet());
@@ -4644,6 +4649,7 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
   else if (S.sel && featByKey.has(S.sel)) flyTo(featByKey.get(S.sel), {duration: 0}); }
 /* __JOURNEYS_JS__ */
 /* __TRAILS_JS__ */
+/* __FILM_JS__ */
 /* __OFFLINE_JS__ */
 /* __CONTENT_JS__ */
 boot();

@@ -17,3 +17,5 @@ Development direction and agreed resource budgets: [improvement plan](docs/PLAN.
 After building with `python build/dist.py`, run `python tests/test_trails.py` with Playwright Chromium installed to check offline play on phone and desktop.
 
 The eleven ten-question games open in a dedicated full-screen view. The score shows correct answers so far. Using a clue makes that round practice. Retrying missed questions shuffles their options and leaves the original personal best unchanged. Run `python tests/test_rounds.py` after the build to check the mobile layout, clues, score isolation and exit behaviour.
+
+**Mummy Is Not in This Group** is a fictional group chat in nine clips. Start from the welcome screen or Explore. Profiles link to individual scenes. Replies are private to the active local explorer and are included in explorer backups. The maps use embedded geography and the chair illustration uses the UN WPP 2024 medium projection for China. The story has no audio or network dependency. Run `python tests/test_film.py` to exercise both replies, the ending, reload, profile shortcuts and separate explorers.
