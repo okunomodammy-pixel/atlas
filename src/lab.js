@@ -246,11 +246,19 @@ const dispatches={
   Yobe:["The wetland in the dry north","Near Nguru, wetlands support birds, farming and fishing. Imagine drawing a map in two seasons. Which edges might you need to redraw?"],
   Zamfara:["Cotton’s long thread","Start with cotton near Gusau. Follow it through spinning, weaving and sewing. At which step could you first recognise a shirt?"]
 };
+function stateStamp(k){
+  const f=ngStates().find(s=>MPI_NAME(s.properties.name)===k);
+  if(!f)return "";
+  const path=d3.geoPath(d3.geoMercator().fitExtent([[7,7],[57,55]],f));
+  return `<svg viewBox="0 0 64 73" class="lab-stamp" aria-label="Outline of ${esc(k)}" role="img">
+    <path d="${path(f)}" fill="#8c3e33"/>
+    <text x="32" y="68" text-anchor="middle" fill="#54263a" font-size="9" font-weight="bold" letter-spacing="1">NIGERIA</text></svg>`;
+}
 function stateDispatch(k){
   if(!dispatches[k])return "";
   const [title,body]=dispatches[k],r=MPIS()?.states[k];
-  return `<section class="dispatch"><small>POSTCARD · ${esc(k.toUpperCase())}</small><strong>${title}</strong>
-    <p>${body}</p><button data-act="postcards">All 37 postcards →</button></section>
+  return `<section class="dispatch">${stateStamp(k)}<small>POSTCARD · ${esc(k.toUpperCase())}</small><strong>${title}</strong>
+    <p>${body}</p><button data-act="stamp" data-k="${k}" aria-pressed="${!!saved.stamps?.[k]}">${saved.stamps?.[k]?"✓ Saved":"Save stamp"}</button> <button data-act="postcards">All 37 →</button></section>
     ${r?`<details class="lab-fact"><summary>100 children · School, health and population</summary>
     <p>Imagine 100 children aged 6–15 in ${esc(k)}. About ${Math.round(r.school.out_of_school_pct)} were out of school at the time of the survey.</p>
     <div class="lab-dots" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${i<Math.round(r.school.out_of_school_pct)?"filled":""}"></i>`).join("")}</div>
@@ -258,10 +266,17 @@ function stateDispatch(k){
     <p>${k} accounted for ${r.pop_share}% of Nigeria’s survey population. Across Nigeria, ${MPIS().area.Rural.pop_share}% lived in rural areas.</p>
     <small>Nigeria MPI 2022 · survey estimates from Nov 2021 to Feb 2022. Each dot represents roughly one child in 100.</small></details>`:""}`;
 }
+ACT.stamp=b=>{
+  const k=b.dataset.k,on=!saved.stamps?.[k];
+  saved.stamps={...saved.stamps,[k]:on};
+  store.set(saved);
+  b.setAttribute("aria-pressed",String(on));
+  b.textContent=on?"✓ Saved":"Save stamp";
+};
 ACT.postcards=()=>{
   labMap("NGA");
-  setPanel(`${labBack()}<h2>Postcards from Nigeria</h2><p>Pick a place. Read its story aloud, then answer the question with a sketch, a voice note or a few lines.</p>
-  ${Object.entries(dispatches).map(([k,[title]])=>`<button class="lab-row" data-act="postcard" data-place="${k}"><b>${k}</b> · ${title} →</button>`).join("")}
+  setPanel(`${labBack()}<h2>Postcards from Nigeria</h2><div class="eyebrow">${Object.keys(dispatches).filter(k=>saved.stamps?.[k]).length} of 37 stamps saved</div><p>Pick a place. Read its story aloud, then answer the question with a sketch, a voice note or a few lines.</p>
+  ${Object.entries(dispatches).map(([k,[title]])=>`<button class="lab-row" data-act="postcard" data-place="${k}"><b>${saved.stamps?.[k]?"✓ ":""}${k}</b> · ${title} →</button>`).join("")}
   <p>Further reading · <a href="https://nipc.gov.ng/publications/book-of-states" target="_blank" rel="noopener">NIPC Book of States</a> · <a href="https://ntda.gov.ng/event.calendar.php" target="_blank" rel="noopener">Tour Nigeria</a></p>`);
 };
 ACT.postcard=b=>{setMode("nigeria");statePanel(GEO_NAME(b.dataset.place));};

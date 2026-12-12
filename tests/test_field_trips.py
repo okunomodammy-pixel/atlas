@@ -32,6 +32,10 @@ with sync_playwright() as pw:
     assert page.locator("[data-place]").count()==37
     click('[data-place="Kaduna"]')
     assert page.locator(".lab-dots .filled").count()==22
+    click("[data-act=stamp]")
+    assert page.evaluate("saved.stamps.Kaduna")
+    assert page.evaluate("Object.keys(dispatches).every(k=>stateStamp(k).includes('<path'))")
+    assert page.evaluate("panel.scrollWidth <= panel.clientWidth"), "Postcard overflows on mobile"
     assert page.evaluate("Object.keys(MPIS().states).every(k=>stateDispatch(k).includes('lab-dots'))")
     page.evaluate("ACT.field()")
     click("[data-act=sheets]")
