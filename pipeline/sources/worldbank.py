@@ -62,7 +62,7 @@ class WorldBank:
             iso = r.get("countryiso3code")
             if not iso: continue                      # income-group aggregates have no ISO3
             vals.setdefault(iso, {})[str(r["date"])] = r.get("value")
-        definition = {"label": (m.get("name") or "").strip(), "unit": (m.get("unit") or "").strip() or "current US$",
+        definition = {"label": (m.get("name") or "").strip(), "unit": (m.get("unit") or "").strip() or ind["unit"],
                       "description": " ".join((m.get("sourceNote") or "").split()), "dataset": (m.get("source") or {}).get("value"),
                       "organisation": " ".join((m.get("sourceOrganization") or "").split())}
         return {"definition": definition, "edition": head.get("lastupdated"), "edition_label": f"WDI, updated {head.get('lastupdated')}",

@@ -458,6 +458,156 @@
     "rel": 0.25
    },
    "movement_from": 2015
+  },
+  {
+   "id": "debt",
+   "source": "imf",
+   "code": "GGXWDG_NGDP",
+   "name": "General government gross debt",
+   "unit": "Percent of GDP",
+   "kind": "rate",
+   "bounds": [
+    0,
+    600
+   ],
+   "zero_ok": true,
+   "revision": {
+    "abs": 10
+   },
+   "movement": {
+    "abs": 40
+   },
+   "movement_from": 2021,
+   "years": [
+    2021,
+    2031
+   ],
+   "atlas_years": [
+    2021,
+    2026
+   ],
+   "atlas_decimals": 1,
+   "status_area": "gfs"
+  },
+  {
+   "id": "balance",
+   "source": "worldbank",
+   "code": "NE.RSB.GNFS.ZS",
+   "name": "External balance on goods and services",
+   "unit": "% of GDP",
+   "kind": "rate",
+   "bounds": [
+    -500,
+    500
+   ],
+   "zero_ok": true,
+   "revision": {
+    "abs": 8
+   },
+   "movement": {
+    "abs": 30
+   },
+   "movement_from": 2021,
+   "years": [
+    2021,
+    2031
+   ],
+   "atlas_years": [
+    2021,
+    2026
+   ],
+   "atlas_decimals": 1,
+   "query": "mrv=6"
+  },
+  {
+   "id": "asylum",
+   "source": "worldbank",
+   "code": "SM.POP.RHCR.EA",
+   "name": "Refugees by country of asylum",
+   "unit": "people",
+   "kind": "level",
+   "bounds": [
+    0,
+    30000000
+   ],
+   "zero_ok": true,
+   "revision": {
+    "rel": 0.25
+   },
+   "movement": {
+    "rel": 1
+   },
+   "movement_from": 2021,
+   "years": [
+    2021,
+    2031
+   ],
+   "atlas_years": [
+    2021,
+    2026
+   ],
+   "atlas_decimals": 0,
+   "query": "mrv=6"
+  },
+  {
+   "id": "origin",
+   "source": "worldbank",
+   "code": "SM.POP.RHCR.EO",
+   "name": "Refugees by country of origin",
+   "unit": "people",
+   "kind": "level",
+   "bounds": [
+    0,
+    30000000
+   ],
+   "zero_ok": true,
+   "revision": {
+    "rel": 0.25
+   },
+   "movement": {
+    "rel": 1
+   },
+   "movement_from": 2021,
+   "years": [
+    2021,
+    2031
+   ],
+   "atlas_years": [
+    2021,
+    2026
+   ],
+   "atlas_decimals": 0,
+   "query": "mrv=6"
+  },
+  {
+   "id": "jobs",
+   "source": "worldbank",
+   "code": "SL.UEM.TOTL.ZS",
+   "name": "Unemployment, modelled ILO estimate",
+   "unit": "% of labour force",
+   "kind": "rate",
+   "bounds": [
+    0,
+    100
+   ],
+   "zero_ok": true,
+   "revision": {
+    "abs": 2
+   },
+   "movement": {
+    "abs": 10
+   },
+   "movement_from": 2021,
+   "years": [
+    2021,
+    2031
+   ],
+   "atlas_years": [
+    2021,
+    2026
+   ],
+   "atlas_decimals": 1,
+   "query": "mrv=6"
   }
  ]
 }
