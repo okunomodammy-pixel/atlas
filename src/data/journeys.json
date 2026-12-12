@@ -75,7 +75,7 @@
       "scene": "lagoon",
       "theme": "Water & movement",
       "title": "A city with water between its neighbourhoods",
-      "story": "Before you picture traffic, picture water. Lagos grew around islands, a lagoon and the Atlantic coast. A bridge or a boat journey is a reminder that the blue parts of a map can shape a city's daily life just as much as its streets.",
+      "story": "Imagine you can see your destination across the lagoon. You can point straight at it. Now try drawing the route your bus would take. Suddenly, the important question in Lagos is where the next bridge is. A passenger in a boat would draw a different map of the same morning.",
       "notice": "Find the sea south of Lagos. Then follow the coast with your eyes: this is the edge of a much larger West African coastline.",
       "deeper": [
         "A lagoon is a coastal body of water partly separated from the open sea. On a small world map its channels and islands can disappear. Zooming in changes the questions you can ask about a place.",
@@ -127,7 +127,7 @@
           "explanation": "The atlas pins are about 120 km apart in a straight line. A road or railway follows its own alignment, so its travelled distance is different."
         }
       ],
-      "editorialDate": "2026-10-31",
+      "editorialDate": "2026-12-12",
       "connection": {
         "title": "The map in an everyday journey",
         "text": "Imagine choosing between a crossing and a longer journey around water. Where a bridge is placed can change which neighbourhood feels nearby. This is a question to explore on a detailed map, not a claim that every Lagos resident travels the same way."
@@ -148,7 +148,7 @@
       "scene": "roofs",
       "theme": "City & connections",
       "title": "The coast is only the beginning",
-      "story": "Move inland from Lagos to Ibadan. You are still in the south-west, but the lagoon is no longer the city's organising feature. Picture a city spreading across hills: homes, markets and places of learning connected to a wider region. Nigeria's urban story has many centres.",
+      "story": "You leave the lagoon behind. As you approach Ibadan, imagine seeing a spread of rooftops, losing them behind a rise and finding them again on the next hill. On a national map the whole city fits under one dot. What did that dot leave out?",
       "notice": "Compare the two south-western pins. Ibadan is north and a little east of Lagos. A small movement on a national map can take you into a different city landscape.",
       "deeper": [
         "Ibadan is the capital of Oyo State. Its rise during the nineteenth-century Yoruba conflicts is part of the history behind today's settlement pattern; cities do not arrive on maps fully formed.",
@@ -204,7 +204,7 @@
           "explanation": "Ibadan is inland from Lagos and in the south-west. These relative positions give you two anchors instead of a single memorised dot."
         }
       ],
-      "editorialDate": "2026-10-31",
+      "editorialDate": "2026-12-12",
       "connection": {
         "title": "A city you can meet through a campus",
         "text": "A university, a market or a hilltop can become a personal anchor in a large city. The University of Ibadan offers one route into its life of learning. Which kind of place helps you remember a city: somewhere you studied, ate, watched a performance, or met a friend?"
@@ -225,7 +225,7 @@
       "scene": "rivers",
       "theme": "Rivers & meeting places",
       "title": "Two rivers, one meeting",
-      "story": "At Lokoja, the Niger and Benue meet. Trace each river upstream and the town becomes part of a much larger picture: water arriving from different directions, then continuing south through one connected system. A river junction can be a powerful way to remember a place.",
+      "story": "Draw a Y in the air. Send one finger down the left arm from Niger Republic and another along the right arm from Cameroon. Where your fingers meet is Lokoja. Below that meeting point, water from both rivers travels towards the Niger Delta.",
       "notice": "Follow the Niger towards the north-west and the Benue towards the east. Their meeting makes the familiar Y in Nigeria's river map.",
       "deeper": [
         "The Niger enters Nigeria from Niger Republic. The Benue arrives from Cameroon. Below their confluence, the combined flow continues towards the Niger Delta and the Gulf of Guinea.",
@@ -279,7 +279,7 @@
           "explanation": "Below Lokoja, the connected river system continues towards the Niger Delta and then the Gulf of Guinea. Political boundaries do not interrupt the downstream relationship."
         }
       ],
-      "editorialDate": "2026-10-31",
+      "editorialDate": "2026-12-12",
       "connection": {
         "title": "Follow a drop of water",
         "text": "Picture rain entering a river far upstream. By the time that water passes Lokoja, it belongs to a system crossing several borders. Farming, fishing and river travel are local activities with a wider geographic setting. A basin is a useful way to connect places without ranking them."
@@ -300,7 +300,7 @@
       "scene": "cloth",
       "theme": "Trade & craft",
       "title": "Cloth can carry a city's history",
-      "story": "A piece of dyed cloth offers another way into Kano. Its long history of trade and textile work connects a northern city to skills, materials and routes beyond its walls. The Kofar Mata dye pits are one place to begin that story. Geography is also what people make and exchange.",
+      "story": "Picture an indigo cloth drying in Kano. A map can show you where the Kofar Mata dye pits are. Now imagine mapping everyone involved in making and selling that cloth. Where did the materials come from? Where might the buyer take it next? A single point has become a network.",
       "notice": "Kano is the northernmost stop in this journey. Look back towards the coast: a country's connections run across its interior as well as along its edges.",
       "deeper": [
         "Kano was one of the Hausa city-states and a trading centre connected to Saharan routes. Craft and commerce belong in its history alongside kingdoms and political boundaries.",
@@ -355,7 +355,7 @@
           "explanation": "Maps can help explore market connections and transport distances. Understanding skill, taste and lived experience also needs people, observation and other sources."
         }
       ],
-      "editorialDate": "2026-10-31",
+      "editorialDate": "2026-12-12",
       "connection": {
         "title": "An inland city can still face outward",
         "text": "A maker depends on more than a workshop: materials, customers, knowledge and transport connect a craft to other places. Indigo dyeing offers one way into Kano’s textile history. Treat it as an introduction, not a substitute for listening to the city’s makers and communities."
@@ -376,7 +376,7 @@
       "scene": "highlands",
       "theme": "Height & perspective",
       "title": "Nigeria rises here",
-      "story": "Turn south-east towards the highlands of Cross River State, near Cameroon. The Obudu Plateau offers a different first picture of Nigeria: ridges, slopes and high ground. Distance from the Equator is not the only influence on a place's climate. Height matters too.",
+      "story": "Pack for two places in southern Nigeria. In Lagos you are close to sea level. In the Obudu highlands you are up on a plateau near Cameroon. Would you pack the same clothes for both? A compass tells you which way you travelled. It leaves out the climb.",
       "notice": "Our pin marks the plateau area, not Obudu town. Compare it with Lagos: both are in southern Nigeria, but one is coastal and the other is high ground near the eastern border.",
       "deeper": [
         "A plateau is an elevated area of land. The Obudu highlands are in Cross River State near Cameroon; the surrounding terrain is not represented by a single town-centre pin.",
@@ -432,7 +432,7 @@
           "explanation": "Relief and weather/climate maps add information that a list of state names cannot. Altitude and local conditions help explain why two southern places need not feel the same."
         }
       ],
-      "editorialDate": "2026-10-31",
+      "editorialDate": "2026-12-12",
       "connection": {
         "title": "Change the map, change the question",
         "text": "A state map places Obudu in Cross River’s South South geopolitical zone. A relief map shows high ground near the eastern border. “South South” is a regional label, not a precise compass bearing. Both maps can be useful without saying the same thing."
@@ -441,6 +441,7 @@
   ],
   "editorial": {
     "reviewed": "2026-10-31",
+    "storyRevision": "2026-12-12",
     "summary": "Expanded everyday-life connections, comparison, map scale and downstream reasoning. Pins remain approximate. Illustrations are interpretive field notes.",
     "scope": "Five Nigeria stops; Ghana, Benin and Cameroon regional-anchor review. Other profiles remain on the editorial backlog."
   },

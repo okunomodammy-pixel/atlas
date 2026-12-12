@@ -1205,6 +1205,7 @@ function quizHome() {
   ${reviewCard()}
   <p>Quizzes strengthen memory once you have explored. Pick one:</p>
   <div class="opts">
+  <button data-act="trails"><b>Border trails</b><br><span class="src">Find the shortest path between two countries. Eight puzzles, starting in Nigeria.</span></button>
   <button data-act="qloc" data-scope="Africa"><b>Find it in Africa</b><br><span class="src">10 countries. Tap each one on the map.</span></button>
   <button data-act="qloc" data-scope="World"><b>Find it in the world</b><br><span class="src">10 countries from every continent.</span></button>
   <button data-act="qnb"><b>Neighbour challenge</b><br><span class="src">Tap every country that borders the one shown.</span></button>
@@ -4476,7 +4477,9 @@ MODES.explore = () => { resetView();
   const cd = countryOfDay(), cf = cd && byKey.get(cd), cp = cf && PROFILES[cf.c3];
   const li = saved.lastLesson ? COURSE_IDS.indexOf(saved.lastLesson) : -1;
   const games = Object.keys(saved.best).length;
-  setPanel(`${journeyHomeCard()}<h2>Explore the map</h2>
+  setPanel(`${journeyHomeCard()}
+  <button class="trail-invite" data-act="trails"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span><b>Border trails</b>Can you get to Ghana from Nigeria in three moves?</span><strong aria-hidden="true">→</strong></button>
+  <h2>Explore the map</h2>
   <p>Tap any country on the map, or search above. Every country opens a page with its neighbours, so you can walk across the world one border at a time.</p>
   ${reviewCard()}
   ${li >= 0 ? `<div class="card accent"><h4>Continue the course</h4><p style="margin:0">Lesson ${li + 1} of ${COURSE.length}: <b>${esc(COURSE[li][1])}</b></p><button class="btn primary go" data-mode-go="${COURSE[li][0]}">Continue</button></div>` : ""}
@@ -4542,8 +4545,21 @@ document.addEventListener("focusin", e => { const o = $("#overlay");
 /* welcome and help */
 function showWelcome(isHelp) {
   const o = $("#overlay");
+  if (!isHelp && journeyData()) {
+    o.innerHTML = `<div class="dialog atlas-start" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+      ${journeyScene(journeyData().stops[0])}
+      <div class="eyebrow">Mental Map Atlas</div>
+      <h2 id="dlgT">Where shall we start?</h2>
+      <button class="cardbtn wide" data-dlg="journeys"><b>Meet Nigeria again</b><span>From the Lagos lagoon to the Obudu highlands, explore five places through stories and map challenges.</span></button>
+      <button class="cardbtn" data-dlg="trails"><b>Play Border trails</b><span>Which countries lie between Nigeria and Ghana?</span></button>
+      <button class="btn primary" data-dlg="close">Explore the map</button>
+      <p>Tap a country or search for a place. Open Help (?) for map controls.</p>
+    </div>`;
+    openOverlay("#dlgT");
+    return;
+  }
   o.innerHTML = `<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-    <h2 id="dlgT">${isHelp ? "How to use the atlas" : "Welcome to the Mental Map Atlas"}</h2>
+    <h2 id="dlgT">How to use the atlas</h2>
     <p>The goal is a map of the world you can see with your eyes closed: where each country sits, what borders it, and why that matters.</p>
     <div class="cards">
       <button class="cardbtn wide" data-dlg="journeys"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><b>Meet Nigeria again</b><span>Five places, stories and map challenges. Begin a journey through home.</span></button>
@@ -4563,7 +4579,7 @@ function showWelcome(isHelp) {
     <div class="btnrow" style="justify-content:flex-end;margin:0"><button class="btn primary" data-dlg="close">${isHelp ? "Got it" : "Start exploring"}</button></div></div>`;
   openOverlay("[data-dlg=close]"); }
 $("#overlay").addEventListener("click", e => { const b = e.target.closest("[data-dlg]");
-  if (b) { const v = b.dataset.dlg; closeOverlay(); if (v !== "close") setMode(v); return; }
+  if (b) { const v = b.dataset.dlg; closeOverlay(); if (v === "trails") trailMenu(); else if (v !== "close") setMode(v); return; }
   if (e.target.id === "overlay") closeOverlay(); });
 $("#helpbtn").addEventListener("click", () => showWelcome(true));
 $("#explorersbtn").addEventListener("click", () => explorerSheet());
@@ -4637,8 +4653,10 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
   if (Math.abs(r.width - lastSize[0]) < 2 && Math.abs(r.height - lastSize[1]) < 90) return; // phone URL bar showing/hiding: keep the view
   lastSize = [r.width, r.height]; const keep = S.proj; sizeMap(); setProjection(keep); paint();
   if (S.mode === "journeys" && typeof fitJourneyMap === "function") fitJourneyMap();
+  else if (S.quiz?.fit) S.quiz.fit();
   else if (S.sel && featByKey.has(S.sel)) flyTo(featByKey.get(S.sel), {duration: 0}); }
 /* __JOURNEYS_JS__ */
+/* __TRAILS_JS__ */
 /* __OFFLINE_JS__ */
 /* __CONTENT_JS__ */
 boot();

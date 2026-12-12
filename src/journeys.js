@@ -34,7 +34,7 @@ function journeyNextDue() { const days = journeyTasks().map(t => saved.srs[journ
 function journeyHomeCard() {
   if (!journeyData()) return "";
   const j = journeyData(), r = journeyRecord(), visited = Object.keys(r.visited).length;
-  return `<section class="journey-hero" aria-label="Featured journey"><div class="eyebrow">Journey · ${esc(activeExplorer()?.name || "My explorer")}</div><h2>${esc(j.title)}</h2>
+  return `<section class="journey-hero" aria-label="Featured journey">${journeyScene(j.stops[r.cursor.stop] || j.stops[0])}<div class="eyebrow">Journey · ${esc(activeExplorer()?.name || "My explorer")}</div><h2>${esc(j.title)}</h2>
     <p>${visited ? `${visited} of ${j.stops.length} places explored. Pick up your field notes.` : esc(j.subtitle)}</p>
     <div class="btnrow"><button class="btn primary" data-act="jresume">${visited ? "Continue journey" : "Begin the journey"}</button><button class="btn" data-mode-go="journeys">All stops</button></div><div class="offline-label" id="offline-inline">${location.protocol==="file:"?"Standalone · available offline":"Progress stays with this explorer"}</div></section>`;
 }
@@ -50,13 +50,36 @@ function journeySources(stop) {
 }
 function journeyScene(stop) {
   const shapes = {
-    lagoon: '<path fill="#83b9c4" d="M0 45h400v75H0z"/><path fill="#f3d8a0" d="M0 0h400v44L0 62z"/><path d="M-10 91L410 54" stroke="#29576b" stroke-width="6"/><path d="M45 86V49m160 22V34m150 24V20" stroke="#29576b" stroke-width="3"/><path d="M54 102h28l-7 7H60zM280 83h30l-6 7h-18z" fill="#fcf5e6"/>',
+    lagoon: `<rect width="400" height="120" fill="#ffcc91"/>
+      <circle cx="295" cy="37" r="26" fill="#fff1bc"/>
+      <path d="M0 22h88m-25 6h65m120-8h40m42 20h68" stroke="#ffe7ba" stroke-width="3" stroke-linecap="round"/>
+      ${Array.from({length:51},(_,i)=>{
+        const h = 7 + (i*17%23) + (i%11===0?20:0);
+        return `<path fill="${i%3===0?'#ae7261':'#ce8c6d'}" d="M${i*8} 72v-${h}h9v${h}z"/>`;
+      }).join("")}
+      <path fill="#397c87" d="M0 70h400v50H0z"/>
+      <path d="M0 72h400M20 78h74m150 2h92m-58 8h40m-41 6h30m-59 6h47m-23 10h53" stroke="#ffd7a0" stroke-width="2"/>
+      <g fill="none" stroke="#173d50">
+        <path d="M-10 62Q145 60 410 76" stroke-width="6"/>
+        <path d="M140 87V13h4v74m-121-24v24m58-24v24m125-20v21m65-18v18m71-13v15" stroke-width="4"/>
+        ${[20,26,32,38,44,50].map((y,i)=>`<path d="M140 ${y}L${44+i*16} 60M144 ${y}L${244-i*16} 66"/>`).join("")}
+        <path d="M204 14q5-3 9 1 4-6 10-5m-5 14q5-4 9 0 4-6 10-5" stroke-width="1.5"/>
+      </g>
+      <path d="M58 99h72l-12 9H70z" fill="#f8cc70"/><path d="M71 98l7-11h30l9 11" fill="#fff6db"/>
+      <path d="M78 96l4-6h8v6zm16 0v-6h11l5 6zM0 110l25-7 26 17H0z" fill="#163c4f"/>
+      <path d="M12 103h40m-22 10h69m97-17h30m117 9h42m-232 4h35" stroke="#8bc1bd" stroke-width="2"/>`,
     roofs: '<path d="M0 57Q65 14 140 52T285 42T400 48V120H0z" fill="#a0b29b"/><path d="M0 83Q110 36 220 79T400 68V120H0z" fill="#677f6d"/>' + [20,80,140,200,260,320].map((x,i) => `<path d="M${x} ${78+i%2*13}h40v35h-40z" fill="#ead7b6"/><path d="M${x-5} ${78+i%2*13}l25-16 25 16z" fill="#a7593d"/>`).join(""),
     rivers: '<path fill="#b2c29c" d="M0 0h400v120H0z"/><path d="M36-10Q115 38 190 55M365-10Q285 37 190 55Q168 85 210 135" stroke="#5b9fb2" stroke-width="29" fill="none"/><circle cx="163" cy="63" r="7" fill="#e7aa48"/><path d="M156 72l-12 17" stroke="#f7f1d9" stroke-width="3"/>',
     cloth: '<path fill="#e8c895" d="M0 0h400v120H0z"/><path d="M0 36h400" stroke="#8a633d" stroke-width="3"/>' + [36,108,180,252,324].map((x,i) => `<path d="M${x} 34h47v69h-47z" fill="${i%2?'#2d536e':'#476c91'}"/><path d="M${x+8} 43l30 50m-30-12 30-26" stroke="#c3d9de" stroke-width="3" opacity=".75"/>`).join(""),
     highlands: '<path fill="#c6dce0" d="M0 0h400v120H0z"/><path d="M0 84L86 25l72 46 83-54 159 55v48H0z" fill="#9caf8a"/><path d="M0 100l115-40 64 41 105-57 116 42v34H0z" fill="#577b63"/><path d="M0 120l128-37 97 37 116-39 59 20v19z" fill="#345e51"/><path d="M171 120q-34-25-10-41" stroke="#e7d5a4" stroke-width="4" fill="none"/>'
   };
-  return `<figure class="field-scene"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated field note: ${esc(stop.theme)}"><rect width="400" height="120" fill="#edf0e4"/>${shapes[stop.scene] || ""}</svg><figcaption>Illustrated field note · ${esc(stop.theme)}</figcaption></figure>`;
+  const details = {
+    roofs: Array.from({length:6},(_,i)=>`<g transform="translate(${20+i*60} ${78+i%2*13})"><path fill="#775544" d="M5 5h7v8H5zm23 0h7v8h-7zm-12 4h8v20h-8z"/><path stroke="#edb377" d="M-3-1h46M5-6h30M13-11h14"/></g>`).join(""),
+    rivers: '<g font-size="13" font-weight="bold" fill="#153943"><text x="27" y="52">Niger</text><text x="320" y="59">Benue</text><text x="107" y="96">Lokoja</text></g><path stroke="#fff" stroke-width="2" fill="none" d="M74 11l28 13-9 1m9-1-4-9m202-1-25 13 9 1m-9-1 4-9m-84 65 4 18-7-6m7 6 4-9"/>',
+    cloth: Array.from({length:5},(_,i)=>`<g transform="translate(${59+i*72} 68)" fill="none" stroke="#f5dfae"><path d="M0-22L17 0 0 22-17 0zM-20-26h40M-20 27h40"/><circle r="8" stroke-width="3" stroke-dasharray="2 3"/></g>`).join(""),
+    highlands: '<circle cx="310" cy="21" r="14" fill="#fff2c8"/><path d="M15 44h80m70-19h27m120 23h72" stroke="#f5edd9" stroke-linecap="round" stroke-width="5"/><path d="M170 120Q233 110 209 98T238 84" stroke="#e7bb87" fill="none" stroke-width="4"/>'
+  };
+  return `<figure class="field-scene"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated field note: ${esc(stop.theme)}"><rect width="400" height="120" fill="#edf0e4"/>${shapes[stop.scene] || ""}${details[stop.scene] || ""}</svg><figcaption>Illustrated field note · ${esc(stop.theme)}</figcaption></figure>`;
 }
 function journeyNavigation(index) {
   const j = journeyData();
