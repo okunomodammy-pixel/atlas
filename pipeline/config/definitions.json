@@ -54,15 +54,15 @@
    "fingerprint": "35dc053b46377780",
    "label": "Core inflation (year on year)",
    "unit": "% year on year",
-   "confirmed": "2026-10-24T14:26:28Z",
-   "how": "approved 308776f077c28906"
+   "confirmed": "2026-12-12T21:19:24Z",
+   "how": "routine"
   },
   "ng_cpi_food": {
    "fingerprint": "f48b5442d3d13e68",
    "label": "Food inflation (year on year)",
    "unit": "% year on year",
-   "confirmed": "2026-10-24T14:26:28Z",
-   "how": "approved 160c7885f8b87782"
+   "confirmed": "2026-12-12T21:19:24Z",
+   "how": "routine"
   },
   "ng_petrol": {
    "fingerprint": "af39c3804693cc15",
@@ -103,7 +103,7 @@
    "fingerprint": "66e4298bc88d27dd",
    "label": "Official naira rate, us dollar (selling rate)",
    "unit": "naira per us dollar",
-   "confirmed": "2026-12-07T17:02:10Z",
+   "confirmed": "2026-12-12T21:19:24Z",
    "how": "routine"
   },
   "ca": {

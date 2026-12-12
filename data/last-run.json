@@ -1,60 +1,72 @@
 {
- "time": "2026-12-07T17:02:10Z",
+ "time": "2026-12-12T21:19:24Z",
  "dry_run": false,
  "results": [
   {
    "indicator": "gdp_usd",
    "source": "imf",
    "code": "NGDPD",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-11-30; checked every 13 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "2026-10",
+   "places": 198,
+   "hash": "00b4cb0660e5ff19",
+   "outcome": "no change"
   },
   {
    "indicator": "gdp_pc",
    "source": "imf",
    "code": "NGDPDPC",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-11-30; checked every 13 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "2026-10",
+   "places": 198,
+   "hash": "d42a31086be1fafd",
+   "outcome": "no change"
   },
   {
    "indicator": "gdp_growth",
    "source": "imf",
    "code": "NGDP_RPCH",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-11-30; checked every 13 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "2026-10",
+   "places": 198,
+   "hash": "43f31ddad289db7e",
+   "outcome": "no change"
   },
   {
    "indicator": "cpi_avg",
    "source": "imf",
    "code": "PCPIPCH",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-11-30; checked every 13 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "2026-10",
+   "places": 198,
+   "hash": "45e2166545b206f1",
+   "outcome": "no change"
   },
   {
    "indicator": "ca",
    "source": "imf",
    "code": "BCA_NGDPD",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-11-30; checked every 13 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "2026-10",
+   "places": 197,
+   "hash": "9a102c1dbe1cfa56",
+   "outcome": "no change"
   },
   {
    "indicator": "unemp",
    "source": "imf",
    "code": "LUR",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-11-30; checked every 13 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "2026-10",
+   "places": 118,
+   "hash": "42467357a27c1ca4",
+   "outcome": "no change"
   },
   {
    "indicator": "gdp_pc_obs",
    "source": "worldbank",
    "code": "NY.GDP.PCAP.CD",
-   "time": "2026-12-07T17:02:10Z",
+   "time": "2026-12-12T21:19:24Z",
    "edition": "2026-11-11",
    "places": 212,
    "hash": "c5d319b311a722dd",
@@ -64,7 +76,7 @@
    "indicator": "income_group",
    "source": "worldbank_country",
    "code": "incomeLevel",
-   "time": "2026-12-07T17:02:10Z",
+   "time": "2026-12-12T21:19:24Z",
    "edition": null,
    "places": 216,
    "hash": "8a39647d87cdb5d3",
@@ -74,7 +86,7 @@
    "indicator": "ng_cpi",
    "source": "nbs",
    "code": "cpi:All-Items",
-   "time": "2026-12-07T17:02:10Z",
+   "time": "2026-12-12T21:19:24Z",
    "edition": "CPI Oct-2026",
    "places": 1,
    "hash": "d245a7d45e707c40",
@@ -88,72 +100,101 @@
    "indicator": "ng_cpi_core",
    "source": "nbs",
    "code": "cpi:Core",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-07; checked every 6 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "CPI Oct-2026",
+   "places": 1,
+   "hash": "7d753a046238f122",
+   "status_counts": {
+    "observed": 13
+   },
+   "notes": [
+    "new edition: NBS, CPI Sept-2026 -> NBS, CPI Oct-2026",
+    "1 new periods"
+   ],
+   "outcome": "published"
   },
   {
    "indicator": "ng_cpi_food",
    "source": "nbs",
    "code": "cpi:Food",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-07; checked every 6 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "CPI Oct-2026",
+   "places": 1,
+   "hash": "f1783102f009fc8e",
+   "status_counts": {
+    "observed": 1
+   },
+   "notes": [
+    "new edition: NBS, CPI Sept-2026 -> NBS, CPI Oct-2026",
+    "1 new periods",
+    "Food inflation: the monthly history on the NBS page is malformed (16.30,14.21,10.84,8.89,12.12,14.31,16.06,16.96,17.52,20.31.19.57,19.59); only the latest month was used"
+   ],
+   "outcome": "published"
   },
   {
    "indicator": "ng_petrol",
    "source": "nbs",
    "code": "fuel:PMS",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-07; checked every 6 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "PMS May-2026",
+   "places": 1,
+   "hash": "cabef482a6cb26c5",
+   "outcome": "no change"
   },
   {
    "indicator": "ng_diesel",
    "source": "nbs",
    "code": "fuel:AGO",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-07; checked every 6 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "AGO May-2026",
+   "places": 1,
+   "hash": "a3931220ac2461ce",
+   "outcome": "no change"
   },
   {
    "indicator": "ng_kerosene",
    "source": "nbs",
    "code": "fuel:NHK",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-07; checked every 6 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "NHK May-2026",
+   "places": 1,
+   "hash": "0ff8ce3a6a56348c",
+   "outcome": "no change"
   },
   {
    "indicator": "ng_lpg",
    "source": "nbs",
    "code": "fuel:LPG",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-07; checked every 6 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "LPG April-2026",
+   "places": 1,
+   "hash": "5548ad874222af6a",
+   "outcome": "no change"
   },
   {
    "indicator": "ng_gdp_q",
    "source": "nbs",
    "code": "gdp:real_yoy",
-   "time": "2026-12-07T17:02:10Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-07; checked every 6 days"
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "GDP Q1 2026",
+   "places": 1,
+   "hash": "f184737968954a49",
+   "outcome": "no change"
   },
   {
    "indicator": "ng_fx_usd",
    "source": "cbn",
    "code": "US DOLLAR:sellingrate",
-   "time": "2026-12-07T17:02:10Z",
-   "edition": "2026-12-07",
+   "time": "2026-12-12T21:19:24Z",
+   "edition": "2026-12-11",
    "places": 1,
-   "hash": "ff2bc178891d53fb",
+   "hash": "ad25a428ac2f308e",
    "status_counts": {
-    "observed": 273
+    "observed": 274
    },
    "notes": [
-    "new edition: CBN rates to 2026-11-30 -> CBN rates to 2026-12-07",
-    "5 new periods"
+    "new edition: CBN rates to 2026-12-07 -> CBN rates to 2026-12-11",
+    "4 new periods"
    ],
    "outcome": "published"
   }

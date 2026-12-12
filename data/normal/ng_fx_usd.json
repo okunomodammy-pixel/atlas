@@ -12,25 +12,13 @@
   "dataset": "CBN exchange rates API"
  },
  "fingerprint": "66e4298bc88d27dd",
- "edition": "2026-12-07",
- "edition_label": "CBN rates to 2026-12-07",
- "edition_date": "2026-12-07",
- "retrieved": "2026-12-07T17:02:10Z",
+ "edition": "2026-12-11",
+ "edition_label": "CBN rates to 2026-12-11",
+ "edition_date": "2026-12-11",
+ "retrieved": "2026-12-12T21:19:24Z",
  "status_basis": "official rates as published by the Central Bank of Nigeria",
  "series": {
   "NGA": {
-   "2025-11-03": [
-    1436.3427,
-    "observed"
-   ],
-   "2025-11-04": [
-    1433.6585,
-    "observed"
-   ],
-   "2025-11-05": [
-    1438.495,
-    "observed"
-   ],
    "2025-11-06": [
     1436.742,
     "observed"
@@ -1110,6 +1098,22 @@
    "2026-12-07": [
     1387.64,
     "observed"
+   ],
+   "2026-12-08": [
+    1389.9583,
+    "observed"
+   ],
+   "2026-12-09": [
+    1393.6736,
+    "observed"
+   ],
+   "2026-12-10": [
+    1395.2853,
+    "observed"
+   ],
+   "2026-12-11": [
+    1396.4937,
+    "observed"
    ]
   }
  },
@@ -1118,12 +1122,12 @@
  "attempts": [
   "HTTP 200 in 1.7s"
  ],
- "hash": "ff2bc178891d53fb",
+ "hash": "ad25a428ac2f308e",
  "raw": [
   {
    "label": "rates-US DOLLAR",
-   "file": "data/raw/cbn/75291aab768e0fcc.json.gz",
-   "bytes": 822479
+   "file": "data/raw/cbn/f30c3401f1f33eb6.json.gz",
+   "bytes": 823027
   }
  ]
 }
