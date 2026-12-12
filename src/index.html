@@ -3167,7 +3167,7 @@ function snapshot() { return { html: panel.innerHTML, scroll: panel.scrollTop, l
 function openProfile(k) {
   hidePeek();
   if (!VIEW.length) { const s = snapshot(); try { history.pushState({mmaView: 1}, "", location.href); s.pushed = true; } catch (e) {} VIEW.push(s); }
-  S.sel = k; paint(); setPins([]); setRoutes([]); setRoutes([]); legend(null);
+  S.sel = k; paint(); setPins([]); setRoutes([]); legend(null);
   if (featByKey.has(k)) flyTo(featByKey.get(k)); else if (centroid.has(k)) flyToPoint(centroid.get(k), 14);
   markSeen(k); setPanel(countryPanel(k)); }
 function popView() { const v = VIEW.pop(); VIEW.length = 0; if (!v) return; hidePeek();
