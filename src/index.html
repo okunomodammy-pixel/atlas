@@ -442,6 +442,8 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
   .legend .lgt, .legend .lgn, .legend .lgd, .legend .lgk, .legend .lgb { grid-column: 1 / -1; } }
 /* __JOURNEYS_CSS__ */
 /* __FAMILY_CSS__ */
+/* __ROUNDS_CSS__ */
+/* __FILM_CSS__ */
 </style>
 
 <div class="app" id="app">
@@ -667,6 +669,7 @@ let lastLevel = -1;
 function updateLabelScale() {
   const k = S.proj === "globe" ? 1 : S.k;
   [["countrylabels", 11.5], ["tzlabels", 12], ["histlabels", 11], ["seas", 11], ["phys", 10], ["cities", 11], ["stateslabels", 11], ["pinlab", 12]].forEach(([g, b]) => G[g] && G[g].style("font-size", (b / k) + "px"));
+  G.cities.selectAll("text").attr("x",4/k).attr("y",-3/k);
   G.pins.selectAll("circle").attr("r", 5 / k); G.cities.selectAll("circle").attr("r", d => (d.cap ? 2.6 : 2) / k);
   G.tiny.selectAll("circle").attr("r", 4 / k);
   if (typeof drawJourneyMarkers === "function") drawJourneyMarkers();
@@ -885,7 +888,8 @@ function countryPanel(k) {
   const seen = saved.seen.length;
   const vsNg = f.c3 === "NGA" ? "the reference size" : ratio >= 1 ? (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + "× Nigeria" : (1 / ratio >= 100 ? fmt(1 / ratio) : (1 / ratio).toFixed(1)) + "× smaller than Nigeria";
   return `${backLink()}<div class="eyebrow">${esc(f.sub || cont || "")}</div>
-  <h2>${esc(f.flag)} ${esc(f.n)}</h2><div class="sub">${esc(f.o)}</div>${status}${statusNote}
+  <h2>${esc(f.flag)} ${esc(f.n)}</h2>${filmInvite(f.c3)}<div class="sub">${esc(f.o)}</div>${status}${statusNote}
+  ${filmScenes.some(s=>s.id===f.c3)?"":countryArgument(f)}
   <div class="tiles">
     <div class="tile"><small>Capital</small><b>${esc((f.cap || []).join(", ") || "—")}</b></div>
     <div class="tile"><small>Population</small><b>${f.pop ? shortNum(f.pop) : "—"}</b>${f.pop ? `<em>${f.w ? "UN, mid-2026" : f.popY + " estimate"}</em>` : ""}</div>
@@ -902,6 +906,7 @@ function countryPanel(k) {
     ${capPt && f.c3 !== "NGA" ? `<dt>From Lagos</dt><dd>${fmt(km(lagos, capPt))} km to ${esc(capCity.n)}, heading ${COMPASS_W[compass(bearing(lagos, capPt))]}</dd>` : ""}
   </dl>
   ${demographyHTML(f)}
+  ${f.c3==="CHN"?`<button class="lnk" data-act="familyFilm" data-scene="6">See the projection with Uncle Bayo’s 100 chairs →</button>`:""}
   ${econHTML(f)}
   ${nowHTML(f)}
   <h4>Neighbours by land</h4>
@@ -1205,13 +1210,18 @@ function quizHome() {
   ${reviewCard()}
   <p>Quizzes strengthen memory once you have explored. Pick one:</p>
   <div class="opts">
+  <button data-act="trails"><b>Border trails</b><br><span class="src">Find the shortest path between two countries. Eight puzzles, starting in Nigeria.</span></button>
   <button data-act="qloc" data-scope="Africa"><b>Find it in Africa</b><br><span class="src">10 countries. Tap each one on the map.</span></button>
   <button data-act="qloc" data-scope="World"><b>Find it in the world</b><br><span class="src">10 countries from every continent.</span></button>
   <button data-act="qnb"><b>Neighbour challenge</b><br><span class="src">Tap every country that borders the one shown.</span></button>
   <button data-act="qmc"><b>Reading the map</b><br><span class="src">6 questions on lesson 1 and Nigeria.</span></button>
   <button data-act="qstates"><b>Nigeria's states</b><br><span class="src">Tap 10 states on a blank map of Nigeria.</span></button></div>
-  <h3>Ten-round games</h3><p class="src">Most have an Africa round and a World round. After each answer the map shows you the place.</p>
-  <div class="tablewrap"><table class="t">${Object.entries(GAMES).map(([id, g]) => `<tr><td><b>${esc(g.name)}</b><br><span class="src">${esc(g.desc)}</span></td><td class="n">${g.single ? `<button class="btn" data-act="game" data-g="${id}" data-scope="World">Play</button>` : `<button class="btn" data-act="game" data-g="${id}" data-scope="Africa">Africa</button>${g.only ? "" : ` <button class="btn" data-act="game" data-g="${id}" data-scope="World">World</button>`}`}</td></tr>`).join("")}</table></div>
+  <h3>Ten-question rounds</h3><p class="src">Choose a region. Clues are available in selected games. Try a round without clues to set a personal best.</p>
+  <div class="game-list">${Object.entries(GAMES).map(([id,g])=>`<article><b>${esc(g.name)}</b><p>${esc(g.desc)}</p>
+    <div>${(g.single?["World"]:g.only?["Africa"]:["Africa","World"]).map(scope=>{
+      const best=saved.best[id+":"+scope];
+      return `<button class="btn" data-act="game" data-g="${id}" data-scope="${scope}">${g.single?"Play":scope}${best==null?"":` · ${best}/10`} →</button>`;
+    }).join("")}</div></article>`).join("")}</div>
   ${saved.best.loc != null ? `<p class="src">Best location score: ${saved.best.loc}/10</p>` : ""}`); }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 ACT.qloc = el => {
@@ -1579,25 +1589,7 @@ const GAMES = {
     const n = a.y > b.y ? 0 : 1, lab = c => `${c.n} (${nameOf(byC3.get(c.c3))})`;
     return {q: `Which capital is further <b>north</b>?`, opts: [lab(a), lab(b)], a: n, why: `${a.n} is at ${latStr(a.y)}; ${b.n} is at ${latStr(b.y)}.`, pins: [[a.x, a.y], [b.x, b.y]]}; } }
 };
-function mcGame(id, scope) {
-  stopQuiz();
-  const g = GAMES[id], N = 10; let i = 0, score = 0, streak = 0, best = 0;
-  if (scope === "Africa") flyToKeys(Object.keys(D.facts).filter(k => D.facts[k].reg === "Africa" && D.facts[k].un), {pad: .95, maxk: 4}); else resetView();
-  const ask = () => { const r = g.gen(scope); S.sel = null; paint(); setPins([]);
-    setPanel(`<div class="eyebrow">${esc(g.name)}, ${scope === "Africa" ? "Africa" : "the world"}</div><div class="progress"><i style="width:${i / N * 100}%"></i></div>
-      <div class="q">${r.q}</div><div class="opts">${r.opts.map((o, j) => `<button data-j="${j}">${esc(o)}</button>`).join("")}</div><div id="why" role="status" aria-live="polite"></div>
-      <p class="src">Score ${score} / ${i}${streak > 1 ? ` · streak ${streak}` : ""}</p>`);
-    panel.querySelectorAll(".opts button").forEach(b => b.onclick = () => { if (panel.querySelector(".opts .right")) return;
-      const ok = +b.dataset.j === r.a; if (ok) { score++; streak++; best = Math.max(best, streak); } else streak = 0;
-      b.classList.add(ok ? "right" : "wrong"); panel.querySelector(`.opts [data-j="${r.a}"]`).classList.add("right");
-      if (r.show) { S.sel = r.show; paint(); flyTo(featByKey.get(r.show), {pad: .5, maxk: 8}); }
-      if (r.pins) { setPins(r.pins.map(c => ({c}))); flyTo({type: "MultiPoint", coordinates: r.pins}, {pad: .6, maxk: 6}); }
-      $("#why").innerHTML = `<p>${ok ? "<b>Right.</b>" : "<b>Not quite.</b>"} ${!ok && r.wrong && r.wrong[+b.dataset.j] ? esc(r.wrong[+b.dataset.j]) + ". " : ""}${esc(r.why)}</p><button class="btn primary" id="next">${i + 1 < N ? "Next" : "See score"}</button>`;
-      $("#next").onclick = () => { i++; if (i < N) ask(); else done(); }; }); };
-  const done = () => { const key = id + ":" + scope; saved.best[key] = Math.max(saved.best[key] || 0, score); store.set(saved); S.sel = null; paint(); setPins([]);
-    setPanel(`<div class="eyebrow">${esc(g.name)}: your score</div><p class="score">${score} / ${N}</p><p>Longest streak: ${best}. Best ever: ${saved.best[key]} / ${N}.</p>
-      <div class="btnrow"><button class="btn primary" data-act="game" data-g="${id}" data-scope="${scope}">Play again</button><button class="btn" data-mode-go="quiz">All games</button></div>`); };
-  ask(); }
+/* __ROUNDS_JS__ */
 ACT.game = el => mcGame(el.dataset.g, el.dataset.scope);
 
 /* Nigeria states: tap the state on the map */
@@ -4022,7 +4014,7 @@ function stateProfileHTML(k) {
   const sharePoor = d ? r.poor / N.poor_m * 100 : null, popShare = d ? d.pop_share : null;
   const outCount = d && d.school ? d.school.children_m * d.school.out_of_school_pct / 100 : null;
   const line = s => `<li><b>${esc(s.i.name)}.</b> ${pctS(s.v)} of people are poor and ${esc(DEP_PHRASE[s.i.key])}, against ${pctS(s.n)} nationally.</li>`;
-  return `${backLink()}<div class="eyebrow">${esc(z)} zone, Nigeria</div><h2>${esc(stTitle(k))}</h2>
+  return `${backLink()}<div class="eyebrow">${esc(z)} zone, Nigeria</div><h2>${esc(stTitle(k))}</h2>${filmInvite(k) || stateArgument(k)}
   <p class="lede">${k === "FCT" ? `Not a state: the Federal Capital Territory is run by the federal government through a minister, and is divided into six area councils rather than local government areas. Abuja has been Nigeria's capital since 1991.` : `Capital: <b>${esc(ST_CAP[k] || "")}</b>.`} Covering about ${fmt(round2(area))} km², it is ${sizeTxt}${k === "FCT" ? " states and territories" : ""}.${cs.length ? ` Other places on this map: ${cs.slice(0, 4).map(c => esc(c.n)).join(", ")}.` : ""}</p>
   ${d ? `<div class="tiles">
     <div class="tile"><small>Multidimensionally poor</small><b>${pctS(r.h)}</b><em>${pctS(d.h_ci[0])}–${pctS(d.h_ci[1])} with sampling error · Nigeria ${pctS(N.h)}</em></div>
@@ -4476,7 +4468,9 @@ MODES.explore = () => { resetView();
   const cd = countryOfDay(), cf = cd && byKey.get(cd), cp = cf && PROFILES[cf.c3];
   const li = saved.lastLesson ? COURSE_IDS.indexOf(saved.lastLesson) : -1;
   const games = Object.keys(saved.best).length;
-  setPanel(`${journeyHomeCard()}<h2>Explore the map</h2>
+  setPanel(`${journeyHomeCard()}${filmInvite()}
+  <button class="trail-invite" data-act="trails"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span><b>Border trails</b>Can you get to Ghana from Nigeria in three moves?</span><strong aria-hidden="true">→</strong></button>
+  <h2>Explore the map</h2>
   <p>Tap any country on the map, or search above. Every country opens a page with its neighbours, so you can walk across the world one border at a time.</p>
   ${reviewCard()}
   ${li >= 0 ? `<div class="card accent"><h4>Continue the course</h4><p style="margin:0">Lesson ${li + 1} of ${COURSE.length}: <b>${esc(COURSE[li][1])}</b></p><button class="btn primary go" data-mode-go="${COURSE[li][0]}">Continue</button></div>` : ""}
@@ -4542,8 +4536,22 @@ document.addEventListener("focusin", e => { const o = $("#overlay");
 /* welcome and help */
 function showWelcome(isHelp) {
   const o = $("#overlay");
+  if (!isHelp && journeyData()) {
+    o.innerHTML = `<div class="dialog atlas-start" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+      ${journeyScene(journeyData().stops[0])}
+      <div class="eyebrow">Mental Map Atlas</div>
+      <h2 id="dlgT">Where shall we start?</h2>
+      <button class="cardbtn wide" data-dlg="journeys"><b>Meet Nigeria again</b><span>From the Lagos lagoon to the Obudu highlands, explore five places through stories and map challenges.</span></button>
+      <button class="cardbtn" data-dlg="family"><b>Mummy Is Not in This Group</b><span>Join the family chat. Edit a surprise birthday film.</span></button>
+      <button class="cardbtn" data-dlg="trails"><b>Play Border trails</b><span>Which countries lie between Nigeria and Ghana?</span></button>
+      <button class="btn primary" data-dlg="close">Explore the map</button>
+      <p>Tap a country or search for a place. Open Help (?) for map controls.</p>
+    </div>`;
+    openOverlay("#dlgT");
+    return;
+  }
   o.innerHTML = `<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-    <h2 id="dlgT">${isHelp ? "How to use the atlas" : "Welcome to the Mental Map Atlas"}</h2>
+    <h2 id="dlgT">How to use the atlas</h2>
     <p>The goal is a map of the world you can see with your eyes closed: where each country sits, what borders it, and why that matters.</p>
     <div class="cards">
       <button class="cardbtn wide" data-dlg="journeys"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><b>Meet Nigeria again</b><span>Five places, stories and map challenges. Begin a journey through home.</span></button>
@@ -4563,7 +4571,7 @@ function showWelcome(isHelp) {
     <div class="btnrow" style="justify-content:flex-end;margin:0"><button class="btn primary" data-dlg="close">${isHelp ? "Got it" : "Start exploring"}</button></div></div>`;
   openOverlay("[data-dlg=close]"); }
 $("#overlay").addEventListener("click", e => { const b = e.target.closest("[data-dlg]");
-  if (b) { const v = b.dataset.dlg; closeOverlay(); if (v !== "close") setMode(v); return; }
+  if (b) { const v = b.dataset.dlg; closeOverlay(); if (v === "family") renderFilm(filmNext()); else if (v === "trails") trailMenu(); else if (v !== "close") setMode(v); return; }
   if (e.target.id === "overlay") closeOverlay(); });
 $("#helpbtn").addEventListener("click", () => showWelcome(true));
 $("#explorersbtn").addEventListener("click", () => explorerSheet());
@@ -4637,8 +4645,11 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
   if (Math.abs(r.width - lastSize[0]) < 2 && Math.abs(r.height - lastSize[1]) < 90) return; // phone URL bar showing/hiding: keep the view
   lastSize = [r.width, r.height]; const keep = S.proj; sizeMap(); setProjection(keep); paint();
   if (S.mode === "journeys" && typeof fitJourneyMap === "function") fitJourneyMap();
+  else if (S.quiz?.fit) S.quiz.fit();
   else if (S.sel && featByKey.has(S.sel)) flyTo(featByKey.get(S.sel), {duration: 0}); }
 /* __JOURNEYS_JS__ */
+/* __TRAILS_JS__ */
+/* __FILM_JS__ */
 /* __OFFLINE_JS__ */
 /* __CONTENT_JS__ */
 boot();

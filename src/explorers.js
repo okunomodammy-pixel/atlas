@@ -21,6 +21,7 @@ function cleanExplorerData(value) {
   for (const key of ["best","lessons","checks","mastered","srs","journeys","placeSkills"]) {
     if (data[key] != null && !plainObject(data[key])) throw new Error(`Invalid ${key} record.`);
   }
+  if (data.familyFilm != null && (!plainObject(data.familyFilm) || Object.values(data.familyFilm).some(v=>v!==0 && v!==1))) throw new Error("Invalid film choices.");
   for (const score of Object.values(data.best || {})) if (!Number.isFinite(score) || score<0) throw new Error("Invalid score.");
   for (const r of Object.values(data.srs || {})) {
     if (!plainObject(r) || !Number.isInteger(r.b) || r.b < -1 || r.b>4 || !Number.isInteger(r.d) || r.d<0 || !Number.isInteger(r.w) || r.w<0) throw new Error("Invalid review record.");
