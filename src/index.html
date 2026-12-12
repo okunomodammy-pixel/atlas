@@ -442,6 +442,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
   .legend .lgt, .legend .lgn, .legend .lgd, .legend .lgk, .legend .lgb { grid-column: 1 / -1; } }
 /* __JOURNEYS_CSS__ */
 /* __FAMILY_CSS__ */
+/* __ROUNDS_CSS__ */
 </style>
 
 <div class="app" id="app">
@@ -1211,8 +1212,12 @@ function quizHome() {
   <button data-act="qnb"><b>Neighbour challenge</b><br><span class="src">Tap every country that borders the one shown.</span></button>
   <button data-act="qmc"><b>Reading the map</b><br><span class="src">6 questions on lesson 1 and Nigeria.</span></button>
   <button data-act="qstates"><b>Nigeria's states</b><br><span class="src">Tap 10 states on a blank map of Nigeria.</span></button></div>
-  <h3>Ten-round games</h3><p class="src">Most have an Africa round and a World round. After each answer the map shows you the place.</p>
-  <div class="tablewrap"><table class="t">${Object.entries(GAMES).map(([id, g]) => `<tr><td><b>${esc(g.name)}</b><br><span class="src">${esc(g.desc)}</span></td><td class="n">${g.single ? `<button class="btn" data-act="game" data-g="${id}" data-scope="World">Play</button>` : `<button class="btn" data-act="game" data-g="${id}" data-scope="Africa">Africa</button>${g.only ? "" : ` <button class="btn" data-act="game" data-g="${id}" data-scope="World">World</button>`}`}</td></tr>`).join("")}</table></div>
+  <h3>Ten-question rounds</h3><p class="src">Choose a region. Clues are available in selected games. Try a round without clues to set a personal best.</p>
+  <div class="game-list">${Object.entries(GAMES).map(([id,g])=>`<article><b>${esc(g.name)}</b><p>${esc(g.desc)}</p>
+    <div>${(g.single?["World"]:g.only?["Africa"]:["Africa","World"]).map(scope=>{
+      const best=saved.best[id+":"+scope];
+      return `<button class="btn" data-act="game" data-g="${id}" data-scope="${scope}">${g.single?"Play":scope}${best==null?"":` · ${best}/10`} →</button>`;
+    }).join("")}</div></article>`).join("")}</div>
   ${saved.best.loc != null ? `<p class="src">Best location score: ${saved.best.loc}/10</p>` : ""}`); }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 ACT.qloc = el => {
@@ -1580,25 +1585,7 @@ const GAMES = {
     const n = a.y > b.y ? 0 : 1, lab = c => `${c.n} (${nameOf(byC3.get(c.c3))})`;
     return {q: `Which capital is further <b>north</b>?`, opts: [lab(a), lab(b)], a: n, why: `${a.n} is at ${latStr(a.y)}; ${b.n} is at ${latStr(b.y)}.`, pins: [[a.x, a.y], [b.x, b.y]]}; } }
 };
-function mcGame(id, scope) {
-  stopQuiz();
-  const g = GAMES[id], N = 10; let i = 0, score = 0, streak = 0, best = 0;
-  if (scope === "Africa") flyToKeys(Object.keys(D.facts).filter(k => D.facts[k].reg === "Africa" && D.facts[k].un), {pad: .95, maxk: 4}); else resetView();
-  const ask = () => { const r = g.gen(scope); S.sel = null; paint(); setPins([]);
-    setPanel(`<div class="eyebrow">${esc(g.name)}, ${scope === "Africa" ? "Africa" : "the world"}</div><div class="progress"><i style="width:${i / N * 100}%"></i></div>
-      <div class="q">${r.q}</div><div class="opts">${r.opts.map((o, j) => `<button data-j="${j}">${esc(o)}</button>`).join("")}</div><div id="why" role="status" aria-live="polite"></div>
-      <p class="src">Score ${score} / ${i}${streak > 1 ? ` · streak ${streak}` : ""}</p>`);
-    panel.querySelectorAll(".opts button").forEach(b => b.onclick = () => { if (panel.querySelector(".opts .right")) return;
-      const ok = +b.dataset.j === r.a; if (ok) { score++; streak++; best = Math.max(best, streak); } else streak = 0;
-      b.classList.add(ok ? "right" : "wrong"); panel.querySelector(`.opts [data-j="${r.a}"]`).classList.add("right");
-      if (r.show) { S.sel = r.show; paint(); flyTo(featByKey.get(r.show), {pad: .5, maxk: 8}); }
-      if (r.pins) { setPins(r.pins.map(c => ({c}))); flyTo({type: "MultiPoint", coordinates: r.pins}, {pad: .6, maxk: 6}); }
-      $("#why").innerHTML = `<p>${ok ? "<b>Right.</b>" : "<b>Not quite.</b>"} ${!ok && r.wrong && r.wrong[+b.dataset.j] ? esc(r.wrong[+b.dataset.j]) + ". " : ""}${esc(r.why)}</p><button class="btn primary" id="next">${i + 1 < N ? "Next" : "See score"}</button>`;
-      $("#next").onclick = () => { i++; if (i < N) ask(); else done(); }; }); };
-  const done = () => { const key = id + ":" + scope; saved.best[key] = Math.max(saved.best[key] || 0, score); store.set(saved); S.sel = null; paint(); setPins([]);
-    setPanel(`<div class="eyebrow">${esc(g.name)}: your score</div><p class="score">${score} / ${N}</p><p>Longest streak: ${best}. Best ever: ${saved.best[key]} / ${N}.</p>
-      <div class="btnrow"><button class="btn primary" data-act="game" data-g="${id}" data-scope="${scope}">Play again</button><button class="btn" data-mode-go="quiz">All games</button></div>`); };
-  ask(); }
+/* __ROUNDS_JS__ */
 ACT.game = el => mcGame(el.dataset.g, el.dataset.scope);
 
 /* Nigeria states: tap the state on the map */

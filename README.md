@@ -15,3 +15,5 @@ Development direction and agreed resource budgets: [improvement plan](docs/PLAN.
 **Border trails** is available from Explore and Play in a fresh build. Cross shared land borders, compare your path with the shortest one, then retrace your own steps on an unlabelled map. Each explorer keeps their best crossing counts. The eight puzzles use the embedded country records and map shapes, including only reciprocal borders between mapped UN members in the same region.
 
 After building with `python build/dist.py`, run `python tests/test_trails.py` with Playwright Chromium installed to check offline play on phone and desktop.
+
+The eleven ten-question games open in a dedicated full-screen view. The score shows correct answers so far. Using a clue makes that round practice. Retrying missed questions shuffles their options and leaves the original personal best unchanged. Run `python tests/test_rounds.py` after the build to check the mobile layout, clues, score isolation and exit behaviour.

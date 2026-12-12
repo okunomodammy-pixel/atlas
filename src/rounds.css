@@ -1,0 +1,80 @@
+/* Account for the status bar once. Navigation owns the bottom inset outside play. */
+.app {box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+.playing :is(.brand,.actions,nav.primary,.mapwrap,.viewcontrols,.grip,.toc,.crumb,.skip) {visibility:hidden}
+.playing .side {position:fixed;inset:0;z-index:8;border:0;margin:0;border-radius:0;background:#091c2c}
+.playing .side>:not(.panel) {display:none}
+.playing #panel {padding:env(safe-area-inset-top,0px) 0 0;background:radial-gradient(ellipse at 50% 28%,#18485a,#091c2c 62%);color:#f7fbfc;scroll-padding:80px}
+.round {display:flex;flex-direction:column;min-height:100%;max-width:1200px;margin:auto}
+.round-head {display:flex;align-items:center;gap:12px;padding:14px 18px 12px;background:#0b2031;position:sticky;top:0;z-index:2}
+.round-exit {display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid #395061;border-radius:50%;background:#162e40;color:white;cursor:pointer}
+.round-exit svg {width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none}
+.round-head b {font-size:16px;line-height:1.2}
+.round-head small {display:block;color:#adcad7;font-size:13px}
+.round-points {margin-left:auto;padding:6px 12px;color:#bff4e5;background:#153e43;border-radius:20px;white-space:nowrap;font-size:13px}
+.round-points b {color:#92f1ce;margin-left:4px}
+.round-track {display:flex;gap:5px;padding:0 18px 10px;background:#0b2031}
+.round-track i {height:4px;flex:1;background:#30495a;border-radius:4px}
+.round-track .current {background:#fff}
+.round-track .yes {background:#74e6c0}
+.round-track .no {background:#ffb574}
+.round-body {flex:1;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:20px;padding:24px}
+.round-art {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0}
+.round-art canvas,.round-art .shape {width:min(100%,52dvh);height:auto;filter:drop-shadow(0 12px 20px #02121f59);background:none;margin:0}
+.round-art .shape path {fill:#8ce6cb;stroke:#baf5e6}
+.round-art .bigflag {font-size:clamp(72px,17dvh,165px);line-height:1.2;margin:0}
+.round-art .clues {font-size:16px;line-height:1.45;color:#e3f3fa;max-width:480px;padding:0 28px 0 40px}
+.round-art .clues li {margin:8px 0}
+.round-art .clues li::marker {color:#77e9c4}
+.round-art>span {font-size:14px;color:#c4eee7;text-align:center;padding:0 16px}
+.round-sheet,.round-result {background:var(--panel);color:var(--ink);border-radius:26px;padding:26px;min-width:0}
+.round .q {font:600 clamp(23px,3vw,32px)/1.22 var(--serif);margin:0 0 20px;overflow-wrap:anywhere}
+.round .q b {color:var(--accent)}
+.round .opts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.round .opts button {display:flex;align-items:center;gap:9px;min-height:64px;padding:12px 10px;font:500 16px/1.3 var(--sans);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));border-radius:15px;background:color-mix(in srgb,var(--accent) 5%,var(--panel));overflow-wrap:anywhere;cursor:pointer}
+.round .opts span {flex:none;width:26px;height:26px;display:grid;place-items:center;font:600 13px var(--mono);background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--accent);border-radius:9px}
+.round .opts button:is(:hover,:focus-visible) {border-color:var(--accent)}
+.round .opts button:active {background:var(--tag)}
+.round #why h3 {font:600 23px var(--sans);margin:2px 0;color:var(--ink)}
+.round #why p {font-size:16px;line-height:1.5;margin:10px 0 16px}
+.round .good,.round .again {display:inline-block;padding:4px 10px;border-radius:9px;font-size:14px;color:#12553d;background:#c6f6df}
+.round .again {color:#7b3d08;background:#ffe3bc}
+.round-next {width:100%;min-height:50px;border:0;background:var(--accent);color:var(--accent-ink);border-radius:14px;font:600 16px var(--sans);cursor:pointer}
+.round-next span {margin-left:8px}
+.round-result {margin:auto;max-width:480px;text-align:center}
+.round-result .btnrow {justify-content:center}
+.round-result .score {font:600 52px var(--serif);margin:12px 0;color:var(--accent)}
+@media(max-width:860px) {
+ .round-body {display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0}
+ .round-art {flex:1;padding:12px 0 16px}
+ .round-art canvas,.round-art .shape {width:auto;height:clamp(135px,37dvh,380px);max-width:96vw;object-fit:contain}
+ .round-art:has(>span) canvas {height:clamp(120px,28dvh,300px)}
+ .round-sheet {padding:24px 18px calc(26px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0}
+ .round .q {font-size:25px}
+ .round-result {margin:auto 16px}
+ .round .opts button {font-size:15px}
+}
+@media(max-height:700px) {
+ .round-art canvas,.round-art .shape {height:29dvh}
+ .round .q {font-size:21px;margin-bottom:14px}
+ .round-sheet {padding-top:18px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ .round .opts button {min-height:54px}
+}
+.round-tool {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;background:#17384b;border:1px solid #3d6475;color:#b3f7e6;border-radius:24px;font:500 14px var(--sans);cursor:pointer}
+.round-tool:hover {background:#234b5e}
+.round-art #round-clue {max-width:370px;line-height:1.4}
+.round-art #round-clue:empty {display:none}
+.round-art:has(#round-scale) canvas {height:min(34dvh,380px);width:auto}
+@media(max-height:740px) {
+ .round-art:has(#round-scale) canvas {height:25dvh}
+ .round-art:has(#round-hint) canvas {height:28dvh}
+}
+.game-list {display:grid;gap:12px}
+.game-list article {padding:16px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 80%,var(--tag))}
+.game-list article>b {font:600 19px var(--serif)}
+.game-list article p {margin:4px 0 12px;font-size:14px;color:var(--muted)}
+.game-list article div {display:flex;gap:8px;flex-wrap:wrap}
+.game-list button {flex:auto;min-height:44px;color:var(--accent)}
+/* Keep the prompt in reach when a large text setting pushes choices below the fold. */
+@media (max-width:860px) and (min-height:540px) {
+ .round-sheet:has(.opts) .q {position:sticky;top:var(--round-bar);background:var(--panel);z-index:1;padding-block:8px;margin:-8px 0 12px}
+}
