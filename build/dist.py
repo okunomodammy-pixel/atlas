@@ -24,7 +24,9 @@ s=s.replace("/* __ROUNDS_JS__ */", open(f"{R}/src/rounds.js").read())
 s=s.replace("/* __ROUNDS_CSS__ */", open(f"{R}/src/rounds.css").read())
 s=s.replace("/* __FILM_JS__ */", open(f"{R}/src/film.js").read())
 s=s.replace("/* __FILM_CSS__ */", open(f"{R}/src/film.css").read())
-blocks="".join(f'<script type="application/json" id="d-{n}">'+open(f"{R}/src/data/{n}.json").read().replace("</","<\\/")+'</script>\n' for n in ["world","facts","physical","cities","nigeria","hist","wpp","econ","now","journeys"])
+s=s.replace("/* __LAB_JS__ */", open(f"{R}/src/lab.js").read())
+s=s.replace("/* __LAB_CSS__ */", open(f"{R}/src/lab.css").read())
+blocks="".join(f'<script type="application/json" id="d-{n}">'+open(f"{R}/src/data/{n}.json").read().replace("</","<\\/")+'</script>\n' for n in ["world","facts","physical","cities","nigeria","hist","wpp","econ","now","journeys","partners"])
 # figures from the automatic pipeline (pipeline/run.py); optional: the app falls back without it
 PL=os.path.join(R,"data","atlas","pipeline.json")
 if os.path.exists(PL) and "--no-pipeline" not in __import__("sys").argv:

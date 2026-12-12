@@ -1,0 +1,4400 @@
+{
+ "indicator": "origin",
+ "hash": "9e85bf62782a301d",
+ "created": "2026-12-12T23:46:54Z",
+ "how_to_approve": "add \"origin\": \"9e85bf62782a301d\" under \"approve\" in pipeline/config/approvals.json",
+ "issues": {
+  "failures": [],
+  "review": [
+   "first publication of this indicator: confirm the definition and the values",
+   "2 values outside 0 to 30000000: WORLD 2023: 31302644; WORLD 2024: 30543006",
+   "51 large year-on-year movements in new or changed values (threshold {'rel': 1}): AFG 2021->2022: 2712869 -> 5661717; AND 2021->2022: 0 -> 5; AND 2023->2024: 0 -> 5; AUS 2021->2022: 16 -> 36; AZE 2022->2023: 42116 -> 158098; BFA 2023->2024: 54869 -> 150081; BFA 2024->2025: 150081 -> 351209; BLR 2021->2022: 4632 -> 11598; BRN 2024->2025: 0 -> 5; CAN 2021->2022: 60 -> 186; CHE 2021->2022: 0 -> 8; CHE 2023->2024: 0 -> 5; CHL 2023->2024: 1901 -> 4809; CYP 2022->2023: 0 -> 5; DEU 2021->2022: 59 -> 162; DNK 2023->2024: 0 -> 16; ESP 2023->2024: 56 -> 174; EST 2023->2024: 60 -> 126; FIN 2023->2024: 0 -> 5; FRA 2023->2024: 50 -> 139; GBR 2021->2022: 81 -> 217; GNQ 2021->2022: 168 -> 361; HTI 2022->2023: 30307 -> 122139; IRL 2021->2022: 5 -> 13; IRL 2023->2024: 0 -> 68; ... and 26 more"
+  ],
+  "notes": []
+ },
+ "staged": {
+  "indicator": "origin",
+  "source": "worldbank",
+  "source_code": "SM.POP.RHCR.EO",
+  "name": "Refugees by country of origin",
+  "unit": "people",
+  "kind": "level",
+  "definition": {
+   "label": "Refugees under the mandate of the UNHCR by country or territory of origin",
+   "unit": "people",
+   "description": "Refugees under the mandate of the Office of the United Nations High Commissioner for Refugees (UNHCR) include individuals recognized under the 1951 Convention relating to the Status of Refugees, its 1967 Protocol, the 1969 Organization of African Unity (OAU) Convention Governing the Specific Aspects of Refugee Problems in Africa, the refugee definition contained in the 1984 Cartagena Declaration on Refugees as incorporated into national laws, those recognized in accordance with the UNHCR Statute, individuals granted complementary forms of protection, and those enjoying temporary protection. The refugee population also includes people in a refugee-like situation, which is a category that is descriptive in nature and includes groups of people who are outside their country or territory of origin and who face protection risks similar to those of refugees, but for whom refugee status has, for practical or other reasons, not been ascertained. Refugees under the mandate of the United Nations Relief and Works Agency for Palestine Refugees in the Near East (UNRWA), Palestine Refugees, are not typically included in the statistics on refugees (and people in a refugee-like situation) under the mandate of the UNHCR.",
+   "dataset": "World Development Indicators",
+   "organisation": "Refugee Population Statistics Database, UN High Commissioner for Refugees (UNHCR), uri: https://www.unhcr.org/refugee-statistics/download"
+  },
+  "fingerprint": "e5936387946c5286",
+  "edition": "2026-11-11",
+  "edition_label": "WDI, updated 2026-11-11",
+  "edition_date": "2026-11-11",
+  "retrieved": "2026-12-12T23:46:54Z",
+  "status_basis": "World Bank Indicators API: values are not flagged as estimates (obs_status blank)",
+  "series": {
+   "AFG": {
+    "2021": [
+     2712869,
+     "reported"
+    ],
+    "2022": [
+     5661717,
+     "reported"
+    ],
+    "2023": [
+     6403144,
+     "reported"
+    ],
+    "2024": [
+     5766586,
+     "reported"
+    ],
+    "2025": [
+     2671560,
+     "reported"
+    ]
+   },
+   "AGO": {
+    "2021": [
+     11403,
+     "reported"
+    ],
+    "2022": [
+     12021,
+     "reported"
+    ],
+    "2023": [
+     11506,
+     "reported"
+    ],
+    "2024": [
+     12545,
+     "reported"
+    ],
+    "2025": [
+     13433,
+     "reported"
+    ]
+   },
+   "ALB": {
+    "2021": [
+     19847,
+     "reported"
+    ],
+    "2022": [
+     20865,
+     "reported"
+    ],
+    "2023": [
+     21919,
+     "reported"
+    ],
+    "2024": [
+     21875,
+     "reported"
+    ],
+    "2025": [
+     21447,
+     "reported"
+    ]
+   },
+   "AND": {
+    "2021": [
+     0,
+     "reported"
+    ],
+    "2022": [
+     5,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     5,
+     "reported"
+    ]
+   },
+   "ARE": {
+    "2021": [
+     160,
+     "reported"
+    ],
+    "2022": [
+     199,
+     "reported"
+    ],
+    "2023": [
+     229,
+     "reported"
+    ],
+    "2024": [
+     261,
+     "reported"
+    ],
+    "2025": [
+     252,
+     "reported"
+    ]
+   },
+   "ARG": {
+    "2021": [
+     124,
+     "reported"
+    ],
+    "2022": [
+     194,
+     "reported"
+    ],
+    "2023": [
+     300,
+     "reported"
+    ],
+    "2024": [
+     464,
+     "reported"
+    ],
+    "2025": [
+     542,
+     "reported"
+    ]
+   },
+   "ARM": {
+    "2021": [
+     12255,
+     "reported"
+    ],
+    "2022": [
+     14868,
+     "reported"
+    ],
+    "2023": [
+     15072,
+     "reported"
+    ],
+    "2024": [
+     15933,
+     "reported"
+    ],
+    "2025": [
+     15578,
+     "reported"
+    ]
+   },
+   "ATG": {
+    "2021": [
+     105,
+     "reported"
+    ],
+    "2022": [
+     58,
+     "reported"
+    ],
+    "2023": [
+     67,
+     "reported"
+    ],
+    "2024": [
+     91,
+     "reported"
+    ],
+    "2025": [
+     97,
+     "reported"
+    ]
+   },
+   "AUS": {
+    "2021": [
+     16,
+     "reported"
+    ],
+    "2022": [
+     36,
+     "reported"
+    ],
+    "2023": [
+     29,
+     "reported"
+    ],
+    "2024": [
+     31,
+     "reported"
+    ],
+    "2025": [
+     41,
+     "reported"
+    ]
+   },
+   "AUT": {
+    "2021": [
+     23,
+     "reported"
+    ],
+    "2022": [
+     41,
+     "reported"
+    ],
+    "2023": [
+     23,
+     "reported"
+    ],
+    "2024": [
+     33,
+     "reported"
+    ],
+    "2025": [
+     33,
+     "reported"
+    ]
+   },
+   "AZE": {
+    "2021": [
+     39478,
+     "reported"
+    ],
+    "2022": [
+     42116,
+     "reported"
+    ],
+    "2023": [
+     158098,
+     "reported"
+    ],
+    "2024": [
+     153154,
+     "reported"
+    ],
+    "2025": [
+     130983,
+     "reported"
+    ]
+   },
+   "BDI": {
+    "2021": [
+     323635,
+     "reported"
+    ],
+    "2022": [
+     320702,
+     "reported"
+    ],
+    "2023": [
+     319857,
+     "reported"
+    ],
+    "2024": [
+     322462,
+     "reported"
+    ],
+    "2025": [
+     318291,
+     "reported"
+    ]
+   },
+   "BEL": {
+    "2021": [
+     29,
+     "reported"
+    ],
+    "2022": [
+     28,
+     "reported"
+    ],
+    "2023": [
+     53,
+     "reported"
+    ],
+    "2024": [
+     93,
+     "reported"
+    ],
+    "2025": [
+     113,
+     "reported"
+    ]
+   },
+   "BEN": {
+    "2021": [
+     730,
+     "reported"
+    ],
+    "2022": [
+     811,
+     "reported"
+    ],
+    "2023": [
+     905,
+     "reported"
+    ],
+    "2024": [
+     1064,
+     "reported"
+    ],
+    "2025": [
+     1279,
+     "reported"
+    ]
+   },
+   "BFA": {
+    "2021": [
+     20209,
+     "reported"
+    ],
+    "2022": [
+     29914,
+     "reported"
+    ],
+    "2023": [
+     54869,
+     "reported"
+    ],
+    "2024": [
+     150081,
+     "reported"
+    ],
+    "2025": [
+     351209,
+     "reported"
+    ]
+   },
+   "BGD": {
+    "2021": [
+     22672,
+     "reported"
+    ],
+    "2022": [
+     23935,
+     "reported"
+    ],
+    "2023": [
+     24126,
+     "reported"
+    ],
+    "2024": [
+     28473,
+     "reported"
+    ],
+    "2025": [
+     31862,
+     "reported"
+    ]
+   },
+   "BGR": {
+    "2021": [
+     455,
+     "reported"
+    ],
+    "2022": [
+     790,
+     "reported"
+    ],
+    "2023": [
+     393,
+     "reported"
+    ],
+    "2024": [
+     498,
+     "reported"
+    ],
+    "2025": [
+     533,
+     "reported"
+    ]
+   },
+   "BHR": {
+    "2021": [
+     416,
+     "reported"
+    ],
+    "2022": [
+     312,
+     "reported"
+    ],
+    "2023": [
+     304,
+     "reported"
+    ],
+    "2024": [
+     289,
+     "reported"
+    ],
+    "2025": [
+     267,
+     "reported"
+    ]
+   },
+   "BHS": {
+    "2021": [
+     736,
+     "reported"
+    ],
+    "2022": [
+     781,
+     "reported"
+    ],
+    "2023": [
+     1067,
+     "reported"
+    ],
+    "2024": [
+     1449,
+     "reported"
+    ],
+    "2025": [
+     1598,
+     "reported"
+    ]
+   },
+   "BIH": {
+    "2021": [
+     18189,
+     "reported"
+    ],
+    "2022": [
+     19466,
+     "reported"
+    ],
+    "2023": [
+     19318,
+     "reported"
+    ],
+    "2024": [
+     26821,
+     "reported"
+    ],
+    "2025": [
+     24653,
+     "reported"
+    ]
+   },
+   "BLR": {
+    "2021": [
+     4632,
+     "reported"
+    ],
+    "2022": [
+     11598,
+     "reported"
+    ],
+    "2023": [
+     15071,
+     "reported"
+    ],
+    "2024": [
+     17704,
+     "reported"
+    ],
+    "2025": [
+     19462,
+     "reported"
+    ]
+   },
+   "BLZ": {
+    "2021": [
+     81,
+     "reported"
+    ],
+    "2022": [
+     65,
+     "reported"
+    ],
+    "2023": [
+     72,
+     "reported"
+    ],
+    "2024": [
+     104,
+     "reported"
+    ],
+    "2025": [
+     108,
+     "reported"
+    ]
+   },
+   "BMU": {
+    "2023": [
+     5,
+     "reported"
+    ],
+    "2024": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     6,
+     "reported"
+    ]
+   },
+   "BOL": {
+    "2021": [
+     549,
+     "reported"
+    ],
+    "2022": [
+     578,
+     "reported"
+    ],
+    "2023": [
+     468,
+     "reported"
+    ],
+    "2024": [
+     612,
+     "reported"
+    ],
+    "2025": [
+     710,
+     "reported"
+    ]
+   },
+   "BRA": {
+    "2021": [
+     1954,
+     "reported"
+    ],
+    "2022": [
+     2740,
+     "reported"
+    ],
+    "2023": [
+     3798,
+     "reported"
+    ],
+    "2024": [
+     5072,
+     "reported"
+    ],
+    "2025": [
+     6306,
+     "reported"
+    ]
+   },
+   "BRB": {
+    "2021": [
+     265,
+     "reported"
+    ],
+    "2022": [
+     231,
+     "reported"
+    ],
+    "2023": [
+     298,
+     "reported"
+    ],
+    "2024": [
+     415,
+     "reported"
+    ],
+    "2025": [
+     577,
+     "reported"
+    ]
+   },
+   "BRN": {
+    "2021": [
+     0,
+     "reported"
+    ],
+    "2022": [
+     0,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     0,
+     "reported"
+    ],
+    "2025": [
+     5,
+     "reported"
+    ]
+   },
+   "BTN": {
+    "2021": [
+     6702,
+     "reported"
+    ],
+    "2022": [
+     6688,
+     "reported"
+    ],
+    "2023": [
+     6676,
+     "reported"
+    ],
+    "2024": [
+     7433,
+     "reported"
+    ],
+    "2025": [
+     7257,
+     "reported"
+    ]
+   },
+   "BWA": {
+    "2021": [
+     122,
+     "reported"
+    ],
+    "2022": [
+     81,
+     "reported"
+    ],
+    "2023": [
+     150,
+     "reported"
+    ],
+    "2024": [
+     249,
+     "reported"
+    ],
+    "2025": [
+     384,
+     "reported"
+    ]
+   },
+   "CAF": {
+    "2021": [
+     737658,
+     "reported"
+    ],
+    "2022": [
+     748344,
+     "reported"
+    ],
+    "2023": [
+     759187,
+     "reported"
+    ],
+    "2024": [
+     693488,
+     "reported"
+    ],
+    "2025": [
+     674222,
+     "reported"
+    ]
+   },
+   "CAN": {
+    "2021": [
+     60,
+     "reported"
+    ],
+    "2022": [
+     186,
+     "reported"
+    ],
+    "2023": [
+     223,
+     "reported"
+    ],
+    "2024": [
+     309,
+     "reported"
+    ],
+    "2025": [
+     360,
+     "reported"
+    ]
+   },
+   "CHE": {
+    "2021": [
+     0,
+     "reported"
+    ],
+    "2022": [
+     8,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     6,
+     "reported"
+    ]
+   },
+   "CHL": {
+    "2021": [
+     987,
+     "reported"
+    ],
+    "2022": [
+     1500,
+     "reported"
+    ],
+    "2023": [
+     1901,
+     "reported"
+    ],
+    "2024": [
+     4809,
+     "reported"
+    ],
+    "2025": [
+     5358,
+     "reported"
+    ]
+   },
+   "CHN": {
+    "2021": [
+     170222,
+     "reported"
+    ],
+    "2022": [
+     161366,
+     "reported"
+    ],
+    "2023": [
+     160565,
+     "reported"
+    ],
+    "2024": [
+     153564,
+     "reported"
+    ],
+    "2025": [
+     153962,
+     "reported"
+    ]
+   },
+   "CIV": {
+    "2021": [
+     39940,
+     "reported"
+    ],
+    "2022": [
+     25148,
+     "reported"
+    ],
+    "2023": [
+     25994,
+     "reported"
+    ],
+    "2024": [
+     29442,
+     "reported"
+    ],
+    "2025": [
+     32506,
+     "reported"
+    ]
+   },
+   "CMR": {
+    "2021": [
+     125477,
+     "reported"
+    ],
+    "2022": [
+     147352,
+     "reported"
+    ],
+    "2023": [
+     110715,
+     "reported"
+    ],
+    "2024": [
+     109879,
+     "reported"
+    ],
+    "2025": [
+     140366,
+     "reported"
+    ]
+   },
+   "COD": {
+    "2021": [
+     908401,
+     "reported"
+    ],
+    "2022": [
+     932680,
+     "reported"
+    ],
+    "2023": [
+     978209,
+     "reported"
+    ],
+    "2024": [
+     1060086,
+     "reported"
+    ],
+    "2025": [
+     1176489,
+     "reported"
+    ]
+   },
+   "COG": {
+    "2021": [
+     14253,
+     "reported"
+    ],
+    "2022": [
+     13331,
+     "reported"
+    ],
+    "2023": [
+     13820,
+     "reported"
+    ],
+    "2024": [
+     14110,
+     "reported"
+    ],
+    "2025": [
+     13134,
+     "reported"
+    ]
+   },
+   "COL": {
+    "2021": [
+     115792,
+     "reported"
+    ],
+    "2022": [
+     109012,
+     "reported"
+    ],
+    "2023": [
+     115513,
+     "reported"
+    ],
+    "2024": [
+     77775,
+     "reported"
+    ],
+    "2025": [
+     79669,
+     "reported"
+    ]
+   },
+   "COM": {
+    "2021": [
+     1670,
+     "reported"
+    ],
+    "2022": [
+     1900,
+     "reported"
+    ],
+    "2023": [
+     2194,
+     "reported"
+    ],
+    "2024": [
+     2322,
+     "reported"
+    ],
+    "2025": [
+     2338,
+     "reported"
+    ]
+   },
+   "CPV": {
+    "2021": [
+     10,
+     "reported"
+    ],
+    "2022": [
+     20,
+     "reported"
+    ],
+    "2023": [
+     19,
+     "reported"
+    ],
+    "2024": [
+     14,
+     "reported"
+    ],
+    "2025": [
+     15,
+     "reported"
+    ]
+   },
+   "CRI": {
+    "2021": [
+     235,
+     "reported"
+    ],
+    "2022": [
+     275,
+     "reported"
+    ],
+    "2023": [
+     207,
+     "reported"
+    ],
+    "2024": [
+     316,
+     "reported"
+    ],
+    "2025": [
+     367,
+     "reported"
+    ]
+   },
+   "CUB": {
+    "2021": [
+     11534,
+     "reported"
+    ],
+    "2022": [
+     14676,
+     "reported"
+    ],
+    "2023": [
+     18560,
+     "reported"
+    ],
+    "2024": [
+     23865,
+     "reported"
+    ],
+    "2025": [
+     29395,
+     "reported"
+    ]
+   },
+   "CUW": {
+    "2021": [
+     35,
+     "reported"
+    ],
+    "2022": [
+     35,
+     "reported"
+    ],
+    "2023": [
+     8,
+     "reported"
+    ],
+    "2024": [
+     8,
+     "reported"
+    ],
+    "2025": [
+     8,
+     "reported"
+    ]
+   },
+   "CYM": {
+    "2021": [
+     5,
+     "reported"
+    ],
+    "2022": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     0,
+     "reported"
+    ]
+   },
+   "CYP": {
+    "2021": [
+     5,
+     "reported"
+    ],
+    "2022": [
+     0,
+     "reported"
+    ],
+    "2023": [
+     5,
+     "reported"
+    ],
+    "2024": [
+     10,
+     "reported"
+    ],
+    "2025": [
+     15,
+     "reported"
+    ]
+   },
+   "CZE": {
+    "2021": [
+     758,
+     "reported"
+    ],
+    "2022": [
+     604,
+     "reported"
+    ],
+    "2023": [
+     637,
+     "reported"
+    ],
+    "2024": [
+     1057,
+     "reported"
+    ],
+    "2025": [
+     794,
+     "reported"
+    ]
+   },
+   "DEU": {
+    "2021": [
+     59,
+     "reported"
+    ],
+    "2022": [
+     162,
+     "reported"
+    ],
+    "2023": [
+     209,
+     "reported"
+    ],
+    "2024": [
+     348,
+     "reported"
+    ],
+    "2025": [
+     327,
+     "reported"
+    ]
+   },
+   "DJI": {
+    "2021": [
+     2607,
+     "reported"
+    ],
+    "2022": [
+     1706,
+     "reported"
+    ],
+    "2023": [
+     1840,
+     "reported"
+    ],
+    "2024": [
+     2055,
+     "reported"
+    ],
+    "2025": [
+     2223,
+     "reported"
+    ]
+   },
+   "DMA": {
+    "2021": [
+     54,
+     "reported"
+    ],
+    "2022": [
+     57,
+     "reported"
+    ],
+    "2023": [
+     73,
+     "reported"
+    ],
+    "2024": [
+     88,
+     "reported"
+    ],
+    "2025": [
+     97,
+     "reported"
+    ]
+   },
+   "DNK": {
+    "2021": [
+     8,
+     "reported"
+    ],
+    "2022": [
+     0,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     16,
+     "reported"
+    ],
+    "2025": [
+     21,
+     "reported"
+    ]
+   },
+   "DOM": {
+    "2021": [
+     635,
+     "reported"
+    ],
+    "2022": [
+     719,
+     "reported"
+    ],
+    "2023": [
+     886,
+     "reported"
+    ],
+    "2024": [
+     1080,
+     "reported"
+    ],
+    "2025": [
+     1240,
+     "reported"
+    ]
+   },
+   "DZA": {
+    "2021": [
+     6003,
+     "reported"
+    ],
+    "2022": [
+     7734,
+     "reported"
+    ],
+    "2023": [
+     7629,
+     "reported"
+    ],
+    "2024": [
+     8800,
+     "reported"
+    ],
+    "2025": [
+     9174,
+     "reported"
+    ]
+   },
+   "ECU": {
+    "2021": [
+     1825,
+     "reported"
+    ],
+    "2022": [
+     3205,
+     "reported"
+    ],
+    "2023": [
+     4244,
+     "reported"
+    ],
+    "2024": [
+     5015,
+     "reported"
+    ],
+    "2025": [
+     5723,
+     "reported"
+    ]
+   },
+   "EGY": {
+    "2021": [
+     27498,
+     "reported"
+    ],
+    "2022": [
+     24390,
+     "reported"
+    ],
+    "2023": [
+     23160,
+     "reported"
+    ],
+    "2024": [
+     23736,
+     "reported"
+    ],
+    "2025": [
+     23763,
+     "reported"
+    ]
+   },
+   "ERI": {
+    "2021": [
+     511911,
+     "reported"
+    ],
+    "2022": [
+     512674,
+     "reported"
+    ],
+    "2023": [
+     559853,
+     "reported"
+    ],
+    "2024": [
+     551296,
+     "reported"
+    ],
+    "2025": [
+     554891,
+     "reported"
+    ]
+   },
+   "ESP": {
+    "2021": [
+     55,
+     "reported"
+    ],
+    "2022": [
+     62,
+     "reported"
+    ],
+    "2023": [
+     56,
+     "reported"
+    ],
+    "2024": [
+     174,
+     "reported"
+    ],
+    "2025": [
+     186,
+     "reported"
+    ]
+   },
+   "EST": {
+    "2021": [
+     271,
+     "reported"
+    ],
+    "2022": [
+     45,
+     "reported"
+    ],
+    "2023": [
+     60,
+     "reported"
+    ],
+    "2024": [
+     126,
+     "reported"
+    ],
+    "2025": [
+     86,
+     "reported"
+    ]
+   },
+   "ETH": {
+    "2021": [
+     149130,
+     "reported"
+    ],
+    "2022": [
+     149603,
+     "reported"
+    ],
+    "2023": [
+     158344,
+     "reported"
+    ],
+    "2024": [
+     164423,
+     "reported"
+    ],
+    "2025": [
+     164215,
+     "reported"
+    ]
+   },
+   "FIN": {
+    "2021": [
+     5,
+     "reported"
+    ],
+    "2022": [
+     0,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     5,
+     "reported"
+    ]
+   },
+   "FJI": {
+    "2021": [
+     414,
+     "reported"
+    ],
+    "2022": [
+     336,
+     "reported"
+    ],
+    "2023": [
+     207,
+     "reported"
+    ],
+    "2024": [
+     248,
+     "reported"
+    ],
+    "2025": [
+     343,
+     "reported"
+    ]
+   },
+   "FRA": {
+    "2021": [
+     38,
+     "reported"
+    ],
+    "2022": [
+     65,
+     "reported"
+    ],
+    "2023": [
+     50,
+     "reported"
+    ],
+    "2024": [
+     139,
+     "reported"
+    ],
+    "2025": [
+     166,
+     "reported"
+    ]
+   },
+   "FSM": {
+    "2025": [
+     0,
+     "reported"
+    ]
+   },
+   "GAB": {
+    "2021": [
+     620,
+     "reported"
+    ],
+    "2022": [
+     772,
+     "reported"
+    ],
+    "2023": [
+     866,
+     "reported"
+    ],
+    "2024": [
+     948,
+     "reported"
+    ],
+    "2025": [
+     984,
+     "reported"
+    ]
+   },
+   "GBR": {
+    "2021": [
+     81,
+     "reported"
+    ],
+    "2022": [
+     217,
+     "reported"
+    ],
+    "2023": [
+     210,
+     "reported"
+    ],
+    "2024": [
+     417,
+     "reported"
+    ],
+    "2025": [
+     517,
+     "reported"
+    ]
+   },
+   "GEO": {
+    "2021": [
+     9754,
+     "reported"
+    ],
+    "2022": [
+     13389,
+     "reported"
+    ],
+    "2023": [
+     14695,
+     "reported"
+    ],
+    "2024": [
+     16554,
+     "reported"
+    ],
+    "2025": [
+     17302,
+     "reported"
+    ]
+   },
+   "GHA": {
+    "2021": [
+     14251,
+     "reported"
+    ],
+    "2022": [
+     14949,
+     "reported"
+    ],
+    "2023": [
+     13870,
+     "reported"
+    ],
+    "2024": [
+     15078,
+     "reported"
+    ],
+    "2025": [
+     16030,
+     "reported"
+    ]
+   },
+   "GIN": {
+    "2021": [
+     34403,
+     "reported"
+    ],
+    "2022": [
+     35244,
+     "reported"
+    ],
+    "2023": [
+     38585,
+     "reported"
+    ],
+    "2024": [
+     42096,
+     "reported"
+    ],
+    "2025": [
+     47692,
+     "reported"
+    ]
+   },
+   "GMB": {
+    "2021": [
+     11042,
+     "reported"
+    ],
+    "2022": [
+     10698,
+     "reported"
+    ],
+    "2023": [
+     8107,
+     "reported"
+    ],
+    "2024": [
+     8140,
+     "reported"
+    ],
+    "2025": [
+     6728,
+     "reported"
+    ]
+   },
+   "GNB": {
+    "2021": [
+     2039,
+     "reported"
+    ],
+    "2022": [
+     2037,
+     "reported"
+    ],
+    "2023": [
+     1859,
+     "reported"
+    ],
+    "2024": [
+     1900,
+     "reported"
+    ],
+    "2025": [
+     1800,
+     "reported"
+    ]
+   },
+   "GNQ": {
+    "2021": [
+     168,
+     "reported"
+    ],
+    "2022": [
+     361,
+     "reported"
+    ],
+    "2023": [
+     389,
+     "reported"
+    ],
+    "2024": [
+     426,
+     "reported"
+    ],
+    "2025": [
+     424,
+     "reported"
+    ]
+   },
+   "GRC": {
+    "2021": [
+     87,
+     "reported"
+    ],
+    "2022": [
+     125,
+     "reported"
+    ],
+    "2023": [
+     102,
+     "reported"
+    ],
+    "2024": [
+     97,
+     "reported"
+    ],
+    "2025": [
+     94,
+     "reported"
+    ]
+   },
+   "GRD": {
+    "2021": [
+     52,
+     "reported"
+    ],
+    "2022": [
+     51,
+     "reported"
+    ],
+    "2023": [
+     70,
+     "reported"
+    ],
+    "2024": [
+     100,
+     "reported"
+    ],
+    "2025": [
+     117,
+     "reported"
+    ]
+   },
+   "GTM": {
+    "2021": [
+     26927,
+     "reported"
+    ],
+    "2022": [
+     30259,
+     "reported"
+    ],
+    "2023": [
+     34010,
+     "reported"
+    ],
+    "2024": [
+     36323,
+     "reported"
+    ],
+    "2025": [
+     34994,
+     "reported"
+    ]
+   },
+   "GUY": {
+    "2021": [
+     285,
+     "reported"
+    ],
+    "2022": [
+     250,
+     "reported"
+    ],
+    "2023": [
+     248,
+     "reported"
+    ],
+    "2024": [
+     313,
+     "reported"
+    ],
+    "2025": [
+     342,
+     "reported"
+    ]
+   },
+   "HKG": {
+    "2021": [
+     96,
+     "reported"
+    ],
+    "2022": [
+     177,
+     "reported"
+    ],
+    "2023": [
+     350,
+     "reported"
+    ],
+    "2024": [
+     240,
+     "reported"
+    ],
+    "2025": [
+     245,
+     "reported"
+    ]
+   },
+   "HND": {
+    "2021": [
+     51687,
+     "reported"
+    ],
+    "2022": [
+     64785,
+     "reported"
+    ],
+    "2023": [
+     84363,
+     "reported"
+    ],
+    "2024": [
+     100969,
+     "reported"
+    ],
+    "2025": [
+     94449,
+     "reported"
+    ]
+   },
+   "HRV": {
+    "2021": [
+     18083,
+     "reported"
+    ],
+    "2022": [
+     17698,
+     "reported"
+    ],
+    "2023": [
+     17579,
+     "reported"
+    ],
+    "2024": [
+     17891,
+     "reported"
+    ],
+    "2025": [
+     17207,
+     "reported"
+    ]
+   },
+   "HTI": {
+    "2021": [
+     29454,
+     "reported"
+    ],
+    "2022": [
+     30307,
+     "reported"
+    ],
+    "2023": [
+     122139,
+     "reported"
+    ],
+    "2024": [
+     148252,
+     "reported"
+    ],
+    "2025": [
+     180702,
+     "reported"
+    ]
+   },
+   "HUN": {
+    "2021": [
+     4653,
+     "reported"
+    ],
+    "2022": [
+     1953,
+     "reported"
+    ],
+    "2023": [
+     2147,
+     "reported"
+    ],
+    "2024": [
+     1984,
+     "reported"
+    ],
+    "2025": [
+     2055,
+     "reported"
+    ]
+   },
+   "IDN": {
+    "2021": [
+     13962,
+     "reported"
+    ],
+    "2022": [
+     11761,
+     "reported"
+    ],
+    "2023": [
+     11756,
+     "reported"
+    ],
+    "2024": [
+     9172,
+     "reported"
+    ],
+    "2025": [
+     9215,
+     "reported"
+    ]
+   },
+   "IND": {
+    "2021": [
+     14230,
+     "reported"
+    ],
+    "2022": [
+     20828,
+     "reported"
+    ],
+    "2023": [
+     25319,
+     "reported"
+    ],
+    "2024": [
+     39303,
+     "reported"
+    ],
+    "2025": [
+     42610,
+     "reported"
+    ]
+   },
+   "IRL": {
+    "2021": [
+     5,
+     "reported"
+    ],
+    "2022": [
+     13,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     68,
+     "reported"
+    ],
+    "2025": [
+     69,
+     "reported"
+    ]
+   },
+   "IRN": {
+    "2021": [
+     142994,
+     "reported"
+    ],
+    "2022": [
+     122764,
+     "reported"
+    ],
+    "2023": [
+     151757,
+     "reported"
+    ],
+    "2024": [
+     158171,
+     "reported"
+    ],
+    "2025": [
+     157912,
+     "reported"
+    ]
+   },
+   "IRQ": {
+    "2021": [
+     343899,
+     "reported"
+    ],
+    "2022": [
+     287446,
+     "reported"
+    ],
+    "2023": [
+     329032,
+     "reported"
+    ],
+    "2024": [
+     305504,
+     "reported"
+    ],
+    "2025": [
+     270671,
+     "reported"
+    ]
+   },
+   "ISL": {
+    "2021": [
+     5,
+     "reported"
+    ],
+    "2022": [
+     0,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     0,
+     "reported"
+    ],
+    "2025": [
+     0,
+     "reported"
+    ]
+   },
+   "ISR": {
+    "2021": [
+     453,
+     "reported"
+    ],
+    "2022": [
+     902,
+     "reported"
+    ],
+    "2023": [
+     855,
+     "reported"
+    ],
+    "2024": [
+     1307,
+     "reported"
+    ],
+    "2025": [
+     1265,
+     "reported"
+    ]
+   },
+   "ITA": {
+    "2021": [
+     61,
+     "reported"
+    ],
+    "2022": [
+     151,
+     "reported"
+    ],
+    "2023": [
+     124,
+     "reported"
+    ],
+    "2024": [
+     263,
+     "reported"
+    ],
+    "2025": [
+     266,
+     "reported"
+    ]
+   },
+   "JAM": {
+    "2021": [
+     2419,
+     "reported"
+    ],
+    "2022": [
+     1858,
+     "reported"
+    ],
+    "2023": [
+     2128,
+     "reported"
+    ],
+    "2024": [
+     2552,
+     "reported"
+    ],
+    "2025": [
+     2642,
+     "reported"
+    ]
+   },
+   "JOR": {
+    "2021": [
+     2981,
+     "reported"
+    ],
+    "2022": [
+     3550,
+     "reported"
+    ],
+    "2023": [
+     3978,
+     "reported"
+    ],
+    "2024": [
+     4990,
+     "reported"
+    ],
+    "2025": [
+     5471,
+     "reported"
+    ]
+   },
+   "JPN": {
+    "2021": [
+     39,
+     "reported"
+    ],
+    "2022": [
+     64,
+     "reported"
+    ],
+    "2023": [
+     48,
+     "reported"
+    ],
+    "2024": [
+     55,
+     "reported"
+    ],
+    "2025": [
+     56,
+     "reported"
+    ]
+   },
+   "KAZ": {
+    "2021": [
+     3198,
+     "reported"
+    ],
+    "2022": [
+     3666,
+     "reported"
+    ],
+    "2023": [
+     3795,
+     "reported"
+    ],
+    "2024": [
+     4119,
+     "reported"
+    ],
+    "2025": [
+     4144,
+     "reported"
+    ]
+   },
+   "KEN": {
+    "2021": [
+     7529,
+     "reported"
+    ],
+    "2022": [
+     7595,
+     "reported"
+    ],
+    "2023": [
+     8004,
+     "reported"
+    ],
+    "2024": [
+     11696,
+     "reported"
+    ],
+    "2025": [
+     13325,
+     "reported"
+    ]
+   },
+   "KGZ": {
+    "2021": [
+     3035,
+     "reported"
+    ],
+    "2022": [
+     3297,
+     "reported"
+    ],
+    "2023": [
+     3324,
+     "reported"
+    ],
+    "2024": [
+     3400,
+     "reported"
+    ],
+    "2025": [
+     3337,
+     "reported"
+    ]
+   },
+   "KHM": {
+    "2021": [
+     12072,
+     "reported"
+    ],
+    "2022": [
+     11700,
+     "reported"
+    ],
+    "2023": [
+     11624,
+     "reported"
+    ],
+    "2024": [
+     11474,
+     "reported"
+    ],
+    "2025": [
+     11332,
+     "reported"
+    ]
+   },
+   "KIR": {
+    "2021": [
+     0,
+     "reported"
+    ],
+    "2022": [
+     0,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     5,
+     "reported"
+    ]
+   },
+   "KNA": {
+    "2021": [
+     47,
+     "reported"
+    ],
+    "2022": [
+     22,
+     "reported"
+    ],
+    "2023": [
+     21,
+     "reported"
+    ],
+    "2024": [
+     27,
+     "reported"
+    ],
+    "2025": [
+     36,
+     "reported"
+    ]
+   },
+   "KOR": {
+    "2021": [
+     117,
+     "reported"
+    ],
+    "2022": [
+     132,
+     "reported"
+    ],
+    "2023": [
+     107,
+     "reported"
+    ],
+    "2024": [
+     142,
+     "reported"
+    ],
+    "2025": [
+     117,
+     "reported"
+    ]
+   },
+   "KWT": {
+    "2021": [
+     1702,
+     "reported"
+    ],
+    "2022": [
+     1981,
+     "reported"
+    ],
+    "2023": [
+     2276,
+     "reported"
+    ],
+    "2024": [
+     3019,
+     "reported"
+    ],
+    "2025": [
+     3369,
+     "reported"
+    ]
+   },
+   "LAO": {
+    "2021": [
+     6778,
+     "reported"
+    ],
+    "2022": [
+     6653,
+     "reported"
+    ],
+    "2023": [
+     6551,
+     "reported"
+    ],
+    "2024": [
+     6556,
+     "reported"
+    ],
+    "2025": [
+     6489,
+     "reported"
+    ]
+   },
+   "LBN": {
+    "2021": [
+     6061,
+     "reported"
+    ],
+    "2022": [
+     6794,
+     "reported"
+    ],
+    "2023": [
+     7392,
+     "reported"
+    ],
+    "2024": [
+     9534,
+     "reported"
+    ],
+    "2025": [
+     9568,
+     "reported"
+    ]
+   },
+   "LBR": {
+    "2021": [
+     5384,
+     "reported"
+    ],
+    "2022": [
+     5156,
+     "reported"
+    ],
+    "2023": [
+     4838,
+     "reported"
+    ],
+    "2024": [
+     5086,
+     "reported"
+    ],
+    "2025": [
+     5117,
+     "reported"
+    ]
+   },
+   "LBY": {
+    "2021": [
+     19090,
+     "reported"
+    ],
+    "2022": [
+     17811,
+     "reported"
+    ],
+    "2023": [
+     17958,
+     "reported"
+    ],
+    "2024": [
+     17235,
+     "reported"
+    ],
+    "2025": [
+     17161,
+     "reported"
+    ]
+   },
+   "LCA": {
+    "2021": [
+     457,
+     "reported"
+    ],
+    "2022": [
+     94,
+     "reported"
+    ],
+    "2023": [
+     117,
+     "reported"
+    ],
+    "2024": [
+     160,
+     "reported"
+    ],
+    "2025": [
+     199,
+     "reported"
+    ]
+   },
+   "LIE": {
+    "2021": [
+     5,
+     "reported"
+    ],
+    "2022": [
+     5,
+     "reported"
+    ]
+   },
+   "LKA": {
+    "2021": [
+     151112,
+     "reported"
+    ],
+    "2022": [
+     148144,
+     "reported"
+    ],
+    "2023": [
+     145319,
+     "reported"
+    ],
+    "2024": [
+     147033,
+     "reported"
+    ],
+    "2025": [
+     148369,
+     "reported"
+    ]
+   },
+   "LSO": {
+    "2021": [
+     6,
+     "reported"
+    ],
+    "2022": [
+     12,
+     "reported"
+    ],
+    "2023": [
+     12,
+     "reported"
+    ],
+    "2024": [
+     25,
+     "reported"
+    ],
+    "2025": [
+     27,
+     "reported"
+    ]
+   },
+   "LTU": {
+    "2021": [
+     54,
+     "reported"
+    ],
+    "2022": [
+     77,
+     "reported"
+    ],
+    "2023": [
+     63,
+     "reported"
+    ],
+    "2024": [
+     111,
+     "reported"
+    ],
+    "2025": [
+     101,
+     "reported"
+    ]
+   },
+   "LUX": {
+    "2022": [
+     5,
+     "reported"
+    ],
+    "2023": [
+     5,
+     "reported"
+    ],
+    "2024": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     20,
+     "reported"
+    ]
+   },
+   "LVA": {
+    "2021": [
+     122,
+     "reported"
+    ],
+    "2022": [
+     112,
+     "reported"
+    ],
+    "2023": [
+     138,
+     "reported"
+    ],
+    "2024": [
+     179,
+     "reported"
+    ],
+    "2025": [
+     189,
+     "reported"
+    ]
+   },
+   "MAC": {
+    "2021": [
+     0,
+     "reported"
+    ],
+    "2022": [
+     10,
+     "reported"
+    ],
+    "2023": [
+     15,
+     "reported"
+    ],
+    "2024": [
+     15,
+     "reported"
+    ],
+    "2025": [
+     15,
+     "reported"
+    ]
+   },
+   "MAR": {
+    "2021": [
+     5385,
+     "reported"
+    ],
+    "2022": [
+     10435,
+     "reported"
+    ],
+    "2023": [
+     8827,
+     "reported"
+    ],
+    "2024": [
+     10609,
+     "reported"
+    ],
+    "2025": [
+     10400,
+     "reported"
+    ]
+   },
+   "MDA": {
+    "2021": [
+     2190,
+     "reported"
+    ],
+    "2022": [
+     4799,
+     "reported"
+    ],
+    "2023": [
+     5343,
+     "reported"
+    ],
+    "2024": [
+     6236,
+     "reported"
+    ],
+    "2025": [
+     5846,
+     "reported"
+    ]
+   },
+   "MDG": {
+    "2021": [
+     425,
+     "reported"
+    ],
+    "2022": [
+     494,
+     "reported"
+    ],
+    "2023": [
+     558,
+     "reported"
+    ],
+    "2024": [
+     604,
+     "reported"
+    ],
+    "2025": [
+     637,
+     "reported"
+    ]
+   },
+   "MDV": {
+    "2021": [
+     80,
+     "reported"
+    ],
+    "2022": [
+     82,
+     "reported"
+    ],
+    "2023": [
+     70,
+     "reported"
+    ],
+    "2024": [
+     76,
+     "reported"
+    ],
+    "2025": [
+     62,
+     "reported"
+    ]
+   },
+   "MEX": {
+    "2021": [
+     16403,
+     "reported"
+    ],
+    "2022": [
+     17635,
+     "reported"
+    ],
+    "2023": [
+     21869,
+     "reported"
+    ],
+    "2024": [
+     39241,
+     "reported"
+    ],
+    "2025": [
+     41307,
+     "reported"
+    ]
+   },
+   "MHL": {
+    "2021": [
+     7,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     0,
+     "reported"
+    ],
+    "2025": [
+     0,
+     "reported"
+    ]
+   },
+   "MKD": {
+    "2021": [
+     1842,
+     "reported"
+    ],
+    "2022": [
+     1862,
+     "reported"
+    ],
+    "2023": [
+     1938,
+     "reported"
+    ],
+    "2024": [
+     2013,
+     "reported"
+    ],
+    "2025": [
+     1886,
+     "reported"
+    ]
+   },
+   "MLI": {
+    "2021": [
+     183392,
+     "reported"
+    ],
+    "2022": [
+     225726,
+     "reported"
+    ],
+    "2023": [
+     249046,
+     "reported"
+    ],
+    "2024": [
+     354075,
+     "reported"
+    ],
+    "2025": [
+     519738,
+     "reported"
+    ]
+   },
+   "MLT": {
+    "2021": [
+     7,
+     "reported"
+    ],
+    "2022": [
+     0,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     10,
+     "reported"
+    ],
+    "2025": [
+     11,
+     "reported"
+    ]
+   },
+   "MMR": {
+    "2021": [
+     1177327,
+     "reported"
+    ],
+    "2022": [
+     1251618,
+     "reported"
+    ],
+    "2023": [
+     1283426,
+     "reported"
+    ],
+    "2024": [
+     1322503,
+     "reported"
+    ],
+    "2025": [
+     1524378,
+     "reported"
+    ]
+   },
+   "MNE": {
+    "2021": [
+     623,
+     "reported"
+    ],
+    "2022": [
+     612,
+     "reported"
+    ],
+    "2023": [
+     631,
+     "reported"
+    ],
+    "2024": [
+     763,
+     "reported"
+    ],
+    "2025": [
+     696,
+     "reported"
+    ]
+   },
+   "MNG": {
+    "2021": [
+     2508,
+     "reported"
+    ],
+    "2022": [
+     2413,
+     "reported"
+    ],
+    "2023": [
+     2393,
+     "reported"
+    ],
+    "2024": [
+     2501,
+     "reported"
+    ],
+    "2025": [
+     2403,
+     "reported"
+    ]
+   },
+   "MOZ": {
+    "2021": [
+     90,
+     "reported"
+    ],
+    "2022": [
+     109,
+     "reported"
+    ],
+    "2023": [
+     117,
+     "reported"
+    ],
+    "2024": [
+     114,
+     "reported"
+    ],
+    "2025": [
+     119,
+     "reported"
+    ]
+   },
+   "MRT": {
+    "2021": [
+     39279,
+     "reported"
+    ],
+    "2022": [
+     36928,
+     "reported"
+    ],
+    "2023": [
+     37532,
+     "reported"
+    ],
+    "2024": [
+     38111,
+     "reported"
+    ],
+    "2025": [
+     43906,
+     "reported"
+    ]
+   },
+   "MUS": {
+    "2021": [
+     198,
+     "reported"
+    ],
+    "2022": [
+     208,
+     "reported"
+    ],
+    "2023": [
+     245,
+     "reported"
+    ],
+    "2024": [
+     263,
+     "reported"
+    ],
+    "2025": [
+     283,
+     "reported"
+    ]
+   },
+   "MWI": {
+    "2021": [
+     513,
+     "reported"
+    ],
+    "2022": [
+     499,
+     "reported"
+    ],
+    "2023": [
+     531,
+     "reported"
+    ],
+    "2024": [
+     570,
+     "reported"
+    ],
+    "2025": [
+     551,
+     "reported"
+    ]
+   },
+   "MYS": {
+    "2021": [
+     1182,
+     "reported"
+    ],
+    "2022": [
+     1359,
+     "reported"
+    ],
+    "2023": [
+     999,
+     "reported"
+    ],
+    "2024": [
+     1209,
+     "reported"
+    ],
+    "2025": [
+     2477,
+     "reported"
+    ]
+   },
+   "NAM": {
+    "2021": [
+     441,
+     "reported"
+    ],
+    "2022": [
+     317,
+     "reported"
+    ],
+    "2023": [
+     447,
+     "reported"
+    ],
+    "2024": [
+     646,
+     "reported"
+    ],
+    "2025": [
+     685,
+     "reported"
+    ]
+   },
+   "NER": {
+    "2021": [
+     21901,
+     "reported"
+    ],
+    "2022": [
+     21946,
+     "reported"
+    ],
+    "2023": [
+     24794,
+     "reported"
+    ],
+    "2024": [
+     44119,
+     "reported"
+    ],
+    "2025": [
+     85591,
+     "reported"
+    ]
+   },
+   "NGA": {
+    "2021": [
+     383660,
+     "reported"
+    ],
+    "2022": [
+     391120,
+     "reported"
+    ],
+    "2023": [
+     410308,
+     "reported"
+    ],
+    "2024": [
+     467605,
+     "reported"
+    ],
+    "2025": [
+     478150,
+     "reported"
+    ]
+   },
+   "NIC": {
+    "2021": [
+     11041,
+     "reported"
+    ],
+    "2022": [
+     16087,
+     "reported"
+    ],
+    "2023": [
+     25483,
+     "reported"
+    ],
+    "2024": [
+     30020,
+     "reported"
+    ],
+    "2025": [
+     35341,
+     "reported"
+    ]
+   },
+   "NLD": {
+    "2021": [
+     58,
+     "reported"
+    ],
+    "2022": [
+     56,
+     "reported"
+    ],
+    "2023": [
+     67,
+     "reported"
+    ],
+    "2024": [
+     136,
+     "reported"
+    ],
+    "2025": [
+     159,
+     "reported"
+    ]
+   },
+   "NOR": {
+    "2021": [
+     5,
+     "reported"
+    ],
+    "2022": [
+     5,
+     "reported"
+    ],
+    "2023": [
+     17,
+     "reported"
+    ],
+    "2024": [
+     22,
+     "reported"
+    ],
+    "2025": [
+     20,
+     "reported"
+    ]
+   },
+   "NPL": {
+    "2021": [
+     7029,
+     "reported"
+    ],
+    "2022": [
+     7329,
+     "reported"
+    ],
+    "2023": [
+     7229,
+     "reported"
+    ],
+    "2024": [
+     7840,
+     "reported"
+    ],
+    "2025": [
+     8019,
+     "reported"
+    ]
+   },
+   "NRU": {
+    "2021": [
+     5,
+     "reported"
+    ],
+    "2022": [
+     5,
+     "reported"
+    ],
+    "2023": [
+     7,
+     "reported"
+    ],
+    "2024": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     5,
+     "reported"
+    ]
+   },
+   "NZL": {
+    "2021": [
+     33,
+     "reported"
+    ],
+    "2022": [
+     48,
+     "reported"
+    ],
+    "2023": [
+     39,
+     "reported"
+    ],
+    "2024": [
+     52,
+     "reported"
+    ],
+    "2025": [
+     58,
+     "reported"
+    ]
+   },
+   "OMN": {
+    "2021": [
+     53,
+     "reported"
+    ],
+    "2022": [
+     59,
+     "reported"
+    ],
+    "2023": [
+     95,
+     "reported"
+    ],
+    "2024": [
+     118,
+     "reported"
+    ],
+    "2025": [
+     133,
+     "reported"
+    ]
+   },
+   "PAK": {
+    "2021": [
+     132818,
+     "reported"
+    ],
+    "2022": [
+     112357,
+     "reported"
+    ],
+    "2023": [
+     94481,
+     "reported"
+    ],
+    "2024": [
+     86285,
+     "reported"
+    ],
+    "2025": [
+     90497,
+     "reported"
+    ]
+   },
+   "PAN": {
+    "2021": [
+     118,
+     "reported"
+    ],
+    "2022": [
+     140,
+     "reported"
+    ],
+    "2023": [
+     233,
+     "reported"
+    ],
+    "2024": [
+     333,
+     "reported"
+    ],
+    "2025": [
+     375,
+     "reported"
+    ]
+   },
+   "PER": {
+    "2021": [
+     3521,
+     "reported"
+    ],
+    "2022": [
+     4021,
+     "reported"
+    ],
+    "2023": [
+     4724,
+     "reported"
+    ],
+    "2024": [
+     6459,
+     "reported"
+    ],
+    "2025": [
+     7885,
+     "reported"
+    ]
+   },
+   "PHL": {
+    "2021": [
+     521,
+     "reported"
+    ],
+    "2022": [
+     586,
+     "reported"
+    ],
+    "2023": [
+     645,
+     "reported"
+    ],
+    "2024": [
+     785,
+     "reported"
+    ],
+    "2025": [
+     807,
+     "reported"
+    ]
+   },
+   "PLW": {
+    "2022": [
+     5,
+     "reported"
+    ],
+    "2023": [
+     5,
+     "reported"
+    ]
+   },
+   "PNG": {
+    "2021": [
+     507,
+     "reported"
+    ],
+    "2022": [
+     610,
+     "reported"
+    ],
+    "2023": [
+     452,
+     "reported"
+    ],
+    "2024": [
+     504,
+     "reported"
+    ],
+    "2025": [
+     644,
+     "reported"
+    ]
+   },
+   "POL": {
+    "2021": [
+     887,
+     "reported"
+    ],
+    "2022": [
+     971,
+     "reported"
+    ],
+    "2023": [
+     932,
+     "reported"
+    ],
+    "2024": [
+     1528,
+     "reported"
+    ],
+    "2025": [
+     1368,
+     "reported"
+    ]
+   },
+   "PRI": {
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     0,
+     "reported"
+    ]
+   },
+   "PRK": {
+    "2021": [
+     528,
+     "reported"
+    ],
+    "2022": [
+     267,
+     "reported"
+    ],
+    "2023": [
+     239,
+     "reported"
+    ],
+    "2024": [
+     283,
+     "reported"
+    ],
+    "2025": [
+     263,
+     "reported"
+    ]
+   },
+   "PRT": {
+    "2021": [
+     26,
+     "reported"
+    ],
+    "2022": [
+     55,
+     "reported"
+    ],
+    "2023": [
+     45,
+     "reported"
+    ],
+    "2024": [
+     110,
+     "reported"
+    ],
+    "2025": [
+     109,
+     "reported"
+    ]
+   },
+   "PRY": {
+    "2021": [
+     125,
+     "reported"
+    ],
+    "2022": [
+     139,
+     "reported"
+    ],
+    "2023": [
+     155,
+     "reported"
+    ],
+    "2024": [
+     170,
+     "reported"
+    ],
+    "2025": [
+     162,
+     "reported"
+    ]
+   },
+   "PSE": {
+    "2021": [
+     103581,
+     "reported"
+    ],
+    "2022": [
+     104307,
+     "reported"
+    ],
+    "2023": [
+     41077,
+     "reported"
+    ],
+    "2024": [
+     43712,
+     "reported"
+    ],
+    "2025": [
+     48323,
+     "reported"
+    ]
+   },
+   "PYF": {
+    "2025": [
+     0,
+     "reported"
+    ]
+   },
+   "QAT": {
+    "2021": [
+     47,
+     "reported"
+    ],
+    "2022": [
+     40,
+     "reported"
+    ],
+    "2023": [
+     58,
+     "reported"
+    ],
+    "2024": [
+     65,
+     "reported"
+    ],
+    "2025": [
+     73,
+     "reported"
+    ]
+   },
+   "ROU": {
+    "2021": [
+     1417,
+     "reported"
+    ],
+    "2022": [
+     3959,
+     "reported"
+    ],
+    "2023": [
+     1825,
+     "reported"
+    ],
+    "2024": [
+     2919,
+     "reported"
+    ],
+    "2025": [
+     3130,
+     "reported"
+    ]
+   },
+   "RUS": {
+    "2021": [
+     68547,
+     "reported"
+    ],
+    "2022": [
+     80093,
+     "reported"
+    ],
+    "2023": [
+     86135,
+     "reported"
+    ],
+    "2024": [
+     96869,
+     "reported"
+    ],
+    "2025": [
+     99360,
+     "reported"
+    ]
+   },
+   "RWA": {
+    "2021": [
+     248219,
+     "reported"
+    ],
+    "2022": [
+     249753,
+     "reported"
+    ],
+    "2023": [
+     249955,
+     "reported"
+    ],
+    "2024": [
+     249096,
+     "reported"
+    ],
+    "2025": [
+     244415,
+     "reported"
+    ]
+   },
+   "SAU": {
+    "2021": [
+     2167,
+     "reported"
+    ],
+    "2022": [
+     1942,
+     "reported"
+    ],
+    "2023": [
+     2090,
+     "reported"
+    ],
+    "2024": [
+     2332,
+     "reported"
+    ],
+    "2025": [
+     2368,
+     "reported"
+    ]
+   },
+   "SDN": {
+    "2021": [
+     825290,
+     "reported"
+    ],
+    "2022": [
+     837188,
+     "reported"
+    ],
+    "2023": [
+     1496923,
+     "reported"
+    ],
+    "2024": [
+     2094373,
+     "reported"
+    ],
+    "2025": [
+     2820737,
+     "reported"
+    ]
+   },
+   "SEN": {
+    "2021": [
+     15129,
+     "reported"
+    ],
+    "2022": [
+     13108,
+     "reported"
+    ],
+    "2023": [
+     11924,
+     "reported"
+    ],
+    "2024": [
+     12947,
+     "reported"
+    ],
+    "2025": [
+     13028,
+     "reported"
+    ]
+   },
+   "SGP": {
+    "2021": [
+     34,
+     "reported"
+    ],
+    "2022": [
+     33,
+     "reported"
+    ],
+    "2023": [
+     37,
+     "reported"
+    ],
+    "2024": [
+     45,
+     "reported"
+    ],
+    "2025": [
+     43,
+     "reported"
+    ]
+   },
+   "SLB": {
+    "2021": [
+     38,
+     "reported"
+    ],
+    "2022": [
+     44,
+     "reported"
+    ],
+    "2023": [
+     36,
+     "reported"
+    ],
+    "2024": [
+     44,
+     "reported"
+    ],
+    "2025": [
+     73,
+     "reported"
+    ]
+   },
+   "SLE": {
+    "2021": [
+     6615,
+     "reported"
+    ],
+    "2022": [
+     6939,
+     "reported"
+    ],
+    "2023": [
+     7445,
+     "reported"
+    ],
+    "2024": [
+     8042,
+     "reported"
+    ],
+    "2025": [
+     8925,
+     "reported"
+    ]
+   },
+   "SLV": {
+    "2021": [
+     52041,
+     "reported"
+    ],
+    "2022": [
+     58621,
+     "reported"
+    ],
+    "2023": [
+     68633,
+     "reported"
+    ],
+    "2024": [
+     71765,
+     "reported"
+    ],
+    "2025": [
+     68182,
+     "reported"
+    ]
+   },
+   "SOM": {
+    "2021": [
+     776678,
+     "reported"
+    ],
+    "2022": [
+     786794,
+     "reported"
+    ],
+    "2023": [
+     842044,
+     "reported"
+    ],
+    "2024": [
+     894120,
+     "reported"
+    ],
+    "2025": [
+     892037,
+     "reported"
+    ]
+   },
+   "SRB": {
+    "2021": [
+     31735,
+     "reported"
+    ],
+    "2022": [
+     30677,
+     "reported"
+    ],
+    "2023": [
+     29807,
+     "reported"
+    ],
+    "2024": [
+     31438,
+     "reported"
+    ],
+    "2025": [
+     29665,
+     "reported"
+    ]
+   },
+   "SSD": {
+    "2021": [
+     2362759,
+     "reported"
+    ],
+    "2022": [
+     2295082,
+     "reported"
+    ],
+    "2023": [
+     2292482,
+     "reported"
+    ],
+    "2024": [
+     2290622,
+     "reported"
+    ],
+    "2025": [
+     2386499,
+     "reported"
+    ]
+   },
+   "STP": {
+    "2021": [
+     6,
+     "reported"
+    ],
+    "2022": [
+     11,
+     "reported"
+    ],
+    "2023": [
+     11,
+     "reported"
+    ],
+    "2024": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     8,
+     "reported"
+    ]
+   },
+   "SUR": {
+    "2021": [
+     22,
+     "reported"
+    ],
+    "2022": [
+     35,
+     "reported"
+    ],
+    "2023": [
+     42,
+     "reported"
+    ],
+    "2024": [
+     50,
+     "reported"
+    ],
+    "2025": [
+     56,
+     "reported"
+    ]
+   },
+   "SVK": {
+    "2021": [
+     1426,
+     "reported"
+    ],
+    "2022": [
+     569,
+     "reported"
+    ],
+    "2023": [
+     628,
+     "reported"
+    ],
+    "2024": [
+     664,
+     "reported"
+    ],
+    "2025": [
+     625,
+     "reported"
+    ]
+   },
+   "SVN": {
+    "2021": [
+     17,
+     "reported"
+    ],
+    "2022": [
+     7,
+     "reported"
+    ],
+    "2023": [
+     7,
+     "reported"
+    ],
+    "2024": [
+     17,
+     "reported"
+    ],
+    "2025": [
+     12,
+     "reported"
+    ]
+   },
+   "SWE": {
+    "2021": [
+     9,
+     "reported"
+    ],
+    "2022": [
+     23,
+     "reported"
+    ],
+    "2023": [
+     23,
+     "reported"
+    ],
+    "2024": [
+     98,
+     "reported"
+    ],
+    "2025": [
+     128,
+     "reported"
+    ]
+   },
+   "SWZ": {
+    "2021": [
+     165,
+     "reported"
+    ],
+    "2022": [
+     127,
+     "reported"
+    ],
+    "2023": [
+     128,
+     "reported"
+    ],
+    "2024": [
+     150,
+     "reported"
+    ],
+    "2025": [
+     220,
+     "reported"
+    ]
+   },
+   "SYC": {
+    "2021": [
+     14,
+     "reported"
+    ],
+    "2022": [
+     9,
+     "reported"
+    ],
+    "2023": [
+     10,
+     "reported"
+    ],
+    "2024": [
+     10,
+     "reported"
+    ],
+    "2025": [
+     10,
+     "reported"
+    ]
+   },
+   "SYR": {
+    "2021": [
+     6848865,
+     "reported"
+    ],
+    "2022": [
+     6559736,
+     "reported"
+    ],
+    "2023": [
+     6355788,
+     "reported"
+    ],
+    "2024": [
+     5952174,
+     "reported"
+    ],
+    "2025": [
+     4865764,
+     "reported"
+    ]
+   },
+   "TCA": {
+    "2021": [
+     14,
+     "reported"
+    ],
+    "2022": [
+     19,
+     "reported"
+    ],
+    "2023": [
+     19,
+     "reported"
+    ],
+    "2024": [
+     14,
+     "reported"
+    ],
+    "2025": [
+     14,
+     "reported"
+    ]
+   },
+   "TCD": {
+    "2021": [
+     11771,
+     "reported"
+    ],
+    "2022": [
+     12811,
+     "reported"
+    ],
+    "2023": [
+     10196,
+     "reported"
+    ],
+    "2024": [
+     14617,
+     "reported"
+    ],
+    "2025": [
+     15281,
+     "reported"
+    ]
+   },
+   "TGO": {
+    "2021": [
+     7985,
+     "reported"
+    ],
+    "2022": [
+     7871,
+     "reported"
+    ],
+    "2023": [
+     7955,
+     "reported"
+    ],
+    "2024": [
+     12685,
+     "reported"
+    ],
+    "2025": [
+     12661,
+     "reported"
+    ]
+   },
+   "THA": {
+    "2021": [
+     181,
+     "reported"
+    ],
+    "2022": [
+     210,
+     "reported"
+    ],
+    "2023": [
+     222,
+     "reported"
+    ],
+    "2024": [
+     300,
+     "reported"
+    ],
+    "2025": [
+     327,
+     "reported"
+    ]
+   },
+   "TJK": {
+    "2021": [
+     2412,
+     "reported"
+    ],
+    "2022": [
+     2951,
+     "reported"
+    ],
+    "2023": [
+     3720,
+     "reported"
+    ],
+    "2024": [
+     4045,
+     "reported"
+    ],
+    "2025": [
+     4163,
+     "reported"
+    ]
+   },
+   "TKM": {
+    "2021": [
+     563,
+     "reported"
+    ],
+    "2022": [
+     2240,
+     "reported"
+    ],
+    "2023": [
+     1848,
+     "reported"
+    ],
+    "2024": [
+     2580,
+     "reported"
+    ],
+    "2025": [
+     1864,
+     "reported"
+    ]
+   },
+   "TLS": {
+    "2021": [
+     11,
+     "reported"
+    ],
+    "2022": [
+     6,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     15,
+     "reported"
+    ]
+   },
+   "TON": {
+    "2021": [
+     28,
+     "reported"
+    ],
+    "2022": [
+     30,
+     "reported"
+    ],
+    "2023": [
+     41,
+     "reported"
+    ],
+    "2024": [
+     42,
+     "reported"
+    ],
+    "2025": [
+     65,
+     "reported"
+    ]
+   },
+   "TTO": {
+    "2021": [
+     285,
+     "reported"
+    ],
+    "2022": [
+     296,
+     "reported"
+    ],
+    "2023": [
+     351,
+     "reported"
+    ],
+    "2024": [
+     474,
+     "reported"
+    ],
+    "2025": [
+     576,
+     "reported"
+    ]
+   },
+   "TUN": {
+    "2021": [
+     2201,
+     "reported"
+    ],
+    "2022": [
+     2691,
+     "reported"
+    ],
+    "2023": [
+     2800,
+     "reported"
+    ],
+    "2024": [
+     3593,
+     "reported"
+    ],
+    "2025": [
+     3711,
+     "reported"
+    ]
+   },
+   "TUR": {
+    "2021": [
+     105019,
+     "reported"
+    ],
+    "2022": [
+     93537,
+     "reported"
+    ],
+    "2023": [
+     127738,
+     "reported"
+    ],
+    "2024": [
+     139640,
+     "reported"
+    ],
+    "2025": [
+     149405,
+     "reported"
+    ]
+   },
+   "TUV": {
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     0,
+     "reported"
+    ],
+    "2025": [
+     0,
+     "reported"
+    ]
+   },
+   "TZA": {
+    "2021": [
+     752,
+     "reported"
+    ],
+    "2022": [
+     790,
+     "reported"
+    ],
+    "2023": [
+     935,
+     "reported"
+    ],
+    "2024": [
+     1259,
+     "reported"
+    ],
+    "2025": [
+     1592,
+     "reported"
+    ]
+   },
+   "UGA": {
+    "2021": [
+     7887,
+     "reported"
+    ],
+    "2022": [
+     7572,
+     "reported"
+    ],
+    "2023": [
+     8376,
+     "reported"
+    ],
+    "2024": [
+     10384,
+     "reported"
+    ],
+    "2025": [
+     12792,
+     "reported"
+    ]
+   },
+   "UKR": {
+    "2021": [
+     27562,
+     "reported"
+    ],
+    "2022": [
+     5684177,
+     "reported"
+    ],
+    "2023": [
+     5960362,
+     "reported"
+    ],
+    "2024": [
+     5120036,
+     "reported"
+    ],
+    "2025": [
+     5224131,
+     "reported"
+    ]
+   },
+   "URY": {
+    "2021": [
+     45,
+     "reported"
+    ],
+    "2022": [
+     82,
+     "reported"
+    ],
+    "2023": [
+     93,
+     "reported"
+    ],
+    "2024": [
+     131,
+     "reported"
+    ],
+    "2025": [
+     126,
+     "reported"
+    ]
+   },
+   "USA": {
+    "2021": [
+     426,
+     "reported"
+    ],
+    "2022": [
+     1327,
+     "reported"
+    ],
+    "2023": [
+     1229,
+     "reported"
+    ],
+    "2024": [
+     4004,
+     "reported"
+    ],
+    "2025": [
+     3667,
+     "reported"
+    ]
+   },
+   "UZB": {
+    "2021": [
+     3014,
+     "reported"
+    ],
+    "2022": [
+     4347,
+     "reported"
+    ],
+    "2023": [
+     4440,
+     "reported"
+    ],
+    "2024": [
+     5152,
+     "reported"
+    ],
+    "2025": [
+     5164,
+     "reported"
+    ]
+   },
+   "VCT": {
+    "2021": [
+     467,
+     "reported"
+    ],
+    "2022": [
+     136,
+     "reported"
+    ],
+    "2023": [
+     157,
+     "reported"
+    ],
+    "2024": [
+     186,
+     "reported"
+    ],
+    "2025": [
+     194,
+     "reported"
+    ]
+   },
+   "VEN": {
+    "2021": [
+     199202,
+     "reported"
+    ],
+    "2022": [
+     230393,
+     "reported"
+    ],
+    "2023": [
+     347695,
+     "reported"
+    ],
+    "2024": [
+     370169,
+     "reported"
+    ],
+    "2025": [
+     417010,
+     "reported"
+    ]
+   },
+   "VGB": {
+    "2021": [
+     20,
+     "reported"
+    ],
+    "2022": [
+     20,
+     "reported"
+    ],
+    "2023": [
+     0,
+     "reported"
+    ],
+    "2024": [
+     0,
+     "reported"
+    ],
+    "2025": [
+     0,
+     "reported"
+    ]
+   },
+   "VNM": {
+    "2021": [
+     317737,
+     "reported"
+    ],
+    "2022": [
+     17507,
+     "reported"
+    ],
+    "2023": [
+     18339,
+     "reported"
+    ],
+    "2024": [
+     19961,
+     "reported"
+    ],
+    "2025": [
+     20636,
+     "reported"
+    ]
+   },
+   "VUT": {
+    "2021": [
+     0,
+     "reported"
+    ],
+    "2022": [
+     5,
+     "reported"
+    ],
+    "2023": [
+     5,
+     "reported"
+    ],
+    "2024": [
+     5,
+     "reported"
+    ],
+    "2025": [
+     13,
+     "reported"
+    ]
+   },
+   "WORLD": {
+    "2021": [
+     21040474,
+     "reported"
+    ],
+    "2022": [
+     29171184,
+     "reported"
+    ],
+    "2023": [
+     31302644,
+     "reported"
+    ],
+    "2024": [
+     30543006,
+     "reported"
+    ],
+    "2025": [
+     28112534,
+     "reported"
+    ]
+   },
+   "WSM": {
+    "2021": [
+     5,
+     "reported"
+    ],
+    "2022": [
+     8,
+     "reported"
+    ],
+    "2023": [
+     16,
+     "reported"
+    ],
+    "2024": [
+     8,
+     "reported"
+    ],
+    "2025": [
+     17,
+     "reported"
+    ]
+   },
+   "YEM": {
+    "2021": [
+     37615,
+     "reported"
+    ],
+    "2022": [
+     40147,
+     "reported"
+    ],
+    "2023": [
+     48044,
+     "reported"
+    ],
+    "2024": [
+     51384,
+     "reported"
+    ],
+    "2025": [
+     57327,
+     "reported"
+    ]
+   },
+   "ZAF": {
+    "2021": [
+     643,
+     "reported"
+    ],
+    "2022": [
+     784,
+     "reported"
+    ],
+    "2023": [
+     919,
+     "reported"
+    ],
+    "2024": [
+     1174,
+     "reported"
+    ],
+    "2025": [
+     1319,
+     "reported"
+    ]
+   },
+   "ZMB": {
+    "2021": [
+     255,
+     "reported"
+    ],
+    "2022": [
+     296,
+     "reported"
+    ],
+    "2023": [
+     324,
+     "reported"
+    ],
+    "2024": [
+     337,
+     "reported"
+    ],
+    "2025": [
+     346,
+     "reported"
+    ]
+   },
+   "ZWE": {
+    "2021": [
+     8115,
+     "reported"
+    ],
+    "2022": [
+     7017,
+     "reported"
+    ],
+    "2023": [
+     7460,
+     "reported"
+    ],
+    "2024": [
+     8002,
+     "reported"
+    ],
+    "2025": [
+     6632,
+     "reported"
+    ]
+   }
+  },
+  "unmatched": [],
+  "invalid": [],
+  "attempts": [
+   "HTTP 200 in 1.4s"
+  ],
+  "hash": "9e85bf62782a301d",
+  "raw": [
+   {
+    "label": "indicator-SM.POP.RHCR.EO",
+    "file": "data/raw/worldbank/8b0f91e93b73ff60.json.gz",
+    "bytes": 1643
+   },
+   {
+    "label": "SM.POP.RHCR.EO-p1",
+    "file": "data/raw/worldbank/8cec585861326c23.json.gz",
+    "bytes": 409988
+   }
+  ]
+ }
+}
