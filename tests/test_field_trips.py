@@ -12,6 +12,26 @@ with sync_playwright() as pw:
     page.wait_for_selector("#loading",state="hidden")
     page.evaluate("closeOverlay()")
     click=page.click
+    assert page.input_value("#proj")=="globe" and page.is_visible(".orb .sphere")
+    assert page.locator('link[rel="apple-touch-icon"]').count()==1
+    click("#layersbtn")
+    click('[data-style="city"]')
+    assert page.is_checked("#L-cities") and not page.is_checked("#L-lines")
+    click('[data-style="grid"]')
+    page.select_option("#proj","equal")
+    click("#layerDone")
+    click("#quickbtn")
+    click('[data-jump="0"]')
+    assert page.input_value("#proj")=="globe"
+    click("#jump")
+    click('[data-jump="10"]')
+    click('[data-city="Accra"]')
+    assert "Lagos → Accra" in page.inner_text("#flightout")
+    click("#mapbtn")
+    page.wait_for_timeout(350)
+    click("#splitbtn")
+    assert page.get_attribute("#splitbtn","aria-pressed")=="true"
+    click('[data-nav="explore"]')
     click(".lab-cover")
     assert page.locator("[data-act=caseFile]").count()==5,errors
     for i in range(5):

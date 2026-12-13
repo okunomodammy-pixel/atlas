@@ -233,7 +233,7 @@ function filmInvite(place) {
   const i=filmScenes.findIndex(scene=>scene.id===place);
   if(place && i<0) return "";
   const scene=filmScenes[i], count=filmCount();
-  return `<button class="film-invite" ${scene?`data-place="${esc(scene.id)}"`:""} data-act="familyFilm" data-scene="${i<0?filmNext():i}">
+  return `<button class="film-invite" ${scene?`data-place="${esc(scene.id)}"`:""} data-dlg="family" data-act="familyFilm" data-scene="${i<0?filmNext():i}">
     <small>${familyIcon(i===6?"Mei":"Teni")}${scene?"Family film · "+(i+1)+" / "+filmScenes.length:"Interactive story · "+count+" / "+filmScenes.length}</small>
     <b>${esc(scene?.title || filmTitle)}</b><span>${esc(scene?.hook || (count===filmScenes.length?"The birthday film is ready. Someone has a confession.":"A surprise birthday. Nine clips. One very suspicious printer."))}</span>
     <strong>${scene?(filmChoice(i)===null?"Join the chat":"Revisit the scene"):count===filmScenes.length?"Read the ending":count?"Continue editing":"Join the family chat"} →</strong></button>${scene?`<button class="lnk film-jump" data-act="filmFigures">Skip to the figures ↓</button>`:""}`;
@@ -308,7 +308,7 @@ function settleThis(topic,first,second,reason) {
     <p>Two messages from the family. Whose answer are you backing?</p>
     ${a.map((j,i)=>`<button data-act="takeSide" data-right="${j===0}">${familyIcon(i?"Bayo":"Teni")}<span><b>${i?"Uncle Bayo":"Teni"}</b>${esc([first,second][j])}</span></button>`).join("")}
     <div hidden class="settle-result" role="status"><b></b>${esc(reason)}</div>
-    <button class="lnk" data-act="familyFilm" data-scene="-1">Meet the family →</button></details>`;
+    <button class="lnk" data-dlg="family" data-act="familyFilm" data-scene="-1">Meet the family →</button></details>`;
 }
 ACT.takeSide=b=>{
   const block=b.closest(".settle"), reply=block.querySelector(".settle-result");

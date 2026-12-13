@@ -74,6 +74,11 @@ function journeyScene(stop) {
     highlands: '<path fill="#c6dce0" d="M0 0h400v120H0z"/><path d="M0 84L86 25l72 46 83-54 159 55v48H0z" fill="#9caf8a"/><path d="M0 100l115-40 64 41 105-57 116 42v34H0z" fill="#577b63"/><path d="M0 120l128-37 97 37 116-39 59 20v19z" fill="#345e51"/><path d="M171 120q-34-25-10-41" stroke="#e7d5a4" stroke-width="4" fill="none"/>'
   };
   const details = {
+    lagoon: `<g transform="translate(169 52) rotate(2)">
+      <path d="M0 0H22L26 5V10H0Z" fill="#ffb125" stroke="#15394b"/>
+      <path d="M2 2H20V5H2Z M0 7H26" fill="#13354b" stroke="#13354b"/>
+      <circle cx="5" cy="10" r="2.3" fill="#132d41"/><circle cx="21" cy="10" r="2.3" fill="#132d41"/></g>
+      <path d="M316 94h44l-6 6h-32z" fill="#122f46"/><path d="M336 93V61l-17 31zm3 0V70l14 22z" fill="#fff1d1"/>`,
     roofs: Array.from({length:6},(_,i)=>`<g transform="translate(${20+i*60} ${78+i%2*13})"><path fill="#775544" d="M5 5h7v8H5zm23 0h7v8h-7zm-12 4h8v20h-8z"/><path stroke="#edb377" d="M-3-1h46M5-6h30M13-11h14"/></g>`).join(""),
     rivers: '<g font-size="13" font-weight="bold" fill="#153943"><text x="27" y="52">Niger</text><text x="320" y="59">Benue</text><text x="107" y="96">Lokoja</text></g><path stroke="#fff" stroke-width="2" fill="none" d="M74 11l28 13-9 1m9-1-4-9m202-1-25 13 9 1m-9-1 4-9m-84 65 4 18-7-6m7 6 4-9"/>',
     cloth: Array.from({length:5},(_,i)=>`<g transform="translate(${59+i*72} 68)" fill="none" stroke="#f5dfae"><path d="M0-22L17 0 0 22-17 0zM-20-26h40M-20 27h40"/><circle r="8" stroke-width="3" stroke-dasharray="2 3"/></g>`).join(""),

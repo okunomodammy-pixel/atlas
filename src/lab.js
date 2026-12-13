@@ -22,7 +22,8 @@ function labMap(c,other){
   const pins=keys.map(k=>({c:labelPoint(featByKey.get(k)),t:nameOf(k)}));
   if(pins.length===2)setRoutes([{geo:{type:"LineString",coordinates:pins.map(p=>p.c)}}]);
   setPins(pins);
-  if(keys.length)flyToKeys(keys,{pad:.68,maxk:9});
+  if(S.proj==="globe" && pins.length===2)flyTo({type:"LineString",coordinates:pins.map(p=>p.c)},{pad:.8,maxk:9});
+  else if(keys.length)flyToKeys(keys,{pad:.68,maxk:9});
   else resetView();
 }
 ACT.field=()=>{
