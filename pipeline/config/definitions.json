@@ -119,6 +119,41 @@
    "unit": "Percent",
    "confirmed": "2026-10-24T15:46:38Z",
    "how": "approved 42467357a27c1ca4"
+  },
+  "debt": {
+   "fingerprint": "85ebeb42264089a3",
+   "label": "General government gross debt",
+   "unit": "Percent of GDP",
+   "confirmed": "2026-12-12T23:56:15Z",
+   "how": "approved b90286717732c8e2"
+  },
+  "balance": {
+   "fingerprint": "b0f7941f52ba354c",
+   "label": "External balance on goods and services (% of GDP)",
+   "unit": "% of GDP",
+   "confirmed": "2026-12-12T23:56:15Z",
+   "how": "approved 15525b92a5bb1ef1"
+  },
+  "asylum": {
+   "fingerprint": "479a683eb198a1f1",
+   "label": "Refugees under the mandate of the UNHCR by country or territory of asylum",
+   "unit": "people",
+   "confirmed": "2026-12-12T23:56:15Z",
+   "how": "approved 1a16e6025d1021bc"
+  },
+  "origin": {
+   "fingerprint": "e5936387946c5286",
+   "label": "Refugees under the mandate of the UNHCR by country or territory of origin",
+   "unit": "people",
+   "confirmed": "2026-12-12T23:56:15Z",
+   "how": "approved 9e85bf62782a301d"
+  },
+  "jobs": {
+   "fingerprint": "4382287f8490f705",
+   "label": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+   "unit": "% of labour force",
+   "confirmed": "2026-12-12T23:56:15Z",
+   "how": "approved d0e8e446109d726d"
   }
  }
 }
