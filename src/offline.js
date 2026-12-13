@@ -34,7 +34,6 @@ async function startOfflineSupport() {
   if(!$("meta[name=atlas-installable]") || !("serviceWorker" in navigator) || !isSecureContext){offlineState.mode="unsupported";paintOfflineStatus();return;}
   try {
     const manifest=document.createElement("link");manifest.rel="manifest";manifest.href="manifest.webmanifest";document.head.appendChild(manifest);
-    const icon=document.createElement("link");icon.rel="apple-touch-icon";icon.href="icon-192.png";document.head.appendChild(icon);
     const reg=await navigator.serviceWorker.register("sw.js");offlineState.registration=reg;
     const watch=worker=>{if(!worker)return;worker.addEventListener("statechange",()=>{
       if(worker.state==="installed" || worker.state==="activated")checkOfflineState();

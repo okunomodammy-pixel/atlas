@@ -445,6 +445,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 /* __ROUNDS_CSS__ */
 /* __FILM_CSS__ */
 /* __LAB_CSS__ */
+/* __POCKET_CSS__ */
 </style>
 
 <div class="app" id="app">
@@ -463,10 +464,10 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 </defs></svg>
 
   <a class="skip" href="#panel">Skip to reading panel</a>
-  <div class="brand" role="banner">
+  <button class="brand" type="button" id="jump" aria-haspopup="dialog" aria-label="Mental Map Atlas · Quick menu">
     <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 16h26M16 3c4 4 5.5 8.5 5.5 13S20 25 16 29M16 3c-4 4-5.5 8.5-5.5 13S12 25 16 29" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20.5" cy="12" r="2.6" fill="var(--sel)"/></svg>
-    <span>Mental Map Atlas</span>
-  </div>
+    <span>Mental Map Atlas</span><svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+  </button>
   <nav class="primary" aria-label="Main sections">
     <button data-nav="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></button>
     <button data-nav="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l9-3.5 9 3.5-9 3.5z"/><path d="M7 8.5V14c0 1.5 2.5 3 5 3s5-1.5 5-3V8.5"/></svg><span>Learn</span></button>
@@ -494,13 +495,15 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
         <button class="mapopt" id="layersbtn" aria-expanded="false" aria-controls="layers" title="Map style and layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Map</span></button>
       </div>
       <div class="layers" id="layers" hidden>
+        <div class="map-head"><b>Map style</b><button id="layerDone">Done</button></div>
+        <div class="presets" aria-label="Layer presets"><button data-style="simple">Clean</button><button data-style="physical">Terrain</button><button data-style="city">Cities</button><button data-style="grid">Grid</button></div>
         <div class="lh">Projection</div>
         <label for="proj" class="vh">Map projection</label>
         <select id="proj">
           <option value="equal">Equal Earth · true areas</option>
           <option value="natural">Natural Earth · balanced</option>
           <option value="mercator">Mercator · web maps</option>
-          <option value="globe">Globe · drag to turn</option>
+          <option value="globe" selected>Globe · drag to turn</option>
         </select>
         <div class="lh">Today's world</div>
         <label for="themesel" class="vh">Today's world layer</label>
@@ -534,7 +537,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
     </div>
     <aside class="side" id="side">
       <button class="grip" id="grip" aria-label="Resize map and reading panel"><i></i></button>
-      <div class="viewcontrols" role="group" aria-label="Screen space"><button id="readingbtn" aria-pressed="false" aria-controls="main">More reading</button><button id="mapbtn" aria-pressed="false" aria-controls="main">More map</button></div>
+      <div class="viewcontrols" role="group" aria-label="Screen space"><button id="readingbtn" aria-pressed="false" aria-controls="main">Read</button><button id="splitbtn" aria-pressed="true" aria-controls="main">Split</button><button id="mapbtn" aria-pressed="false" aria-controls="main">Map</button><button id="quickbtn" aria-haspopup="dialog">☰ Menu</button></div>
       <div class="crumb" id="crumb" hidden></div>
       <div class="toc" id="toc" hidden><button class="tocbtn" id="tocbtn" aria-expanded="false" aria-controls="toclist"><span class="tl">On this page</span><b id="toccur"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="toclist" id="toclist" hidden></div></div>
       <div class="panel" id="panel" tabindex="-1"></div>
@@ -587,7 +590,7 @@ $("#save-reload").addEventListener("click",()=>location.reload());
 function markSeen(k) { if (!saved.seen.includes(k)) { saved.seen.push(k); store.set(saved); } }
 
 /* ---------- state ---------- */
-const S = { mode: "explore", proj: "equal", sel: null, k: 1, t: d3.zoomIdentity, rot: [-10, -10, 0], gscale: 1,
+const S = { mode: "explore", proj: "globe", sel: null, k: 1, t: d3.zoomIdentity, rot: [-10, -10, 0], gscale: 1,
   layers: { labels: true, lines: true, rivers: true, seas: true, phys: false, cities: false }, color: null, quiz: null };
 function stopQuiz() { const round = S.quiz; S.quiz = null; if (!round) return;
   clearTimeout(round.timer); if (round.stop) round.stop(); }
@@ -626,8 +629,9 @@ const STATUS = {
 const svg = d3.select("#map");
 const root = svg.append("g").attr("class", "root");
 const G = {};
-svg.append("defs").html(`<pattern id="nodata" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--land)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--edge);stroke-width:1.4"/></pattern>`);
+svg.append("defs").html(`<radialGradient id="seaGlow" cx=".34" cy=".28" r=".76"><stop stop-color="#4aadb4"/><stop offset=".67" stop-color="#217889"/><stop offset="1" stop-color="#10405c"/></radialGradient><radialGradient id="limb" cx=".5" cy=".5" r=".5"><stop offset=".68" stop-color="#052348" stop-opacity="0"/><stop offset=".98" stop-color="#052348" stop-opacity=".28"/><stop offset="1" stop-color="#a9faff" stop-opacity=".48"/></radialGradient><pattern id="nodata" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--land)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--edge);stroke-width:1.4"/></pattern>`);
 ["sphere","grat","countries","lakes","rivers","states","lines","tiny","routes","seas","phys","countrylabels","stateslabels","cities","pins"].forEach(n => G[n] = root.append("g").attr("class", n));
+const rim = root.insert("circle",".routes").attr("fill","url(#limb)").attr("pointer-events","none");
 G.seas.classed("labels seas", true); G.phys.classed("labels phys", true); G.countrylabels.classed("labels countries", true);
 G.cities.classed("labels cities", true); G.stateslabels.classed("labels states", true);
 const zoom = d3.zoom().scaleExtent([1, 60]).on("zoom", onZoom);
@@ -636,7 +640,8 @@ svg.call(zoom).on("dblclick.zoom", null);
 function makeProjection(name) {
   const p = name === "mercator" ? d3.geoMercator() : name === "natural" ? d3.geoNaturalEarth1() : name === "globe" ? d3.geoOrthographic().clipAngle(90) : d3.geoEqualEarth();
   if (name === "mercator") p.fitExtent([[6, 6], [W - 6, H - 6]], {type: "MultiPoint", coordinates: [[-180, -62], [180, 83]]});
-  else if (name === "globe") { p.rotate(S.rot).fitExtent([[10, 10], [W - 10, H - 10]], {type: "Sphere"}); }
+  else if (name === "globe") { const top = H < 240 ? 52 : 60, bottom = H < 240 ? 18 : 36;
+    p.rotate(S.rot).fitExtent([[10, top], [W - 10, H - bottom]], {type: "Sphere"}); }
   else p.fitExtent([[6, 6], [W - 6, H - 6]], {type: "Sphere"});
   baseScale = p.scale(); return p; }
 
@@ -644,6 +649,7 @@ function sizeMap() { const r = $("#mapwrap").getBoundingClientRect(); W = Math.m
   svg.attr("viewBox", `0 0 ${W} ${H}`); }
 
 function setProjection(name, keepView) {
+  svg.interrupt().interrupt("orbit");
   S.proj = name; $("#proj").value = name;
   projection = makeProjection(name); path = d3.geoPath(projection);
   S.gscale = 1;
@@ -653,6 +659,7 @@ function setProjection(name, keepView) {
 
 function onZoom(ev) {
   if (S.proj === "globe") {
+    if(ev.sourceEvent)svg.interrupt("orbit");
     const t = ev.transform, prev = S.t;
     if (ev.sourceEvent) {
       const sens = 75 / (baseScale * t.k);
@@ -672,7 +679,7 @@ function updateLabelScale() {
   [["countrylabels", 11.5], ["tzlabels", 12], ["histlabels", 11], ["seas", 11], ["phys", 10], ["cities", 11], ["stateslabels", 11], ["pinlab", 12]].forEach(([g, b]) => G[g] && G[g].style("font-size", (b / k) + "px"));
   G.cities.selectAll("text").attr("x",4/k).attr("y",-3/k);
   G.pins.selectAll("circle").attr("r", 5 / k); G.cities.selectAll("circle").attr("r", d => (d.cap ? 2.6 : 2) / k);
-  G.tiny.selectAll("circle").attr("r", 4 / k);
+  G.tiny.selectAll("circle").attr("r", S.proj==="globe" && S.k<2 ? 1.3 : 4 / k);
   if (typeof drawJourneyMarkers === "function") drawJourneyMarkers();
   const level = Math.floor(Math.log2(S.k * (S.proj === "globe" ? 1.4 : 1)));
   if (level !== lastLevel) { lastLevel = level; labelVisibility(); } }
@@ -680,8 +687,8 @@ function updateLabelScale() {
 function visibleOnGlobe(c) { if (S.proj !== "globe") return true; const r = projection.rotate(); return d3.geoDistance(c, [-r[0], -r[1]]) < Math.PI / 2 - 0.05; }
 
 function labelVisibility() {
-  const z = S.k * (S.proj === "globe" ? 1.4 : 1) * Math.max(.55, Math.min(1, W / 1000));
-  G.countrylabels.selectAll("text").attr("display", d => S.layers.labels && d.minz <= z && visibleOnGlobe(d.c) ? null : "none");
+  const z = S.k * (S.proj === "globe" ? 2.25 : 1) * Math.max(.55, Math.min(1, W / 1000));
+  G.countrylabels.selectAll("text").attr("display", d => S.layers.labels && (d.minz <= z || (d.k==="566" && S.proj==="globe")) && visibleOnGlobe(d.c) ? null : "none");
   G.seas.selectAll("text").attr("display", d => S.layers.seas && d.minz + (W < 600 ? .9 : 0) <= z && visibleOnGlobe([d.x, d.y]) ? null : "none");
   G.phys.selectAll("text").attr("display", d => (S.layers.phys || d.force) && d.minz <= z && visibleOnGlobe([d.x, d.y]) ? null : "none");
   if (G.histlabels) G.histlabels.selectAll("text").attr("display", d => d.minz <= z && visibleOnGlobe(d.c) ? null : "none");
@@ -691,6 +698,9 @@ function labelVisibility() {
 function render() {
   if (!D.world) return;
   path = d3.geoPath(projection);
+  const globe=S.proj==="globe";
+  svg.classed("orb",globe);
+  rim.attr("display",globe?null:"none").attr("cx",projection.translate()[0]).attr("cy",projection.translate()[1]).attr("r",projection.scale());
   G.sphere.selectAll("path").data([{type: "Sphere"}]).join("path").attr("class", "sphere").attr("d", path);
   G.grat.attr("display", S.layers.lines ? null : "none").selectAll("path").data([d3.geoGraticule10()]).join("path").attr("class", "grat").attr("d", path);
   G.countries.selectAll("path").attr("d", path);
@@ -804,7 +814,7 @@ function flyTo(feature, opts = {}) {
     const b = d3.geoBounds(feature); let span = Math.max(Math.abs(b[1][0] - b[0][0]) % 360, Math.abs(b[1][1] - b[0][1]));
     if (!isFinite(span) || span > 180) span = 60;
     const k1 = Math.max(1, Math.min(maxk, 90 / Math.max(span, 1.5) * pad)), k0 = S.k;
-    d3.transition().duration(dur).tween("rot", () => { const ir = d3.interpolate(r0, r1), ik = d3.interpolate(k0, k1);
+    svg.transition("orbit").duration(dur).tween("rot", () => { const ir = d3.interpolate([r1[0]+((r0[0]-r1[0]+540)%360)-180,r0[1],r0[2]], r1), ik = d3.interpolate(k0, k1);
       return t => { projection.rotate(ir(t)); S.k = ik(t); projection.scale(baseScale * S.k); render(); }; })
       .on("end", () => { S.rot = projection.rotate(); svg.call(zoom.transform, d3.zoomIdentity.scale(S.k)); S.t = d3.zoomIdentity.scale(S.k); });
     return; }
@@ -817,7 +827,7 @@ function flyToPoint(c, k = 6) {
   if (S.proj === "globe") return flyTo({type: "Point", coordinates: c}, {maxk: k});
   const p = projection(c); svg.transition().duration(motionTime(800)).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * p[0], H / 2 - k * p[1]).scale(k)); }
 function flyToKeys(keys, opts) { const fs = keys.map(k => featByKey.get(k)).filter(Boolean); if (fs.length) flyTo({type: "FeatureCollection", features: fs}, opts); }
-function resetView() { if (S.proj === "globe") { S.k = 1; projection.scale(baseScale); svg.call(zoom.transform, d3.zoomIdentity); render(); } else svg.transition().duration(motionTime(700)).call(zoom.transform, d3.zoomIdentity); }
+function resetView() { svg.interrupt("orbit"); if (S.proj === "globe") { S.k = 1; projection.scale(baseScale); svg.call(zoom.transform, d3.zoomIdentity); render(); } else svg.transition().duration(motionTime(700)).call(zoom.transform, d3.zoomIdentity); }
 
 function setPins(list) { G.pins.selectAll("circle").data(list).join("circle").attr("class", "pin"); if (G.pinlab) { const lab = list.filter(d => d.t); G.pinlab.selectAll("text").data(lab).join("text").attr("dx", ".7em").text(d => d.t); G.countrylabels.style("opacity", lab.length > 3 ? .35 : null); } render(); }
 function setRoutes(list) { G.routes.selectAll("path").data(list).join("path").attr("class", d => "route" + (d.thin ? " thin" : "")); render(); }
@@ -975,6 +985,7 @@ panel.addEventListener("click", e => {
 
 /* ---------- modes ---------- */
 function setMode(m, silent) {
+  toggleLayers(false);
   VIEW.length = 0; hidePeek(); if (S.theme) { S.theme = null; $("#themesel").value = ""; }
   stopQuiz();
   S.mode = m; S.color = null; S.sel = null; S.tool = null; S.ghost = null; banner(null); legend(null);
@@ -983,7 +994,11 @@ function setMode(m, silent) {
   if (G.hist) { G.hist.selectAll("*").remove(); G.histlabels.selectAll("*").remove(); G.countrylabels.attr("display", null); G.seas.attr("display", null); G.phys.attr("display", null); }
   $("#q").value = ""; $("#results").hidden = true;
   if ($("#L-tz").checked) { $("#L-tz").checked = false; applyLayers(); render(); }
-  if (S.proj === "mercator" && m !== "explore" && m !== "learn") setProjection("equal");
+  // World-wide exercises and historical overlays need both hemispheres.
+  svg.interrupt("orbit");
+  if (["explore","about","tools","course","learn"].includes(m)) {
+    if (S.proj !== mapChoice) setProjection(mapChoice);
+  } else if (S.proj === "globe" || S.proj === "mercator") setProjection("equal");
   G.states.selectAll("*").remove(); G.stateslabels.selectAll("*").remove();
   G.phys.selectAll("text").each(d => { d.force = false; }); G.cities.selectAll("g").each(d => { d.force = false; });
   G.countries.selectAll("path").classed("hit miss pick dim", false);
@@ -1207,9 +1222,9 @@ ACT.ngrivers = () => { G.states.selectAll("path.state").style("opacity", .35);
 /* ---------- practice ---------- */
 function quizHome() {
   resetView();
-  setPanel(`<h2>Test your mental map</h2>
+  setPanel(`${chapter("Test your mental map","Game room","dusk")}
   ${reviewCard()}
-  <p>Quizzes strengthen memory once you have explored. Pick one:</p>
+  <p>Follow a border, find a country or try a ten-question round.</p>
   <div class="opts">
   <button data-act="trails"><b>Border trails</b><br><span class="src">Find the shortest path between two countries. Eight puzzles, starting in Nigeria.</span></button>
   <button data-act="qloc" data-scope="Africa"><b>Find it in Africa</b><br><span class="src">10 countries. Tap each one on the map.</span></button>
@@ -1281,9 +1296,9 @@ ACT.qmc = () => { const qs = shuffle(MCQ); let i = 0, score = 0;
 /* ---------- sources ---------- */
 function aboutPanel() {
   const n = Object.values(D.facts).filter(f => f.un || f.obs).length, qs = QB.length, passed = COURSE.filter(([id]) => saved.checks[id] != null).length;
-  setPanel(`<h2>About this atlas</h2>
-  <p>Geography is usually taught as lists: capitals, rivers, and a map that draws Africa too small. The news then talks about Hormuz, the Sahel, BRICS or the naira as if everyone already knew where they are and why they matter. This atlas fills that gap. The aim is a map of the world you can picture without looking, and the habit of asking what a place means today.</p>
-
+  setPanel(`${chapter("About this atlas","The field guide","dusk")}
+  <p>When a headline mentions the Sahel, can you picture it? Start with a place you know. Follow a border, trace a shipment or test a claim with Teni and Uncle Bayo.</p>
+  <div class="lab-nav"><button data-act="field">Field trips →</button><button data-act="postcards">Nigeria postcards</button><button data-mode-go="course">All lessons</button></div>
   <h3>What you gain</h3>
   <ul>
   <li><b>You can place any country</b> and say what surrounds it. Every one of the ${n} countries has a profile: its neighbours, its people, how its borders were made, why its location matters, and a line to help you remember it.</li>
@@ -1516,26 +1531,28 @@ ACT.bloc2 = el => { const [list, txt] = BLOCS[el.dataset.b]; highlight(list, {ma
 /* ---------- Tools: distance and true size ---------- */
 function toolsMode() {
   resetView();
-  setPanel(`<h2>Measure and compare</h2>
+  setPanel(`${chapter("Measure and compare","Map studio","sea")}
+  <section class="studio">
   <h3>Distance between two places</h3>
-  <p>Tap two points on the map. The atlas draws the shortest route over the globe and measures it.</p>
-  <div class="btnrow"><button class="btn primary" data-act="distStart">Start measuring</button></div>
+  <p>Pick two points yourself, or trace a flight from Lagos. How far would you travel in a straight line over Earth’s surface?</p>
+  <div class="btnrow"><button class="btn primary" data-act="distStart">Pick two points</button><button class="btn" data-act="demoFlight" data-city="Accra">Accra</button><button class="btn" data-act="demoFlight" data-city="London">London</button><button class="btn" data-act="demoFlight" data-city="Nairobi">Nairobi</button></div>
+  <div id="flightout" aria-live="polite"></div></section><section class="studio">
   <h3>True size</h3>
-  <p>Pick a country, then tap anywhere on the map to move a copy of it there. The copy keeps its real size on the globe, so you see how the projection stretches it. Try it on Mercator: drag Greenland to the Equator, or Nigeria to Europe.</p>
+  <p>How much of Europe would Nigeria cover? Choose a country and tap the map to move its outline. Switch to Mercator and try Greenland at the Equator.</p>
   <div class="btnrow">${["NGA","GRL","COD","RUS","GBR","IND","AUS","USA"].map(c => `<button class="chip" data-act="trueSize" data-c="${c}">${esc(nameOf(k3(c)))}</button>`).join("")}</div>
   <div class="btnrow"><button class="btn" data-act="toMercator">Switch to Mercator</button><button class="btn" data-act="toEqual">Switch to Equal Earth</button></div>
-  <div id="toolout"></div>`); }
+  <div id="toolout" aria-live="polite"></div></section>`); }
 ACT.toMercator = () => { const g = S.ghost; setProjection("mercator"); if (g) placeGhost(g.k, g.t); };
 ACT.toEqual = () => { const g = S.ghost; setProjection("equal"); if (g) placeGhost(g.k, g.t); };
-ACT.distStart = () => { let pts = []; setRoutes([]); setPins([]); svg.classed("picking", true); banner("Tap the first place");
+ACT.distStart = () => { $("#flightout").innerHTML="";$("#toolout").innerHTML="";G.ghost.selectAll("*").remove();S.ghost=null;S.sel=null;paint();let pts = []; setRoutes([]); setPins([]); svg.classed("picking", true); banner("Tap the first place");
   S.tool = { onMap(c) { pts.push(c); setPins(pts.map(p => ({c: p})));
     if (pts.length === 1) banner("Now tap the second place");
     else { const [a, b] = pts, d = km(a, b), ab = bearing(a, b), la = km(LAGOS, [7.49, 9.06]);
       setRoutes([{geo: {type: "LineString", coordinates: [a, b]}}]); banner(null); svg.classed("picking", false); S.tool = null;
-      $("#toolout").innerHTML = `<dl class="facts"><dt>From</dt><dd style="font-family:var(--mono);font-size:13px">${latStr(a[1])}, ${lonStr(a[0])}</dd><dt>To</dt><dd style="font-family:var(--mono);font-size:13px">${latStr(b[1])}, ${lonStr(b[0])}</dd>
+      $("#flightout").innerHTML = `<dl class="facts"><dt>From</dt><dd style="font-family:var(--mono);font-size:13px">${latStr(a[1])}, ${lonStr(a[0])}</dd><dt>To</dt><dd style="font-family:var(--mono);font-size:13px">${latStr(b[1])}, ${lonStr(b[0])}</dd>
       <dt>Distance</dt><dd><b>${fmt(d)} km</b> along the surface</dd><dt>Set off heading</dt><dd>${COMPASS_W[compass(ab)]} (${Math.round(ab)}°)</dd>
       <dt>Compared</dt><dd>${(d / la).toFixed(1)} × Lagos to Abuja (${fmt(la)} km)</dd><dt>By air</dt><dd>roughly ${(d / 800).toFixed(1)} hours at 800 km/h, before taxiing, detours and stops</dd></dl>
-      <p class="src">Great-circle distance on a sphere of radius 6,371 km; real routes are longer.</p><div class="btnrow"><button class="btn" data-act="distStart">Measure again</button></div>`; } } }; };
+      <p class="src">Great-circle distance on a sphere of radius 6,371 km; real routes are longer.</p><div class="btnrow"><button class="btn" data-act="distStart">Measure again</button></div>`; $("#flightout").scrollIntoView({block:"nearest"}); } } }; };
 function rotateFeature(f, from, to) {
   const r1 = d3.geoRotation([-from[0], -from[1]]), r2 = d3.geoRotation([-to[0], -to[1]]);
   const mv = p => r2.invert(r1(p));
@@ -1546,7 +1563,7 @@ function placeGhost(key, t) {
   S.ghost = {k: key, t};
   G.ghost.selectAll("path").data([rotateFeature(f, c, t)]).join("path").attr("class", "ghostshape");
   render(); }
-ACT.trueSize = el => { const key = k3(el.dataset.c); S.sel = key; paint(); setRoutes([]); setPins([]); svg.classed("picking", true);
+ACT.trueSize = el => { $("#flightout").innerHTML=""; const key = k3(el.dataset.c); S.sel = key; paint(); setRoutes([]); setPins([]); svg.classed("picking", true);
   banner(`Tap the map to move ${nameOf(key)}`);
   placeGhost(key, labelPoint(featByKey.get(key)));
   S.tool = { onMap(c) { placeGhost(key, c); banner(`${nameOf(key)} moved to ${latStr(c[1])}. Tap again to move it, or pick another country.`); } };
@@ -4373,7 +4390,11 @@ routeHash = function (initial) { let h = ""; try { h = decodeURIComponent((locat
 const DECLUTTER = [["stateslabels", null], ["cities", null, d => d.force], ["countrylabels", (a, b) => a.minz - b.minz],
   ["cities", (a, b) => (b.cap ? 1 : 0) - (a.cap ? 1 : 0), d => !d.force], ["seas", (a, b) => a.minz - b.minz || (a.c === "ocean" ? -1 : 0)], ["phys", (a, b) => a.minz - b.minz]];
 function declutter() { const placed = [], box = el => { const t = el.tagName === "g" ? el.querySelector("text") || el : el, r = t.getBoundingClientRect(); return r.width ? [r.left - 2, r.top - 1, r.right + 2, r.bottom + 1] : null; };
-  const hit = r => placed.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+  const rect=svg.node().getBoundingClientRect(), [tx,ty]=projection.translate();
+  const beyondRim = r => S.proj==="globe" && Math.hypot(
+    Math.max(Math.abs(r[0]-rect.left-tx),Math.abs(r[2]-rect.left-tx)),
+    Math.max(Math.abs(r[1]-rect.top-ty),Math.abs(r[3]-rect.top-ty))) > projection.scale()-2;
+  const hit = r => beyondRim(r) || placed.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
   G.pinlab?.selectAll("text").each(function(){const r=box(this);if(r)placed.push(r);});
   DECLUTTER.forEach(([g, order, only]) => { const grp = G[g]; if (!grp || grp.attr("display") === "none") return;
     let items = grp.selectAll(g === "cities" ? "g" : "text").nodes().filter(n => n.getAttribute("display") !== "none" && (!only || only(n.__data__ || {})));
@@ -4495,8 +4516,8 @@ MODES.explore = () => { resetView();
 MODES.course = () => { resetView();
   const next = COURSE.find(([id]) => saved.checks[id] == null), done = COURSE.filter(([id]) => saved.lessons[id]).length, passed = COURSE.filter(([id]) => saved.checks[id] != null).length;
   const go = next ? next[0] : saved.lastLesson || COURSE_IDS[0];
-  setPanel(`<h2>The course</h2>${labTools()}
-  <p>Eleven short lessons. Each one changes the map beside you as you read, so the picture builds in your head. Each ends with a three-question check; what you miss comes back in a daily review until it sticks.</p>
+  setPanel(`${chapter("The course","11 lessons","sea")}${labTools()}
+  <p>Follow the map as you read. Each lesson ends with three questions. Miss one and it comes back in daily review.</p>
   ${reviewCard()}
   <div class="progress"><i style="width:${passed / COURSE.length * 100}%"></i></div><p class="src" style="margin-top:-8px">${passed} of ${COURSE.length} checks passed · ${done} lessons opened · ${COURSE.filter(([id]) => remembered(id)).length} remembered later</p>
   <ol class="lessons">${COURSE.map(([id, n, d], i) => { const s = lessonStatus(id), m = saved.checks[id] != null;
@@ -4565,6 +4586,7 @@ function showWelcome(isHelp) {
       <dt>Tap</dt><dd>Open a country. Drag and pinch (or scroll) to move and zoom.</dd>
       <dt>Search</dt><dd>Countries, capitals, cities, seas, mountains<span class="desk">; press <kbd>/</kbd> to jump there</span>.</dd>
       <dt>Map</dt><dd>Projection and layers: rivers, cities, time zones, depths.</dd>
+      <dt>Quick menu</dt><dd>Tap the atlas title or press Ctrl or ⌘ with K. Jump straight to the family film, postcards or a game.</dd>
       <dt class="mob">Handle</dt><dd class="mob">Drag the bar above the reading panel to resize the map.</dd>
       <dt>Compare</dt><dd>Open a country and press Compare to set it beside any other.</dd>
       <dt>Back</dt><dd>Your Back button works, and every country has a shareable link.</dd>
@@ -4584,10 +4606,12 @@ function readingLayout(mode) { const root = document.documentElement;
   const main = $("#main"), transition = main.style.transition; main.style.transition = "none";
   root.dataset.reading = String(reading); root.style.removeProperty("--mh");
   $("#readingbtn").setAttribute("aria-pressed", String(reading)); $("#mapbtn").setAttribute("aria-pressed", "false");
+  $("#splitbtn").setAttribute("aria-pressed", String(!reading));
   if (changed && matchMedia("(max-width: 860px)").matches) refit(true);
   main.style.transition = transition; }
 function setMapHeight(px) { const vh = window.innerHeight, cl = Math.max(vh * .2, Math.min(vh * .76, px));
   document.documentElement.style.setProperty("--mh", cl + "px");
+  $("#splitbtn").setAttribute("aria-pressed", String(cl > vh*.32 && cl < vh*.5));
   $("#readingbtn").setAttribute("aria-pressed", String(cl <= vh * .32)); $("#mapbtn").setAttribute("aria-pressed", String(cl >= vh * .5)); }
 $("#readingbtn").addEventListener("click", () => { setMapHeight(innerHeight * .25); setTimeout(() => refit(true), motionTime(280)); });
 $("#mapbtn").addEventListener("click", () => { setMapHeight(innerHeight * .58); setTimeout(() => refit(true), motionTime(280)); });
@@ -4603,7 +4627,7 @@ $("#mapbtn").addEventListener("click", () => { setMapHeight(innerHeight * .58); 
 
 /* ---------- boot ---------- */
 async function boot() {
-  sizeMap(); projection = makeProjection("equal"); path = d3.geoPath(projection);
+  sizeMap(); projection = makeProjection(S.proj); path = d3.geoPath(projection);
   try {
     // data is embedded in the page (no network requests); fall back to the published files if a block is missing
     const get = n => { const el = document.getElementById("d-" + n); return el ? Promise.resolve(JSON.parse(el.textContent)) : fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }); };
@@ -4621,17 +4645,21 @@ async function boot() {
   buildMap(); render(); $("#loading").hidden = true; IDX = searchIndex();
   lastSize = [$("#mapwrap").getBoundingClientRect().width, $("#mapwrap").getBoundingClientRect().height];
   routeHash(true); store.set(saved); updateExplorerButton(); startOfflineSupport();
-  if (!saved.welcomed) showWelcome(); }
+  // First launch opens straight onto the map. The full guide stays in Help.
+}
 
 document.querySelectorAll("nav.primary button").forEach(b => b.addEventListener("click", () => navGo(b.dataset.nav)));
-$("#proj").addEventListener("change", e => { setProjection(e.target.value); if (S.sel && featByKey.has(S.sel)) flyTo(featByKey.get(S.sel)); });
+$("#proj").addEventListener("change", e => { mapChoice=e.target.value; setProjection(mapChoice); if (S.sel && featByKey.has(S.sel)) flyTo(featByKey.get(S.sel)); });
 $("#layersbtn").addEventListener("click", e => { e.stopPropagation(); toggleLayers(); });
 function toggleLayers(force) { const l = $("#layers"), open = force ?? l.hidden; l.hidden = !open; $("#layersbtn").setAttribute("aria-expanded", open); }
 document.addEventListener("click", e => { if (!$("#layers").hidden && !e.target.closest("#layers, #layersbtn")) toggleLayers(false); }, true);
 document.querySelectorAll("#layers input").forEach(i => i.addEventListener("change", () => { applyLayers(); render(); }));
 $("#zin").addEventListener("click", () => svg.transition().duration(motionTime(300)).call(zoom.scaleBy, 1.8));
 $("#zout").addEventListener("click", () => svg.transition().duration(motionTime(300)).call(zoom.scaleBy, 1 / 1.8));
-$("#zreset").addEventListener("click", resetView);
+$("#zreset").addEventListener("click", () => {
+  if(S.proj==="globe") projection.rotate(S.rot=[-10,-10,0]);
+  resetView();
+});
 const q = $("#q");
 q.addEventListener("input", () => doSearch(q.value));
 q.addEventListener("keydown", e => { const btns = [...$("#results").querySelectorAll("button")];
@@ -4645,7 +4673,10 @@ document.addEventListener("keydown", e => {
 let rz, lastSize = [0, 0]; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(refit, 200); });
 var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwrap").getBoundingClientRect();
   if (Math.abs(r.width - lastSize[0]) < 2 && Math.abs(r.height - lastSize[1]) < 90) return; // phone URL bar showing/hiding: keep the view
-  lastSize = [r.width, r.height]; const keep = S.proj; sizeMap(); setProjection(keep); paint();
+  lastSize = [r.width, r.height]; const keep = S.proj, oldScale=S.k;
+  if(keep==="globe") S.rot=projection.rotate();
+  sizeMap(); setProjection(keep); paint();
+  if(keep==="globe" && !S.sel && S.mode!=="journeys") svg.call(zoom.transform,d3.zoomIdentity.scale(oldScale));
   if (S.mode === "journeys" && typeof fitJourneyMap === "function") fitJourneyMap();
   else if (S.quiz?.fit) S.quiz.fit();
   else if (S.sel && featByKey.has(S.sel)) flyTo(featByKey.get(S.sel), {duration: 0}); }
@@ -4653,6 +4684,7 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
 /* __TRAILS_JS__ */
 /* __FILM_JS__ */
 /* __LAB_JS__ */
+/* __POCKET_JS__ */
 /* __OFFLINE_JS__ */
 /* __CONTENT_JS__ */
 boot();
