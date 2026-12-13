@@ -122,14 +122,13 @@ function mcGame(id, scope, practice = null) {
     const question=template.innerHTML;
     const place=answered && r.show ? byKey.get(r.show) : null;
     const visual=!answered && graphic ? graphic.outerHTML :
-      '<canvas width="640" height="640" aria-hidden="true"></canvas>';
+      place || (answered && r.pins?.length) ? '<canvas width="640" height="640" aria-hidden="true"></canvas>' : '';
     const hint=answered?"":roundHint(r,id);
     const label=place ? [place.n,place.sub].filter(Boolean).join(" · ") : "";
     const legend=answered && r.pins?.length===2 ? r.opts.map((o,j)=>"AB"[j]+" · "+o.split(" (")[0]).join("     /     ") : "";
     const explanation=!correct && r.wrong?.[choice] ? esc(r.wrong[choice])+". " : "";
     setPanel(`<section class="round">${header()}<div class="round-body">
-      <div class="round-art">${visual}${legend?`<span>${esc(legend)}</span>`:""}${label?`<span>${esc(label)}</span><button class="round-tool" id="round-scale">Show globe</button>`:""}
-      ${hint?`<button class="round-tool" id="round-hint">✧ &nbsp; Give me a clue</button><span role="status" id="round-clue"></span>`:""}</div>
+      <div class="round-art">${visual}${legend?`<span>${esc(legend)}</span>`:""}${label?`<span>${esc(label)}</span><button class="round-tool" id="round-scale">Show globe</button>`:""}${hint?`<button class="round-tool" id="round-hint">✧ &nbsp; Give me a clue</button><span role="status" id="round-clue"></span>`:""}</div>
       <div class="round-sheet"><div class="q">${question}</div>
       ${answered ? `<div id="why" role="status"><strong class="${correct?"good":"again"}">${correct?"Right.":"Not quite."}</strong>
         <h3>${esc(r.opts[r.a])}</h3>

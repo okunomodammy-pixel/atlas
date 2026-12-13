@@ -446,6 +446,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 /* __FILM_CSS__ */
 /* __LAB_CSS__ */
 /* __POCKET_CSS__ */
+/* __SUMMIT_CSS__ */
 </style>
 
 <div class="app" id="app">
@@ -814,6 +815,7 @@ function flyTo(feature, opts = {}) {
     const b = d3.geoBounds(feature); let span = Math.max(Math.abs(b[1][0] - b[0][0]) % 360, Math.abs(b[1][1] - b[0][1]));
     if (!isFinite(span) || span > 180) span = 60;
     const k1 = Math.max(1, Math.min(maxk, 90 / Math.max(span, 1.5) * pad)), k0 = S.k;
+    if (!dur) { svg.interrupt("orbit"); projection.rotate(r1); svg.call(zoom.transform,d3.zoomIdentity.scale(k1)); render(); return; }
     svg.transition("orbit").duration(dur).tween("rot", () => { const ir = d3.interpolate([r1[0]+((r0[0]-r1[0]+540)%360)-180,r0[1],r0[2]], r1), ik = d3.interpolate(k0, k1);
       return t => { projection.rotate(ir(t)); S.k = ik(t); projection.scale(baseScale * S.k); render(); }; })
       .on("end", () => { S.rot = projection.rotate(); svg.call(zoom.transform, d3.zoomIdentity.scale(S.k)); S.t = d3.zoomIdentity.scale(S.k); });
@@ -988,7 +990,7 @@ function setMode(m, silent) {
   toggleLayers(false);
   VIEW.length = 0; hidePeek(); if (S.theme) { S.theme = null; $("#themesel").value = ""; }
   stopQuiz();
-  S.mode = m; S.color = null; S.sel = null; S.tool = null; S.ghost = null; banner(null); legend(null);
+  S.mode = m; S.state = null; S.ngLayer=null; S.color = null; S.sel = null; S.tool = null; S.ghost = null; banner(null); legend(null);
   readingLayout(m);
   if (G.ghost) G.ghost.selectAll("*").remove();
   if (G.hist) { G.hist.selectAll("*").remove(); G.histlabels.selectAll("*").remove(); G.countrylabels.attr("display", null); G.seas.attr("display", null); G.phys.attr("display", null); }
@@ -996,7 +998,7 @@ function setMode(m, silent) {
   if ($("#L-tz").checked) { $("#L-tz").checked = false; applyLayers(); render(); }
   // World-wide exercises and historical overlays need both hemispheres.
   svg.interrupt("orbit");
-  if (["explore","about","tools","course","learn"].includes(m)) {
+  if (m !== "history") {
     if (S.proj !== mapChoice) setProjection(mapChoice);
   } else if (S.proj === "globe" || S.proj === "mercator") setProjection("equal");
   G.states.selectAll("*").remove(); G.stateslabels.selectAll("*").remove();
@@ -1156,6 +1158,7 @@ const ZCOL = {"North West": "--r-n", "North East": "--c-sa", "North Central": "-
 const zoneOf = s => Object.keys(ZONES).find(z => ZONES[z].includes(s));
 const stName = s => s === "Nassarawa" ? "Nasarawa" : s === "Federal Capital Territory" ? "FCT (Abuja)" : s;
 function nigeriaMode() {
+  S.ngLayer="zones";
   const ng = "566", st = topojson.feature(D.ng.states, Object.values(D.ng.states.objects)[0]).features;
   S.sel = null; S.color = k => k === ng ? "transparent" : null;
   const nbSet = new Set(byKey.get(ng).b.map(c => byC3.get(c)));
@@ -1171,9 +1174,11 @@ function nigeriaMode() {
   G.phys.selectAll("text").each(d => { d.force = ["Niger Delta","SAHEL","Adamawa Plateau"].includes(d.n); });
   $("#L-cities").checked = false; applyLayers();
   render(); legend(Object.keys(ZONES).map(z => [ZCOL[z], z]));
-  flyTo(featByKey.get(ng), {pad: .9, maxk: 14});
+  const key=$("#legend");
+  key.innerHTML=`<details class="zone-key"><summary>6 zones</summary>${key.innerHTML}</details>`;
+  focusNigeria();
   const f = byKey.get(ng), b = d3.geoBounds({type: "FeatureCollection", features: st});
-  setPanel(`<div class="eyebrow">Case study</div><h2>🇳🇬 Nigeria</h2>
+  setPanel(`<div class="eyebrow">Case study</div><h2>🇳🇬 Nigeria</h2>${statePicker()}
   <p class="lede">${NG_LEDE()} It sits where West Africa's coast turns from east–west to north–south, and runs from mangrove creeks in the Niger Delta to the edge of the Sahel. The map shows its 36 states and the Federal Capital Territory, coloured by geopolitical zone: <b>tap any state for its profile</b>.</p>
   ${NG_TILES_HTML()}
   ${NG_TOGETHER_HTML()}
@@ -1224,15 +1229,16 @@ function quizHome() {
   resetView();
   setPanel(`${chapter("Test your mental map","Game room","dusk")}
   ${reviewCard()}
-  <p>Follow a border, find a country or try a ten-question round.</p>
+  ${summitCard()}
+  <button class="btn" data-act="market">Market day · Guess the pricier state →</button>
+  <h3>Play on the map</h3>
   <div class="opts">
   <button data-act="trails"><b>Border trails</b><br><span class="src">Find the shortest path between two countries. Eight puzzles, starting in Nigeria.</span></button>
   <button data-act="qloc" data-scope="Africa"><b>Find it in Africa</b><br><span class="src">10 countries. Tap each one on the map.</span></button>
   <button data-act="qloc" data-scope="World"><b>Find it in the world</b><br><span class="src">10 countries from every continent.</span></button>
   <button data-act="qnb"><b>Neighbour challenge</b><br><span class="src">Tap every country that borders the one shown.</span></button>
-  <button data-act="qmc"><b>Reading the map</b><br><span class="src">6 questions on lesson 1 and Nigeria.</span></button>
   <button data-act="qstates"><b>Nigeria's states</b><br><span class="src">Tap 10 states on a blank map of Nigeria.</span></button></div>
-  ${labTools()}<h3>Ten-question rounds</h3><p class="src">Choose a region. Clues are available in selected games. Try a round without clues to set a personal best.</p>
+  <h3>Quick rounds</h3><p class="src">Choose a region. Clues are available in selected games. Try a round without clues to set a personal best.</p>
   <div class="game-list">${Object.entries(GAMES).map(([id,g])=>`<article><b>${esc(g.name)}</b><p>${esc(g.desc)}</p>
     <div>${(g.single?["World"]:g.only?["Africa"]:["Africa","World"]).map(scope=>{
       const best=saved.best[id+":"+scope];
@@ -1243,6 +1249,7 @@ function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { co
 ACT.qloc = el => {
   stopQuiz();
   const scope = el.dataset.scope;
+  if (scope==="World" && S.proj==="globe") setProjection("equal");
   const pool = [...featByKey.keys()].filter(k => { const f = byKey.get(k); return f && (f.un || f.obs) && f.a > (scope === "World" ? 200000 : 10000) && (scope === "World" || f.reg === "Africa"); });
   const qs = shuffle(pool).slice(0, 10); let i = 0, score = 0, locked = false;
   svg.classed("picking", true);
@@ -1277,22 +1284,6 @@ ACT.qnb = () => {
     stop() { svg.classed("picking", false); banner(null); $("#L-labels").checked = true; applyLayers(); G.countries.selectAll("path").classed("hit miss pick", false); } };
   draw(); };
 ACT.qnbcheck = () => S.quiz && S.quiz.check && S.quiz.check();
-const MCQ = [
-  ["Which line is at 0° latitude?", ["The Equator", "The Prime Meridian", "The Tropic of Cancer", "The Arctic Circle"], 0, "The Equator is 0° latitude. The Prime Meridian is 0° longitude."],
-  ["Why does Greenland look as big as Africa on many web maps?", ["Mercator stretches areas far from the Equator", "Greenland is almost as big as Africa", "Africa is drawn too small on purpose", "Ice makes Greenland look larger"], 0, "Mercator keeps shapes and directions but stretches area with latitude. Africa is about 14 times larger."],
-  ["Which ocean lies to the west of Africa?", ["The Atlantic", "The Indian", "The Pacific", "The Southern"], 0, "The Atlantic is west of Africa; the Indian Ocean is to the east."],
-  ["Which four countries share a land border with Nigeria?", ["Benin, Niger, Chad, Cameroon", "Ghana, Togo, Niger, Chad", "Benin, Mali, Chad, Cameroon", "Togo, Niger, Cameroon, Gabon"], 0, "Benin (W), Niger (N), Chad (NE, across Lake Chad) and Cameroon (E)."],
-  ["Where do the Niger and Benue rivers meet?", ["Lokoja", "Onitsha", "Jebba", "Makurdi"], 0, "They meet at Lokoja in Kogi State."],
-  ["Lagos is in which hemispheres?", ["Northern and Eastern", "Southern and Eastern", "Northern and Western", "Southern and Western"], 0, "Lagos is about 6.5° N and 3.4° E: just north of the Equator and just east of the Prime Meridian."]];
-ACT.qmc = () => { const qs = shuffle(MCQ); let i = 0, score = 0;
-  const ask = () => { const [q, opts, a, why] = qs[i], order = shuffle(opts.map((o, j) => j));
-    setPanel(`<div class="eyebrow">Reading the map</div><div class="progress"><i style="width:${i / qs.length * 100}%"></i></div><p class="q">${esc(q)}</p><div class="opts">${order.map(j => `<button data-j="${j}">${esc(opts[j])}</button>`).join("")}</div><div id="why" role="status" aria-live="polite"></div>`);
-    panel.querySelectorAll(".opts button").forEach(b => b.onclick = () => { if (panel.querySelector(".opts .right")) return; const j = +b.dataset.j, ok = j === a; if (ok) score++;
-      b.classList.add(ok ? "right" : "wrong"); panel.querySelector(`.opts [data-j="${a}"]`).classList.add("right");
-      $("#why").innerHTML = `<p>${ok ? "<b>Right.</b>" : "<b>Not quite.</b>"} ${esc(why)}</p><button class="btn primary" id="next">${i + 1 < qs.length ? "Next" : "See score"}</button>`;
-      $("#next").onclick = () => { i++; i < qs.length ? ask() : setPanel(`<div class="eyebrow">Result</div><p class="score">${score} / ${qs.length}</p><div class="btnrow"><button class="btn primary" data-act="qmc">Again</button><button class="btn" data-mode-go="quiz">All quizzes</button></div>`); }; }); };
-  ask(); };
-
 /* ---------- sources ---------- */
 function aboutPanel() {
   const n = Object.values(D.facts).filter(f => f.un || f.obs).length, qs = QB.length, passed = COURSE.filter(([id]) => saved.checks[id] != null).length;
@@ -2892,6 +2883,7 @@ ACT.pol = el => POL[el.dataset.v]();
 MODES.politics = () => { clearMap(); resetView();
   const max = UN_GROWTH[UN_GROWTH.length - 1][1];
   setPanel(`<div class="eyebrow">International relations</div><h2>World politics on the map</h2>
+  ${summitCard()}
   <p>The previous lessons asked <i>where</i> things are. This one asks how states deal with each other: who has power, who joins whom, and why. Each button colours the map.</p>
 
   <h3>1. A world of sovereign states</h3>
@@ -3177,7 +3169,7 @@ $("#peek").addEventListener("click", e => { const b = e.target.closest("[data-pe
   if (v === "close") hidePeek();
   else if (v === "zoom") { if (featByKey.has(k)) flyTo(featByKey.get(k), {maxk: 10}); else if (centroid.has(k)) flyToPoint(centroid.get(k), 12); }
   else if (v === "open") openProfile(k); });
-function snapshot() { return { html: panel.innerHTML, scroll: panel.scrollTop, label: NAV_LABEL[S.mode] || "previous view", mode: S.mode,
+function snapshot() { return { html: panel.innerHTML, scroll: panel.scrollTop, label: NAV_LABEL[S.mode] || "previous view", mode: S.mode, ngLayer:S.ngLayer,
   t: S.proj === "globe" ? null : S.t, rot: S.proj === "globe" ? projection.rotate() : null, k: S.k,
   pins: G.pins.selectAll("circle").data().slice(), routes: G.routes.selectAll("path").data().slice(),
   legend: {html: $("#legend").innerHTML, hidden: $("#legend").hidden}, pushed: false }; }
@@ -3192,6 +3184,13 @@ function popView() { const v = VIEW.pop(); VIEW.length = 0; if (!v) return; hide
   S.sel = null; paint(); setPins(v.pins); setRoutes(v.routes);
   const l = $("#legend"); l.innerHTML = v.legend.html; l.hidden = v.legend.hidden;
   panel.innerHTML = v.html; const cc = $("#checkcard"); if (cc) cc.outerHTML = checkCard(S.mode); panel.scrollTop = v.scroll; focusPanel();
+  if (S.mode==="nigeria" && v.ngLayer==="zones") {
+    S.state=null;
+    if (S.ngLayer!=="zones") {
+      G.states.selectAll("*").remove(); nigeriaMode(); panel.innerHTML=v.html; panel.scrollTop=v.scroll;
+    }
+    G.states.selectAll("path.state").classed("on",false); focusNigeria(); return;
+  }
   if (v.t) svg.transition().duration(motionTime(700)).call(zoom.transform, v.t);
   else if (v.rot) { projection.rotate(v.rot); S.k = v.k; projection.scale(baseScale * v.k); render(); } }
 ACT.popview = () => { const v = VIEW[0]; if (v && v.pushed) { try { history.back(); return; } catch (e) {} } popView(); };
@@ -4032,6 +4031,7 @@ function stateProfileHTML(k) {
   const line = s => `<li><b>${esc(s.i.name)}.</b> ${pctS(s.v)} of people are poor and ${esc(DEP_PHRASE[s.i.key])}, against ${pctS(s.n)} nationally.</li>`;
   return `${backLink()}<div class="eyebrow">${esc(z)} zone, Nigeria</div><h2>${esc(stTitle(k))}</h2>${stateDispatch(k)}${filmInvite(k) || stateArgument(k)}
   <p class="lede">${k === "FCT" ? `Not a state: the Federal Capital Territory is run by the federal government through a minister, and is divided into six area councils rather than local government areas. Abuja has been Nigeria's capital since 1991.` : `Capital: <b>${esc(ST_CAP[k] || "")}</b>.`} Covering about ${fmt(round2(area))} km², it is ${sizeTxt}${k === "FCT" ? " states and territories" : ""}.${cs.length ? ` Other places on this map: ${cs.slice(0, 4).map(c => esc(c.n)).join(", ")}.` : ""}</p>
+  ${stateLens(k)}
   ${d ? `<div class="tiles">
     <div class="tile"><small>Multidimensionally poor</small><b>${pctS(r.h)}</b><em>${pctS(d.h_ci[0])}–${pctS(d.h_ci[1])} with sampling error · Nigeria ${pctS(N.h)}</em></div>
     <div class="tile"><small>People in poverty</small><b>${r.poor} million</b><em>${sharePoor.toFixed(1)}% of Nigeria's poor; ${popShare}% of its people</em></div>
@@ -4049,22 +4049,20 @@ function stateProfileHTML(k) {
   <p class="src" style="margin-top:0">States whose 15 deprivation figures are closest to ${esc(stDisp(k))}'s (calculated by the atlas). Similar figures, not necessarily similar places.</p>
   <div class="chips">${sim.map(s => `<button class="chip" data-act="stateopen" data-s="${esc(s.x)}">${esc(stTitle(s.x))} <b>${pctS(mp[s.x].h)}</b></button>`).join("")}</div>` : `<p class="note">Poverty data for ${esc(stDisp(k))} did not load.</p>`}
   <div class="btnrow"><button class="btn primary" data-act="stcompare" data-s="${esc(k)}">Compare with another state</button><button class="btn" data-act="ngpov" data-focus="${esc(k)}">See it on the poverty map</button><button class="btn" data-statecmp="${esc(k)}">Rank among all 37</button></div>
-  <h4>What the atlas does not have yet</h4>
-  <p class="src">No state-level figures for economic output, population, prices or migration: the atlas will not divide national figures between states to fake them. Promising sources: the National Bureau of Statistics' next Nigeria Living Standards Survey (state consumption poverty), the Nigeria Demographic and Health Survey (state health and schooling), and state GDP estimates where states publish them.</p>
   <p class="src"><span class="kind">Source</span>${esc(NG_POV_NOTE)} <button class="lnk" data-ind="mpi_h">About the measure</button> · <button class="lnk" data-act="goles" data-m="ngstory" data-stop="4">Why north and south differ: a history</button></p>`; }
 function statePanel(s) { const k = MPI_NAME(s);
   G.states.selectAll("path.state").classed("on", d => MPI_NAME(d.properties.name) === k);
   if (!VIEW.length) pushPanel("");   // remember the page we came from, so Back returns to it
-  setPanel(stateProfileHTML(k)); S.state = k;
+  S.state = k; legend(null); setPanel(stateProfileHTML(k));
   try { history.replaceState(history.state, "", "#s/" + encodeURIComponent(k)); } catch (e) {}
-  const f = ngStates().find(x => MPI_NAME(x.properties.name) === k); if (f && S.mode === "nigeria") flyTo(f, {pad: .55, maxk: 40}); }
+  if (S.mode === "nigeria") focusNigeria(); }
 ACT.stateopen = el => statePanel(GEO_NAME(el.dataset.s));
 ACT.goles = el => { closeOverlay(); goLesson({m: el.dataset.m, stop: el.dataset.stop != null ? +el.dataset.stop : null, at: el.dataset.at}); };
 const popViewBase = popView;
 popView = function () { popViewBase(); if (/^#s\//.test(location.hash)) { try { history.replaceState(history.state, "", "#" + S.mode); } catch (e) {} } };
 const routeHashBase = routeHash;
 routeHash = function (initial) { let h = ""; try { h = decodeURIComponent((location.hash || "").slice(1)); } catch (e) {}
-  if (h.startsWith("s/") && NOW().mpi && NOW().mpi[h.slice(2)]) { const k = h.slice(2); routing = true; try { setMode("nigeria", true); } finally { routing = false; } setTimeout(() => statePanel(GEO_NAME(k)), 50); return; }
+  if (h.startsWith("s/") && NOW().mpi && NOW().mpi[h.slice(2)]) { const k = h.slice(2); routing = true; try { setMode("nigeria"); } finally { routing = false; } setTimeout(() => statePanel(GEO_NAME(k)), 50); return; }
   return routeHashBase(initial); };
 
 /* ---- compare two states ---- */
@@ -4103,7 +4101,7 @@ const NG_METRICS = () => { const m = MPIS(); const base = [["h", "Share multidim
 function ngMetric(k, metric) { const mp = NOW().mpi, r = mp[k], d = MPIS() && MPIS().states[k];
   if (metric === "h") return r.h; if (metric === "poor") return r.poor; if (metric === "a") return r.a;
   if (metric === "oos") return d ? d.school.out_of_school_pct : null; if (metric.startsWith("dep:")) return d ? d.censored[metric.slice(4)][0] : null; return null; }
-function ngPovertyMap(metric = S.ngMetric || "h", focus) { const mp = NOW().mpi; if (!mp) return; S.ngMetric = metric;
+function ngPovertyMap(metric = S.ngMetric || "h", focus) { const mp = NOW().mpi; if (!mp) return; S.ngMetric = metric; S.state = null; S.ngLayer="poverty";
   const st = ngStates(), ng = "566", nbSet = new Set(byKey.get(ng).b.map(c => byC3.get(c))), m = MPIS(), meta = NG_METRICS().find(x => x[0] === metric) || ["h", ""];
   S.sel = null; S.color = k => k === ng ? "transparent" : null; G.countries.selectAll("path").classed("dim", d => d.key !== ng && !nbSet.has(d.key)); paint();
   const bins = metric === "h" ? [[40, "--d1", "Under 40%"], [60, "--d2", "40–60%"], [75, "--nb", "60–75%"], [85, "--sel", "75–85%"], [Infinity, "--miss", "85% and over"]]
@@ -4403,7 +4401,7 @@ function declutter() { const placed = [], box = el => { const t = el.tagName ===
 /* state labels are not managed by the zoom rules, so they are shown again before each pass */
 const labelVisibilityDC = labelVisibility;
 /* with a data layer on, only the oceans stay named, so the colours carry the map */
-labelVisibility = function () { labelVisibilityDC(); if (G.stateslabels) G.stateslabels.selectAll("text").attr("display", null);
+labelVisibility = function () { labelVisibilityDC(); if (G.stateslabels) G.stateslabels.selectAll("text").attr("display", d=>visibleOnGlobe(d.c) && (!S.state || S.mode!=="nigeria" || d.n===S.state) ? null : "none");
   if (S.theme && S.theme !== "ngpov") G.seas.selectAll("text").filter(d => d.c !== "ocean").attr("display", "none");
   try { declutter(); } catch (e) {} };
 let dcT = 0; const renderDC = render;
@@ -4458,6 +4456,7 @@ function routeHash(initial) {
   let h = ""; try { h = decodeURIComponent((location.hash || "").slice(1)); } catch (e) {}
   routing = true;
   try {
+    if (h==="summit") { ACT.summit(); return; }
     if (h==="field") { ACT.field(); return; }
     if (h.startsWith("c/")) { const id = h.slice(2), k = byC3.has(id) ? byC3.get(id) : featByKey.has(id) || byKey.has(id) ? id : null;
       if (k) { if (S.mode !== "explore" || initial) { setMode("explore", true); MODES.explore(); } selectCountry(k, true); return; } }
@@ -4649,7 +4648,7 @@ async function boot() {
 }
 
 document.querySelectorAll("nav.primary button").forEach(b => b.addEventListener("click", () => navGo(b.dataset.nav)));
-$("#proj").addEventListener("change", e => { mapChoice=e.target.value; setProjection(mapChoice); if (S.sel && featByKey.has(S.sel)) flyTo(featByKey.get(S.sel)); });
+$("#proj").addEventListener("change", e => { mapChoice=e.target.value; setProjection(mapChoice); if (S.mode==="nigeria") focusNigeria(); else if (S.sel && featByKey.has(S.sel)) flyTo(featByKey.get(S.sel)); });
 $("#layersbtn").addEventListener("click", e => { e.stopPropagation(); toggleLayers(); });
 function toggleLayers(force) { const l = $("#layers"), open = force ?? l.hidden; l.hidden = !open; $("#layersbtn").setAttribute("aria-expanded", open); }
 document.addEventListener("click", e => { if (!$("#layers").hidden && !e.target.closest("#layers, #layersbtn")) toggleLayers(false); }, true);
@@ -4657,6 +4656,7 @@ document.querySelectorAll("#layers input").forEach(i => i.addEventListener("chan
 $("#zin").addEventListener("click", () => svg.transition().duration(motionTime(300)).call(zoom.scaleBy, 1.8));
 $("#zout").addEventListener("click", () => svg.transition().duration(motionTime(300)).call(zoom.scaleBy, 1 / 1.8));
 $("#zreset").addEventListener("click", () => {
+  if(S.mode==="nigeria") return focusNigeria();
   if(S.proj==="globe") projection.rotate(S.rot=[-10,-10,0]);
   resetView();
 });
@@ -4678,6 +4678,7 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
   sizeMap(); setProjection(keep); paint();
   if(keep==="globe" && !S.sel && S.mode!=="journeys") svg.call(zoom.transform,d3.zoomIdentity.scale(oldScale));
   if (S.mode === "journeys" && typeof fitJourneyMap === "function") fitJourneyMap();
+  else if (S.mode==="nigeria") focusNigeria();
   else if (S.quiz?.fit) S.quiz.fit();
   else if (S.sel && featByKey.has(S.sel)) flyTo(featByKey.get(S.sel), {duration: 0}); }
 /* __JOURNEYS_JS__ */
@@ -4685,6 +4686,7 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
 /* __FILM_JS__ */
 /* __LAB_JS__ */
 /* __POCKET_JS__ */
+/* __SUMMIT_JS__ */
 /* __OFFLINE_JS__ */
 /* __CONTENT_JS__ */
 boot();

@@ -117,7 +117,7 @@ function drawJourneyMarkers() {
   G.countries.selectAll("path").filter(d=>d.key === "566").style("fill","var(--land)");
 }
 function fitJourneyMap() {
-  if (S.proj === "globe") { flyTo(featByKey.get("566"),{pad:.76,maxk:15,duration:0}); return; }
+  if (S.proj === "globe") { flyTo(featByKey.get("566"),{pad:H<235 ? .78 : 1.19,maxk:15,duration:0}); return; }
   // Reserve space for search and zoom controls instead of fitting underneath them.
   const [[x0,y0],[x1,y1]] = path.bounds(featByKey.get("566"));
   const top = 60, available = Math.max(65,H-top-44);
