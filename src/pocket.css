@@ -1,18 +1,18 @@
 button.brand{border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left}
 .brand:hover,.brand:focus-visible{color:var(--accent)}
 .brand .mark{background:#113b4b;border-radius:50%;color:#ffda8d;padding:3px}
-#map.orb{background:radial-gradient(ellipse at 48% 44%,#28626b 0%,#10394c 55%,#081e34 100%);--land:#f5dfae;--edge:#8d795c;--river:#3297ab;--lake:#42a7b7;--label:#173246;--sealabel:#caf0ec;--grid:#c0e3dd}
+#map{background:radial-gradient(ellipse at 48% 44%,#28626b 0%,#10394c 55%,#081e34 100%);--land:#f5dfae;--edge:#8d795c;--river:#3297ab;--lake:#42a7b7;--label:#173246;--sealabel:#caf0ec;--grid:#c0e3dd}
 #map.orb .sphere{fill:url(#seaGlow);stroke:#83d5d7;stroke-width:1.5}
-.orb .grat{opacity:.42}
-.orb .keyline{opacity:.7}
-.orb .keyline.pm,.orb .keyline.eq{stroke:#b73e25}
-.orb .keyline.tr{stroke:#ffd065}
-.orb .seas text{stroke:#1c6578;fill:#dbf4f4}
-.orb .country.sel{fill:#ef804d}
-.orb .country.nb{fill:#f9bf65}
-.orb .route{stroke:#ff6537;stroke-width:3}
-.orb .tiny:not(.sel):not(.nb){opacity:.48}
-.mapwrap:has(.orb){background:#0b2b41}
+#map .grat{opacity:.42}
+#map .keyline{opacity:.7}
+#map .keyline.pm,#map .keyline.eq{stroke:#b73e25}
+#map .keyline.tr{stroke:#ffd065}
+#map .seas text{stroke:#1c6578;fill:#dbf4f4}
+#map .country.sel{fill:#ef804d}
+#map .country.nb{fill:#f9bf65}
+#map .route{stroke:#ff6537;stroke-width:3}
+#map .tiny:not(.sel):not(.nb){opacity:.48}
+.mapwrap{background:#0b2b41}
 .map-head,.presets{display:flex;align-items:center;gap:6px;grid-column:1/-1}
 .map-head{justify-content:space-between;font:600 19px var(--serif);padding-bottom:6px}
 .map-head button,.presets button,.pocket-links button{border:0;border-radius:12px;background:var(--tag);color:var(--ink);font:600 13px var(--sans);padding:8px 12px;min-height:38px}
@@ -58,7 +58,7 @@ button.brand{border:0;border-bottom:1px solid var(--line);cursor:pointer;text-al
 @media(max-width:370px){.brand .mark{display:none}#layers{padding:10px}.pocket-links button{padding:8px;font-size:14px}}
 .dialog.pocket-menu{box-sizing:border-box;width:min(480px,calc(100vw - 28px));padding:18px}
 .pocket-menu .src{margin-top:12px}
-.orb .labels.countries text{stroke-width:.24em}
+#map .labels.countries text{stroke-width:.24em}
 @media(max-width:860px) and (min-height:790px){
  .journey-hero .field-scene{margin:-12px -14px 10px}
  .journey-hero .field-scene svg{height:auto}

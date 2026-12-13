@@ -1,0 +1,30 @@
+#map:not(.orb) .sphere{fill:#1c6578}
+#legend .zone-key{display:block;grid-column:1/-1}
+.zone-key summary,.lens summary,.deal summary{cursor:pointer;font-weight:650;padding:8px 2px}
+.zone-key div{display:flex;align-items:center;gap:6px}
+.state-select{display:grid;gap:6px;font-size:14px;font-weight:600;margin:12px 0}
+.state-select select{padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;width:100%}
+.lens,.votes{padding:10px 14px;border-radius:16px;background:var(--tag);margin:12px 0}
+.lens table{width:100%;table-layout:fixed;text-align:left;font-size:14px}
+.lens tbody th{padding-top:12px;color:var(--muted);font-weight:500}
+.lens td{padding-right:12px;font-weight:650}
+.lens td i{display:block;height:5px;border-radius:6px;background:var(--accent);margin-top:5px}
+.lens td+td i{background:#da872a}
+.lens details{font-size:14px}
+.lens a,#panel #receipt~p a{color:var(--accent)}
+.summit-card{background:linear-gradient(120deg,#11364b,#08676c);color:#fff6dc;display:block;width:100%;text-align:left;border:0;padding:18px;border-radius:20px;font:inherit;cursor:pointer;line-height:1.4;margin:16px 0}
+.summit-card svg{width:24%;float:right;margin-left:8px}
+.summit-card b{display:block;font:700 23px/1.15 var(--serif);margin:6px 0}
+.summit-card small,.talks button small,.deal small{font:700 12px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#ffda8d}
+.talks button small,.deal small{color:var(--accent)}
+.talks button b{display:block;font-size:18px;line-height:1.3;margin:4px 0}
+.talks button:hover,.summit-card:hover{outline:2px solid var(--accent)}
+.votes{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px}
+.votes div{min-width:0}
+.votes b,.votes progress{display:block;width:100%;accent-color:var(--accent)}
+.deal blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid #ea9954;font-size:16px}
+.deal h3{margin-top:6px}
+#market-choices[hidden]{display:none}
+.round-body:has(.round-art:empty){display:flex;flex-direction:column;justify-content:center}
+.round-art:empty{display:none}
+.round-body:has(.round-art:empty) .round-sheet{width:min(100%,590px);margin:auto}

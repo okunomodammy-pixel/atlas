@@ -24,7 +24,8 @@ function quickMenu(){
     ["Lesson remix",ACT.reviewRound],
     ["Print a lesson",ACT.sheets],
     ["Measure distance",()=>setMode("tools")],
-    ["All lessons",()=>setMode("course")]
+    ["All lessons",()=>setMode("course")],
+    ["The negotiating table",ACT.summit]
   ];
   const o=$("#overlay");
   o.innerHTML=`<div class="dialog pocket-menu" role="dialog" aria-modal="true" aria-labelledby="pocket-title">
