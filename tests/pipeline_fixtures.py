@@ -47,14 +47,39 @@ class Replay:
         return 404, {}, b"not recorded"
 
 
-def make_root():
+def make_root(field=False):
     t = tempfile.mkdtemp(prefix="atlas-pipeline-test-")
     shutil.copytree(os.path.join(R, "pipeline", "config"), os.path.join(t, "pipeline", "config"))
     os.makedirs(os.path.join(t, "src", "data")); shutil.copy(os.path.join(R, "src", "data", "facts.json"), os.path.join(t, "src", "data"))
     shutil.copytree(os.path.join(R, "data", "extracted"), os.path.join(t, "data", "extracted"))
+    # Start with no prior approvals, independent of the live data release.
+    for name,key in [("definitions","confirmed"),("approvals","approve")]:
+        with open(os.path.join(t,"pipeline","config",name+".json"),"w") as f:
+            json.dump({key:{}},f)
     # Replay only the feeds present in this historical recording.
     path = os.path.join(t, "pipeline", "config", "indicators.json")
     cfg = json.load(open(path))
-    cfg["indicators"] = [i for i in cfg["indicators"] if i["id"] not in {"debt", "balance", "asylum", "origin", "jobs"}]
+    cfg["indicators"] = [i for i in cfg["indicators"] if (i["id"] in {"debt", "balance", "asylum", "origin", "jobs"}) == field]
     json.dump(cfg, open(path, "w"))
     return t
+
+# Pinned December responses. Reuse archived gzip files instead of copying them.
+def field_replay(url, timeout):
+    import gzip
+    files = {
+        "datamapper/api/v1/indicators":"imf/0237c9006063522f",
+        "datamapper/api/v1/GGXWDG_NGDP":"imf/bacd0d83be00b655",
+        "country/all/indicator/SM.POP.RHCR.EA":"worldbank/96e58719059c1f40",
+        "country/all/indicator/SM.POP.RHCR.EO":"worldbank/8cec585861326c23",
+        "country/all/indicator/SL.UEM.TOTL.ZS":"worldbank/67cf0d0288691a33",
+        "country/all/indicator/NE.RSB.GNFS.ZS":"worldbank/f8618c475f1f1e40",
+        "indicator/SM.POP.RHCR.EA":"worldbank/674c3d61c9d9e449",
+        "indicator/SM.POP.RHCR.EO":"worldbank/8b0f91e93b73ff60",
+        "indicator/SL.UEM.TOTL.ZS":"worldbank/3ae370ed4bebba09",
+        "indicator/NE.RSB.GNFS.ZS":"worldbank/9f27b4c4cd6676a4",
+    }
+    for match, name in files.items():
+        if match in url:
+            with gzip.open(os.path.join(R,"data","raw",name+".json.gz")) as f:
+                return 200, {}, f.read()
+    return Replay()(url,timeout)
