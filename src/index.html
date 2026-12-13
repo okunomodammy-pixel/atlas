@@ -4469,7 +4469,7 @@ MODES.explore = () => { resetView();
   const cd = countryOfDay(), cf = cd && byKey.get(cd), cp = cf && PROFILES[cf.c3];
   const li = saved.lastLesson ? COURSE_IDS.indexOf(saved.lastLesson) : -1;
   const games = Object.keys(saved.best).length;
-  setPanel(`${labCover()}${journeyHomeCard()}${filmInvite()}
+  setPanel(`${journeyHomeCard()}${labCover()}${filmInvite()}
   <button class="trail-invite" data-act="trails"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span><b>Border trails</b>Can you get to Ghana from Nigeria in three moves?</span><strong aria-hidden="true">→</strong></button>
   <h2>Explore the map</h2>
   <p>Tap any country on the map, or search above. Every country opens a page with its neighbours, so you can walk across the world one border at a time.</p>
