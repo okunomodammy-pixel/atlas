@@ -2,6 +2,28 @@
 
 Newest first. Written by pipeline/run.py; one line per indicator per run.
 
+- 2026-12-13 02:43 UTC · **gdp_usd** (imf NGDPD, 2026-10) · no change
+- 2026-12-13 02:43 UTC · **gdp_pc** (imf NGDPDPC, 2026-10) · no change
+- 2026-12-13 02:43 UTC · **gdp_growth** (imf NGDP_RPCH, 2026-10) · no change
+- 2026-12-13 02:43 UTC · **cpi_avg** (imf PCPIPCH, 2026-10) · no change
+- 2026-12-13 02:43 UTC · **ca** (imf BCA_NGDPD, 2026-10) · no change
+- 2026-12-13 02:43 UTC · **unemp** (imf LUR, 2026-10) · no change
+- 2026-12-13 02:43 UTC · **gdp_pc_obs** (worldbank NY.GDP.PCAP.CD, 2026-11-11) · no change
+- 2026-12-13 02:43 UTC · **income_group** (worldbank_country incomeLevel) · no change
+- 2026-12-13 02:43 UTC · **ng_cpi** (nbs cpi:All-Items, CPI Oct-2026) · held for review (unchanged since last run): 1 revisions beyond the threshold {'abs': 0.3}: NGA 2026-10: 14.63 -> 14.06
+- 2026-12-13 02:43 UTC · **ng_cpi_core** (nbs cpi:Core, CPI Oct-2026) · no change
+- 2026-12-13 02:43 UTC · **ng_cpi_food** (nbs cpi:Food, CPI Oct-2026) · no change
+- 2026-12-13 02:43 UTC · **ng_petrol** (nbs fuel:PMS, PMS May-2026) · no change
+- 2026-12-13 02:43 UTC · **ng_diesel** (nbs fuel:AGO, AGO May-2026) · no change
+- 2026-12-13 02:43 UTC · **ng_kerosene** (nbs fuel:NHK, NHK May-2026) · no change
+- 2026-12-13 02:43 UTC · **ng_lpg** (nbs fuel:LPG, LPG April-2026) · no change
+- 2026-12-13 02:43 UTC · **ng_gdp_q** (nbs gdp:real_yoy, GDP Q1 2026) · no change
+- 2026-12-13 02:43 UTC · **ng_fx_usd** (cbn US DOLLAR:sellingrate, 2026-12-11) · no change
+- 2026-12-13 02:43 UTC · **debt** (imf GGXWDG_NGDP, 2026-10) · no change
+- 2026-12-13 02:43 UTC · **balance** (worldbank NE.RSB.GNFS.ZS, 2026-11-11) · no change
+- 2026-12-13 02:43 UTC · **asylum** (worldbank SM.POP.RHCR.EA, 2026-11-11) · no change
+- 2026-12-13 02:43 UTC · **origin** (worldbank SM.POP.RHCR.EO, 2026-11-11) · no change
+- 2026-12-13 02:43 UTC · **jobs** (worldbank SL.UEM.TOTL.ZS, 2026-11-11) · no change
 - 2026-12-13 02:12 UTC · **gdp_usd** (imf NGDPD, 2026-10) · no change
 - 2026-12-13 02:12 UTC · **gdp_pc** (imf NGDPDPC, 2026-10) · no change
 - 2026-12-13 02:12 UTC · **gdp_growth** (imf NGDP_RPCH, 2026-10) · no change
