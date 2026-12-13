@@ -1,4 +1,4 @@
-.lab-cover,.dispatch{display:block;text-align:left;color:#fff9ea;background:#10384a;border:0;width:100%;padding:16px 18px;margin:10px 0 16px;border-radius:18px;overflow:hidden;font:inherit}
+.lab-cover,.dispatch{box-sizing:border-box;display:block;text-align:left;color:#fff9ea;background:#10384a;border:0;width:100%;padding:16px 18px;margin:10px 0 16px;border-radius:18px;overflow:hidden;font:inherit}
 .lab-cover svg{display:block;margin:0 -18px -16px;width:calc(100% + 36px)}
 .lab-cover strong,.dispatch strong{display:block;font:600 24px/1.17 var(--serif);margin:7px 0}
 .lab-cover small,.dispatch small{color:#ffda85;font-weight:bold;letter-spacing:.1em}
@@ -27,3 +27,6 @@
  .lab-paper svg{width:100%;height:145pt}
  .lab-paper h1{font: bold 20pt Georgia,serif}
 }
+.lab-stamp{float:right;width:60px;transform:rotate(6deg);margin:2px 0 10px 14px;background:#ffe8b7;outline:3px dotted #ffe8b7}
+.dispatch button{margin:4px 4px 0 0;min-height:44px}
+.dispatch button[aria-pressed=true]{background:#ceefdf}
