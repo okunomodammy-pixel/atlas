@@ -248,6 +248,18 @@ by = {x["indicator"]: x["outcome"] for x in r["results"]}
 check("scheduled run eight days later: weekly sources are checked, the IMF (every 13 days) is not",
       by["ng_cpi"] == "no change" and by["gdp_pc_obs"] == "no change" and by["gdp_usd"] == "not due", str(by))
 
+from pipeline_fixtures import field_replay
+root = make_root(field=True)
+res = run(root, field_replay)
+check("field trips hold all five feeds initially", len(res)==5 and all(r.get("approve_with") for r in res.values()),str(res)[:500])
+approve_all(root, res)
+res = run(root, field_replay)
+check("field trips publish only after hash approval", all(r.get("approved") for r in res.values()))
+atl = J(root, "data", "atlas", "pipeline.json")["indicators"]
+check("fiscal data retain separate reported and projected years", A("debt","NGA",2025)==(36.1,"observed") and A("debt","NGA",2026)==(34.6,"projection"))
+check("missing trade stays missing and ILO series is rounded", A("balance","NGA",2025) is None and A("jobs","NGA",2025)==(3.1,"reported"))
+check("host and origin counts stay distinct", A("asylum","NGA",2025)[0]==123848 and A("origin","NGA",2025)[0]==478150)
+
 failed = [n for n, ok in RES if not ok]
 print(f"\n{len(RES) - len(failed)}/{len(RES)} pipeline checks passed")
 sys.exit(1 if failed else 0)
