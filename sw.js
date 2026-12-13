@@ -1,7 +1,7 @@
 // One canonical document, bounded assets, and explicit activation of updates.
-const C = "mma-d6a512b001";
-const PAGE = "be1448f1d118e5a94a310d06917b0dbd2eb27d63ee269704a50e875635b49582";
-const DIGESTS = {"manifest.webmanifest":"5d152f0ed95038d95a66e302acdb93c80a58b0dc69e54bb220f31323129c1cd2","icon-192.png":"1884756be716d56c0e31e5bda46997fd745d20e6cc3742295ee0e76fdeb6f281","icon-512.png":"eb4111e138e62eb013352a27ad8f7527ffccd981c591f52b9997f151da44cbc6"};
+const C = "mma-a4fb291432";
+const PAGE = "860acc09c9587c0b2f72a0d1f7abc98d59c65439ba1a88ea38ff59ec2693be4f";
+const DIGESTS = {"manifest.webmanifest":"5d152f0ed95038d95a66e302acdb93c80a58b0dc69e54bb220f31323129c1cd2","icon-192.png":"d9e57805fe147efebcf3c2733511d70affc4c806eaa302e630744f16769a683e","icon-512.png":"b5f2f38f209e3746e487b589fa6ee2b65d22e5607a198ff25da82bf51ea79f77"};
 const PREFIX = "atlas:" + self.registration.scope;
 const CACHE = PREFIX + C;
 const INDEX = new URL("index.html", self.registration.scope).href;
