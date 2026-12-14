@@ -1,230 +1,182 @@
 {
- "time": "2026-12-13T02:43:24Z",
+ "time": "2026-12-14T22:43:16Z",
  "dry_run": false,
  "results": [
   {
    "indicator": "gdp_usd",
    "source": "imf",
    "code": "NGDPD",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-10",
-   "places": 198,
-   "hash": "00b4cb0660e5ff19",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 13 days"
   },
   {
    "indicator": "gdp_pc",
    "source": "imf",
    "code": "NGDPDPC",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-10",
-   "places": 198,
-   "hash": "d42a31086be1fafd",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 13 days"
   },
   {
    "indicator": "gdp_growth",
    "source": "imf",
    "code": "NGDP_RPCH",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-10",
-   "places": 198,
-   "hash": "43f31ddad289db7e",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 13 days"
   },
   {
    "indicator": "cpi_avg",
    "source": "imf",
    "code": "PCPIPCH",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-10",
-   "places": 198,
-   "hash": "45e2166545b206f1",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 13 days"
   },
   {
    "indicator": "ca",
    "source": "imf",
    "code": "BCA_NGDPD",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-10",
-   "places": 197,
-   "hash": "9a102c1dbe1cfa56",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 13 days"
   },
   {
    "indicator": "unemp",
    "source": "imf",
    "code": "LUR",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-10",
-   "places": 118,
-   "hash": "42467357a27c1ca4",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 13 days"
   },
   {
    "indicator": "gdp_pc_obs",
    "source": "worldbank",
    "code": "NY.GDP.PCAP.CD",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-11-11",
-   "places": 212,
-   "hash": "c5d319b311a722dd",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "income_group",
    "source": "worldbank_country",
    "code": "incomeLevel",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": null,
-   "places": 216,
-   "hash": "8a39647d87cdb5d3",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "ng_cpi",
    "source": "nbs",
    "code": "cpi:All-Items",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "CPI Oct-2026",
-   "places": 1,
-   "hash": "d245a7d45e707c40",
-   "outcome": "held for review (unchanged since last run)",
-   "review": [
-    "1 revisions beyond the threshold {'abs': 0.3}: NGA 2026-10: 14.63 -> 14.06"
-   ],
-   "approve_with": "d245a7d45e707c40"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "ng_cpi_core",
    "source": "nbs",
    "code": "cpi:Core",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "CPI Oct-2026",
-   "places": 1,
-   "hash": "7d753a046238f122",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "ng_cpi_food",
    "source": "nbs",
    "code": "cpi:Food",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "CPI Oct-2026",
-   "places": 1,
-   "hash": "f1783102f009fc8e",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "ng_petrol",
    "source": "nbs",
    "code": "fuel:PMS",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "PMS May-2026",
-   "places": 1,
-   "hash": "cabef482a6cb26c5",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "ng_diesel",
    "source": "nbs",
    "code": "fuel:AGO",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "AGO May-2026",
-   "places": 1,
-   "hash": "a3931220ac2461ce",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "ng_kerosene",
    "source": "nbs",
    "code": "fuel:NHK",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "NHK May-2026",
-   "places": 1,
-   "hash": "0ff8ce3a6a56348c",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "ng_lpg",
    "source": "nbs",
    "code": "fuel:LPG",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "LPG April-2026",
-   "places": 1,
-   "hash": "5548ad874222af6a",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "ng_gdp_q",
    "source": "nbs",
    "code": "gdp:real_yoy",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "GDP Q1 2026",
-   "places": 1,
-   "hash": "f184737968954a49",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "ng_fx_usd",
    "source": "cbn",
    "code": "US DOLLAR:sellingrate",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-12-11",
-   "places": 1,
-   "hash": "ad25a428ac2f308e",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "debt",
    "source": "imf",
    "code": "GGXWDG_NGDP",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-10",
-   "places": 193,
-   "hash": "b90286717732c8e2",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 13 days"
   },
   {
    "indicator": "balance",
    "source": "worldbank",
    "code": "NE.RSB.GNFS.ZS",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-11-11",
-   "places": 184,
-   "hash": "15525b92a5bb1ef1",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "asylum",
    "source": "worldbank",
    "code": "SM.POP.RHCR.EA",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-11-11",
-   "places": 184,
-   "hash": "1a16e6025d1021bc",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "origin",
    "source": "worldbank",
    "code": "SM.POP.RHCR.EO",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-11-11",
-   "places": 202,
-   "hash": "9e85bf62782a301d",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   },
   {
    "indicator": "jobs",
    "source": "worldbank",
    "code": "SL.UEM.TOTL.ZS",
-   "time": "2026-12-13T02:43:24Z",
-   "edition": "2026-11-11",
-   "places": 187,
-   "hash": "d0e8e446109d726d",
-   "outcome": "no change"
+   "time": "2026-12-14T22:43:16Z",
+   "outcome": "not due",
+   "reason": "last checked 2026-12-13; checked every 6 days"
   }
  ]
 }

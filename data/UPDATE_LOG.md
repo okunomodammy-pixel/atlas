@@ -2,6 +2,28 @@
 
 Newest first. Written by pipeline/run.py; one line per indicator per run.
 
+- 2026-12-14 22:43 UTC · **gdp_usd** (imf NGDPD) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-14 22:43 UTC · **gdp_pc** (imf NGDPDPC) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-14 22:43 UTC · **gdp_growth** (imf NGDP_RPCH) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-14 22:43 UTC · **cpi_avg** (imf PCPIPCH) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-14 22:43 UTC · **ca** (imf BCA_NGDPD) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-14 22:43 UTC · **unemp** (imf LUR) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-14 22:43 UTC · **gdp_pc_obs** (worldbank NY.GDP.PCAP.CD) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **income_group** (worldbank_country incomeLevel) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **ng_cpi** (nbs cpi:All-Items) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **ng_cpi_core** (nbs cpi:Core) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **ng_cpi_food** (nbs cpi:Food) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **ng_petrol** (nbs fuel:PMS) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **ng_diesel** (nbs fuel:AGO) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **ng_kerosene** (nbs fuel:NHK) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **ng_lpg** (nbs fuel:LPG) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **ng_gdp_q** (nbs gdp:real_yoy) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **ng_fx_usd** (cbn US DOLLAR:sellingrate) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **debt** (imf GGXWDG_NGDP) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-14 22:43 UTC · **balance** (worldbank NE.RSB.GNFS.ZS) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **asylum** (worldbank SM.POP.RHCR.EA) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **origin** (worldbank SM.POP.RHCR.EO) · not due: last checked 2026-12-13; checked every 6 days
+- 2026-12-14 22:43 UTC · **jobs** (worldbank SL.UEM.TOTL.ZS) · not due: last checked 2026-12-13; checked every 6 days
 - 2026-12-13 02:43 UTC · **gdp_usd** (imf NGDPD, 2026-10) · no change
 - 2026-12-13 02:43 UTC · **gdp_pc** (imf NGDPDPC, 2026-10) · no change
 - 2026-12-13 02:43 UTC · **gdp_growth** (imf NGDP_RPCH, 2026-10) · no change
