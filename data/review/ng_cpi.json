@@ -1,14 +1,15 @@
 {
  "indicator": "ng_cpi",
- "hash": "d245a7d45e707c40",
- "created": "2026-11-23T16:00:15Z",
- "how_to_approve": "add \"ng_cpi\": \"d245a7d45e707c40\" under \"approve\" in pipeline/config/approvals.json",
+ "hash": "5356d5655541a154",
+ "created": "2026-12-21T13:00:36Z",
+ "how_to_approve": "add \"ng_cpi\": \"5356d5655541a154\" under \"approve\" in pipeline/config/approvals.json",
  "issues": {
   "failures": [],
   "review": [
    "1 revisions beyond the threshold {'abs': 0.3}: NGA 2026-10: 14.63 -> 14.06"
   ],
   "notes": [
+   "new edition: NBS, CPI Oct-2026 -> NBS, CPI Nov-2026",
    "12 new periods"
   ]
  },
@@ -26,17 +27,13 @@
    "dataset": "NBS homepage dashboard"
   },
   "fingerprint": "4902097f21b2e091",
-  "edition": "CPI Oct-2026",
-  "edition_label": "NBS, CPI Oct-2026",
+  "edition": "CPI Nov-2026",
+  "edition_label": "NBS, CPI Nov-2026",
   "edition_date": null,
-  "retrieved": "2026-11-23T16:00:15Z",
+  "retrieved": "2026-12-21T13:00:36Z",
   "status_basis": "official statistics as published by NBS on its homepage dashboard",
   "series": {
    "NGA": {
-    "2025-10": [
-     19.0,
-     "observed"
-    ],
     "2025-11": [
      17.33,
      "observed"
@@ -84,20 +81,24 @@
     "2026-10": [
      14.06,
      "observed"
+    ],
+    "2026-11": [
+     13.92,
+     "observed"
     ]
    }
   },
   "unmatched": [],
   "invalid": [],
   "attempts": [
-   "HTTP 200 in 1.4s"
+   "HTTP 200 in 2.1s"
   ],
-  "hash": "d245a7d45e707c40",
+  "hash": "5356d5655541a154",
   "raw": [
    {
     "label": "homepage",
-    "file": "data/raw/nbs/ac8e39e85e50bf79.json.gz",
-    "bytes": 161498
+    "file": "data/raw/nbs/f62a84baa8e104ed.json.gz",
+    "bytes": 161491
    }
   ]
  }

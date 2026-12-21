@@ -1,12 +1,12 @@
 {
- "time": "2026-12-14T22:43:16Z",
+ "time": "2026-12-21T13:00:36Z",
  "dry_run": false,
  "results": [
   {
    "indicator": "gdp_usd",
    "source": "imf",
    "code": "NGDPD",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
    "reason": "last checked 2026-12-13; checked every 13 days"
   },
@@ -14,7 +14,7 @@
    "indicator": "gdp_pc",
    "source": "imf",
    "code": "NGDPDPC",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
    "reason": "last checked 2026-12-13; checked every 13 days"
   },
@@ -22,7 +22,7 @@
    "indicator": "gdp_growth",
    "source": "imf",
    "code": "NGDP_RPCH",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
    "reason": "last checked 2026-12-13; checked every 13 days"
   },
@@ -30,7 +30,7 @@
    "indicator": "cpi_avg",
    "source": "imf",
    "code": "PCPIPCH",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
    "reason": "last checked 2026-12-13; checked every 13 days"
   },
@@ -38,7 +38,7 @@
    "indicator": "ca",
    "source": "imf",
    "code": "BCA_NGDPD",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
    "reason": "last checked 2026-12-13; checked every 13 days"
   },
@@ -46,7 +46,7 @@
    "indicator": "unemp",
    "source": "imf",
    "code": "LUR",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
    "reason": "last checked 2026-12-13; checked every 13 days"
   },
@@ -54,95 +54,134 @@
    "indicator": "gdp_pc_obs",
    "source": "worldbank",
    "code": "NY.GDP.PCAP.CD",
-   "time": "2026-12-14T22:43:16Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "time": "2026-12-21T13:00:36Z",
+   "edition": "2026-12-16",
+   "places": 212,
+   "hash": "44b9537dd7708953",
+   "status_counts": {
+    "reported": 1655
+   },
+   "notes": [
+    "new edition: WDI, updated 2026-11-11 -> WDI, updated 2026-12-16",
+    "632 values revised within the threshold",
+    "12 new country-years"
+   ],
+   "outcome": "held for review",
+   "review": [
+    "17 revisions beyond the threshold {'rel': 0.25}: CAF 2018: 455.243962859534 -> 683.20821633537; CAF 2019: 449.228467602439 -> 674.083493585216; CAF 2020: 462.879071294011 -> 710.629989828221; CAF 2021: 492.263142830507 -> 758.293236690748; CAF 2022: 467.359825026238 -> 722.520502993106; CAF 2023: 495.978897288721 -> 765.470489090564; CAF 2024: 516.160999996036 -> 804.848635145101; CAF 2025: 556.131398031455 -> 873.585920429879; GIN 2018: 933.273615633705 -> 1411.01428894239; GIN 2019: 1031.34146480732 -> 1573.10171611238; GIN 2020: 1053.66097696415 -> 1754.45160478109; GIN 2021: 1244.96550477914 -> 1917.49505703928; GIN 2022: 1416.59612011764 -> 2173.77221139981; GIN 2023: 1555.49375806861 -> 2493.99980912219; GIN 2024: 1694.95375862185 -> 2610.48995553852; GIN 2025: 1877.2541220972 -> 2811.38102030015; LBN 2023: 3477.72489842684 -> 4492.75593383292",
+    "2 large year-on-year movements in new or changed values (threshold {'rel': 0.6}): MAC 2022->2023: 36806.891255461 -> 67216.1804103907; TLS 2020->2021: 1630.96143215995 -> 2688.4013423803"
+   ],
+   "approve_with": "44b9537dd7708953"
   },
   {
    "indicator": "income_group",
    "source": "worldbank_country",
    "code": "incomeLevel",
-   "time": "2026-12-14T22:43:16Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "time": "2026-12-21T13:00:36Z",
+   "edition": null,
+   "places": 216,
+   "hash": "8a39647d87cdb5d3",
+   "outcome": "no change"
   },
   {
    "indicator": "ng_cpi",
    "source": "nbs",
    "code": "cpi:All-Items",
-   "time": "2026-12-14T22:43:16Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "time": "2026-12-21T13:00:36Z",
+   "edition": "CPI Nov-2026",
+   "places": 1,
+   "hash": "5356d5655541a154",
+   "status_counts": {
+    "observed": 13
+   },
+   "notes": [
+    "new edition: NBS, CPI Oct-2026 -> NBS, CPI Nov-2026",
+    "12 new periods"
+   ],
+   "outcome": "held for review",
+   "review": [
+    "1 revisions beyond the threshold {'abs': 0.3}: NGA 2026-10: 14.63 -> 14.06"
+   ],
+   "approve_with": "5356d5655541a154"
   },
   {
    "indicator": "ng_cpi_core",
    "source": "nbs",
    "code": "cpi:Core",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   },
   {
    "indicator": "ng_cpi_food",
    "source": "nbs",
    "code": "cpi:Food",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   },
   {
    "indicator": "ng_petrol",
    "source": "nbs",
    "code": "fuel:PMS",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   },
   {
    "indicator": "ng_diesel",
    "source": "nbs",
    "code": "fuel:AGO",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   },
   {
    "indicator": "ng_kerosene",
    "source": "nbs",
    "code": "fuel:NHK",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   },
   {
    "indicator": "ng_lpg",
    "source": "nbs",
    "code": "fuel:LPG",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   },
   {
    "indicator": "ng_gdp_q",
    "source": "nbs",
    "code": "gdp:real_yoy",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   },
   {
    "indicator": "ng_fx_usd",
    "source": "cbn",
    "code": "US DOLLAR:sellingrate",
-   "time": "2026-12-14T22:43:16Z",
-   "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "time": "2026-12-21T13:00:36Z",
+   "edition": "2026-12-18",
+   "places": 1,
+   "hash": "7e27d8857270a4bb",
+   "status_counts": {
+    "observed": 274
+   },
+   "notes": [
+    "new edition: CBN rates to 2026-12-11 -> CBN rates to 2026-12-18",
+    "5 new periods"
+   ],
+   "outcome": "published"
   },
   {
    "indicator": "debt",
    "source": "imf",
    "code": "GGXWDG_NGDP",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
    "reason": "last checked 2026-12-13; checked every 13 days"
   },
@@ -150,33 +189,33 @@
    "indicator": "balance",
    "source": "worldbank",
    "code": "NE.RSB.GNFS.ZS",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   },
   {
    "indicator": "asylum",
    "source": "worldbank",
    "code": "SM.POP.RHCR.EA",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   },
   {
    "indicator": "origin",
    "source": "worldbank",
    "code": "SM.POP.RHCR.EO",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   },
   {
    "indicator": "jobs",
    "source": "worldbank",
    "code": "SL.UEM.TOTL.ZS",
-   "time": "2026-12-14T22:43:16Z",
+   "time": "2026-12-21T13:00:36Z",
    "outcome": "not due",
-   "reason": "last checked 2026-12-13; checked every 6 days"
+   "reason": "last checked 2026-12-21; checked every 6 days"
   }
  ]
 }

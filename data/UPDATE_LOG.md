@@ -2,6 +2,28 @@
 
 Newest first. Written by pipeline/run.py; one line per indicator per run.
 
+- 2026-12-21 13:00 UTC · **gdp_usd** (imf NGDPD) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-21 13:00 UTC · **gdp_pc** (imf NGDPDPC) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-21 13:00 UTC · **gdp_growth** (imf NGDP_RPCH) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-21 13:00 UTC · **cpi_avg** (imf PCPIPCH) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-21 13:00 UTC · **ca** (imf BCA_NGDPD) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-21 13:00 UTC · **unemp** (imf LUR) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-21 13:00 UTC · **gdp_pc_obs** (worldbank NY.GDP.PCAP.CD, 2026-12-16) · held for review: 17 revisions beyond the threshold {'rel': 0.25}: CAF 2018: 455.243962859534 -> 683.20821633537; CAF 2019: 449.228467602439 -> 674.0834935852; 2 large year-on-year movements in new or changed values (threshold {'rel': 0.6}): MAC 2022->2023: 36806.891255461 -> 67216.1804103907; TLS 2
+- 2026-12-21 13:00 UTC · **income_group** (worldbank_country incomeLevel) · no change
+- 2026-12-21 13:00 UTC · **ng_cpi** (nbs cpi:All-Items, CPI Nov-2026) · held for review: 1 revisions beyond the threshold {'abs': 0.3}: NGA 2026-10: 14.63 -> 14.06
+- 2026-12-21 13:00 UTC · **ng_cpi_core** (nbs cpi:Core) · not due: last checked 2026-12-21; checked every 6 days
+- 2026-12-21 13:00 UTC · **ng_cpi_food** (nbs cpi:Food) · not due: last checked 2026-12-21; checked every 6 days
+- 2026-12-21 13:00 UTC · **ng_petrol** (nbs fuel:PMS) · not due: last checked 2026-12-21; checked every 6 days
+- 2026-12-21 13:00 UTC · **ng_diesel** (nbs fuel:AGO) · not due: last checked 2026-12-21; checked every 6 days
+- 2026-12-21 13:00 UTC · **ng_kerosene** (nbs fuel:NHK) · not due: last checked 2026-12-21; checked every 6 days
+- 2026-12-21 13:00 UTC · **ng_lpg** (nbs fuel:LPG) · not due: last checked 2026-12-21; checked every 6 days
+- 2026-12-21 13:00 UTC · **ng_gdp_q** (nbs gdp:real_yoy) · not due: last checked 2026-12-21; checked every 6 days
+- 2026-12-21 13:00 UTC · **ng_fx_usd** (cbn US DOLLAR:sellingrate, 2026-12-18) · published: new edition: CBN rates to 2026-12-11 -> CBN rates to 2026-12-18; 5 new periods
+- 2026-12-21 13:00 UTC · **debt** (imf GGXWDG_NGDP) · not due: last checked 2026-12-13; checked every 13 days
+- 2026-12-21 13:00 UTC · **balance** (worldbank NE.RSB.GNFS.ZS) · not due: last checked 2026-12-21; checked every 6 days
+- 2026-12-21 13:00 UTC · **asylum** (worldbank SM.POP.RHCR.EA) · not due: last checked 2026-12-21; checked every 6 days
+- 2026-12-21 13:00 UTC · **origin** (worldbank SM.POP.RHCR.EO) · not due: last checked 2026-12-21; checked every 6 days
+- 2026-12-21 13:00 UTC · **jobs** (worldbank SL.UEM.TOTL.ZS) · not due: last checked 2026-12-21; checked every 6 days
 - 2026-12-14 22:43 UTC · **gdp_usd** (imf NGDPD) · not due: last checked 2026-12-13; checked every 13 days
 - 2026-12-14 22:43 UTC · **gdp_pc** (imf NGDPDPC) · not due: last checked 2026-12-13; checked every 13 days
 - 2026-12-14 22:43 UTC · **gdp_growth** (imf NGDP_RPCH) · not due: last checked 2026-12-13; checked every 13 days
