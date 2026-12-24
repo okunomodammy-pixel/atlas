@@ -1,6 +1,6 @@
 # Mental Map Atlas
 
-An interactive world atlas: answer **Today's question**, take a five-stop journey (**Meet Nigeria again** or **The Phone in Your Hand**), explore every country, follow eleven geography lessons, and test yourself with map games.
+An interactive world atlas: spin the globe, find what is hidden on it, answer **Today's question**, explore **the AI race**, take a five-stop journey (**Meet Nigeria again** or **The Phone in Your Hand**), explore every country, follow eleven geography lessons, and test yourself with map games.
 
 **Live:** https://okunomodammy-pixel.github.io/atlas/
 

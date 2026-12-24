@@ -27,6 +27,8 @@ function cleanExplorerData(value) {
   for (const r of Object.values(data.today || {})) {
     if (!plainObject(r) || [r, r.p].some(x => x != null && (!plainObject(x) || !Number.isInteger(x.g) || x.g<0 || !Number.isInteger(x.d) || x.d<0)) || (r.n != null && (typeof r.n!=="string" || r.n.length>600))) throw new Error("Invalid question record.");
   }
+  for (const key of ["found","landed"]) if (data[key] != null && (!Array.isArray(data[key]) || data[key].length>400 || data[key].some(x=>typeof x!=="string"))) throw new Error("Invalid globe record.");
+  if (data.race != null && (!plainObject(data.race) || Object.values(data.race).some(v=>![0,1,2].includes(v)))) throw new Error("Invalid AI race record.");
   for (const score of Object.values(data.best || {})) if (!Number.isFinite(score) || score<0) throw new Error("Invalid score.");
   for (const r of Object.values(data.srs || {})) {
     if (!plainObject(r) || !Number.isInteger(r.b) || r.b < -1 || r.b>4 || !Number.isInteger(r.d) || r.d<0 || !Number.isInteger(r.w) || r.w<0) throw new Error("Invalid review record.");

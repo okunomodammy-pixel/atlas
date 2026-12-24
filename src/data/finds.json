@@ -1,0 +1,803 @@
+{
+ "wonders": [
+  {
+   "id": "suez",
+   "n": "Suez Canal, Egypt",
+   "c": [
+    32.35,
+    30.2
+   ],
+   "art": "ship",
+   "hint": "A very long ship got stuck in a very short cut.",
+   "t": "The ship that got stuck",
+   "x": "In March 2021 a container ship called Ever Given turned sideways in the Suez Canal and stayed there for six days. At least 369 ships had to wait. About 12% of the world’s trade normally passes through this one cut in the sand.",
+   "w": "Ships could have gone all the way round Africa instead. If you were a captain with fruit on board, how long would you wait before turning?",
+   "go": [
+    "Why trouble near Yemen can raise a price in Lagos",
+    "t",
+    "red-sea"
+   ],
+   "src": [
+    [
+     "World Economic Forum: the Suez Canal in numbers",
+     "https://www.weforum.org/stories/trade-and-investment/the-suez-canal-in-numbers/"
+    ],
+    [
+     "Flexport: ships transit the Suez again (2021)",
+     "https://www.flexport.com/blog/ships-transit-the-suez-again-as-downstream-trade-impacts-start-to-surface/index.md"
+    ]
+   ]
+  },
+  {
+   "id": "octopus",
+   "n": "Off West Africa",
+   "c": [
+    -5.5,
+    2.6
+   ],
+   "art": "octopus",
+   "hint": "Something with eight arms is minding the internet.",
+   "t": "The internet lives with the fish",
+   "x": "The octopus is our invention. The cables aren’t. Glass threads on the seabed carry about 99% of the internet traffic between countries. In March 2024 several of them failed together off this coast, probably because of an underwater rock slide, and West Africa’s internet stumbled.",
+   "w": "We say our photos are “in the cloud”. Would people worry about them differently if we said “in the sea”?",
+   "go": [
+    "How the AI race reaches the sea floor",
+    "r",
+    "lagos"
+   ],
+   "src": [
+    [
+     "International Telecommunication Union: submarine cable resilience",
+     "https://www.itu.int/en/mediacentre/Pages/PR-2024-11-29-advisory-body-submarine-cable-resilience.aspx"
+    ],
+    [
+     "Internet Society: 2024 West Africa submarine cable outage",
+     "https://www.internetsociety.org/resources/doc/2024/2024-west-africa-submarine-cable-outage-report/"
+    ]
+   ]
+  },
+  {
+   "id": "thunder",
+   "n": "Benin City, Nigeria",
+   "c": [
+    5.62,
+    6.33
+   ],
+   "art": "axe",
+   "hint": "After heavy rain, look at the ground.",
+   "t": "The stone that fell from the sky",
+   "x": "People in southern Nigeria have long found smooth, sharp stones after storms. In Yoruba tradition they are edun àrá, thunderstones thrown by Sango. Archaeologists recognise them as axes, ground into shape by people thousands of years ago.",
+   "w": "One likely reason they turn up after storms: rain washes away the soil that hid them. So two things can be true. A person made it, and it mattered to others as a sign from the sky.",
+   "go": [
+    "Open Nigeria",
+    "c",
+    "NGA"
+   ],
+   "src": [
+    [
+     "Sainsbury Centre: Shango staff and edun ara",
+     "https://sainsburycentre.ac.uk/?p=30902"
+    ],
+    [
+     "Science Museum Group: a stone axe head linked with Shango",
+     "https://collection.sciencemuseumgroup.org.uk/objects/co106974/stone-axe-head-regarded-by-yoruba-as-a-symbol-of-s-axe-head"
+    ]
+   ]
+  },
+  {
+   "id": "igbo",
+   "n": "Igbo-Ukwu, Nigeria",
+   "c": [
+    7.02,
+    6.02
+   ],
+   "art": "pot",
+   "hint": "Zoom in on southern Nigeria. Somebody’s treasure is under a compound.",
+   "t": "The beads that travelled",
+   "x": "In 1938 Isaiah Anozie was digging in his compound at Igbo-Ukwu when he struck finely made bronze. Archaeologists later dated the finds to about the 9th to 11th century, and counted more than 165,000 beads. The metal looks local. Some of the beads seem to have come from as far as Egypt.",
+   "w": "That is centuries before European ships reached this coast. Who carried the beads, and what did they take home in return? Nobody knows for certain.",
+   "go": [
+    "See Nigeria again, in five stops",
+    "j",
+    "nigeria-again"
+   ],
+   "src": [
+    [
+     "Smarthistory: Igbo-Ukwu",
+     "https://smarthistory.org/?p=62761"
+    ],
+    [
+     "Study of the Igbo-Ukwu metals (2022)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786"
+    ]
+   ]
+  },
+  {
+   "id": "timbuktu",
+   "n": "Timbuktu, Mali",
+   "c": [
+    -3.0,
+    16.77
+   ],
+   "art": "books",
+   "hint": "At the edge of the Sahara, a library went into hiding.",
+   "t": "The great book rescue",
+   "x": "When armed groups took Timbuktu in 2012, librarians and families packed old manuscripts into about 2,400 metal chests and slipped them out by road and river. One university project counts some 285,000 items carried to Bamako. Other counts are higher.",
+   "w": "The books cover law, stars, medicine and more. If you had one night and one box, what would you save from your own house?",
+   "go": [
+    "Open Mali",
+    "c",
+    "MLI"
+   ],
+   "src": [
+    [
+     "University of Hamburg: Timbuktu manuscripts",
+     "https://www.csmc.uni-hamburg.de/timbuktu/manuscripts.html"
+    ],
+    [
+     "PBS: manuscripts begin to return home (2025)",
+     "https://www.pbs.org/newshour/world/timbuktus-famed-manuscripts-return-home-after-13-years-in-malis-capital"
+    ]
+   ]
+  },
+  {
+   "id": "giraffe",
+   "n": "Malindi, Kenya",
+   "c": [
+    40.1,
+    -3.2
+   ],
+   "art": "giraffe",
+   "hint": "A very tall passenger once left this coast by boat.",
+   "t": "The giraffe that went to China",
+   "x": "In 1414 envoys from Malindi gave a giraffe to a Chinese fleet they met in Bengal. Another followed. At the emperor’s court it was greeted as a qilin, a magical animal that was said to appear in the time of a good ruler.",
+   "w": "The emperor had taken his throne by force, so a sign of good rule was very welcome. A gift can also be a message. What did Malindi want to say?",
+   "go": [
+    "Open Kenya",
+    "c",
+    "KEN"
+   ],
+   "src": [
+    [
+     "Science News: the giraffes that sailed to medieval China",
+     "https://www.sciencenews.org/blog/wild-things/giraffes-sailed-medieval-china"
+    ]
+   ]
+  },
+  {
+   "id": "akara",
+   "n": "Salvador, Brazil",
+   "c": [
+    -38.5,
+    -12.97
+   ],
+   "art": "akara",
+   "hint": "Follow the smell of hot oil across the Atlantic.",
+   "t": "Akara, with a Brazilian passport",
+   "x": "In Salvador, women in white sell acarajé: bean cakes fried in palm oil. If you know akara, you know this. The recipe and the name crossed the ocean with enslaved West Africans, many of them Yoruba speakers. Brazil now protects the sellers’ craft as national heritage.",
+   "w": "People were taken from almost everything they owned. A recipe is hard to take from anyone. What would you still have if you had to leave with nothing?",
+   "go": [
+    "Open Brazil",
+    "c",
+    "BRA"
+   ],
+   "src": [
+    [
+     "Wilson Center: acarajé and Afro-Brazilian culture",
+     "https://www.wilsoncenter.org/blog-post/acaraje-is-a-central-element-of-afro-brazilian-culture"
+    ]
+   ]
+  },
+  {
+   "id": "jollof",
+   "n": "Saint-Louis, Senegal",
+   "c": [
+    -16.5,
+    16.03
+   ],
+   "art": "rice",
+   "hint": "An argument is cooking on Africa’s western edge.",
+   "t": "Sorry, Nigeria. Sorry, Ghana.",
+   "x": "The word jollof goes back to the Wolof people and their old state in Senegal. In 2021 UNESCO listed Senegal’s rice and fish dish, ceebu jën, as living heritage, and traced it to fishing communities on the island of Saint-Louis.",
+   "w": "UNESCO did not rule on whose jollof tastes best, whatever the headlines said. A name can start in one place and a dish can grow up in many.",
+   "go": [
+    "Open Senegal",
+    "c",
+    "SEN"
+   ],
+   "src": [
+    [
+     "UNESCO: ceebu jën, a culinary art of Senegal",
+     "https://ich.unesco.org/en/RL/ceebu-jen-a-culinary-art-of-senegal-01748"
+    ]
+   ]
+  },
+  {
+   "id": "aral",
+   "n": "Moynaq, Uzbekistan",
+   "c": [
+    59.02,
+    43.77
+   ],
+   "art": "wreck",
+   "hint": "These ships are parked in a desert.",
+   "t": "The sea that walked away",
+   "x": "Moynaq was a fishing port. Then Soviet planners sent the two rivers that fed the Aral Sea to water cotton fields. The sea shrank, the fish died, and the boats were left on sand. The nearest shore is now about 100 km away.",
+   "w": "The cotton was real, and so were the jobs it made. Who should have had a say before the rivers were turned?",
+   "go": [
+    "Whose water is the Nile?",
+    "t",
+    "nile"
+   ],
+   "src": [
+    [
+     "NPR: how the Aral Sea dried up (2024)",
+     "https://www.npr.org/2024/10/26/nx-s1-5110125/one-of-the-worlds-largest-inland-lakes-has-dried-up-from-soviet-era-irrigation-plans"
+    ]
+   ]
+  },
+  {
+   "id": "seeds",
+   "n": "Svalbard, Norway",
+   "c": [
+    15.49,
+    78.24
+   ],
+   "art": "vault",
+   "hint": "Far north, there is a door in a frozen hill.",
+   "t": "The world’s spare seeds",
+   "x": "Behind this door, more than 1.4 million seed samples sleep in the cold: spare copies of the crops people eat. The first big withdrawal came in 2015, after war cut scientists off from their seed bank near Aleppo in Syria. They grew the seeds, then sent fresh ones back.",
+   "w": "It only works if countries that disagree about almost everything trust one freezer. Why might they manage that for seeds and not for other things?",
+   "go": [
+    "Open Norway",
+    "c",
+    "NOR"
+   ],
+   "src": [
+    [
+     "Norwegian government: 1.4 million samples (2026)",
+     "https://www.regjeringen.no/en/whats-new/svalbard-global-seed-vault-crosses-major-milestone-1.4-million-seed-samples-secured/id3166080/"
+    ],
+    [
+     "Al Jazeera: Syria war and the seed vault (2015)",
+     "https://www.aljazeera.com/amp/news/2015/9/23/syria-war-spurs-opening-of-doomsday-arctic-seed-vault"
+    ]
+   ]
+  },
+  {
+   "id": "moai",
+   "n": "Rapa Nui, Chile",
+   "c": [
+    -109.35,
+    -27.12
+   ],
+   "art": "moai",
+   "hint": "In the emptiest part of the Pacific, somebody big is waiting.",
+   "t": "Did the statues walk?",
+   "x": "Rapa Nui tradition says the giant statues walked to their places. Two archaeologists tested it: with ropes and 18 people, a 4.35-ton copy rocked itself 100 metres down a track in 40 minutes, a bit like shifting a fridge.",
+   "w": "Another archaeologist answered that this shows it was possible, not that it happened. That is a useful gap to notice, in any argument.",
+   "go": [
+    "Open Chile",
+    "c",
+    "CHL"
+   ],
+   "src": [
+    [
+     "Binghamton University: the walking moai (2025)",
+     "https://www.binghamton.edu/news/story/5830/easter-islands-statues-actually-walked-and-physics-backs-it-up"
+    ]
+   ]
+  },
+  {
+   "id": "penguin",
+   "n": "Near Cape Town, South Africa",
+   "c": [
+    18.45,
+    -34.2
+   ],
+   "art": "penguin",
+   "hint": "Not every penguin has met snow.",
+   "t": "Penguins on an African beach",
+   "x": "African penguins nest on the coasts of South Africa and Namibia, sometimes a short walk from people’s houses. In 2024 they were listed as critically endangered. About 9,900 pairs were left in 2023, largely because there are fewer fish for them to eat.",
+   "w": "The penguins and the fishing boats want the same small fish. How would you share them?",
+   "go": [
+    "If everyone shares a field, does somebody always ruin it?",
+    "t",
+    "commons"
+   ],
+   "src": [
+    [
+     "BirdLife: African penguin",
+     "https://datazone.birdlife.org/species/factsheet/african-penguin-spheniscus-demersus/details"
+    ]
+   ]
+  }
+ ],
+ "spins": [
+  {
+   "c3": "FRA",
+   "t": "France’s longest border is in the Amazon",
+   "x": "Its longest land border isn’t with Spain or Germany. It’s with Brazil: about 700 km of river and rainforest, because French Guiana, in South America, is part of France.",
+   "src": [
+    "Wikipedia: Brazil–France border",
+    "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border"
+   ]
+  },
+  {
+   "c3": "DJI",
+   "t": "Rival armies are neighbours here",
+   "x": "The United States and China both have military bases in this small country, about 11 km apart. France, Japan and Italy have forces here too. Look at the narrow sea beside it and you’ll see why.",
+   "src": [
+    "Al Jazeera: “Our geography is our oil” (2026)",
+    "https://www.aljazeera.com/news/2026/4/8/our-geography-is-our-oil-why-djibouti-hosts-many-foreign-military-bases"
+   ]
+  },
+  {
+   "c3": "ETH",
+   "t": "Thirteen months, and a different year",
+   "x": "Ethiopia’s calendar has twelve months of 30 days and a tiny thirteenth of five or six. Its year number runs seven or eight behind the one on your phone.",
+   "src": [
+    "timeanddate.com: the Ethiopian calendar",
+    "https://www.timeanddate.com/calendar/ethiopia-calendar.html"
+   ]
+  },
+  {
+   "c3": "MDG",
+   "t": "An African island with a cousin in Borneo",
+   "x": "The closest known relative of the Malagasy language is spoken on Borneo, on the far side of the Indian Ocean. Long ago, people crossed all that water and stayed.",
+   "src": [
+    "Study: Malagasy language and origins",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4870696"
+   ]
+  },
+  {
+   "c3": "BOL",
+   "t": "A navy with no sea",
+   "x": "Bolivia lost its coast to Chile in a war that began in 1879. It still has a navy, which patrols rivers and Lake Titicaca, and it still marks a Day of the Sea every year.",
+   "src": [
+    "Wikipedia: Bolivian Navy",
+    "https://en.wikipedia.org/wiki/Bolivian_Navy"
+   ]
+  },
+  {
+   "c3": "PNG",
+   "t": "More languages than any other country",
+   "x": "About 840 languages are spoken here, by about 11 million people. Nigeria comes third in the world, with more than 500.",
+   "src": [
+    "Our World in Data: living languages",
+    "https://ourworldindata.org/data-insights/papua-new-guinea-has-more-living-languages-than-any-other-country"
+   ]
+  },
+  {
+   "c3": "RWA",
+   "t": "The parliament with the most women",
+   "x": "Women hold 51 of the 80 seats in Rwanda’s lower house, the highest share in the world. Reserved seats explain part of it. How much power parliament itself has is another question.",
+   "src": [
+    "Inter-Parliamentary Union: Rwanda",
+    "https://www.ipu.org/parlement/RW"
+   ]
+  },
+  {
+   "c3": "KAZ",
+   "t": "Your apple has family here",
+   "x": "The main wild ancestor of the apples in the market still grows in the mountains of Kazakhstan. Traders and animals carried its seeds west, and it mixed with sour European crab apples on the way.",
+   "src": [
+    "Cornell University: the surprising journey of the apple",
+    "https://news.cornell.edu/node/288141"
+   ]
+  },
+  {
+   "c3": "AIA",
+   "t": "The island that owns “.ai”",
+   "x": "Every web address ending in .ai belongs to this small Caribbean territory. In the first seven months of 2026 the fees brought in nearly half of its government’s revenue, according to its premier. Two letters, given out long before the AI boom.",
+   "src": [
+    "Jamaica Gleaner: Anguilla’s .ai earnings (October 2026)",
+    "https://jamaica-gleaner.com/article/business/20261009/anguillas-ai-domain-registration-earns-us80m-year-date-more-all-taxes"
+   ]
+  },
+  {
+   "c3": "LSO",
+   "t": "The whole country is up a mountain",
+   "x": "Lesotho is the only independent country that sits entirely above 1,000 metres. Even its lowest point is about 1,400 metres up. It is also completely surrounded by one neighbour.",
+   "src": [
+    "Wikipedia: geography of Lesotho",
+    "https://en.wikipedia.org/wiki/Geography_of_Lesotho"
+   ]
+  },
+  {
+   "c3": "KIR",
+   "t": "One country, four hemispheres",
+   "x": "Kiribati’s islands are scattered so widely that it has land north and south of the Equator, and east and west of the 180° line. About 138,000 people live there.",
+   "src": [
+    "WorldAtlas: the country in all four hemispheres",
+    "https://www.worldatlas.com/articles/which-is-the-only-country-in-the-world-that-spreads-across-all-four-hemispheres.html"
+   ]
+  },
+  {
+   "c3": "GNQ",
+   "t": "Spanish, spoken next door to Cameroon",
+   "x": "Equatorial Guinea was a Spanish colony, so Spanish is an official language here, alongside French and Portuguese. Malabo, its long-time capital, is on an island closer to Cameroon than to its own mainland."
+  },
+  {
+   "c3": "MNG",
+   "t": "Room to breathe",
+   "x": "Mongolia is much bigger than Nigeria and has fewer people than many Nigerian states. On average, that’s about two people for every square kilometre."
+  },
+  {
+   "c3": "BGD",
+   "t": "Small country, enormous crowd",
+   "x": "Bangladesh has more people than Russia, on less than a hundredth of the land. Most of it is low, flat river delta, so water decides a great deal here."
+  }
+ ],
+ "race": {
+  "now": {
+   "date": "24 December 2026",
+   "t": "What just changed",
+   "x": [
+    "The US Congress passed a law that would ban sales of the most advanced AI chips to China and limit sales of chip-making machines. President Trump said he would sign it.",
+    "China promised to answer, and is reported to be weighing limits on rare earths.",
+    "The two countries had just extended their trade truce to 10 July 2027."
+   ],
+   "w": "Notice the pattern: each side is squeezing the step it controls. One side has the chips and the other has the rocks.",
+   "src": [
+    [
+     "NPR: what’s in the chip bill (21 December 2026)",
+     "https://www.npr.org/2026/12/21/nx-s1-6087207/congress-nvidia-china-export-control-bill"
+    ],
+    [
+     "CBS News: Trump says he will sign",
+     "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
+    ],
+    [
+     "Investor’s Business Daily: truce and rare earths",
+     "https://www.investors.com/news/rare-earth-stocks-sink-trump-congress-chip-export-controls-us-china-trade-war/"
+    ]
+   ]
+  },
+  "groups": [
+   [
+    "rocks",
+    "The rocks",
+    "#D98A12"
+   ],
+   [
+    "makers",
+    "The makers",
+    "#2F7FB5"
+   ],
+   [
+    "power",
+    "The power",
+    "#C2412D"
+   ],
+   [
+    "cables",
+    "The cables",
+    "#1E8C86"
+   ],
+   [
+    "people",
+    "The people",
+    "#7D5BA6"
+   ]
+  ],
+  "places": [
+   {
+    "id": "baotou",
+    "g": "rocks",
+    "n": "Baotou, China",
+    "c": [
+     109.84,
+     40.66
+    ],
+    "c3": "CHN",
+    "art": "rock",
+    "t": "The rocks everyone needs refined",
+    "x": "Rare earths go into the strong magnets inside motors, hard drives and factory machines. Plenty of countries have them in the ground. Separating them is the hard, dirty part. In 2024 China did about 60% of the mining for magnet metals and 91% of the refining.",
+    "q": "If China stopped selling them, what would hurt first?",
+    "o": [
+     "Factories that make magnets and motors",
+     "The phones already in people’s pockets",
+     "Nothing, since other countries have the rocks"
+    ],
+    "r": "Makers of motors, cars and machines would feel it as their stocks ran down. The phone you already own would keep working.",
+    "b": "The United States and Australia mine rare earths too. Refining is slower to rebuild than mining.",
+    "u": "China is reported to be weighing a ban in answer to America’s new chip law. A threat can also be a way to bargain.",
+    "src": [
+     [
+      "International Energy Agency: rare earth elements",
+      "https://www.iea.org/reports/rare-earth-elements/executive-summary"
+     ]
+    ]
+   },
+   {
+    "id": "sprucepine",
+    "g": "rocks",
+    "n": "Spruce Pine, United States",
+    "c": [
+     -82.06,
+     35.91
+    ],
+    "c3": "USA",
+    "art": "quartz",
+    "t": "A small town with very clean sand",
+    "x": "To make a chip you melt silicon, and the bowl has to be so pure that it doesn’t spoil the melt. Much of the quartz for those bowls comes from this one mountain town. Reports call it most of the world’s supply, though the mining companies don’t publish their share.",
+    "q": "In September 2024 a hurricane shut the mines. What happened to the world’s chips?",
+    "o": [
+     "Factories lived on stored quartz until mining restarted",
+     "Chip-making stopped everywhere the next day",
+     "The world gave up on quartz"
+    ],
+    "r": "One mine restarted a little over ten days later. An analyst thought stored quartz could have covered two or three months.",
+    "b": "Russia and Brazil have quartz as well. Experts said none matched this town for both purity and amount.",
+    "u": "How long the stores would really have lasted. Nobody had to find out.",
+    "src": [
+     [
+      "NPR: Hurricane Helene and Spruce Pine (2024)",
+      "https://www.npr.org/2024/09/30/nx-s1-5133462/hurricane-helene-quartz-microchips-solar-panels-spruce-pine"
+     ],
+     [
+      "Tom’s Hardware: the mine reopens (2024)",
+      "https://www.tomshardware.com/tech-industry/quartz-mine-crucial-for-making-chips-reopens-ten-days-after-hurricane-helenes-devastation"
+     ]
+    ]
+   },
+   {
+    "id": "santaclara",
+    "g": "makers",
+    "n": "Santa Clara, United States",
+    "c": [
+     -121.96,
+     37.35
+    ],
+    "c3": "USA",
+    "art": "design",
+    "t": "The company that draws the chip",
+    "x": "Nvidia designs the chips behind much of today’s AI. One research group estimates that it supplied 68% of the new AI computing power sold at the end of 2025, with Google next at 19%. It draws the chips here. Most of them are made in Taiwan.",
+    "q": "If Nvidia shut tomorrow, who would be stuck first?",
+    "o": [
+     "Companies waiting to fill new AI data centres",
+     "Everyone who owns a phone",
+     "Only the people of California"
+    ],
+    "r": "New data centres would be delayed. Chips already running would carry on.",
+    "b": "Google, AMD and several Chinese companies design AI chips too. Much AI software is built around Nvidia, so switching takes time.",
+    "u": "How long one company can hold so much of the market.",
+    "src": [
+     [
+      "Epoch AI: AI chip share by designer (2026)",
+      "https://epoch.ai/graphs/ai-chip-market-share-by-designer"
+     ]
+    ]
+   },
+   {
+    "id": "veldhoven",
+    "g": "makers",
+    "n": "Veldhoven, Netherlands",
+    "c": [
+     5.4,
+     51.42
+    ],
+    "c3": "NLD",
+    "art": "machine",
+    "t": "The machine that makes the chips",
+    "x": "One company, ASML, makes the machines that print the tiniest patterns on advanced chips. No other company in the world sells them. In 2022 one could cost up to $200 million, with parts from nearly 800 suppliers.",
+    "q": "If ASML stopped shipping, what would happen to advanced chips?",
+    "o": [
+     "Today’s factories would carry on, but couldn’t grow",
+     "Every chip would stop working",
+     "A rival would take over next month"
+    ],
+    "r": "Machines already in place would keep printing while they could be repaired. New factories would have nothing to put inside.",
+    "b": "Nikon in Japan makes older kinds of printing machine. Nobody else sells this one.",
+    "u": "Whether China can build its own, and how soon. American rules mean ASML can’t sell it this machine.",
+    "src": [
+     [
+      "CNBC: inside ASML (2022)",
+      "https://www.cnbc.com/2022/03/23/inside-asml-the-company-advanced-chipmakers-use-for-euv-lithography.html"
+     ],
+     [
+      "The Irish Times: the machines behind AI chips (October 2026)",
+      "https://www.irishtimes.com/technology/2026/10/01/cornering-the-market-for-machines-that-make-nvidias-ai-chips/"
+     ]
+    ]
+   },
+   {
+    "id": "hsinchu",
+    "g": "makers",
+    "n": "Hsinchu, Taiwan",
+    "c": [
+     120.97,
+     24.8
+    ],
+    "c3": "TWN",
+    "art": "chip",
+    "t": "The island that prints the future",
+    "x": "Drawing a chip is one job. Making it is another. One industry study estimated that in 2022 Taiwan had about 69% of the world’s capacity for the most advanced logic chips.",
+    "q": "If ships couldn’t reach Taiwan for three months, what would you expect?",
+    "o": [
+     "Shortages of phones, cars and machines around the world",
+     "Only Taiwan would notice",
+     "Every AI would switch off at once"
+    ],
+    "r": "Shortages would spread over weeks and months as stocks ran out. Chips already in use would keep working.",
+    "b": "The United States, Japan and Europe are paying for factories at home. Those take years.",
+    "u": "Whether the chips make a war less likely, because everyone would lose, or make the island a bigger prize. People argue both. China claims Taiwan as its territory; Taiwan governs itself.",
+    "src": [
+     [
+      "SIA and Boston Consulting Group: chip supply chain (2024)",
+      "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf"
+     ]
+    ]
+   },
+   {
+    "id": "icheon",
+    "g": "makers",
+    "n": "Icheon, South Korea",
+    "c": [
+     127.44,
+     37.27
+    ],
+    "c3": "KOR",
+    "art": "memory",
+    "t": "The chip that remembers",
+    "x": "AI chips are greedy for data, so a special, very fast memory sits right beside them. Two South Korean companies, SK hynix and Samsung, took about 79% of the money spent on it in the third quarter of 2026.",
+    "q": "If that memory stopped coming, what would happen to new AI chips?",
+    "o": [
+     "Many couldn’t be finished",
+     "They’d sell as normal, only slower",
+     "Nothing, since everyone makes this memory"
+    ],
+    "r": "A fast chip with nothing to feed it is no use, so many would sit unfinished.",
+    "b": "Micron, an American company, makes it too, with about a fifth of the shipments expected in 2026.",
+    "u": "Which of the two rivals leads next year. One forecast has Samsung overtaking.",
+    "src": [
+     [
+      "The Korea Times: the memory race narrows (December 2026)",
+      "https://koreatimes.co.kr/business/tech-science/20261213/gap-between-sk-samsung-in-hbm-market-share-narrows-to-single-digits"
+     ],
+     [
+      "Counterpoint: 2027 memory forecast",
+      "https://counterpointresearch.com/en/insights/hbm-2027-samsung-shipment-share-lead"
+     ]
+    ]
+   },
+   {
+    "id": "ashburn",
+    "g": "power",
+    "n": "Ashburn, United States",
+    "c": [
+     -77.49,
+     39.04
+    ],
+    "c3": "USA",
+    "art": "server",
+    "t": "The cloud is a building",
+    "x": "The county around Ashburn, in Virginia, says it has the highest concentration of data centres in the world. They need power day and night. In 2024 the United States used 45% of the electricity that went into the world’s data centres, China 25% and Europe 15%.",
+    "q": "If the power here failed for days, who would notice?",
+    "o": [
+     "People using some apps in many countries",
+     "Only people in Virginia",
+     "Nobody, since the cloud floats"
+    ],
+    "r": "Data centres keep batteries and generators, so a short cut might pass unseen. A long one could reach apps used far away.",
+    "b": "Big companies keep copies in several regions. Not every service pays for that.",
+    "u": "Who should pay for the new power lines. Virginia’s own study warned that household bills could rise.",
+    "src": [
+     [
+      "International Energy Agency: Energy and AI (2025)",
+      "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+     ],
+     [
+      "Loudoun County: data centres and energy",
+      "https://www.loudoun.gov/6404/Energy-Issues-Considerations"
+     ],
+     [
+      "Virginia’s data centre study (2024)",
+      "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf"
+     ]
+    ]
+   },
+   {
+    "id": "lagos",
+    "g": "cables",
+    "n": "Lekki, Lagos, Nigeria",
+    "c": [
+     3.75,
+     6.43
+    ],
+    "c3": "NGA",
+    "art": "cable",
+    "t": "Where the answer comes ashore",
+    "x": "Ask an AI a question in Lagos and the answer may come from another continent, through a cable on the seabed. One of the newest, 2Africa, lands in Lekki. With its last section it is planned to stretch 45,000 km, longer than the Equator.",
+    "q": "In March 2024 several cables off West Africa failed together. What do more cables change?",
+    "o": [
+     "One break matters less",
+     "AI answers become more truthful",
+     "Nigeria owns the internet"
+    ],
+    "r": "Traffic can take another way round. A cable brings the answer, though. It doesn’t decide who owns the computer that gave it.",
+    "b": "Satellites help. Cables still carry about 99% of the traffic between countries.",
+    "u": "What it means to rely on a cable whose leading backer, Meta, is an American company.",
+    "src": [
+     [
+      "Meta: the core of 2Africa is complete (2025)",
+      "https://engineering.fb.com/2025/11/17/connectivity/core-2africa-system-completion-future-connectivity/"
+     ],
+     [
+      "International Telecommunication Union: submarine cable resilience",
+      "https://www.itu.int/en/mediacentre/Pages/PR-2024-11-29-advisory-body-submarine-cable-resilience.aspx"
+     ],
+     [
+      "Internet Society: 2024 West Africa submarine cable outage",
+      "https://www.internetsociety.org/resources/doc/2024/2024-west-africa-submarine-cable-outage-report/"
+     ]
+    ]
+   },
+   {
+    "id": "abuja",
+    "g": "people",
+    "n": "Abuja, Nigeria",
+    "c": [
+     7.49,
+     9.06
+    ],
+    "c3": "NGA",
+    "art": "speech",
+    "t": "Teaching a machine Yoruba, Hausa and Igbo",
+    "x": "Nigeria has its own open language model, N-ATLAS, shown at the United Nations in September 2025. It is built on top of an American model, Llama 3, and its makers’ partner uses American cloud services. Its own notes say its Yoruba still needs work.",
+    "q": "If the foreign cloud were switched off, what would Nigeria still have?",
+    "o": [
+     "The words, the recordings and the people who know how",
+     "A finished AI that needs no computers",
+     "Nothing at all"
+    ],
+    "r": "The data and the skill would stay. The computing power would have to come from somewhere else: Africa has about 18% of the world’s people and under 1% of its data centre capacity.",
+    "b": "A Nvidia-powered “AI factory” opened in South Africa in 2026, with Nigeria named as a later step.",
+    "u": "Whether a country should own the computers, or rent them and own the knowledge. Either way, good recordings and careful translation are work that’s needed now.",
+    "src": [
+     [
+      "N-ATLAS model notes",
+      "https://huggingface.co/NCAIR1/N-ATLaS"
+     ],
+     [
+      "TechCabal: Nigeria’s first open language model (2025)",
+      "https://techcabal.com/2025/09/26/the-high-stakes-push-to-build-nigerias-first-open-source-llm/"
+     ],
+     [
+      "The Africans Time: Africa’s AI and foreign-owned infrastructure (November 2026)",
+      "https://theafricanstime.com/news/africa-s-ai-ambitions-still-rely-on-foreign-owned-infrastructure-121667/"
+     ]
+    ]
+   },
+   {
+    "id": "nairobi",
+    "g": "people",
+    "n": "Nairobi, Kenya",
+    "c": [
+     36.82,
+     -1.29
+    ],
+    "c3": "KEN",
+    "art": "people",
+    "t": "The people who taught the machine",
+    "x": "AI learns from people who label examples, judge answers and filter out cruelty. Some of that work was done in Nairobi. In 2023 TIME reported take-home pay of about $1.32 to $2 an hour, for work that could include very distressing material.",
+    "q": "If this human work stopped, what would happen to AI?",
+    "o": [
+     "It would be harder to keep it useful and safe",
+     "It would improve by itself",
+     "Nothing, since machines did all of it"
+    ],
+    "r": "Somebody has to say which answer is better, and which should never be given.",
+    "b": "Companies now hand some of the checking to other AI systems. People still set the rules and judge hard cases.",
+    "u": "What fair pay looks like when the customer is thousands of miles away.",
+    "src": [
+     [
+      "TIME: the Kenyan workers behind a chatbot (2023)",
+      "https://time.com/6247678/openai-chatgpt-kenya-workers/"
+     ]
+    ]
+   }
+  ]
+ }
+}

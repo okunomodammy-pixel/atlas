@@ -14,8 +14,9 @@ sys.path.insert(0,str(ROOT))
 from build.site_version import make_worker
 BASE=(ROOT/'out/standalone/Mental-Map-Atlas.html').read_bytes()
 WORKER=(ROOT/'sw.js').read_text()
-versions={1:BASE,2:BASE.replace(b'"title": "Meet Nigeria again"',b'"title": "Meet Nigeria again - edition two"',1),3:BASE.replace(b'"title": "Meet Nigeria again"',b'"title": "Meet Nigeria again - edition three"',1)}
+versions={1:BASE,2:BASE.replace(b'"title":"Meet Nigeria again"',b'"title":"Meet Nigeria again - edition two"',1),3:BASE.replace(b'"title":"Meet Nigeria again"',b'"title":"Meet Nigeria again - edition three"',1)}
 versions[4]=versions[3]
+assert len({versions[1],versions[2],versions[3]})==3,'the test editions must differ from the real bundle'
 results=[]
 def check(name,ok,detail=''):
     results.append((name,bool(ok)));print(('PASS ' if ok else 'FAIL ')+name+('  '+str(detail) if detail else ''),flush=True)
@@ -61,7 +62,7 @@ try:
     p.click('#explorersbtn');p.wait_for_selector('#offline-apply',state='visible')
     p.evaluate("(()=>{window.realSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===store.key)throw new DOMException('full','QuotaExceededError');return realSet.call(this,k,v)};})()")
     p.click('#offline-apply');check('failed progress saving prevents an update reload',p.evaluate('!offlineState.applying && !!offlineState.registration.waiting'))
-    p.evaluate('(()=>{Storage.prototype.setItem=realSet;})()');p.click('#offline-apply');p.wait_for_function("!!D.journeys && D.journeys.title.includes('edition two')",timeout=30000);p.wait_for_function('offlineState.ready')
+    p.evaluate('(()=>{Storage.prototype.setItem=realSet;})()');p.click('#offline-apply');p.wait_for_function("typeof D!=='undefined' && !!D.journeys && D.journeys.title.includes('edition two')",timeout=30000);p.wait_for_function("typeof offlineState!=='undefined' && offlineState.ready")
     check('applying the waiting update preserves notes and progress',p.evaluate("saved.seen.includes('566') && journeyRecord().notes.lagos==='Kept through the update'"))
     names=p.evaluate('caches.keys()');check('activation removes only obsolete caches owned by this atlas',sum(n.startswith('atlas:') for n in names)==1 and 'unrelated-app' in names and 'mma-other' in names and 'mma-legacy' not in names,names)
     result=p.evaluate("async()=>{const r=await fetch('missing.png');return {status:r.status,type:r.headers.get('content-type'),text:await r.text()}}")
@@ -72,7 +73,7 @@ try:
     check('the last good version still opens offline after a failed update',p.evaluate("D.journeys.title.includes('edition two') && journeyRecord().notes.lagos==='Kept through the update'"))
     ctx.set_offline(False);Site.fail_asset=False;p.wait_for_function('!!offlineState.registration');p.evaluate('offlineState.registration.update()');p.wait_for_function('!!offlineState.registration.waiting',timeout=30000)
     check('retry can finish the previously failed update',p.evaluate('!!offlineState.registration.waiting'))
-    p.wait_for_function('offlineState.update');p.click('#explorersbtn');p.click('#offline-apply');p.wait_for_function("D.journeys.title.includes('edition three')",timeout=30000);p.wait_for_function('offlineState.ready')
+    p.wait_for_function('offlineState.update');p.click('#explorersbtn');p.click('#offline-apply');p.wait_for_function("typeof D!=='undefined' && !!D.journeys && D.journeys.title.includes('edition three')",timeout=30000);p.wait_for_function("typeof offlineState!=='undefined' && offlineState.ready")
     Site.version=4;Site.fail_asset=True;p.evaluate('offlineState.registration.update()');p.wait_for_function('!!offlineState.error',timeout=30000)
     ctx.set_offline(True);p.reload();p.wait_for_selector('#loading',state='hidden',timeout=10000)
     check('a failed worker-only update cannot delete the active document cache',p.evaluate("D.journeys.title.includes('edition three') && journeyRecord().notes.lagos==='Kept through the update'"))

@@ -442,6 +442,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
   .legend .lgt, .legend .lgn, .legend .lgd, .legend .lgk, .legend .lgb { grid-column: 1 / -1; } }
 /* __JOURNEYS_CSS__ */
 /* __TODAY_CSS__ */
+/* __FINDS_CSS__ */
 /* __FAMILY_CSS__ */
 /* __ROUNDS_CSS__ */
 /* __FILM_CSS__ */
@@ -530,6 +531,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
       <div class="peek" id="peek" role="dialog" aria-label="Place card" hidden></div>
       <div class="banner" id="banner" role="status" hidden></div>
       <div class="legend" id="legend" hidden></div>
+      <button class="spinbtn" id="spinbtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.500h-4.500"/></svg>Spin</button>
       <div class="zoom" role="group" aria-label="Zoom">
         <button id="zin" aria-label="Zoom in">+</button>
         <button id="zout" aria-label="Zoom out">−</button>
@@ -4423,10 +4425,10 @@ const COURSE = [
   ["politics", "World politics on the map", "Sovereignty, power, geopolitics, blocs and the theories behind them"],
   ["money", "Money and economies on the map", "Currencies, the CFA franc and the Eco, the naira, GDP and what economies sell"]];
 const COURSE_IDS = COURSE.map(c => c[0]);
-const NAV_LABEL = {explore: "Explore", journeys: "Journeys", today: "today’s question", course: "the course", quiz: "Play", tools: "Tools", about: "About"};
+const NAV_LABEL = {explore: "Explore", journeys: "Journeys", today: "today’s question", find: "things to find", spin: "the spin", race: "the AI race", course: "the course", quiz: "Play", tools: "Tools", about: "About"};
 COURSE.forEach(([id, n]) => NAV_LABEL[id] = n);
 saved.lessons = saved.lessons || {};
-const groupOf = m => COURSE_IDS.includes(m) || m === "course" ? "learn" : m === "journeys" || m === "today" ? "explore" : m;
+const groupOf = m => COURSE_IDS.includes(m) || m === "course" ? "learn" : ["journeys", "today", "find", "spin", "race"].includes(m) ? "explore" : m;
 const shortNum = n => n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 2) + " billion" : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + " million" : fmt(n);
 const UNKEYS = () => Object.keys(D.facts).filter(k => D.facts[k].un || D.facts[k].obs);
 
@@ -4490,7 +4492,7 @@ MODES.explore = () => { resetView();
   const cd = countryOfDay(), cf = cd && byKey.get(cd), cp = cf && PROFILES[cf.c3];
   const li = saved.lastLesson ? COURSE_IDS.indexOf(saved.lastLesson) : -1;
   const games = Object.keys(saved.best).length;
-  setPanel(`${todayCard()}${journeyHomeCard()}
+  setPanel(`${todayCard()}${globeRow()}${journeyHomeCard()}
   ${reviewCard()}
   <h3 class="home-more">Something lighter</h3>${filmInvite()}${labCover()}
   <button class="trail-invite" data-act="trails"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span><b>Border trails</b>Can you get to Ghana from Nigeria in three moves?</span><strong aria-hidden="true">→</strong></button>
@@ -4641,7 +4643,7 @@ async function boot() {
     D.partners = await get("partners");
     try { D.pl = await get("pipeline"); } catch (e) { D.pl = null; }
     try { D.journeys = await get("journeys"); } catch (e) { D.journeys = null; }
-    for (const n of ["phone", "today"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
+    for (const n of ["phone", "today", "finds"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
   } catch (e) { $("#loading").textContent = "The map data did not load. Reload the page to try again."; return; }
   Object.entries(D.facts).forEach(([k, f]) => { byKey.set(k, f); byC3.set(f.c3, k); }); applyWPP(); plApply();
   buildMap(); render(); $("#loading").hidden = true; IDX = searchIndex();
@@ -4693,5 +4695,6 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
 /* __SUMMIT_JS__ */
 /* __OFFLINE_JS__ */
 /* __CONTENT_JS__ */
+/* __FINDS_JS__ */
 boot();
 </script>

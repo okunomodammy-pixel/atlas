@@ -27,7 +27,10 @@ function quickMenu(){
     ["All lessons",()=>setMode("course")],
     ["The negotiating table",ACT.summit],
     ["Today’s question",()=>setMode("today")],
-    ["The Phone in Your Hand",()=>ACT.jopen({dataset:{j:"phone-in-hand"}})]
+    ["The Phone in Your Hand",()=>ACT.jopen({dataset:{j:"phone-in-hand"}})],
+    ["Spin the globe",ACT.spin],
+    ["Things to find",ACT.findAll],
+    ["The AI race",ACT.race]
   ];
   const o=$("#overlay");
   o.innerHTML=`<div class="dialog pocket-menu" role="dialog" aria-modal="true" aria-labelledby="pocket-title">

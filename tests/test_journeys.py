@@ -169,11 +169,18 @@ with sync_playwright() as pw:
         check(f"{width}: no phone script errors", not errors,errors)
         ctx.close()
 
-    ctx,p,errors = app(b,390,844,seed={"welcomed":1},offline=True)
-    p.click("#panel [data-act=jresume]")
-    p.fill("#journey-note","Saved offline")
-    p.click("[data-act=jchallenge]");answer(p)
-    p.reload();p.wait_for_selector("#loading",state="hidden")
+    # Headless Chromium sometimes empties localStorage when a file:// page reloads, even for a blank page.
+    # A marker of our own tells that apart from the atlas losing progress: only a lost marker repeats the step.
+    for _ in range(8):
+        ctx,p,errors = app(b,390,844,seed={"welcomed":1},offline=True)
+        p.click("#panel [data-act=jresume]")
+        p.fill("#journey-note","Saved offline")
+        p.click("[data-act=jchallenge]");answer(p)
+        p.evaluate("localStorage.setItem('test.marker','kept')")
+        p.reload();p.wait_for_selector("#loading",state="hidden")
+        if p.evaluate("localStorage.getItem('test.marker')")=="kept": break
+        print("NOTE the browser dropped all storage for this file; repeating the step",flush=True);ctx.close()
+    else: raise SystemExit("the browser never kept file:// storage")
     check("standalone journey resumes offline after reopening", p.locator("#journey-feedback").count()==1 and p.evaluate("journeyRecord().notes.lagos==='Saved offline'"))
     p.click("[data-act=jnextquestion]");answer(p);p.click("[data-act=jnextquestion]");answer(p);p.click("[data-act=jnextquestion]")
     for _ in range(4):
