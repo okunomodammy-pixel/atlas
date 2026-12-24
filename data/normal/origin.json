@@ -13,10 +13,10 @@
   "organisation": "Refugee Population Statistics Database, UN High Commissioner for Refugees (UNHCR), uri: https://www.unhcr.org/refugee-statistics/download"
  },
  "fingerprint": "e5936387946c5286",
- "edition": "2026-11-11",
- "edition_label": "WDI, updated 2026-11-11",
- "edition_date": "2026-11-11",
- "retrieved": "2026-12-12T23:46:54Z",
+ "edition": "2026-12-16",
+ "edition_label": "WDI, updated 2026-12-16",
+ "edition_date": "2026-12-16",
+ "retrieved": "2026-12-24T22:35:57Z",
  "status_basis": "World Bank Indicators API: values are not flagged as estimates (obs_status blank)",
  "series": {
   "AFG": {
@@ -4367,9 +4367,9 @@
  "unmatched": [],
  "invalid": [],
  "attempts": [
-  "HTTP 200 in 1.4s"
+  "HTTP 200 in 0.5s"
  ],
- "hash": "9e85bf62782a301d",
+ "hash": "ec3c85d620fffcc3",
  "raw": [
   {
    "label": "indicator-SM.POP.RHCR.EO",
@@ -4378,7 +4378,7 @@
   },
   {
    "label": "SM.POP.RHCR.EO-p1",
-   "file": "data/raw/worldbank/8cec585861326c23.json.gz",
+   "file": "data/raw/worldbank/1b9a15ead156afa6.json.gz",
    "bytes": 409988
   }
  ]

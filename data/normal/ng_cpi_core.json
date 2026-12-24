@@ -12,17 +12,13 @@
   "dataset": "NBS homepage dashboard"
  },
  "fingerprint": "35dc053b46377780",
- "edition": "CPI Oct-2026",
- "edition_label": "NBS, CPI Oct-2026",
+ "edition": "CPI Nov-2026",
+ "edition_label": "NBS, CPI Nov-2026",
  "edition_date": null,
- "retrieved": "2026-12-12T21:19:24Z",
+ "retrieved": "2026-12-24T22:35:57Z",
  "status_basis": "official statistics as published by NBS on its homepage dashboard",
  "series": {
   "NGA": {
-   "2025-10": [
-    21.25,
-    "observed"
-   ],
    "2025-11": [
     20.59,
     "observed"
@@ -70,20 +66,24 @@
    "2026-10": [
     10.78,
     "observed"
+   ],
+   "2026-11": [
+    11.49,
+    "observed"
    ]
   }
  },
  "unmatched": [],
  "invalid": [],
  "attempts": [
-  "HTTP 200 in 2.2s"
+  "HTTP 200 in 2.5s"
  ],
- "hash": "7d753a046238f122",
+ "hash": "89c551bb6524f0a8",
  "raw": [
   {
    "label": "homepage",
-   "file": "data/raw/nbs/ac8e39e85e50bf79.json.gz",
-   "bytes": 161498
+   "file": "data/raw/nbs/e35536a529278a1e.json.gz",
+   "bytes": 162181
   }
  ]
 }

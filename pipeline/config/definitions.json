@@ -54,14 +54,14 @@
    "fingerprint": "35dc053b46377780",
    "label": "Core inflation (year on year)",
    "unit": "% year on year",
-   "confirmed": "2026-12-12T21:19:24Z",
+   "confirmed": "2026-12-24T22:35:57Z",
    "how": "routine"
   },
   "ng_cpi_food": {
    "fingerprint": "f48b5442d3d13e68",
    "label": "Food inflation (year on year)",
    "unit": "% year on year",
-   "confirmed": "2026-12-12T21:19:24Z",
+   "confirmed": "2026-12-24T22:35:57Z",
    "how": "routine"
   },
   "ng_petrol": {
@@ -103,7 +103,7 @@
    "fingerprint": "66e4298bc88d27dd",
    "label": "Official naira rate, us dollar (selling rate)",
    "unit": "naira per us dollar",
-   "confirmed": "2026-12-21T13:00:36Z",
+   "confirmed": "2026-12-24T22:35:57Z",
    "how": "routine"
   },
   "ca": {
@@ -138,22 +138,22 @@
    "fingerprint": "479a683eb198a1f1",
    "label": "Refugees under the mandate of the UNHCR by country or territory of asylum",
    "unit": "people",
-   "confirmed": "2026-12-12T23:56:15Z",
-   "how": "approved 1a16e6025d1021bc"
+   "confirmed": "2026-12-24T22:35:57Z",
+   "how": "routine"
   },
   "origin": {
    "fingerprint": "e5936387946c5286",
    "label": "Refugees under the mandate of the UNHCR by country or territory of origin",
    "unit": "people",
-   "confirmed": "2026-12-12T23:56:15Z",
-   "how": "approved 9e85bf62782a301d"
+   "confirmed": "2026-12-24T22:35:57Z",
+   "how": "routine"
   },
   "jobs": {
    "fingerprint": "4382287f8490f705",
    "label": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
    "unit": "% of labour force",
-   "confirmed": "2026-12-12T23:56:15Z",
-   "how": "approved d0e8e446109d726d"
+   "confirmed": "2026-12-24T22:35:57Z",
+   "how": "routine"
   }
  }
 }

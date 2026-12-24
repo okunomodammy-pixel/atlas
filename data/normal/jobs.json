@@ -13,10 +13,10 @@
   "organisation": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026"
  },
  "fingerprint": "4382287f8490f705",
- "edition": "2026-11-11",
- "edition_label": "WDI, updated 2026-11-11",
- "edition_date": "2026-11-11",
- "retrieved": "2026-12-12T23:46:54Z",
+ "edition": "2026-12-16",
+ "edition_label": "WDI, updated 2026-12-16",
+ "edition_date": "2026-12-16",
+ "retrieved": "2026-12-24T22:35:57Z",
  "status_basis": "World Bank Indicators API: values are not flagged as estimates (obs_status blank)",
  "series": {
   "AFG": {
@@ -3947,23 +3947,23 @@
   },
   "WORLD": {
    "2021": [
-    6.04556088000376,
+    6.04527375465429,
     "reported"
    ],
    "2022": [
-    5.23462796913747,
+    5.23446792913104,
     "reported"
    ],
    "2023": [
-    4.84991713588619,
+    4.84983997036236,
     "reported"
    ],
    "2024": [
-    4.80627976615483,
+    4.80630170632427,
     "reported"
    ],
    "2025": [
-    4.7913330740211,
+    4.79167094555329,
     "reported"
    ]
   },
@@ -4081,9 +4081,9 @@
  "unmatched": [],
  "invalid": [],
  "attempts": [
-  "HTTP 200 in 0.9s"
+  "HTTP 200 in 0.5s"
  ],
- "hash": "d0e8e446109d726d",
+ "hash": "6c61ff7f2b9acd2f",
  "raw": [
   {
    "label": "indicator-SL.UEM.TOTL.ZS",
@@ -4092,8 +4092,8 @@
   },
   {
    "label": "SL.UEM.TOTL.ZS-p1",
-   "file": "data/raw/worldbank/67cf0d0288691a33.json.gz",
-   "bytes": 404728
+   "file": "data/raw/worldbank/c3860005d991462c.json.gz",
+   "bytes": 404722
   }
  ]
 }

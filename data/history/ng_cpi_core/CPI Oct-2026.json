@@ -1,0 +1,89 @@
+{
+ "indicator": "ng_cpi_core",
+ "source": "nbs",
+ "source_code": "cpi:Core",
+ "name": "Core inflation (year on year)",
+ "unit": "% year on year",
+ "kind": "rate",
+ "definition": {
+  "label": "Core inflation (year on year)",
+  "unit": "% year on year",
+  "description": "Consumer prices excluding farm produce and energy, change over 12 months. Index base period 2024 = 100",
+  "dataset": "NBS homepage dashboard"
+ },
+ "fingerprint": "35dc053b46377780",
+ "edition": "CPI Oct-2026",
+ "edition_label": "NBS, CPI Oct-2026",
+ "edition_date": null,
+ "retrieved": "2026-12-12T21:19:24Z",
+ "status_basis": "official statistics as published by NBS on its homepage dashboard",
+ "series": {
+  "NGA": {
+   "2025-10": [
+    21.25,
+    "observed"
+   ],
+   "2025-11": [
+    20.59,
+    "observed"
+   ],
+   "2025-12": [
+    18.63,
+    "observed"
+   ],
+   "2026-01": [
+    17.72,
+    "observed"
+   ],
+   "2026-02": [
+    15.88,
+    "observed"
+   ],
+   "2026-03": [
+    16.21,
+    "observed"
+   ],
+   "2026-04": [
+    15.86,
+    "observed"
+   ],
+   "2026-05": [
+    16.82,
+    "observed"
+   ],
+   "2026-06": [
+    15.92,
+    "observed"
+   ],
+   "2026-07": [
+    14.97,
+    "observed"
+   ],
+   "2026-08": [
+    13.29,
+    "observed"
+   ],
+   "2026-09": [
+    12.95,
+    "observed"
+   ],
+   "2026-10": [
+    10.78,
+    "observed"
+   ]
+  }
+ },
+ "unmatched": [],
+ "invalid": [],
+ "attempts": [
+  "HTTP 200 in 2.2s"
+ ],
+ "hash": "7d753a046238f122",
+ "raw": [
+  {
+   "label": "homepage",
+   "file": "data/raw/nbs/ac8e39e85e50bf79.json.gz",
+   "bytes": 161498
+  }
+ ]
+}
