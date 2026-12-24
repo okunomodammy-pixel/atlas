@@ -1,0 +1,33 @@
+/* One question leads the home screen; everything else can wait. */
+.today-card { background: #143c4c; color: #fff6e2; border-radius: 22px 22px 22px 6px; padding: 18px; margin: 0 0 18px; }
+.today-card small, .today-row small { display: block; font: 600 12px/1.4 var(--sans); }
+.today-card small { color: #ffd081; }
+.today-card h2 { color: inherit; font-size: 25px; line-height: 1.2; margin: 6px 0 14px; }
+.today-card .btn.primary { background: #ffd081; border-color: #ffd081; color: #143c4c; box-shadow: 0 3px 0 #b98a3c; }
+.today .opts { margin: 10px 0 18px; }
+.today .opts button { min-height: 52px; font-size: 16px; }
+.today-verdict { border-left: 3px solid var(--sel); background: var(--tag); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+.today-verdict:focus { outline: none; }
+.today-verdict > b { font-size: 17px; }
+.today-verdict p { margin: 6px 0 0; }
+.today-again { color: var(--muted); }
+.panel .today-list { list-style: none; padding: 0; margin: 8px 0 20px; display: grid; gap: 8px; }
+.today-row { width: 100%; text-align: left; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); padding: 12px 14px; font: 14px/1.4 var(--sans); cursor: pointer; }
+.today-row:hover { border-color: var(--accent); }
+.today-row small { color: var(--muted); font-weight: 500; }
+.today-row b { display: block; font-size: 16px; margin: 2px 0; }
+.today-row q { display: block; margin-top: 6px; color: var(--muted); overflow-wrap: anywhere; }
+.journey-row { display: grid; grid-template-columns: 112px 1fr; width: 100%; padding: 0; overflow: hidden; margin: -6px 0 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--ink); text-align: left; font: 14px/1.4 var(--sans); cursor: pointer; }
+.journey-row:hover { border-color: var(--accent); }
+.journey-row .field-scene { margin: 0; height: 100%; }
+.journey-row .field-scene svg { height: 100%; min-height: 96px; border-radius: 0; }
+.journey-row figcaption { display: none; }
+.journey-row > span { padding: 12px 14px; }
+.journey-row small { display: block; color: var(--muted); font-size: 12px; }
+.journey-row b { display: block; font-size: 17px; margin: 2px 0; }
+.journey-switch { display: flex; gap: 8px; margin: 10px 0 14px; }
+.journey-switch button { flex: 1; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); font: 14px/1.25 var(--sans); cursor: pointer; }
+.journey-switch button[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--tag); font-weight: 600; }
+.home-more { margin: 24px 0 12px; }
+@media (max-width: 860px) { .today-card { padding: 14px 16px; margin-bottom: 14px; } .today-card h2 { font-size: 21px; margin: 4px 0 10px; } }
+@media (max-width: 520px) { body:has(.today) .legend { grid-template-columns: 1fr; max-width: calc(100% - 166px); } }

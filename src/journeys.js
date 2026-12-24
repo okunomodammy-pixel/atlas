@@ -1,17 +1,21 @@
 /* Guided journeys share the atlas's map, local save and spaced-review scheduler.
    Content is data, prompts use stable IDs, and every advance is learner-controlled. */
-const journeyData = () => D.journeys;
-const journeyTasks = () => journeyData() ? journeyData().stops.flatMap((stop, index) => stop.tasks.map(task => ({...task, stop, stopIndex: index}))) : [];
-const journeyTaskKey = task => `journey:${journeyData().id}:${task.id}`;
-function journeyRecord() {
-  const id = journeyData().id;
+const journeyList = () => [D.journeys, D.phone].filter(Boolean);
+const journeyById = id => journeyList().find(j => j.id === id);
+/* The first journey is the default, so saves made before there was a second one open where they left off. */
+const journeyData = () => journeyById(saved.activeJourney) || journeyList()[0];
+function useJourney(id) { if (journeyById(id)) saved.activeJourney = id; }
+const journeyTasks = (j = journeyData()) => j ? j.stops.flatMap((stop, index) => stop.tasks.map(task => ({...task, stop, stopIndex: index, journey: j.id}))) : [];
+const journeyTaskKey = task => `journey:${task.journey || journeyData().id}:${task.id}`;
+function journeyRecord(j = journeyData()) {
+  const id = j.id;
   saved.journeys = saved.journeys || {}; saved.placeSkills = saved.placeSkills || {};
   const r = saved.journeys[id] = saved.journeys[id] || {};
   r.visited = r.visited || {}; r.tasks = r.tasks || {}; r.notes = r.notes || {};
   r.cursor = r.cursor || {view: "story", stop: 0};
-  if (!journeyData().stops[r.cursor.stop || 0]) r.cursor = {view: "story", stop: 0};
+  if (!j.stops[r.cursor.stop || 0]) r.cursor = {view: "story", stop: 0};
   r.appliedRevisions=r.appliedRevisions || [];
-  for(const revision of journeyData().revisions || []) {
+  for(const revision of j.revisions || []) {
     if(r.appliedRevisions.includes(revision.to))continue;
     const old=`journey:${id}:${revision.from}`,fresh=`journey:${id}:${revision.to}`;
     if(saved.srs[old] && !saved.srs[fresh])saved.srs[fresh]={b:-1,d:DAY()+1,w:0,recalled:false,lastCorrect:null};
@@ -22,30 +26,36 @@ function journeyRecord() {
         r.review.archivedAnswers={...(r.review.archivedAnswers || {}),[revision.from]:r.review.answers[revision.from]};delete r.review.answers[revision.from];
       }
     }
-    if(reviewing || (r.cursor.view==="task" && journeyData().stops[r.cursor.stop].id===revision.stop && r.cursor.task===revision.task)) {
+    if(reviewing || (r.cursor.view==="task" && j.stops[r.cursor.stop].id===revision.stop && r.cursor.task===revision.task)) {
       delete r.cursor.answer;delete r.cursor.order;delete r.cursor.selected;r.cursor.hint=false;
     }
     r.appliedRevisions.push(revision.to);
   }
   return r;
 }
-const journeyDue = () => journeyTasks().filter(task => { const r = saved.srs[journeyTaskKey(task)]; return r && r.d <= DAY(); });
-function journeyNextDue() { const days = journeyTasks().map(t => saved.srs[journeyTaskKey(t)]).filter(r => r && r.d > DAY()).map(r => r.d); return days.length ? Math.min(...days) : null; }
+const journeyDue = j => journeyTasks(j).filter(task => { const r = saved.srs[journeyTaskKey(task)]; return r && r.d <= DAY(); });
+function journeyNextDue(j) { const days = journeyTasks(j).map(t => saved.srs[journeyTaskKey(t)]).filter(r => r && r.d > DAY()).map(r => r.d); return days.length ? Math.min(...days) : null; }
 function journeyHomeCard() {
   if (!journeyData()) return "";
   const j = journeyData(), r = journeyRecord(), visited = Object.keys(r.visited).length;
   return `<section class="journey-hero" aria-label="Featured journey">${journeyScene(j.stops[r.cursor.stop] || j.stops[0])}<div class="eyebrow">Journey · ${esc(activeExplorer()?.name || "My explorer")}</div><h2>${esc(j.title)}</h2>
     <p>${visited ? `${visited} of ${j.stops.length} places explored. Pick up your field notes.` : esc(j.subtitle)}</p>
-    <div class="btnrow"><button class="btn primary" data-act="jresume">${visited ? "Continue journey" : "Begin the journey"}</button><button class="btn" data-mode-go="journeys">All stops</button></div><div class="offline-label" id="offline-inline">${location.protocol==="file:"?"Standalone · available offline":"Progress stays with this explorer"}</div></section>`;
+    <div class="btnrow"><button class="btn primary" data-act="jresume">${visited ? "Continue journey" : "Begin the journey"}</button><button class="btn" data-mode-go="journeys">All stops</button></div><div class="offline-label" id="offline-inline">${location.protocol==="file:"?"Standalone · available offline":"Progress stays with this explorer"}</div></section>
+    ${journeyList().filter(o => o !== j).map(journeyRow).join("")}`;
+}
+function journeyRow(j) {
+  const n = Object.keys(saved.journeys?.[j.id]?.visited || {}).length;
+  return `<button class="journey-row" data-act="jopen" data-j="${j.id}">${journeyScene(j.stops[0])}<span><small>Journey · ${n ? `${n} of ${j.stops.length} places explored` : `${j.stops.length} places`}</small><b>${esc(j.title)}</b>${esc(j.subtitle)}</span></button>`;
 }
 function journeyReviewCard() {
-  if (!journeyData()) return "";
-  const n = journeyDue().length, next = journeyNextDue();
-  return n ? `<div class="card accent"><h4>Journey review</h4><p>${n} place-and-skill question${n === 1 ? "" : "s"} ready to revisit. Bring the places back without hints.</p><button class="btn primary" data-act="jreview">Review the journey</button></div>` : next ? `<p class="src">Journey review returns ${whenTxt(next)}. Your field journal is always open under Journeys.</p>` : "";
+  const due = journeyList().map(j => ({j, n: journeyDue(j).length})).filter(x => x.n);
+  if (due.length) return due.map(({j,n}) => `<div class="card accent"><h4>Journey review</h4><p>${n} question${n === 1 ? "" : "s"} from <b>${esc(j.title)}</b> ready to revisit. Bring the places back without hints.</p><button class="btn primary" data-act="jreview" data-j="${j.id}">Review the journey</button></div>`).join("");
+  const days = journeyList().map(j => journeyNextDue(j)).filter(d => d != null);
+  return days.length ? `<p class="src">Journey review returns ${whenTxt(Math.min(...days))}. Your field journal is always open under Journeys.</p>` : "";
 }
 function journeySources(stop) {
   const j = journeyData();
-  return `<details class="journey-detail journey-sources"><summary>Sources & map notes</summary><p>Illustrations are original sketches, not photographs. Pins are approximate; the Obudu pin marks the plateau area.</p>
+  return `<details class="journey-detail journey-sources"><summary>Sources & map notes</summary><p>${esc(j.sourceNote || "Illustrations are original sketches, not photographs. Pins are approximate; the Obudu pin marks the plateau area.")}</p>
     ${stop.sources.map(id => { const s = j.sources[id]; return `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>${s.note ? `<p>${esc(s.note)}</p>` : ""}`; }).join("")}<p>Content edition ${j.version} · editorial pass ${esc(stop.editorialDate || "2026-10-31")}. Geographic facts, illustrative examples and personal reflections serve different purposes.</p></details>`;
 }
 function journeyScene(stop) {
@@ -71,7 +81,12 @@ function journeyScene(stop) {
     roofs: '<path d="M0 57Q65 14 140 52T285 42T400 48V120H0z" fill="#a0b29b"/><path d="M0 83Q110 36 220 79T400 68V120H0z" fill="#677f6d"/>' + [20,80,140,200,260,320].map((x,i) => `<path d="M${x} ${78+i%2*13}h40v35h-40z" fill="#ead7b6"/><path d="M${x-5} ${78+i%2*13}l25-16 25 16z" fill="#a7593d"/>`).join(""),
     rivers: '<path fill="#b2c29c" d="M0 0h400v120H0z"/><path d="M36-10Q115 38 190 55M365-10Q285 37 190 55Q168 85 210 135" stroke="#5b9fb2" stroke-width="29" fill="none"/><circle cx="163" cy="63" r="7" fill="#e7aa48"/><path d="M156 72l-12 17" stroke="#f7f1d9" stroke-width="3"/>',
     cloth: '<path fill="#e8c895" d="M0 0h400v120H0z"/><path d="M0 36h400" stroke="#8a633d" stroke-width="3"/>' + [36,108,180,252,324].map((x,i) => `<path d="M${x} 34h47v69h-47z" fill="${i%2?'#2d536e':'#476c91'}"/><path d="M${x+8} 43l30 50m-30-12 30-26" stroke="#c3d9de" stroke-width="3" opacity=".75"/>`).join(""),
-    highlands: '<path fill="#c6dce0" d="M0 0h400v120H0z"/><path d="M0 84L86 25l72 46 83-54 159 55v48H0z" fill="#9caf8a"/><path d="M0 100l115-40 64 41 105-57 116 42v34H0z" fill="#577b63"/><path d="M0 120l128-37 97 37 116-39 59 20v19z" fill="#345e51"/><path d="M171 120q-34-25-10-41" stroke="#e7d5a4" stroke-width="4" fill="none"/>'
+    highlands: '<path fill="#c6dce0" d="M0 0h400v120H0z"/><path d="M0 84L86 25l72 46 83-54 159 55v48H0z" fill="#9caf8a"/><path d="M0 100l115-40 64 41 105-57 116 42v34H0z" fill="#577b63"/><path d="M0 120l128-37 97 37 116-39 59 20v19z" fill="#345e51"/><path d="M171 120q-34-25-10-41" stroke="#e7d5a4" stroke-width="4" fill="none"/>',
+    mine: '<path fill="#f2c48d" d="M0 0h400v120H0z"/><circle cx="318" cy="30" r="17" fill="#ffe9b8"/><path fill="#b9704a" d="M0 38h88l22 18h34l20 18h72l20-18h34l22-18h88v82H0z"/><path fill="#96543a" d="M0 60h60l26 20h40l18 16h112l18-16h40l26-20h60v60H0z"/><path fill="#713c2e" d="M0 88h70l26 16h208l26-16h70v32H0z"/><path d="M128 74l54 28m-54-28 62 8" stroke="#e8b382" stroke-width="3" stroke-dasharray="6 4"/><g fill="#1f7f8f"><path d="M196 99l8-10 11 3 3 9zM222 102l6-8 10 2 3 7z"/><path d="M178 103l5-7 8 2 2 6z" fill="#3d9fb0"/></g><path d="M66 60v-13m0 5l-7 5m7-5 7 4m-7 8-4 11m4-11 5 11" stroke="#2b2320" stroke-width="3" stroke-linecap="round"/><circle cx="66" cy="43" r="4.5" fill="#2b2320"/><path d="M61 42q5-8 10 0z" fill="#f8cc70"/>',
+    chip: '<path fill="#12384a" d="M0 0h400v120H0z"/><path d="M0 22h120l20 20M0 60h130M0 98h120l20-20M400 22H280l-20 20M400 60H270M400 98H280l-20-20M60 0v22M340 0v22M60 120V98M340 120V98" stroke="#3f93a0" stroke-width="3" fill="none"/><g fill="#f8cc70"><circle cx="60" cy="22" r="5"/><circle cx="340" cy="22" r="5"/><circle cx="60" cy="98" r="5"/><circle cx="340" cy="98" r="5"/></g><path d="M150 28v64M166 20v80M182 20v80M198 20v80M214 20v80M230 20v80M246 28v64" stroke="#d8dfd6" stroke-width="5"/><rect x="142" y="26" width="116" height="68" rx="7" fill="#0b2430" stroke="#8bc1bd" stroke-width="2"/><rect x="172" y="40" width="56" height="40" rx="3" fill="#dc7a4f"/><path d="M172 50h56m-56 10h56m-56 10h56M186 40v40m14-40v40m14-40v40" stroke="#ffd7a0"/>',
+    cable: '<path fill="#ffd39a" d="M0 0h400v44H0z"/><circle cx="82" cy="30" r="15" fill="#fff1bc"/><path fill="#397c87" d="M0 42h400v78H0z"/><path fill="#24606f" d="M0 66q100-10 200 0t200 0v54H0z"/><path fill="#17414f" d="M0 104q80-14 160-4t150-10 90 6v24H0z"/><path fill="#d9b27a" d="M400 34h-66q-22 6-34 26l100 4z"/><path fill="#fff6db" d="M344 20h36v20h-36z"/><path fill="#dc5841" d="M340 20l22-11 22 11z"/><path d="M362 38q-46 6-66 34t-92 22-100-4-104 14" fill="none" stroke="#f8cc70" stroke-width="4"/><path d="M362 38q-46 6-66 34t-92 22-100-4-104 14" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 12"/><path d="M118 44h64l-10 11h-44z" fill="#122f46"/><path d="M136 44V32h22v12" fill="#fff6db"/><path fill="#8bc1bd" d="M220 74q9-7 18 0-9 7-18 0m-3-4v8l5-4zM66 82q7-5 14 0-7 5-14 0m-3-3v6l4-3z"/>',
+    servers: '<path fill="#c9dcda" d="M0 0h400v120H0z"/><path fill="#fff" d="M58 38q2-15 18-13 8-14 24-7 16-3 17 12 13 1 11 13H62q-9-1-4-5zM286 30q2-11 14-10 7-10 19-4 13-2 13 9 10 1 8 10h-51q-7-1-3-5z" opacity=".9"/><path fill="#7fa08a" d="M0 98q100-10 200-2t200-2v26H0z"/><path fill="#335a63" d="M92 56h216v46H92z"/><path fill="#23424c" d="M92 50h216v8H92z"/>'+Array.from({length:9},(_,i)=>`<path fill="#12303a" d="M${102+i*22} 64h16v32h-16z"/><path stroke="${i%3?"#7fe0c8":"#f8cc70"}" stroke-width="2" stroke-dasharray="3 3" d="M${105+i*22} 70h10m-10 7h10m-10 7h10m-10 7h10"/>`).join("")+'<path d="M30 102V34m-13 10h26M20 56h20m330 46V34m-13 10h26M360 56h20M43 44q24 20 49 10m216 0q26 8 49-10" stroke="#40545a" stroke-width="2.5" fill="none"/>',
+    people: '<path fill="#f3cf9d" d="M0 0h400v120H0z"/><path fill="#d99b6c" d="M0 62V40h34V24h26v38h22V34h30v28h34V18h12v44h70V30h32v32h30V22h26v40h32V38h52v24z" opacity=".55"/><path fill="#8d5b45" d="M0 96h400v24H0z"/>'+[70,170,270].map((x,i)=>`<path fill="${["#1f7f8f","#dc5841","#5d6fa3"][i]}" d="M${x-20} 98q0-29 20-29t20 29z"/><circle cx="${x}" cy="56" r="12" fill="#5b3827"/><path fill="#24150f" d="M${x-13} 55q0-16 13-16t13 16q-13-8-26 0z"/><path fill="#17303a" d="M${x+20} 73h36v23h-36z"/><path stroke="#8de4da" stroke-width="2" d="M${x+25} 80h${18+i*3}m-${18+i*3} 5h26m-26 5h14"/>`).join("")
   };
   const details = {
     lagoon: `<g transform="translate(169 52) rotate(2)">
@@ -114,9 +129,23 @@ function drawJourneyMarkers() {
     g.select("text").attr("x",dx).attr("y",dy).attr("font-size",14/k).attr("display",quiet ? "none" : null);
   });
   G.countrylabels.attr("display", "none"); G.cities.attr("display", "none");
-  G.countries.selectAll("path").filter(d=>d.key === "566").style("fill","var(--land)");
+  const j = journeyData();
+  if (!j.view) G.countries.selectAll("path").filter(d=>d.key === "566").style("fill","var(--land)");
+  else G.countries.selectAll("path").filter(d=>j.stops.some(s=>byC3.get(s.country) === d.key)).style("fill","var(--nb)");
 }
 function fitJourneyMap() {
+  const j = journeyData();
+  if (j.view) {
+    // A world journey: turn the globe so that every stop faces the reader, then fill the space between the controls.
+    if (S.proj === "globe") {
+      projection.rotate([-j.view[0],-j.view[1],0]); const k = H < 235 ? 1.05 : 1.2;
+      svg.interrupt("orbit"); S.rot = projection.rotate(); svg.call(zoom.transform,d3.zoomIdentity.scale(k)); render(); return;
+    }
+    const pts = j.stops.map(s=>projection(s.coordinate)), xs = pts.map(p=>p[0]), ys = pts.map(p=>p[1]);
+    const x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys), top=78, room=Math.max(60,H-top-50);
+    const k = Math.max(1,Math.min(12,(W-130)/(x1-x0),room/(y1-y0)));
+    svg.call(zoom.transform,d3.zoomIdentity.translate(W/2-k*(x0+x1)/2,top+room/2-k*(y0+y1)/2).scale(k)); return;
+  }
   if (S.proj === "globe") { flyTo(featByKey.get("566"),{pad:H<235 ? .78 : 1.19,maxk:15,duration:0}); return; }
   // Reserve space for search and zoom controls instead of fitting underneath them.
   const [[x0,y0],[x1,y1]] = path.bounds(featByKey.get("566"));
@@ -128,9 +157,9 @@ function journeyMap(task, cursor) {
   stopQuiz();
   if (!G.journey) G.journey = root.append("g").attr("class", "journey-markers");
   const j = journeyData(), r = journeyRecord();
-  S.sel = "566"; paint();
-  G.countries.selectAll("path").classed("dim", d => d.key !== "566");
-  const states = topojson.feature(D.ng.states, Object.values(D.ng.states.objects)[0]).features;
+  S.sel = j.view ? null : "566"; paint();
+  G.countries.selectAll("path").classed("dim", d => !j.view && d.key !== "566");
+  const states = j.view ? [] : topojson.feature(D.ng.states, Object.values(D.ng.states.objects)[0]).features;
   G.states.selectAll("path").data(states).join("path").attr("class", "state").style("fill", "none").on("click", e => e.stopPropagation());
   setPins([]);
   const visited = j.stops.filter(s => r.visited[s.id]);
@@ -150,11 +179,11 @@ function journeyMap(task, cursor) {
   markers.selectAll("*").remove();
   markers.append("line"); markers.append("circle").attr("class","anchor"); markers.append("circle").attr("class","hit-area").attr("fill","transparent");
   markers.append("circle").attr("class","disc"); markers.append("text").text(d=>d.letter);
-  svg.attr("role","group").attr("aria-label", task ? "Nigeria journey map. Choose a lettered marker or use the answer buttons." : "Nigeria journey map. Numbered markers visit each stop.");
+  svg.attr("role","group").attr("aria-label", `${j.mapLabel || "Nigeria journey map"}. ${task ? "Choose a lettered marker or use the answer buttons." : "Numbered markers visit each stop."}`);
   S.quiz = {onClick(){},onSea(){},stop(){
     G.journey.selectAll("*").remove(); journeyMarkerData = [];
     G.countrylabels.attr("display",null); G.cities.attr("display",null); G.states.selectAll("*").remove();
-    svg.attr("role","img").attr("aria-label","Interactive world map");
+    svg.attr("role","img").attr("aria-label","Interactive world map"); G.countries.selectAll("path").style("fill",null);
   }};
   render(); fitJourneyMap(); drawJourneyMarkers();
 }
@@ -162,8 +191,8 @@ function journeyHub() {
   if (!journeyData()) { setPanel('<h2>Journeys</h2><p>This copy does not contain the journey data. Reopen a complete atlas download to continue.</p>'); return; }
   const j = journeyData(), r = journeyRecord();
   journeyLayout(false); journeyMap(null, {...r.cursor,overview:true});
-  setPanel(`<div class="eyebrow">Journeys</div><h2>${esc(j.title)}</h2><p class="lede">${esc(j.subtitle)}</p><p>${esc(j.intro)}</p>
-    <div class="btnrow"><button class="btn primary" data-act="jresume">${Object.keys(r.visited).length ? "Continue journey" : "Start in Lagos"}</button><button class="btn" data-act="jjournal">Your field journal</button></div>
+  setPanel(`<div class="eyebrow">Journeys</div>${journeyList().length > 1 ? `<div class="journey-switch" role="group" aria-label="Choose a journey">${journeyList().map(o=>`<button data-act="jpick" data-j="${o.id}" aria-pressed="${o===j}">${esc(o.title)}</button>`).join("")}</div>` : ""}<h2>${esc(j.title)}</h2><p class="lede">${esc(j.subtitle)}</p><p>${esc(j.intro)}</p>
+    <div class="btnrow"><button class="btn primary" data-act="jresume">${Object.keys(r.visited).length ? "Continue journey" : `Start in ${esc(j.stops[0].name)}`}</button><button class="btn" data-act="jjournal">Your field journal</button></div>
     ${journeyReviewCard()}<ol class="lessons">${j.stops.map((s,i)=>`<li class="${r.visited[s.id] ? "done" : ""}"><button data-jvisit="${i}"><span class="num">${i+1}</span><span><b>${esc(s.name)}</b><span>${esc(s.theme)}</span><span class="src">${r.visited[s.id] ? "Explored" : "Open whenever you like"}</span></span><span class="arr">›</span></button></li>`).join("")}</ol>
     <p class="src">${esc(j.routeNote)} Your progress and notes stay in this browser. No sign-in needed.</p>`);
 }
@@ -184,14 +213,14 @@ function showJourneyCursor() {
   journeyLayout(false); journeyMap(null,c);
   setPanel(`${journeyNavigation(c.stop)}<div class="eyebrow">${esc(stop.name)} · ${esc(stop.region)}</div><h2>${esc(stop.title)}</h2>
     <p class="lede">${esc(stop.story)}</p>
-    <div class="btnrow"><button class="btn primary" data-act="jchallenge">Try ${stop.tasks.length} challenges</button><button class="btn" data-act="jnextstop">${c.stop < 4 ? "Read on to the next stop" : "Rebuild the journey"}</button></div>
+    <div class="btnrow"><button class="btn primary" data-act="jchallenge">Try ${stop.tasks.length} challenges</button><button class="btn" data-act="jnextstop">${c.stop < journeyData().stops.length-1 ? "Read on to the next stop" : "Rebuild the journey"}</button></div>
     ${journeyScene(stop)}<div class="field-note"><b>Look at the map</b><p>${esc(stop.notice)}</p><button class="btn" data-act="jmap">Show the five stops</button></div>
     ${stop.connection ? `<section class="story-connection"><h4>${esc(stop.connection.title)}</h4><p>${esc(stop.connection.text)}</p></section>` : ""}
     <details class="journey-detail"><summary>A little deeper</summary>${stop.deeper.map(p=>`<p>${esc(p)}</p>`).join("")}</details>
     <div class="mm"><h4>Carry this with you</h4><p>${esc(stop.memory)}</p></div>
     <label for="journey-note"><b>Your field note</b><br>${esc(stop.reflection)}</label><textarea class="journey-note" id="journey-note" data-jnote="${stop.id}" maxlength="600" placeholder="A thought, a memory, or somewhere you would like to go…">${esc(r.notes[stop.id] || "")}</textarea>
     <p class="src">Notes save on this device. ${esc(journeyData().routeNote)}</p>${journeySources(stop)}
-    <div class="btnrow"><button class="btn" data-act="jjournal">Open your journal</button><button class="btn" data-mode-go="nigeria">Open the full Nigeria atlas</button></div>`);
+    <div class="btnrow"><button class="btn" data-act="jjournal">Open your journal</button>${stop.country ? `<button class="btn" data-act="jcountry" data-c3="${stop.country}">Open ${esc(nameOf(byC3.get(stop.country)))} in the atlas</button>` : `<button class="btn" data-mode-go="nigeria">Open the full Nigeria atlas</button>`}</div>`);
 }
 function prepareJourneyQuestion(view, stop, taskIndex, extra={}) {
   const r = journeyRecord(); r.cursor = {view,stop,task:taskIndex,...extra}; store.set(saved); showJourneyCursor();
@@ -214,7 +243,7 @@ function journeyQuestion() {
   c.order = c.order || shuffle(task.options ? task.options.map((_,i)=>i) : []); store.set(saved);
   const recap = c.view === "recap", review = c.view === "review";
   const title = recap ? "Put the places back" : review ? "Journey review" : `Try it · ${task.stop.name}`;
-  const progress = recap ? `${r.recap.index+1} of 5 places` : review ? `${r.review.index+1} of ${r.review.queue.length}` : `Challenge ${(c.task || 0)+1} of ${task.stop.tasks.length}`;
+  const progress = recap ? `${r.recap.index+1} of ${r.recap.order.length} places` : review ? `${r.review.index+1} of ${r.review.queue.length}` : `Challenge ${(c.task || 0)+1} of ${task.stop.tasks.length}`;
   const pickClass=i=>!c.answer?"":task.type==="order"?((c.selected || []).indexOf(i)===task.answer.indexOf(i)?"right":"wrong"):task.answer.includes(i)?"right":(c.selected || []).includes(i)?"wrong":"";
   const choices = task.type === "location" ? `<p>Choose a marker on the map, or its letter below. Leader lines point to each place.</p><div class="journey-choices">${c.choices.map((id,i)=>`<button data-janswer="${id}" ${c.answer ? "disabled" : ""} class="${c.answer && id === task.stop.id ? "right" : c.answer && id === c.answer.choice && !c.answer.ok ? "wrong" : ""}" aria-label="Choose marker ${String.fromCharCode(65+i)}">${String.fromCharCode(65+i)}</button>`).join("")}</div>` :
     Array.isArray(task.answer) ? `<p>${task.type==="order"?"Tap the items in order. Tap a selected item to remove it.":"Choose all the matching answers, then check."}</p><div class="opts journey-picks">${c.order.map(i=>`<button data-jtoggle="${i}" aria-pressed="${(c.selected || []).includes(i)}" ${c.answer?"disabled":""} class="${pickClass(i)}">${esc(task.options[i])}${task.type==="order" && (c.selected || []).includes(i)?`<span class="pick-order">${c.selected.indexOf(i)+1}</span>`:""}</button>`).join("")}</div>${!c.answer?`<button class="btn primary" data-act="jcheck" ${!c.selected?.length?"disabled":""}>Check answer</button>`:""}` :
@@ -223,7 +252,7 @@ function journeyQuestion() {
     <div class="eyebrow">${esc(title)}</div><h2 class="q">${esc(task.question)}</h2>${choices}
     ${!c.answer ? `<button class="btn" data-act="jhint" ${c.hint ? "disabled" : ""}>${c.hint ? "Hint opened" : "A hint, please"}</button>${c.hint ? `<p class="journey-hint">${esc(task.hint)}</p>` : ""}` : ""}
     ${c.answer ? `<div class="journey-feedback" id="journey-feedback" role="status" tabindex="-1"><p><b>${c.answer.ok ? c.hint ? "Found it, with a hint." : "That's it." : "A place to revisit."}</b> ${esc(task.explanation)}</p><p>${c.answer.ok && !c.hint ? "A correct answer adds to your practice. Later scheduled recall is what grows the review interval." : "This comes back tomorrow, so you can try it again without help."}</p></div>
-      <button class="btn primary" data-act="jnextquestion">${recap && r.recap.index === 4 ? "Open your field journal" : "Continue"}</button>` : `<div class="btnrow"><button class="btn" data-act="jskip">Save this for later</button></div>`}
+      <button class="btn primary" data-act="jnextquestion">${recap && r.recap.index === r.recap.order.length-1 ? "Open your field journal" : "Continue"}</button>` : `<div class="btnrow"><button class="btn" data-act="jskip">Save this for later</button></div>`}
     <p><button class="lnk" data-jvisit="${task.stopIndex}">Revisit the ${esc(task.stop.name)} story</button></p></div>`);
 }
 function journeyAnswer(choice) {
@@ -238,7 +267,7 @@ function journeyAnswer(choice) {
   const record = r.tasks[task.id] = r.tasks[task.id] || {attempts:0,correct:0,assisted:0};
   record.attempts++; record.correct += ok ? 1 : 0; record.assisted += c.hint ? 1 : 0;
   if (c.view === "task") record.visited = true;
-  const place = saved.placeSkills[`NGA:${task.stop.id}`] = saved.placeSkills[`NGA:${task.stop.id}`] || {};
+  const place = saved.placeSkills[`${task.stop.country || "NGA"}:${task.stop.id}`] ||= {};
   const skill = place[task.skill] = place[task.skill] || {attempts:0,correct:0,assisted:0};
   skill.attempts++; skill.correct += ok ? 1 : 0; skill.assisted += c.hint ? 1 : 0; skill.lastDay = DAY();
   grade(journeyTaskKey(task), ok, {assisted:!!c.hint});
@@ -266,8 +295,8 @@ function nextJourneyQuestion() {
   if (!c.answer && !c.skipped) return;
   if (c.view === "recap") {
     r.recap.index++;
-    if (r.recap.index >= 5) {
-      if (journeyData().stops.every(s=>r.visited[s.id]) && Object.keys(r.recap.answers).length === 5 && r.completedDay == null) r.completedDay = DAY();
+    if (r.recap.index >= journeyData().stops.length) {
+      if (journeyData().stops.every(s=>r.visited[s.id]) && Object.keys(r.recap.answers).length === journeyData().stops.length && r.completedDay == null) r.completedDay = DAY();
       r.cursor = {view:"journal",stop:0}; store.set(saved); return showJourneyCursor();
     }
     return prepareJourneyQuestion("recap",0,0);
@@ -296,11 +325,11 @@ function journeyJournal() {
   r.cursor = {view:"journal",stop:0}; store.set(saved); journeyLayout(false); journeyMap(null,{stop:0,overview:true});
   const practised = journeyTasks().filter(t=>(r.tasks[t.id]?.attempts || 0) > 0).length;
   const recalled = journeyTasks().filter(t=>{const q=saved.srs[journeyTaskKey(t)];return q && q.recalled && q.b>=1;}).length;
-  setPanel(`<div class="eyebrow">Your field journal</div><h2>${esc(j.title)}</h2>${r.completedDay != null ? '<div class="journal-stamp">NIGERIA · JOURNEY EXPLORED</div>' : ""}
-    <p>${visited.length} of 5 places explored · ${practised} of ${journeyTasks().length} stop challenges tried.</p><p class="src">${recalled} of ${journeyTasks().length} skills recalled in later scheduled reviews.</p><p class="editor-note">Edition ${j.version}: ${esc(j.editorial?.summary || "Original field notes")}</p>
+  setPanel(`<div class="eyebrow">Your field journal</div><h2>${esc(j.title)}</h2>${r.completedDay != null ? `<div class="journal-stamp">${esc(j.stamp || "NIGERIA")} · JOURNEY EXPLORED</div>` : ""}
+    <p>${visited.length} of ${j.stops.length} places explored · ${practised} of ${journeyTasks().length} stop challenges tried.</p><p class="src">${recalled} of ${journeyTasks().length} skills recalled in later scheduled reviews.</p><p class="editor-note">Edition ${j.version}: ${esc(j.editorial?.summary || "Original field notes")}</p>
     ${r.recap ? `<p>Last map reconstruction: ${Object.values(r.recap.answers).filter(Boolean).length} places found without hints, from ${Object.keys(r.recap.answers).length} attempted. This records practice, not lasting mastery.</p>` : ""}
-    ${journeyReviewCard()}${visited.length ? visited.map(s=>`<article class="journal-entry"><div class="eyebrow">${esc(s.theme)}</div><h3>${esc(s.name)}</h3><p>${esc(s.memory)}</p>${r.notes[s.id] ? `<blockquote>${esc(r.notes[s.id])}</blockquote>` : '<p class="src">Your own field note can start with a question.</p>'}<button class="btn" data-jvisit="${j.stops.indexOf(s)}">Revisit & add a note</button></article>`).join("") : '<p>Your first entry starts in Lagos. Choose a stop and notice something new.</p>'}
-    <div class="btnrow"><button class="btn primary" data-jvisit="0">${visited.length ? "Explore the stops again" : "Start in Lagos"}</button>${visited.length === 5 ? '<button class="btn" data-act="jrecap">Rebuild the map again</button>' : ""}<button class="btn" data-act="jpractice">Practise all skills</button></div>
+    ${journeyReviewCard()}${visited.length ? visited.map(s=>`<article class="journal-entry"><div class="eyebrow">${esc(s.theme)}</div><h3>${esc(s.name)}</h3><p>${esc(s.memory)}</p>${r.notes[s.id] ? `<blockquote>${esc(r.notes[s.id])}</blockquote>` : '<p class="src">Your own field note can start with a question.</p>'}<button class="btn" data-jvisit="${j.stops.indexOf(s)}">Revisit & add a note</button></article>`).join("") : `<p>Your first entry starts in ${esc(j.stops[0].name)}. Choose a stop and notice something new.</p>`}
+    <div class="btnrow"><button class="btn primary" data-jvisit="0">${visited.length ? "Explore the stops again" : `Start in ${esc(j.stops[0].name)}`}</button>${visited.length === j.stops.length ? '<button class="btn" data-act="jrecap">Rebuild the map again</button>' : ""}<button class="btn" data-act="jpractice">Practise all skills</button></div>
     <p class="src">Your notes and practice stay in this browser. ${esc(j.routeNote)}</p>`);
 }
 MODES.journeys = journeyHub;
@@ -312,7 +341,10 @@ ACT.jcheck = () => journeyAnswer((journeyRecord().cursor.selected || []).join(",
 ACT.jnextstop = nextJourneyStop;
 ACT.jnextquestion = nextJourneyQuestion;
 ACT.jrecap = beginJourneyRecap;
-ACT.jreview = () => startJourneyReview(false);
+ACT.jreview = el => { useJourney(el?.dataset?.j); startJourneyReview(false); };
+ACT.jopen = el => { useJourney(el.dataset.j); ACT.jresume(); };
+ACT.jpick = el => { useJourney(el.dataset.j); store.set(saved); journeyHub(); };
+ACT.jcountry = el => { setMode("explore",true); selectCountry(byC3.get(el.dataset.c3),true); };
 ACT.jpractice = () => startJourneyReview(true);
 ACT.jskip = () => { const task = currentJourneyTask(); if (!task) return; queueJourneyTask(task); journeyRecord().cursor.skipped = true; store.set(saved); nextJourneyQuestion(); };
 ACT.jmap = () => { if (matchMedia("(max-width: 860px)").matches) { setMapHeight(innerHeight*.48); refit(true); }
@@ -338,8 +370,8 @@ const routeHashJourney = routeHash;
 routeHash = function(initial) {
   let h = ""; try {h = decodeURIComponent(location.hash.slice(1));} catch(e){}
   const m = /^journey\/([^/]+)(?:\/([^/]+))?$/.exec(h);
-  if (m && journeyData() && m[1] === journeyData().id) {
-    routing = true;
+  if (m && journeyById(m[1])) {
+    routing = true; useJourney(m[1]);
     try {setMode("journeys",true); const index = journeyData().stops.findIndex(s=>s.id === m[2]); if (index >= 0) visitJourneyStop(index); else showJourneyCursor();}
     finally {routing = false;}
     return;

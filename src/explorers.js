@@ -22,6 +22,11 @@ function cleanExplorerData(value) {
     if (data[key] != null && !plainObject(data[key])) throw new Error(`Invalid ${key} record.`);
   }
   if (data.familyFilm != null && (!plainObject(data.familyFilm) || Object.values(data.familyFilm).some(v=>v!==0 && v!==1))) throw new Error("Invalid film choices.");
+  if (data.activeJourney != null && typeof data.activeJourney !== "string") throw new Error("Invalid journey choice.");
+  if (data.today != null && !plainObject(data.today)) throw new Error("Invalid question record.");
+  for (const r of Object.values(data.today || {})) {
+    if (!plainObject(r) || [r, r.p].some(x => x != null && (!plainObject(x) || !Number.isInteger(x.g) || x.g<0 || !Number.isInteger(x.d) || x.d<0)) || (r.n != null && (typeof r.n!=="string" || r.n.length>600))) throw new Error("Invalid question record.");
+  }
   for (const score of Object.values(data.best || {})) if (!Number.isFinite(score) || score<0) throw new Error("Invalid score.");
   for (const r of Object.values(data.srs || {})) {
     if (!plainObject(r) || !Number.isInteger(r.b) || r.b < -1 || r.b>4 || !Number.isInteger(r.d) || r.d<0 || !Number.isInteger(r.w) || r.w<0) throw new Error("Invalid review record.");
@@ -96,7 +101,7 @@ function switchExplorer(id,book=explorerBook) {
   updateExplorerButton(); toast(`Now exploring as ${activeExplorer().name}`); return true;
 }
 function explorerSummary(data) {
-  const notes=Object.values(data.journeys || {}).reduce((n,j)=>n+Object.values(j.notes || {}).filter(Boolean).length,0);
+  const notes=Object.values(data.journeys || {}).reduce((n,j)=>n+Object.values(j.notes || {}).filter(Boolean).length,0)+Object.values(data.today || {}).filter(r=>r.n).length;
   return `${(data.seen || []).length} places opened · ${Object.keys(data.checks || data.mastered || {}).length} checks passed · ${notes} field notes`;
 }
 function explorerSheet(message="") {

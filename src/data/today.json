@@ -1,0 +1,795 @@
+{
+ "start": 20811,
+ "lenses": {
+  "evidence": "How do we know?",
+  "mind": "Why do I believe it?",
+  "people": "Why do groups do this?",
+  "power": "Who has the power?",
+  "fair": "What is fair?"
+ },
+ "questions": [
+  {
+   "id": "petrol",
+   "lens": "power",
+   "q": "How can a country sell oil and still buy petrol?",
+   "hook": "For years, ships left Nigeria carrying crude oil while other ships arrived carrying petrol.",
+   "opts": [
+    "Its oil was the wrong colour",
+    "It had too little working refining at home",
+    "It had no roads to move petrol"
+   ],
+   "a": 1,
+   "map": {
+    "a": [
+     "NGA"
+    ],
+    "b": [
+     "BEL",
+     "NLD"
+    ],
+    "pins": [
+     [
+      4.0,
+      6.44,
+      "Lekki refinery"
+     ]
+    ],
+    "la": "Nigeria",
+    "lb": "Europe, one source of fuel"
+   },
+   "reveal": "A car can't run on crude oil. It has to be refined first, and Nigeria's own refineries produced far less than the country used. In 2023 Nigeria imported nearly 400,000 barrels a day of refined fuels by sea.",
+   "twist": "The answer is changing. The Dangote refinery opened in 2024, and by the middle of 2026 those imports had fallen below 130,000 barrels a day. An old fact can stay in our heads long after the world has moved.",
+   "talk": "Ask someone older what a fuel queue was like. What did people blame at the time?",
+   "go": [
+    "Money and economies on the map",
+    "m",
+    "money"
+   ],
+   "src": [
+    [
+     "US Energy Information Administration, August 2026",
+     "https://www.eia.gov/todayinenergy/detail.php?id=68004"
+    ]
+   ]
+  },
+  {
+   "id": "rumour",
+   "lens": "mind",
+   "q": "Why does a rumour feel truer the tenth time you hear it?",
+   "hook": "Look at the map. On many flat maps, Greenland looks about as big as Africa. You may have seen that picture hundreds of times.",
+   "opts": [
+    "Repeated things are easier for the mind to process",
+    "Ten people have usually checked it",
+    "Only careless people fall for it"
+   ],
+   "a": 0,
+   "map": {
+    "a": [
+     "DZA",
+     "AGO",
+     "BEN",
+     "BWA",
+     "BFA",
+     "BDI",
+     "CMR",
+     "CAF",
+     "TCD",
+     "COD",
+     "COG",
+     "CIV",
+     "DJI",
+     "EGY",
+     "GNQ",
+     "ERI",
+     "ETH",
+     "GAB",
+     "GMB",
+     "GHA",
+     "GIN",
+     "GNB",
+     "KEN",
+     "LSO",
+     "LBR",
+     "LBY",
+     "MDG",
+     "MWI",
+     "MLI",
+     "MRT",
+     "MAR",
+     "MOZ",
+     "NAM",
+     "NER",
+     "NGA",
+     "RWA",
+     "SEN",
+     "SLE",
+     "SOM",
+     "ZAF",
+     "SSD",
+     "SDN",
+     "SWZ",
+     "TZA",
+     "TGO",
+     "TUN",
+     "UGA",
+     "ZMB",
+     "ZWE",
+     "ESH"
+    ],
+    "b": [
+     "GRL"
+    ],
+    "pins": [],
+    "la": "Africa · about 14 times larger",
+    "lb": "Greenland"
+   },
+   "reveal": "Psychologists call it the illusory truth effect. A familiar sentence is easier to process, and we can mistake that ease for truth. In experiments it even worked on people who knew the correct answer.",
+   "twist": "Repetition doesn't make a claim false either. True things get repeated too. It just isn't evidence, so ask where the claim started.",
+   "talk": "Which “fact” does everyone in your family repeat? Try to find where it came from.",
+   "go": [
+    "Reading the map",
+    "m",
+    "learn"
+   ],
+   "src": [
+    [
+     "Fazio and others, 2015: Knowledge does not protect against illusory truth",
+     "https://pubmed.ncbi.nlm.nih.gov/26301795/"
+    ]
+   ]
+  },
+  {
+   "id": "voice-note",
+   "lens": "power",
+   "q": "What carries most of the internet between continents?",
+   "hook": "You send a voice note to a cousin in London. It has to cross the sea somehow.",
+   "opts": [
+    "Satellites",
+    "Cables on the seabed",
+    "Planes with transmitters"
+   ],
+   "a": 1,
+   "map": {
+    "a": [
+     "NGA"
+    ],
+    "b": [
+     "GBR"
+    ],
+    "pins": [
+     [
+      3.4,
+      6.43,
+      "Lagos"
+     ],
+     [
+      -0.13,
+      51.51,
+      "London"
+     ]
+    ],
+    "la": "Nigeria",
+    "lb": "United Kingdom",
+    "route": [
+     [
+      3.4,
+      6.43
+     ],
+     [
+      -2,
+      3.8
+     ],
+     [
+      -9,
+      3
+     ],
+     [
+      -18.5,
+      11
+     ],
+     [
+      -19,
+      21
+     ],
+     [
+      -12,
+      36
+     ],
+     [
+      -10,
+      46
+     ],
+     [
+      -5.5,
+      50
+     ]
+    ]
+   },
+   "reveal": "Undersea cables carry about 99% of international data. They lie on the ocean floor and come ashore at a few places, including Lagos. The line on the map is a sketch of the kind of route they take.",
+   "twist": "Most people picture satellites because we can see dishes and rockets. We rarely see the seabed. What is visible shapes what we believe is important.",
+   "talk": "Ask three people this question before you tell them the answer.",
+   "go": [
+    "The Phone in Your Hand",
+    "j",
+    "phone-in-hand/lagos-shore"
+   ],
+   "src": [
+    [
+     "International Telecommunication Union",
+     "https://www.itu.int/en/mediacentre/Pages/PR-2024-11-29-advisory-body-submarine-cable-resilience.aspx"
+    ]
+   ]
+  },
+  {
+   "id": "census",
+   "lens": "evidence",
+   "q": "How many people live in Nigeria, and how sure are we?",
+   "hook": "You'll often see a number above 240 million. Nobody has knocked on every door to count them.",
+   "opts": [
+    "Very sure: everyone is counted each year",
+    "It's a careful estimate, built on old counts and newer surveys",
+    "Nobody has any idea"
+   ],
+   "a": 1,
+   "map": {
+    "a": [
+     "NGA"
+    ],
+    "b": [],
+    "pins": [],
+    "la": "Nigeria",
+    "lb": ""
+   },
+   "reveal": "Nigeria's last census was in 2006. The next one was planned for 2023 and then postponed. Today's figure is a projection. The United Nations combines past counts with surveys of births, deaths and movement to estimate about 242 million people in 2026.",
+   "twist": "An estimate can be good without being exact. Numbers like this also help to share out money and political seats, which is one reason past counts have been argued over.",
+   "talk": "If you had to count everyone on your street, whom might you miss?",
+   "go": [
+    "Open Nigeria",
+    "c",
+    "NGA"
+   ],
+   "src": [
+    [
+     "National Population Commission, Nigeria",
+     "https://nationalpopulation.gov.ng/news/nigeria-moves-closer-to-fresh-census-president-tinubu-to-set-up-committee"
+    ],
+    [
+     "UN World Population Prospects 2024",
+     "https://population.un.org/wpp/"
+    ]
+   ]
+  },
+  {
+   "id": "nile",
+   "lens": "fair",
+   "q": "Whose water is the Nile?",
+   "hook": "Ethiopia opened a giant dam on the Blue Nile in September 2025. Downstream, Egypt relies on the river for about 90% of its water.",
+   "opts": [
+    "Those who have depended on it longest",
+    "Those whose rain fills it",
+    "Everyone on the river, under a shared rule"
+   ],
+   "a": null,
+   "map": {
+    "a": [
+     "ETH"
+    ],
+    "b": [
+     "EGY",
+     "SDN"
+    ],
+    "pins": [
+     [
+      35.09,
+      11.21,
+      "The dam"
+     ],
+     [
+      31.24,
+      30.04,
+      "Cairo"
+     ]
+    ],
+    "la": "Ethiopia",
+    "lb": "Sudan and Egypt, downstream"
+   },
+   "reveal": "There is no agreed answer. Ethiopia wants electricity for millions of people. Egypt fears having less water in a dry year. Sudan could gain from steadier floods, and also sits closest to the dam.",
+   "twist": "Much of the argument is about trust: who decides how much water is released during a long drought, and who can check?",
+   "talk": "Try arguing for the country you did not choose. What is its strongest point?",
+   "go": [
+    "World politics on the map",
+    "m",
+    "politics"
+   ],
+   "src": [
+    [
+     "BBC News, September 2025",
+     "https://www.bbc.com/news/articles/cz71zndj001o"
+    ],
+    [
+     "Grand Ethiopian Renaissance Dam: background",
+     "https://en.wikipedia.org/wiki/Grand_Ethiopian_Renaissance_Dam"
+    ]
+   ],
+   "views": [
+    "Your strongest point: cities and farms were built around this water, and people can't move them. The hard question: should being first give you a claim for ever?",
+    "Your strongest point: most of the water starts in Ethiopia's highlands, where many homes still lack power. The hard question: what do you owe the people downstream?",
+    "Your strongest point: a river ignores borders, so the rule should cross them too. The hard question: who enforces it when a dry year comes?"
+   ]
+  },
+  {
+   "id": "ai-source",
+   "lens": "evidence",
+   "q": "An AI gives you a perfect answer, with a source. What do you do first?",
+   "hook": "In New York in 2023, two lawyers sent a judge a document full of court cases. A chatbot had made some of the cases up.",
+   "opts": [
+    "Ask the AI if it is sure",
+    "Open the source and check it exists",
+    "Share it, because it has a source"
+   ],
+   "a": 1,
+   "map": {
+    "a": [
+     "USA"
+    ],
+    "b": [],
+    "pins": [
+     [
+      -74.0,
+      40.71,
+      "New York"
+     ]
+    ],
+    "la": "United States",
+    "lb": ""
+   },
+   "reveal": "The cases sounded real, with names and quotations. Nobody had checked them. The judge ordered the lawyers and their firm to pay $5,000. AI can be useful, but a source only helps you if somebody opens it.",
+   "twist": "Asking the AI “are you sure?” tests its confidence, and confidence isn't evidence. That is true of people as well.",
+   "talk": "Ask an AI about your home town. Which parts could only a local person correct?",
+   "go": [
+    "The Phone in Your Hand",
+    "j",
+    "phone-in-hand/nairobi"
+   ],
+   "src": [
+    [
+     "Reuters, June 2023",
+     "https://www.reuters.com/legal/new-york-lawyers-sanctioned-using-fake-chatgpt-cases-legal-brief-2023-06-22/"
+    ]
+   ]
+  },
+  {
+   "id": "neighbours",
+   "lens": "people",
+   "q": "Where do most migrants living in West and Central Africa come from?",
+   "hook": "Think of the news. Now think of the people you actually know who moved.",
+   "opts": [
+    "Europe",
+    "Other countries in the same region",
+    "Asia"
+   ],
+   "a": 1,
+   "map": {
+    "a": [
+     "CIV",
+     "NGA"
+    ],
+    "b": [
+     "BFA",
+     "MLI",
+     "BEN",
+     "GHA"
+    ],
+    "pins": [],
+    "la": "Two countries many people move to",
+    "lb": "Neighbours many of them come from"
+   },
+   "reveal": "Most come from nearby. The largest group in Côte d'Ivoire was born in Burkina Faso, and the largest in Nigeria was born in Benin. People often move where the journey is shorter, a cousin already lives, or the market language is familiar.",
+   "twist": "Boats crossing the Mediterranean are news because they are dramatic and dangerous. An ordinary move across a land border rarely makes a headline, so our picture of migration is lopsided.",
+   "talk": "Who in your family moved first? Who followed them, and why?",
+   "go": [
+    "See who lives in Nigeria",
+    "c",
+    "NGA"
+   ],
+   "src": [
+    [
+     "IOM World Migration Report 2024: Africa",
+     "https://worldmigrationreport.iom.int/what-we-do/world-migration-report-2024/chapter-3/africa"
+    ],
+    [
+     "UN DESA International Migrant Stock 2024",
+     "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+    ]
+   ]
+  },
+  {
+   "id": "arms",
+   "lens": "people",
+   "q": "Two neighbours want peace. Why do both buy weapons?",
+   "hook": "India and Pakistan both tested nuclear weapons in May 1998, a few weeks apart. Each said it was protecting itself.",
+   "opts": [
+    "Each one's protection looks like a threat to the other",
+    "Weapons are cheap",
+    "Leaders secretly agree to take turns"
+   ],
+   "a": 0,
+   "map": {
+    "a": [
+     "IND"
+    ],
+    "b": [
+     "PAK"
+    ],
+    "pins": [],
+    "la": "India",
+    "lb": "Pakistan"
+   },
+   "reveal": "This is called the security dilemma. I build a wall to feel safe. You see the wall, wonder what I'm planning, and build a taller one. We can both end up less safe without either of us wanting a fight.",
+   "twist": "It doesn't explain everything. India and Pakistan also have a real dispute over Kashmir, and sometimes a threat is exactly what it looks like. The hard part is telling fear from ambition.",
+   "talk": "Have you seen this between two friends, or two families? What broke the cycle?",
+   "go": [
+    "World politics on the map",
+    "m",
+    "politics"
+   ],
+   "src": [
+    [
+     "The Indo-Pakistan security dilemma (JSTOR)",
+     "https://www.jstor.org/stable/26575671"
+    ],
+    [
+     "Security dilemma: background",
+     "https://en.wikipedia.org/wiki/Security_dilemma"
+    ]
+   ]
+  },
+  {
+   "id": "red-sea",
+   "lens": "power",
+   "q": "Why could trouble near Yemen raise a price in Lagos?",
+   "hook": "Look at the narrow gap between Yemen and Africa. Ships heading for the Suez Canal squeeze through it.",
+   "opts": [
+    "Yemen grows most of Nigeria's food",
+    "Ships take a longer way round, and that costs more",
+    "Lagos borrows its currency from Yemen"
+   ],
+   "a": 1,
+   "map": {
+    "a": [
+     "YEM"
+    ],
+    "b": [
+     "NGA"
+    ],
+    "pins": [
+     [
+      43.3,
+      12.6,
+      "Bab el-Mandeb"
+     ],
+     [
+      18.47,
+      -34.36,
+      "Cape of Good Hope"
+     ]
+    ],
+    "la": "Yemen",
+    "lb": "Nigeria",
+    "route": [
+     [
+      50,
+      12.5
+     ],
+     [
+      54,
+      4
+     ],
+     [
+      56,
+      -20
+     ],
+     [
+      48,
+      -29
+     ],
+     [
+      33,
+      -35
+     ],
+     [
+      18.5,
+      -36
+     ],
+     [
+      9,
+      -22
+     ],
+     [
+      -4,
+      0
+     ],
+     [
+      -19,
+      12
+     ],
+     [
+      -18,
+      25
+     ],
+     [
+      -11,
+      42
+     ]
+    ]
+   },
+   "reveal": "When ships were attacked in the Red Sea from late 2023, many sailed around southern Africa instead. That added about 12 days between Asia and Europe. Ships and containers were tied up for longer, and carrying goods cost more, even on other routes.",
+   "twist": "Be careful with a single price tag. Fuel, the exchange rate and local transport matter too. A cause can be real and still be only part of the story.",
+   "talk": "Pick one thing in your kitchen. How many places could make it dearer?",
+   "go": [
+    "Chokepoints and landlocked states",
+    "m",
+    "geo"
+   ],
+   "src": [
+    [
+     "UN Trade and Development: the Red Sea crisis and Africa",
+     "https://unctad.org/news/red-sea-crisis-and-implications-trade-facilitation-africa"
+    ]
+   ]
+  },
+  {
+   "id": "commons",
+   "lens": "people",
+   "q": "If everyone shares a field, does somebody always ruin it?",
+   "hook": "In Törbel, a Swiss mountain village, farmers have shared summer meadows for centuries.",
+   "opts": [
+    "Yes, people are too selfish",
+    "No, if people can make rules and watch each other",
+    "Only a king or a company can save it"
+   ],
+   "a": 1,
+   "map": {
+    "a": [
+     "CHE"
+    ],
+    "b": [],
+    "pins": [
+     [
+      7.85,
+      46.24,
+      "Törbel"
+     ]
+    ],
+    "la": "Switzerland",
+    "lb": ""
+   },
+   "reveal": "A rule written in 1517 said nobody could send more cows to the meadow than they could feed through the winter. It was simple, fair and easy to check. Elinor Ostrom studied cases like this around the world and shared the 2009 Nobel prize in economics.",
+   "twist": "Sharing does fail sometimes. Ostrom's point was that it isn't doomed. It works better when users help to write the rules, and when cheating is noticed early.",
+   "talk": "What does your home, street or hostel share? What is the unwritten rule, and who enforces it?",
+   "go": [
+    "World politics on the map",
+    "m",
+    "politics"
+   ],
+   "src": [
+    [
+     "Nobel Prize: the organisation of cooperation",
+     "https://www.nobelprize.org/prizes/economic-sciences/2009/popular-information/"
+    ],
+    [
+     "Ostrom, Governing the Commons (1990)",
+     "https://www.actu-environnement.com/media/pdf/ostrom_1990.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "ai-yoruba",
+   "lens": "power",
+   "q": "Why can AI be better at English than at Yoruba?",
+   "hook": "Tens of millions of people speak Yoruba. A chatbot may still stumble over it.",
+   "opts": [
+    "Yoruba is too difficult for a computer",
+    "It has far less Yoruba writing to learn from",
+    "Yoruba has no written form"
+   ],
+   "a": 1,
+   "map": {
+    "a": [
+     "NGA"
+    ],
+    "b": [
+     "BEN"
+    ],
+    "pins": [
+     [
+      3.93,
+      7.38,
+      "Ibadan"
+     ]
+    ],
+    "la": "Nigeria",
+    "lb": "Benin, where Yoruba is also spoken"
+   },
+   "reveal": "AI learns from examples, and many come from the web. English makes up more than 40% of one of the biggest public collections of web pages. In late 2025, 24 African languages, Yoruba and Hausa among them, together made up less than 0.05%.",
+   "twist": "Few pages doesn't mean few speakers or few ideas. Much knowledge lives in speech, song and family. Whether all of it should be fed to a machine is a separate question, and it belongs to the people who speak the language.",
+   "talk": "Teach someone a proverb that loses something in English. What gets lost?",
+   "go": [
+    "Open Nigeria",
+    "c",
+    "NGA"
+   ],
+   "src": [
+    [
+     "African Languages Lab, December 2025",
+     "https://www.africanlanguageslab.com/blog/all-lab-adds-62-languages-common-crawl"
+    ],
+    [
+     "Common Crawl language statistics",
+     "https://commoncrawl.github.io/cc-crawl-statistics/plots/languages.html"
+    ]
+   ]
+  },
+  {
+   "id": "chocolate",
+   "lens": "evidence",
+   "q": "Countries that eat more chocolate win more Nobel prizes. Should schools serve chocolate?",
+   "hook": "A medical journal really did publish this pattern in 2012, using 23 countries. Switzerland was near the top.",
+   "opts": [
+    "Yes, the numbers prove it",
+    "Not from this: something else may explain both",
+    "No, because the numbers were invented"
+   ],
+   "a": 1,
+   "map": {
+    "a": [
+     "CHE",
+     "SWE",
+     "NOR",
+     "DNK"
+    ],
+    "b": [
+     "GHA",
+     "CIV"
+    ],
+    "pins": [],
+    "la": "Eat plenty of chocolate, win many prizes",
+    "lb": "Grow much of the cocoa"
+   },
+   "reveal": "The pattern is real, but it doesn't show that chocolate caused the prizes. Rich countries can afford more chocolate and also more laboratories and universities. Wealth could be behind both.",
+   "twist": "Now look at who grows the cocoa. The same pattern hides a question about who earns enough to eat the finished bar.",
+   "talk": "Find a headline that says one thing “is linked to” another. What third thing could explain both?",
+   "go": [
+    "Money and economies on the map",
+    "m",
+    "money"
+   ],
+   "src": [
+    [
+     "Messerli, New England Journal of Medicine, 2012",
+     "https://doi.org/10.1056/NEJMon1211064"
+    ],
+    [
+     "A reply on the danger of reading too much into it",
+     "https://doi.org/10.3945/jn.113.174813"
+    ]
+   ]
+  },
+  {
+   "id": "capital",
+   "lens": "people",
+   "q": "Why would a country build a new capital in the middle of nowhere?",
+   "hook": "Lagos was Nigeria's biggest city and its capital. In 1991 the government moved to Abuja.",
+   "opts": [
+    "To sit somewhere no big group could call its own",
+    "Because the old city disappeared",
+    "Because maps look better with a dot in the middle"
+   ],
+   "a": 0,
+   "map": {
+    "a": [
+     "NGA"
+    ],
+    "b": [
+     "BRA",
+     "AUS",
+     "TZA"
+    ],
+    "pins": [
+     [
+      7.49,
+      9.06,
+      "Abuja"
+     ],
+     [
+      -47.88,
+      -15.79,
+      "Brasília"
+     ],
+     [
+      149.13,
+      -35.28,
+      "Canberra"
+     ],
+     [
+      35.75,
+      -6.17,
+      "Dodoma"
+     ]
+    ],
+    "la": "Nigeria",
+    "lb": "Also built or moved a capital"
+   },
+   "reveal": "After the civil war, Nigeria wanted a central place that no large ethnic group dominated. Lagos was also crowded. Canberra was a compromise between Sydney and Melbourne. Brasília was meant to pull Brazil's attention inland.",
+   "twist": "“The middle of nowhere” was somebody's home. The Gbagyi and other communities already lived where Abuja stands, and many were moved. A neutral place for the country wasn't neutral for them.",
+   "talk": "If your family had to choose a neutral meeting place, where would it be? Who would complain?",
+   "go": [
+    "How Nigeria was made",
+    "m",
+    "ngstory"
+   ],
+   "src": [
+    [
+     "University of Massachusetts Boston: the founding of Abuja",
+     "https://blogs.umb.edu/buildingtheworld/founding-of-new-cities/the-founding-of-abuja-nigeria/"
+    ],
+    [
+     "Canberra: background",
+     "https://en.wikipedia.org/wiki/Canberra"
+    ]
+   ]
+  },
+  {
+   "id": "climate",
+   "lens": "fair",
+   "q": "Who should pay when the sea comes for Lagos?",
+   "hook": "Africa has produced about 3% of all the carbon dioxide from fossil fuels and industry since 1750. Nigeria's share is about a quarter of one per cent.",
+   "opts": [
+    "Those who polluted most in the past",
+    "Those who pollute most today",
+    "Each country should protect itself"
+   ],
+   "a": null,
+   "map": {
+    "a": [
+     "NGA"
+    ],
+    "b": [
+     "USA",
+     "GBR",
+     "DEU",
+     "CHN",
+     "RUS"
+    ],
+    "pins": [
+     [
+      3.4,
+      6.45,
+      "Lagos"
+     ]
+    ],
+    "la": "Nigeria",
+    "lb": "Five large past or present emitters"
+   },
+   "reveal": "This one is a judgement. The figures tell us who emitted what. They can't tell us what is owed. People who agree on every number still disagree about the bill.",
+   "twist": "Several fair-sounding rules clash: pay for what you broke, pay what you can afford, and look after your own. Most real agreements mix all three.",
+   "talk": "A flat floods the one below. The tenant who left the tap on has moved out. Who pays?",
+   "go": [
+    "World politics on the map",
+    "m",
+    "politics"
+   ],
+   "src": [
+    [
+     "Our World in Data: share of cumulative CO₂, 2025",
+     "https://ourworldindata.org/grapher/share-of-cumulative-co2"
+    ]
+   ],
+   "views": [
+    "Your strongest point: those who caused the damage, and grew rich doing it, should help to repair it. The hard question: should people today pay for what their great-grandparents did?",
+    "Your strongest point: only today's emissions can still be cut. The hard question: what about countries that became rich first and cleaned up later?",
+    "Your strongest point: local leaders know local drains, and waiting for others can cost lives. The hard question: what if the country didn't cause the problem and can't afford the wall?"
+   ]
+  }
+ ]
+}

@@ -39,6 +39,7 @@ python3 build/dist.py              # writes out/
 python3 tests/smoke.py             # needs: pip install playwright (and its Chromium)
 python3 tests/test_learning_foundations.py   # quiz exits, old saves, delayed recall, focus, phone controls
 python3 tests/test_journeys.py      # full journey, map input, notes, resuming, hints, later review, offline
+python3 tests/test_today.py         # Today's question and The Phone in Your Hand, on desktop, phone and offline
 python3 tests/test_atlas_pipeline.py   # the atlas with pipeline figures, fallbacks, stale data, offline
 python3 build/verify.py            # optional: proves the build and data are reproducible
 ```

@@ -441,6 +441,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 @media (max-width: 520px) { .legend { font-size: 11px; grid-template-columns: 1fr 1fr; column-gap: 10px; row-gap: 2px; max-width: 72%; }
   .legend .lgt, .legend .lgn, .legend .lgd, .legend .lgk, .legend .lgb { grid-column: 1 / -1; } }
 /* __JOURNEYS_CSS__ */
+/* __TODAY_CSS__ */
 /* __FAMILY_CSS__ */
 /* __ROUNDS_CSS__ */
 /* __FILM_CSS__ */
@@ -4422,10 +4423,10 @@ const COURSE = [
   ["politics", "World politics on the map", "Sovereignty, power, geopolitics, blocs and the theories behind them"],
   ["money", "Money and economies on the map", "Currencies, the CFA franc and the Eco, the naira, GDP and what economies sell"]];
 const COURSE_IDS = COURSE.map(c => c[0]);
-const NAV_LABEL = {explore: "Explore", journeys: "Journeys", course: "the course", quiz: "Play", tools: "Tools", about: "About"};
+const NAV_LABEL = {explore: "Explore", journeys: "Journeys", today: "today’s question", course: "the course", quiz: "Play", tools: "Tools", about: "About"};
 COURSE.forEach(([id, n]) => NAV_LABEL[id] = n);
 saved.lessons = saved.lessons || {};
-const groupOf = m => COURSE_IDS.includes(m) || m === "course" ? "learn" : m === "journeys" ? "explore" : m;
+const groupOf = m => COURSE_IDS.includes(m) || m === "course" ? "learn" : m === "journeys" || m === "today" ? "explore" : m;
 const shortNum = n => n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 2) + " billion" : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + " million" : fmt(n);
 const UNKEYS = () => Object.keys(D.facts).filter(k => D.facts[k].un || D.facts[k].obs);
 
@@ -4489,11 +4490,12 @@ MODES.explore = () => { resetView();
   const cd = countryOfDay(), cf = cd && byKey.get(cd), cp = cf && PROFILES[cf.c3];
   const li = saved.lastLesson ? COURSE_IDS.indexOf(saved.lastLesson) : -1;
   const games = Object.keys(saved.best).length;
-  setPanel(`${journeyHomeCard()}${labCover()}${filmInvite()}
+  setPanel(`${todayCard()}${journeyHomeCard()}
+  ${reviewCard()}
+  <h3 class="home-more">Something lighter</h3>${filmInvite()}${labCover()}
   <button class="trail-invite" data-act="trails"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span><b>Border trails</b>Can you get to Ghana from Nigeria in three moves?</span><strong aria-hidden="true">→</strong></button>
   <h2>Explore the map</h2>
   <p>Tap any country on the map, or search above. Every country opens a page with its neighbours, so you can walk across the world one border at a time.</p>
-  ${reviewCard()}
   ${li >= 0 ? `<div class="card accent"><h4>Continue the course</h4><p style="margin:0">Lesson ${li + 1} of ${COURSE.length}: <b>${esc(COURSE[li][1])}</b></p><button class="btn primary go" data-mode-go="${COURSE[li][0]}">Continue</button></div>` : ""}
   ${cf ? `<div class="card"><h4>Country of the day</h4><div class="cotd"><span class="fl">${esc(cf.flag)}</span><div><b style="font-size:17px">${esc(cf.n)}</b><br><span class="src" style="margin:0">${esc(cf.sub || continentOf(cf))}</span></div></div>
     ${cp ? `<p style="margin:10px 0 6px">${cp.memo}</p>` : ""}<button class="btn go" data-go="${cd}">Open ${esc(cf.n)}</button></div>` : ""}
@@ -4557,9 +4559,9 @@ document.addEventListener("focusin", e => { const o = $("#overlay");
 /* welcome and help */
 function showWelcome(isHelp) {
   const o = $("#overlay");
-  if (!isHelp && journeyData()) {
+  if (!isHelp && D.journeys) {
     o.innerHTML = `<div class="dialog atlas-start" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-      ${journeyScene(journeyData().stops[0])}
+      ${journeyScene(D.journeys.stops[0])}
       <div class="eyebrow">Mental Map Atlas</div>
       <h2 id="dlgT">Where shall we start?</h2>
       <button class="cardbtn wide" data-dlg="journeys"><b>Meet Nigeria again</b><span>From the Lagos lagoon to the Obudu highlands, explore five places through stories and map challenges.</span></button>
@@ -4593,7 +4595,7 @@ function showWelcome(isHelp) {
     <div class="btnrow" style="justify-content:flex-end;margin:0"><button class="btn primary" data-dlg="close">${isHelp ? "Got it" : "Start exploring"}</button></div></div>`;
   openOverlay("[data-dlg=close]"); }
 $("#overlay").addEventListener("click", e => { const b = e.target.closest("[data-dlg]");
-  if (b) { const v = b.dataset.dlg; closeOverlay(); if (v === "family") renderFilm(filmNext()); else if (v === "trails") trailMenu(); else if (v !== "close") setMode(v); return; }
+  if (b) { const v = b.dataset.dlg; closeOverlay(); if (v === "journeys") useJourney("nigeria-again"); if (v === "family") renderFilm(filmNext()); else if (v === "trails") trailMenu(); else if (v !== "close") setMode(v); return; }
   if (e.target.id === "overlay") closeOverlay(); });
 $("#helpbtn").addEventListener("click", () => showWelcome(true));
 $("#explorersbtn").addEventListener("click", () => explorerSheet());
@@ -4639,6 +4641,7 @@ async function boot() {
     D.partners = await get("partners");
     try { D.pl = await get("pipeline"); } catch (e) { D.pl = null; }
     try { D.journeys = await get("journeys"); } catch (e) { D.journeys = null; }
+    for (const n of ["phone", "today"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
   } catch (e) { $("#loading").textContent = "The map data did not load. Reload the page to try again."; return; }
   Object.entries(D.facts).forEach(([k, f]) => { byKey.set(k, f); byC3.set(f.c3, k); }); applyWPP(); plApply();
   buildMap(); render(); $("#loading").hidden = true; IDX = searchIndex();
@@ -4682,6 +4685,7 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
   else if (S.quiz?.fit) S.quiz.fit();
   else if (S.sel && featByKey.has(S.sel)) flyTo(featByKey.get(S.sel), {duration: 0}); }
 /* __JOURNEYS_JS__ */
+/* __TODAY_JS__ */
 /* __TRAILS_JS__ */
 /* __FILM_JS__ */
 /* __LAB_JS__ */

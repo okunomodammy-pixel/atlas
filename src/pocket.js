@@ -15,7 +15,7 @@ function quickMenu(){
   const actions=[
     ["Explore the globe",()=>{mapChoice="globe";S.rot=[-10,-10,0];setMode("explore");setProjection("globe");}],
     ["Surprise me",()=>{setMode("explore");ACT.random();}],
-    ["Nigeria journey",()=>setMode("journeys")],
+    ["Nigeria journey",()=>{useJourney("nigeria-again");setMode("journeys");}],
     ["State postcards",ACT.postcards],
     ["Field trips",ACT.field],
     ["Family film",()=>renderFilm(filmNext())],
@@ -25,7 +25,9 @@ function quickMenu(){
     ["Print a lesson",ACT.sheets],
     ["Measure distance",()=>setMode("tools")],
     ["All lessons",()=>setMode("course")],
-    ["The negotiating table",ACT.summit]
+    ["The negotiating table",ACT.summit],
+    ["Today’s question",()=>setMode("today")],
+    ["The Phone in Your Hand",()=>ACT.jopen({dataset:{j:"phone-in-hand"}})]
   ];
   const o=$("#overlay");
   o.innerHTML=`<div class="dialog pocket-menu" role="dialog" aria-modal="true" aria-labelledby="pocket-title">

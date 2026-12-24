@@ -143,9 +143,9 @@ with sync_playwright() as pw:
 
     for width,height in [(360,640),(390,844)]:
         ctx,p,errors = app(b,width,height,seed={"welcomed":1})
-        hero = p.locator('#panel [data-act=jresume]').bounding_box()
+        hero = p.locator('#panel [data-act=today]').bounding_box()
         panel_box = p.locator('#panel').bounding_box()
-        check(f"{width}: start button is visible in the opening reading panel", hero["y"]+hero["height"] <= panel_box["y"]+panel_box["height"])
+        check(f"{width}: today's question can be answered from the opening reading panel", hero["y"]+hero["height"] <= panel_box["y"]+panel_box["height"])
         p.click("#panel [data-act=jresume]")
         p.screenshot(path=os.path.join(OUT,f"stage2-story-{width}.png"))
         check(f"{width}: the current story pin stays above the reading panel", p.evaluate("document.querySelector('.journey-marker.active .disc').getBoundingClientRect().bottom <= document.querySelector('#side').getBoundingClientRect().top"))

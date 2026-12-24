@@ -1,0 +1,463 @@
+{
+ "id": "phone-in-hand",
+ "version": 1,
+ "title": "The Phone in Your Hand",
+ "subtitle": "Five places helped to make it work. How many could you name?",
+ "intro": "Start with the battery and finish with the people who taught the machine. Along the way you'll meet a mine, an island, a cable, a very large electricity bill and a hard question about fairness.",
+ "routeNote": "The dashed line follows the story. It is not one phone's real supply route, which would pass through many more places.",
+ "sourceNote": "Illustrations are original sketches, not photographs. Pins mark a town or city and not an exact site.",
+ "mapLabel": "World journey map",
+ "allStops": "Show the five stops",
+ "stamp": "THE PHONE IN YOUR HAND",
+ "view": [
+  46,
+  16
+ ],
+ "sources": {
+  "natural-earth": {
+   "name": "Natural Earth: populated places and country boundaries",
+   "url": "https://www.naturalearthdata.com/downloads/",
+   "note": "Pins mark a town or city, not a particular mine, factory, cable station or office."
+  },
+  "usgs": {
+   "name": "US Geological Survey: cobalt, Mineral Commodity Summaries 2026",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf",
+   "note": "The 73% share is an estimate of world mine production in 2025."
+  },
+  "kolwezi": {
+   "name": "Study of an artisanal cobalt mine in Kolwezi (2018)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166862/",
+   "note": "The study put hand-dug cobalt at 15–20% of the country's total in 2015–16. The share changes from year to year."
+  },
+  "savechildren": {
+   "name": "Save the Children: cobalt mines and child labour (2024)",
+   "url": "https://www.savethechildren.net/stories/drc-cobalt-mines-child-labour-and-green-transition",
+   "note": "Says reliable data on the number of children working in mines is lacking."
+  },
+  "sia": {
+   "name": "SIA and Boston Consulting Group: chip supply chain report (2024)",
+   "url": "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf",
+   "note": "An industry-funded study. Its 69% figure is for making logic chips below 10 nanometres in 2022."
+  },
+  "itu": {
+   "name": "International Telecommunication Union: submarine cable resilience",
+   "url": "https://www.itu.int/en/mediacentre/Pages/PR-2024-11-29-advisory-body-submarine-cable-resilience.aspx"
+  },
+  "isoc": {
+   "name": "Internet Society: 2024 West Africa submarine cable outage",
+   "url": "https://www.internetsociety.org/resources/doc/2024/2024-west-africa-submarine-cable-outage-report/",
+   "note": "Describes the cause as a suspected underwater rock slide."
+  },
+  "cso": {
+   "name": "Central Statistics Office, Ireland: data centre electricity 2025",
+   "url": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/"
+  },
+  "time": {
+   "name": "TIME: the Kenyan workers behind a chatbot (January 2023)",
+   "url": "https://time.com/6247678/openai-chatgpt-kenya-workers/",
+   "note": "Reports take-home pay of about $1.32 to $2 an hour. The work described includes distressing material."
+  },
+  "guardian": {
+   "name": "The Guardian: Kenyan moderators on training AI (August 2023)",
+   "url": "https://www.theguardian.com/technology/2023/aug/02/ai-chatbot-training-human-toll-content-moderator-meta-openai",
+   "note": "Quotes the contractor's own range of $1.46 to $3.74 an hour."
+  }
+ },
+ "stops": [
+  {
+   "id": "kolwezi",
+   "name": "Kolwezi",
+   "region": "Lualaba · DR Congo",
+   "country": "COD",
+   "coordinate": [
+    25.47,
+    -10.72
+   ],
+   "offset": [
+    -28,
+    10
+   ],
+   "scene": "mine",
+   "theme": "The rock",
+   "title": "Your battery may have begun as a rock",
+   "story": "Turn your phone over. Under the back there's a battery, and there may be cobalt inside it. The Democratic Republic of the Congo dug an estimated 73% of the world's mined cobalt in 2025. Around Kolwezi, that means huge industrial mines, and also people digging by hand to feed a family.",
+   "notice": "Kolwezi is deep inland, close to Zambia. Everything mined here has to cross at least one border before it reaches the sea.",
+   "deeper": [
+    "One study put hand-dug cobalt at 15–20% of the country's output in 2015–16. The work can be dangerous, and children have been found doing it. It is also how many households earn a living, so closing a site can remove the danger and the income together.",
+    "Raw cobalt is refined before it goes into a battery, and most refining happens in other countries. Mining the rock and earning the most from it are two different things.",
+    "Batteries change. Some types use little or no cobalt, so a town can be essential today and overlooked in twenty years."
+   ],
+   "connection": {
+    "title": "Who should fix it?",
+    "text": "A phone buyer, a phone company, a mine owner and a government can each say the problem belongs to somebody else. Sociologists look at chains like this one: when many hands are involved, each person can feel only slightly responsible."
+   },
+   "memory": "Kolwezi: cobalt, far from the sea, in the south of DR Congo.",
+   "reflection": "If a phone came with a label naming everyone who made it, would you read it? Would it change what you bought?",
+   "sources": [
+    "natural-earth",
+    "usgs",
+    "kolwezi",
+    "savechildren"
+   ],
+   "tasks": [
+    {
+     "id": "kolwezi-locate",
+     "type": "location",
+     "skill": "location",
+     "question": "Find Kolwezi, where the cobalt starts.",
+     "hint": "It is inland and south of the Equator, near Zambia. Nairobi is farther east.",
+     "explanation": "Kolwezi is in the south of DR Congo, far from any coast. That distance is part of the cost of everything mined there."
+    },
+    {
+     "id": "cobalt-order",
+     "type": "order",
+     "skill": "supply-chain",
+     "question": "Put these steps in order, starting underground.",
+     "options": [
+      "Ore is dug out",
+      "Cobalt is refined",
+      "A battery is made",
+      "The phone is put together"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "hint": "Start with rock and finish with something you could hold in your hand.",
+     "explanation": "Ore, refining, battery, phone. Each step can happen in a different country, and each one adds value for whoever does it."
+    },
+    {
+     "id": "cobalt-ban",
+     "type": "choice",
+     "skill": "fairness",
+     "question": "A campaign says: “Ban every hand-dug mine tomorrow.” What should you ask first?",
+     "options": [
+      "What would the families who live from it do next?",
+      "Which phone has the best camera?",
+      "How many people like the campaign's page?"
+     ],
+     "answer": 0,
+     "hint": "Think about who carries the cost of the decision.",
+     "explanation": "The danger is real, and so is the income. A good answer protects children and also says how families will eat. Asking the question is not the same as defending the mine."
+    }
+   ],
+   "editorialDate": "2026-12-24"
+  },
+  {
+   "id": "hsinchu",
+   "name": "Hsinchu",
+   "region": "Taiwan",
+   "country": "TWN",
+   "coordinate": [
+    120.97,
+    24.8
+   ],
+   "offset": [
+    -4,
+    -26
+   ],
+   "scene": "chip",
+   "theme": "The chip",
+   "title": "One small island everybody needs",
+   "story": "The part of your phone that does the thinking is about the size of a fingernail. Very few places can make the best ones. One industry study estimated that in 2022 Taiwan had about 69% of the world's capacity for the most advanced logic chips. Hsinchu is home to its best-known chip maker.",
+   "notice": "Look at how close Taiwan is to China, across a narrow strait. Now think of all the phones, cars and hospitals that depend on one side of it.",
+   "deeper": [
+    "China claims Taiwan as its territory. Taiwan has its own elected government, army and currency, and most countries don't formally recognise it as a state. The atlas shows it with a note on its status.",
+    "Some people argue that the chips protect Taiwan, because a war there would hurt everyone. Others argue that they make it a bigger prize. Both ideas are interpretations and nobody can prove either one in advance.",
+    "The United States, Japan and countries in Europe are paying to build chip factories at home. Being needed gives a place power, and it also gives others a reason to need it less."
+   ],
+   "connection": {
+    "title": "A chokepoint without a sea",
+    "text": "The Strait of Hormuz matters because ships have few other routes. An advanced chip factory works in the same way: when there are few alternatives, a small place can hold a lot of power."
+   },
+   "memory": "Hsinchu: advanced chips, on an island close to China.",
+   "reflection": "Who do you depend on so much that a problem of theirs becomes a problem of yours?",
+   "sources": [
+    "natural-earth",
+    "sia"
+   ],
+   "tasks": [
+    {
+     "id": "hsinchu-locate",
+     "type": "location",
+     "skill": "location",
+     "question": "Find Hsinchu, where many advanced chips are made.",
+     "hint": "Look for the farthest stop to the east, on an island beside China.",
+     "explanation": "Hsinchu is in north-west Taiwan, facing China across the Taiwan Strait."
+    },
+    {
+     "id": "chip-power",
+     "type": "choice",
+     "skill": "geopolitics",
+     "question": "Why does making advanced chips give a small island so much influence?",
+     "options": [
+      "Many countries need them and few places can make them",
+      "Taiwan is the world's largest country",
+      "Phones can only be used near Taiwan"
+     ],
+     "answer": 0,
+     "hint": "Think about what happens when there are very few alternatives.",
+     "explanation": "Power often comes from being hard to replace. The same idea explains narrow sea routes, rare minerals and the only good tailor on your street."
+    },
+    {
+     "id": "chip-claims",
+     "type": "select",
+     "skill": "evidence",
+     "question": "Which two of these are facts you could check, rather than predictions?",
+     "options": [
+      "Taiwan has its own elected government",
+      "A 2024 study estimated Taiwan's share of advanced chip capacity in 2022",
+      "The chips will certainly prevent a war",
+      "The chips will certainly cause a war"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "hint": "A fact can be checked today. Watch for the word “certainly”.",
+     "explanation": "The first two can be checked now. The other two are predictions. Serious people disagree about them, and the word “certainly” should make you slow down."
+    }
+   ],
+   "editorialDate": "2026-12-24"
+  },
+  {
+   "id": "lagos-shore",
+   "name": "Lagos",
+   "region": "Lagos State · Nigeria",
+   "country": "NGA",
+   "coordinate": [
+    3.4,
+    6.43
+   ],
+   "offset": [
+    -32,
+    -12
+   ],
+   "scene": "cable",
+   "theme": "The cable",
+   "title": "The internet comes ashore",
+   "story": "On 14 March 2024, banking apps, calls and websites failed across West Africa. The problem wasn't in the sky. Four cables on the seabed off Côte d'Ivoire had been damaged, probably by an underwater rock slide. Undersea cables carry about 99% of the data that moves between countries.",
+   "notice": "Follow the coast west from Lagos to Abidjan. A break in the sea off one country slowed down phones in many others.",
+   "deeper": [
+    "ACE, MainOne, SAT-3 and WACS were all hit at once. Traffic was moved to other cables, including Equiano, which also lands in Lagos. Having a spare route is called redundancy. It looks like waste until the day you need it.",
+    "Niger has no coast, so it reaches the cables overland through its neighbours. Being landlocked matters for messages as well as for ships.",
+    "Cables break often: about 150 to 200 faults a year around the world. Most users never notice, because the data takes another route."
+   ],
+   "connection": {
+    "title": "Who owns the road?",
+    "text": "Some cables belong to groups of telecom companies and some to technology giants. Whoever pays for the road can influence where it goes. That is an old question about ports and railways, asked again about data."
+   },
+   "memory": "Lagos: where undersea cables bring the internet ashore.",
+   "reflection": "Were you online that day in March 2024? What stopped working around you? If you weren't affected, ask someone who was.",
+   "sources": [
+    "natural-earth",
+    "itu",
+    "isoc"
+   ],
+   "tasks": [
+    {
+     "id": "cable-locate",
+     "type": "location",
+     "skill": "location",
+     "question": "Find Lagos, where the cables come ashore.",
+     "hint": "It is the West African stop, on the Gulf of Guinea.",
+     "explanation": "Lagos is on the Gulf of Guinea. Several undersea cables along the West African coast land there."
+    },
+    {
+     "id": "cable-carry",
+     "type": "choice",
+     "skill": "infrastructure",
+     "question": "What carries most data between continents?",
+     "options": [
+      "Cables on the seabed",
+      "Satellites",
+      "Phone masts on tall hills"
+     ],
+     "answer": 0,
+     "hint": "Think about what broke in March 2024.",
+     "explanation": "Undersea cables carry about 99% of international data. Satellites are vital for remote places and ships, but they move a much smaller share."
+    },
+    {
+     "id": "cable-spare",
+     "type": "select",
+     "skill": "resilience",
+     "question": "Choose two things that would help a country stay online when a cable breaks.",
+     "options": [
+      "Cables that land in different places and take different routes",
+      "Agreements to send traffic through a neighbour",
+      "Putting every cable in the same trench",
+      "Asking everyone to buy a newer phone"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "hint": "Look for answers that give the data another way round.",
+     "explanation": "Different routes and helpful neighbours both add redundancy. Putting everything in one trench is cheaper, until something hits the trench."
+    }
+   ],
+   "editorialDate": "2026-12-24"
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "region": "Ireland",
+   "country": "IRL",
+   "coordinate": [
+    -6.26,
+    53.35
+   ],
+   "offset": [
+    16,
+    8
+   ],
+   "scene": "servers",
+   "theme": "The cloud",
+   "title": "The cloud has an electricity bill",
+   "story": "You save a photo “to the cloud”. It lands in a building full of computers that need power and cooling all day. Many of those buildings are in Ireland, especially around Dublin. In 2015 data centres used 5% of Ireland's metered electricity. In 2025 they used 23%.",
+   "notice": "Compare Dublin with Lagos. Your data can live on another continent, under another country's laws and on another country's power grid.",
+   "deeper": [
+    "Ireland attracted technology companies with its tax policy, its place in the European Union, its cool weather and its English-speaking workers. A country can choose to become a hub, and then has to live with what the hub needs.",
+    "Data centres hold video, email, banking, games and AI. The Irish figure covers all of it. It does not tell us how much is used by AI alone.",
+    "Two people in Ireland can look at the same building and see different things. One sees jobs and tax. The other sees higher demand on the grid that heats their home."
+   ],
+   "connection": {
+    "title": "Would you want one next door?",
+    "text": "Many countries, Nigeria included, are building more data centres. The question for any town is the same: what do we get, what do we give up, and who was in the room when it was agreed?"
+   },
+   "memory": "Dublin: data centres, using 23% of Ireland's metered electricity in 2025.",
+   "reflection": "If your town had reliable power for only one more large project, what would you choose: a data centre, a factory or a hospital? Why?",
+   "sources": [
+    "natural-earth",
+    "cso"
+   ],
+   "tasks": [
+    {
+     "id": "dublin-locate",
+     "type": "location",
+     "skill": "location",
+     "question": "Find Dublin, where part of the cloud lives.",
+     "hint": "It is the northernmost stop, on an island west of Great Britain.",
+     "explanation": "Dublin is on Ireland's east coast. It is the only European stop in this journey."
+    },
+    {
+     "id": "dublin-figure",
+     "type": "choice",
+     "skill": "evidence",
+     "question": "Data centres went from 5% to 23% of Ireland's metered electricity in ten years. What does that prove?",
+     "options": [
+      "Data centres now take a much bigger share of the power",
+      "AI alone uses 23% of Ireland's electricity",
+      "Every country's figure is about the same"
+     ],
+     "answer": 0,
+     "hint": "Check exactly what was counted, and where.",
+     "explanation": "The figure covers all data centres in one country. It says nothing about AI on its own, and Ireland is unusual. A true number can still be used to support a false sentence."
+    },
+    {
+     "id": "dublin-ask",
+     "type": "select",
+     "skill": "fairness",
+     "question": "A company wants to build a data centre in your town. Choose the two most useful questions.",
+     "options": [
+      "Where will its electricity and water come from?",
+      "How many lasting jobs will it bring, and for whom?",
+      "Is its logo a nice colour?",
+      "Will it make our phones lighter?"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "hint": "Think about what the town gives and what it gets.",
+     "explanation": "Resources and jobs are two sides of the same bargain. Ask for both answers in writing."
+    }
+   ],
+   "editorialDate": "2026-12-24"
+  },
+  {
+   "id": "nairobi",
+   "name": "Nairobi",
+   "region": "Kenya",
+   "country": "KEN",
+   "coordinate": [
+    36.82,
+    -1.29
+   ],
+   "offset": [
+    24,
+    -14
+   ],
+   "scene": "people",
+   "theme": "The people",
+   "title": "Somebody taught the machine",
+   "story": "A chatbot answers politely. Part of the reason is that people read thousands of examples and marked which ones were harmful. Some of that work was done in Nairobi. In 2023, reporters described workers who read disturbing text for a few dollars an hour, and what it did to their minds.",
+   "notice": "You've now touched three continents: rock, chip, cable, cloud and people. Zoom out and look at all five stops together. That is what you're holding.",
+   "deeper": [
+    "TIME reported take-home pay of about $1.32 to $2 an hour. The contractor told The Guardian that pay ranged from $1.46 to $3.74. When two sources disagree, keep both figures and say who gave each one.",
+    "The work was also a job, in a city where many young people want one. Fair questions to ask are what workers were told beforehand, what support they had, and whether they could say no.",
+    "Your own attention is part of the system too. Many apps learn from what you stop to look at. Something that makes you angry can hold you longer than something that is true, so what you see most is not always what matters most."
+   ],
+   "connection": {
+    "title": "Now look at your hand",
+    "text": "A phone feels private. It is also a mine, a factory, a seabed, a power station and somebody's working day. You don't need to feel guilty every time you unlock it. Knowing how it reached you helps you ask better questions about the next one."
+   },
+   "memory": "Nairobi: the people whose work helped to train AI.",
+   "reflection": "Which of the five stops surprised you most? Explain it to someone in two sentences, without using the word “technology”.",
+   "sources": [
+    "natural-earth",
+    "time",
+    "guardian"
+   ],
+   "tasks": [
+    {
+     "id": "nairobi-locate",
+     "type": "location",
+     "skill": "location",
+     "question": "Find Nairobi, where people helped to train AI.",
+     "hint": "It is in East Africa, just south of the Equator. Kolwezi is farther south-west.",
+     "explanation": "Nairobi is in Kenya, just south of the Equator."
+    },
+    {
+     "id": "nairobi-sources",
+     "type": "choice",
+     "skill": "evidence",
+     "question": "Two reports give different pay for the same work. What is the most honest way to share it?",
+     "options": [
+      "Give both ranges and say who each one came from",
+      "Use the lowest figure, because it makes people care",
+      "Use the highest figure, because it comes from the company"
+     ],
+     "answer": 0,
+     "hint": "What would let your reader judge for themselves?",
+     "explanation": "Name both sources. Picking the figure that suits your feelings is a mistake people make on every side of an argument."
+    },
+    {
+     "id": "nairobi-hidden",
+     "type": "select",
+     "skill": "hidden-work",
+     "question": "Choose two reasons this work is easy to miss when you use AI.",
+     "options": [
+      "The answer appears on screen without showing who helped",
+      "The work is often passed to contractors in other countries",
+      "No people are involved in making AI",
+      "Kenya has no internet"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "hint": "Think about what the screen shows you, and what it leaves out.",
+     "explanation": "Distance and design both hide people. Sociologists call this kind of thing invisible labour: work we depend on and rarely see."
+    }
+   ],
+   "editorialDate": "2026-12-24"
+  }
+ ],
+ "editorial": {
+  "summary": "First edition. Figures checked on 24 December 2026."
+ },
+ "revisions": []
+}

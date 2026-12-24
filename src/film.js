@@ -203,7 +203,7 @@ function filmVisual(scene, revealed) {
       <div><b>${revealed?"2050":"2026"}</b><strong>${count} seats</strong>UN projection<br>2026 = 100</div></div>`;
   }
   if (scene.visual==="ages") return `<div class="film-ages">${[8,12,18,22,60].map(age=>`<span class="${revealed&&age===18?"mid":""}">${age}</span>`).join("")}</div>`;
-  if (["lagoon","rivers"].includes(scene.visual)) return journeyData() ? journeyScene(journeyData().stops.find(s=>s.scene===scene.visual)) : "";
+  if (["lagoon","rivers"].includes(scene.visual)) return D.journeys ? journeyScene(D.journeys.stops.find(s=>s.scene===scene.visual)) : "";
   const west=scene.visual==="west", kaduna=scene.visual==="kaduna";
   const features=west?["GHA","TGO","BEN","NGA"].map(c=>featByKey.get(byC3.get(c))):ngStates();
   const focus=west?features:features.filter(f=>MPI_NAME(f.properties.name)===(kaduna?"Kaduna":"FCT"));
