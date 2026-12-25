@@ -10,7 +10,7 @@
    "art": "ship",
    "hint": "A very long ship got stuck in a very short cut.",
    "t": "The ship that got stuck",
-   "x": "In March 2021 a container ship called Ever Given turned sideways in the Suez Canal and stayed there for six days. At least 369 ships had to wait. About 12% of the world’s trade normally passes through this one cut in the sand.",
+   "x": "In March 2021 one giant ship got stuck in a narrow canal in Egypt, and shops and factories around the world felt it.",
    "w": "Ships could have gone all the way round Africa instead. If you were a captain with fruit on board, how long would you wait before turning?",
    "go": [
     "Why trouble near Yemen can raise a price in Lagos",
@@ -25,6 +25,28 @@
     [
      "Flexport: ships transit the Suez again (2021)",
      "https://www.flexport.com/blog/ships-transit-the-suez-again-as-downstream-trade-impacts-start-to-surface/index.md"
+    ],
+    [
+     "Time: how the boat was freed",
+     "https://time.com/5950888/suez-canal-boat-freed-explained/"
+    ]
+   ],
+   "s": [
+    [
+     "Why this canal matters",
+     "The Suez Canal is a channel dug through the Egyptian desert, opened in 1869. It joins the Mediterranean Sea to the Red Sea, so ships sailing between Asia and Europe don’t have to go all the way round Africa. About 12% of the world’s trade passes through it."
+    ],
+    [
+     "What went wrong",
+     "The Ever Given was carrying containers from Asia to Europe. It was about 400 metres long, which is far longer than the canal is wide. In strong wind and blowing dust it swung sideways, and its nose dug into the bank. Nothing could get past in either direction."
+    ],
+    [
+     "How they got it out",
+     "For six days diggers scooped away sand while tugboats pulled. The full moon helped, because it brought a higher tide that lifted the ship. By the time it floated free, at least 369 ships were waiting, full of oil, furniture, food and even live animals."
+    ],
+    [
+     "Why it still matters",
+     "It showed how much of what we buy depends on a few narrow places. Block one of them and prices can rise in cities that are nowhere near it, Lagos included."
     ]
    ]
   },
@@ -38,7 +60,7 @@
    "art": "octopus",
    "hint": "Something with eight arms is minding the internet.",
    "t": "The internet lives with the fish",
-   "x": "The octopus is our invention. The cables aren’t. Glass threads on the seabed carry about 99% of the internet traffic between countries. In March 2024 several of them failed together off this coast, probably because of an underwater rock slide, and West Africa’s internet stumbled.",
+   "x": "Most of the internet travels through cables lying on the sea floor. In March 2024 several broke at once near here, and much of West Africa slowed down or went offline.",
    "w": "We say our photos are “in the cloud”. Would people worry about them differently if we said “in the sea”?",
    "go": [
     "How the AI race reaches the sea floor",
@@ -54,6 +76,24 @@
      "Internet Society: 2024 West Africa submarine cable outage",
      "https://www.internetsociety.org/resources/doc/2024/2024-west-africa-submarine-cable-outage-report/"
     ]
+   ],
+   "s": [
+    [
+     "What’s down there",
+     "When you send a message to another country, it usually doesn’t go through space. It goes as flashes of light through glass threads as thin as hair, wrapped inside a cable on the seabed. These cables carry about 99% of the internet traffic between countries. The octopus is our invention. The cables are real."
+    ],
+    [
+     "The day it broke",
+     "On 14 March 2024 four big cables failed off the coast of Côte d’Ivoire, probably because rocks slid down an underwater slope. They ran close together there, so one slide could hit them all. In Nigeria, Ghana, Côte d’Ivoire and other countries, banks, phone networks and businesses struggled."
+    ],
+    [
+     "Fixing it",
+     "You can’t send a plumber. A special ship has to sail out, find the broken ends, pull them up from the deep, join the glass and lower the cable again. The repairs took weeks. Until then, countries with other working cables sent what they could another way."
+    ],
+    [
+     "What it taught us",
+     "Having several cables isn’t enough if they all lie in the same place. A spare only helps if it can’t break at the same moment."
+    ]
    ]
   },
   {
@@ -66,8 +106,8 @@
    "art": "axe",
    "hint": "After heavy rain, look at the ground.",
    "t": "The stone that fell from the sky",
-   "x": "People in southern Nigeria have long found smooth, sharp stones after storms. In Yoruba tradition they are edun àrá, thunderstones thrown by Sango. Archaeologists recognise them as axes, ground into shape by people thousands of years ago.",
-   "w": "One likely reason they turn up after storms: rain washes away the soil that hid them. So two things can be true. A person made it, and it mattered to others as a sign from the sky.",
+   "x": "After heavy rain, people in southern Nigeria sometimes find smooth, sharp stones on the ground. There are two stories about where they come from, and both tell you something true.",
+   "w": "Two things can be true at once: a person made the stone, and it mattered to others as a sign from the sky. What do you own that means more than what it’s made of?",
    "go": [
     "Open Nigeria",
     "c",
@@ -81,6 +121,28 @@
     [
      "Science Museum Group: a stone axe head linked with Shango",
      "https://collection.sciencemuseumgroup.org.uk/objects/co106974/stone-axe-head-regarded-by-yoruba-as-a-symbol-of-s-axe-head"
+    ],
+    [
+     "Wikipedia: thunderstones around the world",
+     "https://en.wikipedia.org/wiki/Thunderstone_(folklore)"
+    ]
+   ],
+   "s": [
+    [
+     "The story from the sky",
+     "In Yoruba tradition, Sango is the orisha of thunder and lightning. When lightning strikes, he is throwing stones to earth. They are called edun àrá, thunderstones, and they are kept with respect, often at his shrines."
+    ],
+    [
+     "The story from the ground",
+     "Archaeologists recognise the stones as axe heads. Thousands of years ago, before people here worked with iron, somebody ground each one against rock until it had a smooth, sharp edge. They used them to cut wood and clear land."
+    ],
+    [
+     "Why they turn up after storms",
+     "The axes were lost or left behind, and soil slowly covered them. Heavy rain washes the soil away. So the storm really does bring the stone, though perhaps not in the way it seems."
+    ],
+    [
+     "Nigeria isn’t alone",
+     "People in Greece, Rome, other parts of Europe and Asia also found old stone axes and decided they had come from thunder. Far apart, they looked at the same puzzle and reached for the same answer."
     ]
    ]
   },
@@ -94,8 +156,8 @@
    "art": "pot",
    "hint": "Zoom in on southern Nigeria. Somebody’s treasure is under a compound.",
    "t": "The beads that travelled",
-   "x": "In 1938 Isaiah Anozie was digging in his compound at Igbo-Ukwu when he struck finely made bronze. Archaeologists later dated the finds to about the 9th to 11th century, and counted more than 165,000 beads. The metal looks local. Some of the beads seem to have come from as far as Egypt.",
-   "w": "That is centuries before European ships reached this coast. Who carried the beads, and what did they take home in return? Nobody knows for certain.",
+   "x": "A man digging in his own compound found treasure about a thousand years old. It changed what the world thought it knew about Nigeria’s past.",
+   "w": "Somebody carried those beads across a desert. What do you think they took home in return?",
    "go": [
     "See Nigeria again, in five stops",
     "j",
@@ -110,6 +172,24 @@
      "Study of the Igbo-Ukwu metals (2022)",
      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786"
     ]
+   ],
+   "s": [
+    [
+     "The discovery",
+     "In 1938 Isaiah Anozie was digging a pit to store water at his home in Igbo-Ukwu, in today’s Anambra State. His tools hit metal. Out came beautifully made bronze objects. He didn’t know how old they were, and gave some away to friends and neighbours."
+    ],
+    [
+     "What was buried",
+     "About twenty years later the archaeologist Thurstan Shaw dug there and in the compounds of Isaiah’s brothers. He found hundreds of metal objects, more than 165,000 beads, and the grave of someone very important, buried with ivory and fine bronze. One bronze pot even has a bronze “rope” around it that looks as if you could untie it."
+    ],
+    [
+     "Why it was a shock",
+     "Shaw dated the finds to about the 9th to 11th century, though newer tests suggest that some may be a little later. Either way, that’s centuries before European ships reached this coast. Some outsiders had claimed that Africans couldn’t have made such things alone. The metal and the style say they were made here."
+    ],
+    [
+     "What we still don’t know",
+     "Some of the beads seem to have come from as far as Egypt. So this was a rich town, linked to places thousands of kilometres away. We don’t know its people’s names, or who carried the beads."
+    ]
    ]
   },
   {
@@ -122,8 +202,8 @@
    "art": "books",
    "hint": "At the edge of the Sahara, a library went into hiding.",
    "t": "The great book rescue",
-   "x": "When armed groups took Timbuktu in 2012, librarians and families packed old manuscripts into about 2,400 metal chests and slipped them out by road and river. One university project counts some 285,000 items carried to Bamako. Other counts are higher.",
-   "w": "The books cover law, stars, medicine and more. If you had one night and one box, what would you save from your own house?",
+   "x": "When fighters who destroyed holy places took over the city of Timbuktu, ordinary people secretly smuggled out hundreds of thousands of old handwritten pages and books. They saved most of them.",
+   "w": "If you had one night and one box, what would you save from your own house?",
    "go": [
     "Open Mali",
     "c",
@@ -137,6 +217,28 @@
     [
      "PBS: manuscripts begin to return home (2025)",
      "https://www.pbs.org/newshour/world/timbuktus-famed-manuscripts-return-home-after-13-years-in-malis-capital"
+    ],
+    [
+     "BBC: how the manuscripts were smuggled to safety",
+     "https://www.bbc.com/news/magazine-22704960"
+    ]
+   ],
+   "s": [
+    [
+     "Why the books mattered",
+     "Hundreds of years ago Timbuktu was a rich trading city on the edge of the Sahara, and a famous place to study. Scholars there wrote and copied books by hand about law, medicine, maths, the stars and history. Families looked after them for generations. They are proof that West Africa has a long written history, which many outsiders used to deny."
+    ],
+    [
+     "The danger",
+     "In 2012 armed groups linked to al-Qaeda captured the city. They said its old shrines went against their idea of Islam, and began to smash them. The families and librarians feared that the books would be next."
+    ],
+    [
+     "The escape",
+     "A librarian called Abdel Kader Haidara helped to lead a secret plan. Bit by bit, people packed the books into about 2,400 metal chests. They moved them by donkey cart, car and canoe, sometimes hidden under fruit and vegetables, past armed checkpoints, to Mali’s capital, Bamako. It’s more than 700 km away. If they’d been caught, they could have lost the books and perhaps their lives."
+    ],
+    [
+     "What happened next",
+     "In January 2013, as the fighters were leaving, they burned books that were still there. More than 4,000 were lost. But one university project says at least 95% were saved. In August 2025, after 13 years away, the books began to go home."
     ]
    ]
   },
@@ -150,8 +252,8 @@
    "art": "giraffe",
    "hint": "A very tall passenger once left this coast by boat.",
    "t": "The giraffe that went to China",
-   "x": "In 1414 envoys from Malindi gave a giraffe to a Chinese fleet they met in Bengal. Another followed. At the emperor’s court it was greeted as a qilin, a magical animal that was said to appear in the time of a good ruler.",
-   "w": "The emperor had taken his throne by force, so a sign of good rule was very welcome. A gift can also be a message. What did Malindi want to say?",
+   "x": "About 600 years ago a giraffe from East Africa ended up at the palace of the emperor of China. It wasn’t only a present. Everyone involved wanted something.",
+   "w": "A gift can also be a message. What do you think Malindi wanted to say?",
    "go": [
     "Open Kenya",
     "c",
@@ -161,6 +263,28 @@
     [
      "Science News: the giraffes that sailed to medieval China",
      "https://www.sciencenews.org/blog/wild-things/giraffes-sailed-medieval-china"
+    ],
+    [
+     "Columbia University: the Ming voyages",
+     "https://afe.easia.columbia.edu/special/china_1000ce_mingvoyages.htm"
+    ]
+   ],
+   "s": [
+    [
+     "Who was visiting",
+     "From 1405 China sent out huge fleets under an admiral called Zheng He. They sailed around the Indian Ocean to trade and to show how powerful China was. Malindi, on the coast of today’s Kenya, was a busy trading town that already did business across that ocean."
+    ],
+    [
+     "How a giraffe goes to sea",
+     "Envoys from Malindi had taken giraffes as gifts to the ruler of Bengal, in South Asia. Chinese sailors saw one there, and in 1414 it was sent on to their emperor. Another soon followed from Malindi itself."
+    ],
+    [
+     "Why the court was amazed",
+     "Nobody there had seen one. People said it was a qilin, a magical animal that was believed to appear only when a good and wise ruler was on the throne. That suited this emperor very well, because he had taken the throne from his nephew by force."
+    ],
+    [
+     "How it ended",
+     "In 1433 China stopped the great voyages. They cost a fortune, and new leaders had other worries. About 65 years later Portuguese ships reached Malindi instead. The giraffe is a reminder that Africa and Asia knew each other long before that."
     ]
    ]
   },
@@ -174,7 +298,7 @@
    "art": "akara",
    "hint": "Follow the smell of hot oil across the Atlantic.",
    "t": "Akara, with a Brazilian passport",
-   "x": "In Salvador, women in white sell acarajé: bean cakes fried in palm oil. If you know akara, you know this. The recipe and the name crossed the ocean with enslaved West Africans, many of them Yoruba speakers. Brazil now protects the sellers’ craft as national heritage.",
+   "x": "The akara you know is also sold on the streets of Brazil, where it’s called acarajé. It got there with West Africans who were taken across the ocean by force.",
    "w": "People were taken from almost everything they owned. A recipe is hard to take from anyone. What would you still have if you had to leave with nothing?",
    "go": [
     "Open Brazil",
@@ -185,6 +309,28 @@
     [
      "Wilson Center: acarajé and Afro-Brazilian culture",
      "https://www.wilsoncenter.org/blog-post/acaraje-is-a-central-element-of-afro-brazilian-culture"
+    ],
+    [
+     "University of Chicago: the baianas as agents of resistance",
+     "https://voices.uchicago.edu/vaeranda/2022/03/15/baianas-de-acaraje-as-agents-of-resistance/"
+    ]
+   ],
+   "s": [
+    [
+     "Same food, other side of the sea",
+     "In the city of Salvador, women in wide white skirts sit beside pots of hot palm oil. They grind beans, beat the paste, fry it, then split it open and fill it with shrimp and pepper. A Lagosian would recognise it at once."
+    ],
+    [
+     "How it crossed",
+     "For more than 300 years ships carried enslaved Africans to Brazil, more than to any other country. Many who came to Salvador spoke Yoruba. They couldn’t bring their things, but they brought what they knew: words, songs, faith and recipes."
+    ],
+    [
+     "What it did for them",
+     "Some enslaved women were sent out to sell food in the streets. Some managed to save a little of the money and buy their freedom with it. Acarajé is also a sacred food in Candomblé, a Brazilian religion with West African roots, where it is offered to Iansã. Yoruba people know her as Oya."
+    ],
+    [
+     "Today",
+     "Slavery ended in Brazil in 1888. The sellers are still there, thousands of them, and their craft is now protected as part of Brazil’s national heritage. The recipe outlived the people who tried to own its cooks."
     ]
    ]
   },
@@ -198,8 +344,8 @@
    "art": "rice",
    "hint": "An argument is cooking on Africa’s western edge.",
    "t": "Sorry, Nigeria. Sorry, Ghana.",
-   "x": "The word jollof goes back to the Wolof people and their old state in Senegal. In 2021 UNESCO listed Senegal’s rice and fish dish, ceebu jën, as living heritage, and traced it to fishing communities on the island of Saint-Louis.",
-   "w": "UNESCO did not rule on whose jollof tastes best, whatever the headlines said. A name can start in one place and a dish can grow up in many.",
+   "x": "Nigerians and Ghanaians argue about who makes the best jollof. The name itself comes from Senegal.",
+   "w": "A name can start in one place and a dish can grow up in many. What else do we call “ours” that began somewhere else?",
    "go": [
     "Open Senegal",
     "c",
@@ -209,6 +355,28 @@
     [
      "UNESCO: ceebu jën, a culinary art of Senegal",
      "https://ich.unesco.org/en/RL/ceebu-jen-a-culinary-art-of-senegal-01748"
+    ],
+    [
+     "Wikipedia: thieboudienne",
+     "https://en.wikipedia.org/wiki/Thieboudienne"
+    ]
+   ],
+   "s": [
+    [
+     "Where the word comes from",
+     "The Wolof are a people of Senegal and The Gambia, and hundreds of years ago they had a powerful state called Jolof. That’s where the word comes from."
+    ],
+    [
+     "The dish behind the dish",
+     "Senegal’s famous version is ceebu jën, which simply means rice and fish. It’s cooked in one pot with tomato and vegetables. It’s linked to the fishing families of Saint-Louis, an island city. People there tell of a cook called Penda Mbaye who made it famous, though nobody can prove exactly who cooked it first."
+    ],
+    [
+     "A dish from everywhere",
+     "Look at what’s in the pot. The fish was local. Tomatoes first came from the Americas. Much of the broken rice was brought from Asia by French colonial traders, because it was cheap. Senegalese cooks turned all of that into something of their own."
+    ],
+    [
+     "Who won?",
+     "As the idea spread, each place changed it, which is how Nigeria and Ghana got theirs. In 2021 UNESCO, the UN’s culture body, added ceebu jën to its list of the world’s living heritage. It didn’t say whose jollof tastes best. You’ll have to keep arguing."
     ]
    ]
   },
@@ -222,7 +390,7 @@
    "art": "wreck",
    "hint": "These ships are parked in a desert.",
    "t": "The sea that walked away",
-   "x": "Moynaq was a fishing port. Then Soviet planners sent the two rivers that fed the Aral Sea to water cotton fields. The sea shrank, the fish died, and the boats were left on sand. The nearest shore is now about 100 km away.",
+   "x": "These fishing boats are sitting in a desert. They didn’t move. The sea did.",
    "w": "The cotton was real, and so were the jobs it made. Who should have had a say before the rivers were turned?",
    "go": [
     "Whose water is the Nile?",
@@ -233,6 +401,28 @@
     [
      "NPR: how the Aral Sea dried up (2024)",
      "https://www.npr.org/2024/10/26/nx-s1-5110125/one-of-the-worlds-largest-inland-lakes-has-dried-up-from-soviet-era-irrigation-plans"
+    ],
+    [
+     "US Geological Survey: the Kok-Aral Dam",
+     "https://eros.usgs.gov/earthshots/kok-aral-dam"
+    ]
+   ],
+   "s": [
+    [
+     "What was here",
+     "The Aral Sea was the fourth-largest lake in the world. Moynaq, in Uzbekistan, was a busy port on its shore, with fishing boats and factories that put the fish into tins."
+    ],
+    [
+     "What people did",
+     "Uzbekistan was part of the Soviet Union, a huge country run from Moscow. From the 1960s its planners took water from the two rivers that fed the lake and sent it to grow cotton in dry land. The cotton grew. But almost nothing was left for the lake."
+    ],
+    [
+     "What it cost",
+     "The water shrank and became too salty for the fish. The fishing jobs disappeared. Wind now blows salt and farm chemicals off the dry lake bed, and that harms people’s health. At Moynaq the nearest shore is now about 100 km away."
+    ],
+    [
+     "Is there any hope?",
+     "Some. In 2005 Kazakhstan, the country to the north, finished a dam that holds water in the smaller northern part. The water rose, it became less salty, and fish and fishermen came back. The southern part, near Moynaq, is still mostly desert."
     ]
    ]
   },
@@ -246,8 +436,8 @@
    "art": "vault",
    "hint": "Far north, there is a door in a frozen hill.",
    "t": "The world’s spare seeds",
-   "x": "Behind this door, more than 1.4 million seed samples sleep in the cold: spare copies of the crops people eat. The first big withdrawal came in 2015, after war cut scientists off from their seed bank near Aleppo in Syria. They grew the seeds, then sent fresh ones back.",
-   "w": "It only works if countries that disagree about almost everything trust one freezer. Why might they manage that for seeds and not for other things?",
+   "x": "Deep inside a frozen mountain in the Arctic there’s a store of spare seeds, in case the world loses the crops we eat. It has already been needed once.",
+   "w": "Countries that disagree about almost everything trust this one freezer. Why might they manage that for seeds and not for other things?",
    "go": [
     "Open Norway",
     "c",
@@ -261,6 +451,28 @@
     [
      "Al Jazeera: Syria war and the seed vault (2015)",
      "https://www.aljazeera.com/amp/news/2015/9/23/syria-war-spurs-opening-of-doomsday-arctic-seed-vault"
+    ],
+    [
+     "Seed Vault: seeds safe in Lebanon and Morocco (2017)",
+     "https://www.seedvault.no/2017/10/27/icarda-seeds-safe-back-in-lebanon-and-morocco/"
+    ]
+   ],
+   "s": [
+    [
+     "Why keep spare seeds?",
+     "There isn’t just one kind of rice or bean. There are thousands. Some survive drought, and some fight off disease. Farmers and scientists may need them when the weather or the pests change. Many countries keep collections, but a war, a flood or a power cut can destroy one."
+    ],
+    [
+     "The door in the hill",
+     "So in 2008 Norway opened a backup on the islands of Svalbard. The frozen ground helps to keep it cold, even if the power fails. It now holds more than 1.4 million samples. Each country still owns the seeds it sends, a bit like a safe deposit box."
+    ],
+    [
+     "The day it was needed",
+     "Near Aleppo, in Syria, scientists kept a precious collection of wheat, barley, beans and other crops that grow in dry places. When war came they could no longer look after it. Luckily they had sent copies to Svalbard. In 2015 they asked for some back, the first time anyone had."
+    ],
+    [
+     "How it ended",
+     "They planted the seeds in Lebanon and Morocco and rebuilt the collection. Then they sent fresh seeds back to the mountain in 2017. The backup had worked."
     ]
    ]
   },
@@ -274,8 +486,8 @@
    "art": "moai",
    "hint": "In the emptiest part of the Pacific, somebody big is waiting.",
    "t": "Did the statues walk?",
-   "x": "Rapa Nui tradition says the giant statues walked to their places. Two archaeologists tested it: with ropes and 18 people, a 4.35-ton copy rocked itself 100 metres down a track in 40 minutes, a bit like shifting a fridge.",
-   "w": "Another archaeologist answered that this shows it was possible, not that it happened. That is a useful gap to notice, in any argument.",
+   "x": "On a tiny island in the Pacific, people carved nearly a thousand giant stone statues and moved hundreds of them for kilometres, without wheels or big animals. How?",
+   "w": "Showing that something is possible isn’t the same as proving it happened. Where else do people mix those two up?",
    "go": [
     "Open Chile",
     "c",
@@ -285,6 +497,32 @@
     [
      "Binghamton University: the walking moai (2025)",
      "https://www.binghamton.edu/news/story/5830/easter-islands-statues-actually-walked-and-physics-backs-it-up"
+    ],
+    [
+     "Study: the monuments of Rapa Nui (2019)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6328247/"
+    ],
+    [
+     "Wikipedia: Easter Island",
+     "https://en.wikipedia.org/wiki/Easter_Island"
+    ]
+   ],
+   "s": [
+    [
+     "Who made them",
+     "Rapa Nui, also called Easter Island, is one of the most remote places where people live. The Rapa Nui people carved the statues, called moai, hundreds of years ago. Most experts think they honour important ancestors. Many stood with their backs to the sea, looking over the villages."
+    ],
+    [
+     "The old answer",
+     "Rapa Nui tradition says the statues walked. For a long time outsiders treated that as only a legend. Many of them thought the statues had been dragged on logs, and that the people had cut down all their trees to do it and ruined themselves."
+    ],
+    [
+     "The test",
+     "Two archaeologists took the tradition seriously. They made a copy weighing 4.35 tons and tied ropes to it. Eighteen people rocked it from side to side, and it shuffled forward 100 metres in 40 minutes, a bit like shifting a fridge. So it did “walk”. Not every expert is convinced that it really happened that way."
+    ],
+    [
+     "What really hurt the island",
+     "Many researchers now doubt that the islanders destroyed themselves. The worst disaster we know of came from outside. In the 1860s slave raiders from Peru took away more than a thousand people, and diseases killed many of those who were left. Their descendants still live there, and it’s part of Chile."
     ]
    ]
   },
@@ -298,7 +536,7 @@
    "art": "penguin",
    "hint": "Not every penguin has met snow.",
    "t": "Penguins on an African beach",
-   "x": "African penguins nest on the coasts of South Africa and Namibia, sometimes a short walk from people’s houses. In 2024 they were listed as critically endangered. About 9,900 pairs were left in 2023, largely because there are fewer fish for them to eat.",
+   "x": "Yes, there are penguins in Africa. They live on warm beaches, and they’re in serious trouble.",
    "w": "The penguins and the fishing boats want the same small fish. How would you share them?",
    "go": [
     "If everyone shares a field, does somebody always ruin it?",
@@ -309,6 +547,28 @@
     [
      "BirdLife: African penguin",
      "https://datazone.birdlife.org/species/factsheet/african-penguin-spheniscus-demersus/details"
+    ],
+    [
+     "SANCCOB: the 2025 court settlement",
+     "https://sanccob.co.za/news/high-court-victory-for-the-critically-endangered-african-penguin"
+    ]
+   ],
+   "s": [
+    [
+     "Penguins without snow",
+     "African penguins nest along the coasts of South Africa and Namibia, sometimes a short walk from people’s houses. The land is warm, but the sea there is cold and has been full of small fish. People also call them jackass penguins, because they bray like donkeys."
+    ],
+    [
+     "Why they’re disappearing",
+     "They eat sardines and anchovies. Fishing boats catch the same fish, and changes in the sea have moved some of them away. When parents have to swim too far for food, their chicks go hungry. About 9,900 pairs were left in 2023, and in 2024 the species was listed as critically endangered. That’s the last step before “extinct in the wild”."
+    ],
+    [
+     "The court case",
+     "Two bird charities took the South African government to court in 2024. They said the areas closed to fishing were too small, or in the wrong places. In March 2025, the night before the hearing, the charities and the fishing companies reached a deal."
+    ],
+    [
+     "Where it stands",
+     "Some kinds of fishing are now kept away from the main colonies for ten years. That takes us to 2035, the very year scientists had warned the penguins could be gone from the wild. Now everyone is watching to see whether it’s enough."
     ]
    ]
   }

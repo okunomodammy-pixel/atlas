@@ -96,10 +96,11 @@ function findShow(w) {
   setPanel(`<div class="finds-page"><div class="journey-top"><button class="back" data-mode-go="explore">← Globe</button><button class="lnk" data-act="findAll">${foundCount()} of ${findData().wonders.length} found</button></div>
     <div class="find-hero">${findIcon(w.art, "", "big")}<div><small>${first ? "You found it" : "Found"} · ${esc(w.n)}</small><h2>${esc(w.t)}</h2></div></div>
     <p class="lede">${esc(w.x)}</p>
+    ${w.s.map(([h, t]) => `<section class="find-part"><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}
     <div class="field-note"><b>Wonder about it</b><p>${esc(w.w)}</p></div>
     <p>${lagosLine(w.c)}.</p>
     <div class="btnrow"><button class="btn primary" data-act="findNext">Find another</button><button class="btn" data-act="findGo" data-kind="${w.go[1]}" data-to="${esc(w.go[2])}">${esc(w.go[0])}</button></div>
-    ${findSources(w.src)}</div>`);
+    ${findSources(w.src, "Checked on 25 December 2026.")}</div>`);
   flyToPoint(w.c, 2.4); drawFinds();
 }
 function findAll() {

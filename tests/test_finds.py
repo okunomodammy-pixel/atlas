@@ -30,6 +30,8 @@ places = {p["id"] for p in race["places"]}
 targets = {"c": codes, "t": {q["id"] for q in today["questions"]}, "r": places, "j": {"nigeria-again", "phone-in-hand"}}
 check("twelve finds, each with a clue, a story, a thought and a source",
       len({w["id"] for w in wonders}) == 12 and all(w[k] for w in wonders for k in ("hint", "t", "x", "w", "src")))
+check("every find tells its whole story on the page: a short opening, then at least three titled parts",
+      all(len(w["x"].split()) <= 45 and len(w["s"]) >= 3 and all(h and len(t.split()) >= 15 for h, t in w["s"]) and sum(len(t.split()) for _, t in w["s"]) >= 120 for w in wonders))
 check("every find leads somewhere that exists", all(w["go"][2] in targets[w["go"][1]] for w in wonders))
 check("written landings name real countries", len({s["c3"] for s in spins}) == 14 and all(s["c3"] in codes for s in spins))
 check("ten AI places in five groups, each saying who could step in and what is unknown",
@@ -54,7 +56,7 @@ with sync_playwright() as pw:
     check("the list shows what was found and gives clues for the rest", p.locator(".find-row").count() == 12 and p.locator(".find-blank").count() == 10)
     for w in wonders:
         p.evaluate(f"ACT.findOpen({{dataset:{{id:'{w['id']}'}}}})")
-        ok = w["t"] in p.inner_text("#panel") and p.evaluate("!!document.querySelector('.find.on') && document.querySelector('.find.on').getAttribute('display')!=='none'")
+        ok = w["t"] in p.inner_text("#panel") and all(x in p.inner_text("#panel") for part in w["s"] for x in part) and p.evaluate("!!document.querySelector('.find.on') && document.querySelector('.find.on').getAttribute('display')!=='none'")
         p.click("[data-act=findGo]"); p.wait_for_timeout(30)
         check(f"find {w['id']}: story, sticker and next step", ok and p.evaluate("S.mode!=='find' && document.querySelector('#panel').innerText.length>200"))
     p.evaluate("location.hash='find/all'"); p.wait_for_timeout(150)

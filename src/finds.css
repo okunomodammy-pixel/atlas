@@ -22,6 +22,9 @@
 .find-icon { flex: none; width: 48px; height: 48px; }
 .find-icon.big { width: 92px; height: 92px; }
 .find-hero { display: flex; align-items: center; gap: 14px; background: #143c4c; color: #fff6e2; border-radius: 22px 22px 22px 6px; padding: 14px 16px; margin: 6px 0 16px; }
+.find-part { margin: 0 0 16px; }
+.find-part h3 { margin: 0 0 4px; }
+.find-part p { margin: 0; }
 .find-hero small { color: #ffd081; font: 600 13px/1.4 var(--sans); }
 .find-hero h2 { color: inherit; font-size: 24px; line-height: 1.2; margin: 4px 0 0; outline: none; }
 .find-row { display: flex; align-items: center; gap: 12px; }
