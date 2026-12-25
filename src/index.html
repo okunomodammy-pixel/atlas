@@ -1287,17 +1287,18 @@ ACT.qnb = () => {
   stopQuiz();
   const pool = [...featByKey.keys()].filter(k => { const f = byKey.get(k); return f && f.un && f.b.length >= 2 && f.b.length <= 6 && f.a > 50000; });
   const k = Math.random() < .3 ? "566" : shuffle(pool)[0], truth = new Set(byKey.get(k).b.map(c => byC3.get(c)).filter(Boolean)), picked = new Set();
-  S.sel = k; paint(); flyTo(featByKey.get(k), {pad: .45, maxk: 8}); svg.classed("picking", true); $("#L-labels").checked = false; applyLayers();
+  // Selecting the country would light up its neighbours, which is the answer. Colour it alone.
+  S.sel = null; S.color = x => x === k ? "var(--sel)" : null; paint(); const fit = () => flyTo(featByKey.get(k), {pad: .2, maxk: 6}); fit(); svg.classed("picking", true); $("#L-labels").checked = false; applyLayers();
   banner(`Tap every neighbour of ${nameOf(k)}`);
   const draw = () => setPanel(`<div class="eyebrow">Neighbour challenge</div><p class="q">Which countries share a land border with <b>${esc(nameOf(k))}</b>?</p><p>Tap them on the map (tap again to undo), then check. Names are hidden.</p><p>Picked: ${picked.size ? [...picked].map(x => esc(nameOf(x))).join(", ") : "none yet"}</p><div class="btnrow"><button class="btn primary" data-act="qnbcheck">Check</button><button class="btn" data-act="qstop">Stop</button></div>`);
-  S.quiz = { onClick(x) { if (x === k) return; picked.has(x) ? picked.delete(x) : picked.add(x); G.countries.selectAll("path").classed("pick", d => picked.has(d.key)); draw(); },
+  S.quiz = { fit, onClick(x) { if (x === k) return; picked.has(x) ? picked.delete(x) : picked.add(x); G.countries.selectAll("path").classed("pick", d => picked.has(d.key)); draw(); },
     onSea() {}, check() { const hit = [...picked].filter(x => truth.has(x)), wrong = [...picked].filter(x => !truth.has(x)), missed = [...truth].filter(x => !picked.has(x));
       G.countries.selectAll("path").classed("pick", false).classed("hit", d => truth.has(d.key)).classed("miss", d => wrong.includes(d.key));
-      $("#L-labels").checked = true; applyLayers(); banner(null); S.quiz.onClick = () => {};
+      $("#L-labels").checked = true; applyLayers(); banner(null); S.quiz.onClick = () => {}; fit();
       setPanel(`<div class="eyebrow">Result</div><p class="score">${hit.length} / ${truth.size}</p>
       ${missed.length ? `<p><b>Missed:</b> ${missed.map(x => esc(nameOf(x))).join(", ")}</p>` : ""}${wrong.length ? `<p><b>Not neighbours:</b> ${wrong.map(x => esc(nameOf(x))).join(", ")}</p>` : ""}
-      <p>Green shows the true neighbours.</p><div class="btnrow"><button class="btn primary" data-act="qnb">Another country</button><button class="btn" data-mode-go="quiz">All quizzes</button></div>`); },
-    stop() { svg.classed("picking", false); banner(null); $("#L-labels").checked = true; applyLayers(); G.countries.selectAll("path").classed("hit miss pick", false); } };
+      <p>${wrong.length ? "Green countries share the border. Red ones don’t." : "Green countries share the border."} Tap one to visit it.</p><div class="chips">${[...truth].map(x => `<button class="chip" data-go="${x}">${esc(nameOf(x))}</button>`).join("")}</div><div class="btnrow"><button class="btn primary" data-act="qnb">Another country</button><button class="btn" data-mode-go="quiz">All quizzes</button></div>`); },
+    stop() { svg.classed("picking", false); banner(null); S.color = null; paint(); $("#L-labels").checked = true; applyLayers(); G.countries.selectAll("path").classed("hit miss pick", false); } };
   draw(); };
 ACT.qnbcheck = () => S.quiz && S.quiz.check && S.quiz.check();
 /* ---------- sources ---------- */

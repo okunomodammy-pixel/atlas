@@ -34,7 +34,9 @@ function quickMenu(){
     ["Travel in time",()=>ACT.time()],
     ["Drop the pin",()=>playStart("pin")],
     ["Which came first?",()=>playStart("first")],
-    ["The borehole",()=>playStart("borehole")]
+    ["The borehole",()=>playStart("borehole")],
+    ["Mystery country",()=>playStart("mystery")],
+    ["More or less?",()=>playStart("more")]
   ];
   const o=$("#overlay");
   o.innerHTML=`<div class="dialog pocket-menu" role="dialog" aria-modal="true" aria-labelledby="pocket-title">

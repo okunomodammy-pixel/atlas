@@ -35,10 +35,12 @@ with sync_playwright() as pw:
 
     # the game room
     p.evaluate("setMode('quiz')")
-    check("three games lead the room", p.locator(".play-cards .play-card").count() == 3 and p.locator(".play-usuals").count() == 0)
-    check("nothing old is lost", p.evaluate("['trails','market','qnb','qstates','summit'].every(a=>panel.querySelectorAll(`[data-act=${a}]`).length===1)&&panel.querySelectorAll('[data-act=qloc]').length===2&&Object.keys(GAMES).every(g=>panel.querySelector(`[data-act=game][data-g=${g}]`))"))
-    p.locator(".play-old > summary").tap(); p.locator(".play-old [data-g=flags][data-scope=World]").tap(); check("an old quiz still plays", p.locator(".round .opts button").count() == 4)
-    p.evaluate("setMode('quiz')"); check("and comes back as one of your usuals", p.locator(".play-usuals .chip").all_inner_texts() == ["Flags · World"])
+    check("flags, capitals and Nigerian states come first, then six games", p.locator(".play-fav button").all_inner_texts() == ["Africa", "World", "Africa", "World", "Find them", "Which is higher?", "Market day"] and p.locator(".play-cards .play-card").count() == 6 and p.locator(".play-usuals").count() == 0)
+    for i in range(7): p.locator(".play-fav button").nth(i).tap(); check(f"favourite {i + 1} starts at once", p.locator(".round .opts button, #banner:visible, #market-choices button").count() >= 1); p.evaluate("setMode('quiz')")
+    check("favourites stay put instead of repeating as usuals", p.locator(".play-usuals").count() == 0)
+    check("nothing old is lost", p.evaluate("['trails','market','qnb','summit'].every(a=>panel.querySelectorAll(`[data-act=${a}]`).length===1)&&panel.querySelectorAll('[data-act=qloc]').length===2&&Object.keys(GAMES).every(g=>panel.querySelector(`[data-act=game][data-g=${g}]`))"))
+    p.locator(".play-old > summary").tap(); p.locator(".play-old [data-g=shapes][data-scope=World]").tap(); check("an old quiz still plays", p.locator(".round .opts button").count() == 4)
+    p.evaluate("setMode('quiz')"); check("and comes back as one of your usuals", p.locator(".play-usuals .chip").all_inner_texts() == ["Shapes · World"])
     p.locator(".play-usuals .chip").tap(); check("which opens it", p.locator(".round").count() == 1)
     p.evaluate("setMode('explore')"); p.fill("#q", "borehole"); check("search finds the games", p.locator("#results button", has_text="Game").count() >= 1); p.fill("#q", "")
 
@@ -88,6 +90,40 @@ with sync_playwright() as pw:
     check("winning opens the next street", p.evaluate("bore.over==='wet'?saved.best['play:bore']>=1:true") and p.evaluate("(boreHome(),panel.querySelectorAll('.bore-street:enabled').length)") >= 1)
     p.locator(".play-top .back").tap(); check("leaving brings the atlas back", p.locator("nav.primary").is_visible() and p.locator(".play-cards").count() == 1)
 
+    # Mystery country
+    leaks = p.evaluate("""()=>mystPool().flatMap(k=>{const f=byKey.get(k),names=[f.n,...(ALTNAMES[f.c3]||[]),...(f.cap||[])].filter(n=>n.length>3);return mystClues(k).slice(0,5).filter(([,t])=>!t||names.some(n=>t.includes(n))).map(([n,t])=>f.n+': '+t)})""")
+    check("no clue gives a mystery country's name or capital away", not leaks, leaks[:6])
+    check("every country gets a turn before one comes back", p.evaluate("(()=>{const n=mystPool().length,seen=new Set(),start=Math.ceil(DAY()/n)*n;for(let i=0;i<n;i++)seen.add(mystToday(start+i));return n>=100&&seen.size===n})()"))
+    p.evaluate("setMode('quiz')"); p.locator(".play-card.mystery").tap(); check("Mystery country opens at its own address", p.evaluate("location.hash") == "#play/mystery" and p.locator("#myst-go").is_disabled() and p.locator(".myst-clues li").count() == 1)
+    check("the globe doesn't mark the answer", p.evaluate("S.color(mystToday())") is None and p.evaluate("S.sel") is None)
+    p.evaluate("S.quiz.onClick(mystPool().find(k=>k!==mystToday()&&!mystNext(k,mystToday())))"); p.locator("#myst-go").tap()
+    check("a miss gives distance, direction and a new clue", "km away" in p.inner_text(".myst-tries") and p.locator(".myst-arrow[aria-label^='Go ']").count() == 1 and p.locator(".myst-clues li").count() == 2)
+    p.reload(); p.wait_for_selector("#loading", state="hidden"); check("closing the atlas doesn't give guesses back", p.locator(".myst-tries li").count() == 1)
+    p.evaluate("S.quiz.onClick(mystToday())"); p.locator("#myst-go").tap(); check("finding it ends the round with why it matters", "in 2 guesses" in p.inner_text("#panel") and p.evaluate("panel.innerText.includes(PROFILES[byKey.get(mystToday()).c3].why.slice(0,20))"))
+    check("the shared result doesn't spoil the answer", p.evaluate("S.quiz.share[1].includes('2/6')&&!S.quiz.share[1].includes(nameOf(mystToday()))"))
+    p.locator("#myst-more").tap(); check("there is always another country", "Extra round" in p.inner_text("#panel"))
+    for _ in range(6): p.evaluate("S.quiz.onClick(mystPool().find(k=>!panel.querySelector('.myst-tries')?.innerText.includes(nameOf(k))&&k!==byC3.get('ZZZ')))"); p.locator("#myst-go").count() and p.locator("#myst-go").tap()
+    check("six guesses at most", p.locator(".myst-tries li").count() <= 6 and p.locator("#myst-more").count() == 1)
+
+    # More or less?
+    fair = p.evaluate("""()=>MORE.flatMap(m=>{const bad=[];for(const n of [0,5,20])for(let i=0;i<40;i++){const q=morePair(m,n);if(!q){bad.push(m.id+' no pair');continue}const [a,b]=q.map(k=>moreValue(m,k)),hi=Math.max(a,b),lo=Math.min(a,b);if(m.step?hi-lo<m.step:hi/lo<m.gap)bad.push(m.id+' too close');if(q.some(k=>/no data|undefined|NaN/.test(moreText(m,k))))bad.push(m.id+' no text')}return bad})""")
+    check("every pair has a clear answer from the atlas's own figures", not fair, fair[:5])
+    p.evaluate("setMode('quiz')"); p.locator(".play-card.more").tap()
+    best = "(()=>{const q=MORE.find(m=>panel.querySelector('.play-clue').textContent===m.q),b=[...panel.querySelectorAll('.more-pair button')],v=b.map(x=>moreValue(q,[...featByKey.keys()].find(k=>byKey.get(k)?.un&&x.innerText.trim().endsWith(nameOf(k))&&x.innerText.includes(byKey.get(k).flag))));return v[0]>v[1]?0:1})()"
+    for _ in range(15): p.evaluate(f"panel.querySelectorAll('.more-pair button')[{best}].click()"); p.locator("#more-next").tap()
+    check("right answers build a run", "15 in a row" in p.inner_text("#panel"))
+    p.evaluate(f"panel.querySelectorAll('.more-pair button')[1-{best}].click()"); check("one mistake ends it and keeps the best", "ends at 15" in p.inner_text("#panel") and p.evaluate("saved.best['play:more']") == 15 and p.locator(".more-pair small").count() == 2)
+
+    # The neighbour challenge, as reported from a phone: the answer was painted the same colour before and after.
+    p.evaluate("(()=>{const o=shuffle,r=Math.random;shuffle=()=>['858'];Math.random=()=>.9;ACT.qnb();Math.random=r;shuffle=o})()")
+    fill = lambda k: p.evaluate("k=>getComputedStyle(G.countries.selectAll('path').filter(d=>d.key===k).node()).fill", k)
+    plain = fill("250"); p.wait_for_timeout(250); check("the neighbour challenge doesn't light up the answer", fill("076") == fill("032") == fill("250") and p.locator("path.country.nb").count() == 0)
+    p.evaluate("S.quiz.onClick('076');S.quiz.onClick('604')"); p.wait_for_timeout(250); check("a picked country shows", fill("076") != plain)
+    p.evaluate("ACT.qnbcheck()"); p.wait_for_timeout(400); green, red = fill("076"), fill("604")
+    check("neighbours turn green, mistakes turn red, and both are named", green == fill("032") and len({green, red, plain}) == 3 and p.locator("#panel .chip").all_inner_texts() == ["Argentina", "Brazil"] and "Peru" in p.inner_text("#panel"), (green, red, plain))
+    small = p.evaluate("[...document.querySelectorAll('input:not([type=checkbox],[type=radio],[type=range]),select,textarea')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.id)")
+    check("no box is small enough to make an iPhone zoom in", not small and p.evaluate("getComputedStyle(document.querySelector('nav.primary button')).touchAction") == "manipulation", small)
+
     p.evaluate("storyGo('today/commons')"); p.evaluate("()=>{const b=panel.querySelector('.opts button, .today-opts button');b&&b.click()}"); check("the shared-field question leads to the borehole", p.locator(".story-on [data-p=borehole]").count() == 1)
     p.evaluate("storyGo('time/1945/cairo')"); check("a story in time leads to the timeline game", p.locator(".story-on [data-p=first]").count() == 1)
     check("game records survive export and reject nonsense", p.evaluate("(()=>{cleanExplorerData(JSON.parse(JSON.stringify(saved)));for(const bad of [{plays:{a:-1}},{plays:[]},{pinDay:{d:1,s:[1]}},{pinDay:{d:1,s:[1,2,3,4,'x']}}]){try{cleanExplorerData({...saved,...bad});return false}catch(e){}}return true})()"))
@@ -95,8 +131,8 @@ with sync_playwright() as pw:
 
     for width, height, dark in ((320, 640, False), (390, 844, True), (1280, 800, False)):
         ctx, p, errors = app(b, width, height, dark=dark)
-        bad = p.evaluate("""()=>{const bad=[],look=(n,go)=>{go();panel.querySelectorAll('details').forEach(d=>d.open=true);const small=[...panel.querySelectorAll('.play-page button, .play-page select, .play-card, .play-usuals button')].filter(e=>e.offsetParent&&(r=>r.height<43.5||r.left<-1||r.right>innerWidth+1)(e.getBoundingClientRect())).map(e=>e.textContent.slice(0,20));if(panel.scrollWidth>panel.clientWidth+1||small.length)bad.push([n,small,panel.scrollWidth-panel.clientWidth])};
-          look('room',()=>{saved.plays={'game:flags:World':3,'act:qloc:Africa':1};setMode('quiz')});look('pin',()=>playStart('pin'));look('locked',()=>{pinTap=[10,10];S.quiz.onSea();document.querySelector('#pin-lock').click()});look('first',()=>playStart('first'));look('streets',()=>playStart('borehole'));look('street',()=>ACT.bore({dataset:{s:1}}));look('word',()=>ACT.boreAsk({dataset:{w:'word'}}));look('end',()=>{boreDraw();while(!bore.over)ACT.boreTake({dataset:{n:4}})});return bad}""")
+        bad = p.evaluate("""()=>{const bad=[],look=(n,go)=>{go();panel.querySelectorAll('details').forEach(d=>d.open=true);const small=[...panel.querySelectorAll('.play-page button, .play-page select, .play-card, .play-fav button, .play-usuals button')].filter(e=>e.offsetParent&&(r=>r.height<43.5||r.left<-1||r.right>innerWidth+1)(e.getBoundingClientRect())).map(e=>e.textContent.slice(0,20));if(panel.scrollWidth>panel.clientWidth+1||small.length)bad.push([n,small,panel.scrollWidth-panel.clientWidth])};
+          look('room',()=>{saved.plays={'game:shapes:World':3,'act:qloc:Africa':1};setMode('quiz')});look('pin',()=>playStart('pin'));look('locked',()=>{pinTap=[10,10];S.quiz.onSea();document.querySelector('#pin-lock').click()});look('first',()=>playStart('first'));look('mystery',()=>playStart('mystery'));look('mystery end',()=>{S.quiz.onClick(mystToday());document.querySelector('#myst-go').click()});look('more',()=>playStart('more'));look('more end',()=>panel.querySelector('.more-pair button').click());look('streets',()=>playStart('borehole'));look('street',()=>ACT.bore({dataset:{s:1}}));look('word',()=>ACT.boreAsk({dataset:{w:'word'}}));look('end',()=>{boreDraw();while(!bore.over)ACT.boreTake({dataset:{n:4}})});return bad}""")
         check(f"{width}px{' dark' if dark else ''}: everything fits and is big enough to tap", not bad and not errors, (bad, errors)); ctx.close()
 
     ctx = b.new_context(offline=True, reduced_motion="reduce"); p = ctx.new_page(); errors = []; p.on("pageerror", lambda e: errors.append(str(e)))
