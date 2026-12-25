@@ -1,0 +1,90 @@
+/* The game room and its three games */
+.play-cards { display: grid; gap: 12px; margin: 0 0 18px; }
+.play-card { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 116px; padding: 16px; text-align: left; border: 0; border-radius: 22px 22px 22px 6px; color: #fff6e2; font: 16px/1.45 var(--sans); cursor: pointer; box-shadow: 0 4px 0 rgb(0 0 0 / .22); transition: transform .12s, box-shadow .12s; }
+.play-card:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .22); }
+.play-card.pin { background: #143c4c; }
+.play-card.first { background: #4b3570; }
+.play-card.borehole { background: #633a22; }
+.play-card .find-icon { width: 72px; height: 72px; flex: none; }
+.play-card b { display: block; font: 600 22px/1.2 var(--serif); margin-bottom: 4px; }
+.play-card small { display: block; margin-top: 6px; color: #ffd081; font: 600 13px/1.4 var(--sans); }
+.play-usuals .chip { min-height: 44px; }
+.play-old { margin: 20px 0 0; border-top: 1px solid var(--line); }
+.play-old > summary { list-style: none; min-height: 60px; display: grid; align-content: center; padding: 12px 34px 12px 0; cursor: pointer; position: relative; }
+.play-old > summary::-webkit-details-marker { display: none; }
+.play-old > summary::after { content: "+"; position: absolute; right: 8px; top: 50%; translate: 0 -50%; font: 24px/1 var(--sans); color: var(--accent); }
+.play-old[open] > summary::after { content: "–"; }
+.play-old summary b { font: 600 19px/1.3 var(--serif); }
+.play-old summary small { color: var(--muted); font-size: 14px; }
+
+.playing .play-page { max-width: 620px; margin: 0 auto; padding: 4px 16px 28px; }
+.playing #panel:has(.play-page) { background: var(--panel); color: var(--ink); }
+.pin-do { position: sticky; bottom: -1px; z-index: 2; margin: 0; padding: 8px 0; background: var(--panel); }
+.play-page .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.play-page { font-size: 17px; line-height: 1.55; }
+.play-page .btn, .play-page .back { min-height: 44px; }
+.play-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 10px; font: 600 14px/1.4 var(--sans); color: var(--muted); }
+.play-top .back { margin: 0; }
+.play-head { display: flex; align-items: center; gap: 14px; }
+.play-head .find-icon { width: 56px; height: 56px; }
+.play-head h2 { margin: 0; }
+.play-clue { font: 600 22px/1.35 var(--serif); margin: 10px 0 14px; text-wrap: pretty; }
+.play-clue.two { font-size: 18px; padding-left: 14px; border-left: 4px solid #d98a12; }
+.play-alt { margin: 14px 0; }
+.play-alt summary { min-height: 44px; display: flex; align-items: center; color: var(--accent); font: 600 15px/1.4 var(--sans); cursor: pointer; }
+.play-alt select { width: 100%; min-height: 48px; font: 16px var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; }
+.pin-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0 0 12px; }
+.pin-track i { height: 28px; border-radius: 9px; background: var(--tag); font: 600 14px/28px var(--sans); text-align: center; }
+.pin-track .now { box-shadow: inset 0 0 0 2px var(--accent); }
+.pin-track .good { background: #2a7d50; color: #fff; }
+.pin-track .near { background: #ffd081; color: #3a2508; }
+.pin-track .far { background: #7a8a92; color: #fff; background: #5c6c74; }
+
+.first-lives { font-style: normal; letter-spacing: 3px; color: #c2412d; margin-left: 8px; }
+.first-now { position: sticky; top: 0; z-index: 2; background: var(--panel); padding: 4px 0 6px; border-bottom: 1px solid var(--line); }
+.first-now small { color: var(--muted); font: 600 14px/1.4 var(--sans); }
+.first-now .play-clue { margin: 4px 0 8px; font-size: 20px; }
+.first-note { margin: 0 0 8px; font-size: 15px; }
+.first-note .yes { color: var(--hit-ink, #22704a); } .first-note .no { color: #c2412d; }
+.panel .first-line { list-style: none; margin: 12px 0; padding: 0 0 0 14px; border-left: 3px dotted #7d5ba6; }
+.first-line li { margin: 0; }
+.first-slot button { display: block; width: 100%; min-height: 48px; margin: 6px 0; border: 2px dashed var(--line); border-radius: 14px; background: none; color: var(--accent); font: 600 15px/1.3 var(--sans); cursor: pointer; }
+.first-slot button:hover, .first-slot button:focus-visible { border-color: var(--accent); background: var(--tag); }
+.first-card { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: baseline; padding: 10px 14px; margin: 6px 0 !important; border-radius: 14px; background: var(--tag); font-size: 15.5px; line-height: 1.4; }
+.first-card b { font: 600 19px/1.2 var(--serif); color: var(--accent); }
+.first-card.fresh { box-shadow: inset 0 0 0 2px #d98a12; }
+.first-card.missed b { color: #c2412d; }
+
+.bore-street { justify-content: space-between; }
+.bore-street:disabled { opacity: .62; cursor: default; }
+.bore-stars { font-style: normal; color: #b8720a; letter-spacing: 1px; flex: none; }
+.bore-scene { display: grid; grid-template-columns: 118px 1fr; gap: 14px; align-items: center; }
+.bore-tank { width: 118px; }
+.bore-water { transition: transform .7s cubic-bezier(.3, 1.3, .5, 1); }
+.bore-num { font: 600 38px var(--serif); fill: #fff; paint-order: stroke; stroke: #16232a; stroke-width: 5px; stroke-linejoin: round; }
+.bore-news p { margin: 0 0 6px; font-size: 15.5px; line-height: 1.45; }
+.panel .bore-homes { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bore-homes li { margin: 0; display: grid; }
+.bore-home { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border: 0; border-radius: 14px; background: var(--tag); color: var(--ink); text-align: center; font: 13px/1.25 var(--sans); min-width: 0; }
+button.bore-home { cursor: pointer; box-shadow: inset 0 0 0 2px var(--accent); }
+.bore-face { width: 46px; height: 46px; flex: none; }
+.bore-home i { display: block; font-style: normal; color: var(--muted); font-size: 12px; }
+.bore-home i.much { color: #c2412d; font-weight: 700; }
+.bore-ask { font: 600 19px/1.35 var(--serif); margin: 14px 0 8px; }
+.bore-take + .bore-ask { margin-top: 20px; }
+.bore-ask.small { font: 600 15px/1.4 var(--sans); }
+.bore-take { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.bore-take button { min-height: 68px; border: 0; border-radius: 16px; background: #0d6070; color: #fff; cursor: pointer; box-shadow: 0 4px 0 #073a44; font: 13px/1.3 var(--sans); }
+.bore-take button:active { transform: translateY(3px); box-shadow: 0 1px 0 #073a44; }
+.bore-take b { display: block; font: 600 26px/1.1 var(--serif); }
+.panel .bore-score, .panel .bore-who { list-style: none; padding: 0; margin: 10px 0 16px; }
+.bore-score li { margin: 4px 0; color: var(--muted); } .bore-score .yes { color: var(--ink); font-weight: 600; }
+.bore-who li { display: grid; grid-template-columns: 46px 1fr; gap: 12px; margin: 0 0 12px; } .bore-who p { margin: 0; } .bore-who small { display: block; color: var(--muted); font-size: 14px; }
+.bore-bars { display: flex; align-items: flex-end; gap: 6px; height: 96px; margin: 24px 0 18px; }
+.bore-bars i { flex: 1; position: relative; background: #1d8a99; border-radius: 5px 5px 0 0; } .bore-bars .low { background: #dc5841; }
+.bore-bars b { position: absolute; bottom: 100%; left: 0; right: 0; text-align: center; font: 600 13px/1.5 var(--sans); }
+:root[data-theme="dark"] :is(.first-note, .first-card, .bore-home) :is(.no, .much), :root[data-theme="dark"] .first-card.missed b, :root[data-theme="dark"] .first-lives { color: #ff9a80; }
+:root[data-theme="dark"] .first-note .yes { color: #6fd39a; } :root[data-theme="dark"] .bore-stars { color: #ffd081; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.first-note, .first-card, .bore-home) :is(.no, .much), :root:not([data-theme="light"]) .first-card.missed b, :root:not([data-theme="light"]) .first-lives { color: #ff9a80; } :root:not([data-theme="light"]) .first-note .yes { color: #6fd39a; } :root:not([data-theme="light"]) .bore-stars { color: #ffd081; } }
+@media (prefers-reduced-motion: reduce) { .bore-water, .play-card { transition: none; } }
+@media (max-width: 860px) { .play-clue { font-size: 20px; margin: 8px 0 10px; } .play-top { margin-bottom: 6px; } }

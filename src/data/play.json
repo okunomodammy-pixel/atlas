@@ -1,0 +1,574 @@
+{
+ "pins": [
+  {
+   "ref": "find/suez",
+   "a": "A ship as long as four football pitches turned sideways here, and shops on other continents ran short.",
+   "b": "It happened in a man-made channel through a desert, joining two seas."
+  },
+  {
+   "ref": "find/thunder",
+   "a": "After heavy rain, people here find smooth, sharp stones. Some say the thunder threw them.",
+   "b": "The city was the capital of a forest kingdom famous for brass, in West Africa."
+  },
+  {
+   "ref": "find/moai",
+   "a": "Nearly a thousand stone giants stand on this island. Its people always said the statues walked.",
+   "b": "It’s a tiny dot in the Pacific, thousands of kilometres from South America, the nearest continent."
+  },
+  {
+   "ref": "time/1945/manchester",
+   "a": "Nkrumah, Kenyatta and Awolowo sat in the same town hall and planned the end of an empire.",
+   "b": "They met inside that empire’s own country, in a rainy northern city of mills and football."
+  },
+  {
+   "ref": "find/aral",
+   "a": "Fishing boats are parked in a desert here. The boats never moved. The sea did.",
+   "b": "Its water was sent to grow cotton, in Soviet Central Asia."
+  },
+  {
+   "ref": "time/1960/rome",
+   "a": "A runner from Ethiopia won Olympic gold here with no shoes on.",
+   "b": "He passed an obelisk that soldiers from this country had taken from his."
+  },
+  {
+   "ref": "find/akara",
+   "a": "The beans, the hot palm oil and the frying are the same. The akara seller speaks Portuguese.",
+   "b": "It’s a coastal city in South America, on the side that faces Africa."
+  },
+  {
+   "ref": "ai/veldhoven",
+   "a": "Only one company makes the machine that prints the world’s most advanced chips. It’s here.",
+   "b": "It’s a small town in a flat, wet country better known for tulips."
+  },
+  {
+   "ref": "find/giraffe",
+   "a": "A giraffe left this stretch of coast and ended up in the palace of the emperor of China.",
+   "b": "It was a trading town in East Africa, just south of the Equator."
+  },
+  {
+   "ref": "time/1500/mexico",
+   "a": "Perhaps 200,000 people lived on an island in a lake here, and grew food on plots built in the water.",
+   "b": "The Aztecs ruled it. One of the world’s biggest cities now sits on top."
+  },
+  {
+   "ref": "find/seeds",
+   "a": "Behind a door in a frozen hill, the world keeps spare seeds in case it loses its crops.",
+   "b": "Go far north of mainland Norway, well inside the Arctic."
+  },
+  {
+   "ref": "find/igbo",
+   "a": "Someone digging a pit to store water hit a thousand-year-old treasure.",
+   "b": "It was in a family compound in south-eastern Nigeria."
+  },
+  {
+   "ref": "time/1945/jakarta",
+   "a": "Two people stood outside a house and announced a new country. The flag had been sewn at home.",
+   "b": "It has thousands of islands, and the Dutch wanted it back."
+  },
+  {
+   "ref": "ai/sprucepine",
+   "a": "Most of the world’s chips begin with help from the sand of one mountain town.",
+   "b": "It’s in the hills of the eastern United States, and a hurricane hit it in 2024."
+  },
+  {
+   "ref": "find/timbuktu",
+   "a": "People smuggled hundreds of thousands of old handwritten pages out of this city, to save them.",
+   "b": "It’s a famous centre of learning at the southern edge of the Sahara."
+  },
+  {
+   "ref": "time/1960/trieste",
+   "a": "Two people sank for almost 11 kilometres here, and stayed at the bottom for about 20 minutes.",
+   "b": "You need the deepest trench in the ocean, in the western Pacific."
+  },
+  {
+   "ref": "find/penguin",
+   "a": "These penguins nest on a warm beach, and bray like donkeys.",
+   "b": "They live where the Atlantic meets the bottom of Africa."
+  },
+  {
+   "ref": "time/1500/venice",
+   "a": "This city may have printed a third of all Europe’s new books in the late 1490s.",
+   "b": "It has canals where other cities have roads."
+  },
+  {
+   "ref": "ai/baotou",
+   "a": "A city grew up around the metals inside almost every strong magnet, from earphones to electric cars.",
+   "b": "Most of the world’s rare earths are refined in this country, and this city is in its north."
+  },
+  {
+   "ref": "find/jollof",
+   "a": "Nigerians and Ghanaians fight over a dish whose name comes from neither of them.",
+   "b": "Look for an old island city near the westernmost point of mainland Africa."
+  },
+  {
+   "ref": "time/1960/baghdad",
+   "a": "Five countries that sold oil met here and formed a club, so nobody could ignore them.",
+   "b": "The city stands on the River Tigris."
+  },
+  {
+   "ref": "time/1500/calicut",
+   "a": "A sailor came all the way round Africa to reach this pepper port, with gifts nobody there admired.",
+   "b": "It’s on the south-west coast of India."
+  },
+  {
+   "ref": "ai/hsinchu",
+   "a": "Nvidia and Apple design chips. This place makes them, so presidents worry about it.",
+   "b": "It’s on an island off the coast of China."
+  },
+  {
+   "ref": "time/1945/setif",
+   "a": "On the day Europe danced because the war was over, police here shot a man for holding a flag.",
+   "b": "It was in North Africa, in a country France ruled."
+  },
+  {
+   "ref": "spin/BOL",
+   "a": "This country still has a navy, though it lost its coast long ago.",
+   "b": "It’s high in the Andes, in the middle of South America."
+  },
+  {
+   "ref": "spin/KAZ",
+   "a": "The apple in your kitchen probably has wild family in these mountains.",
+   "b": "It’s the largest landlocked country in the world."
+  },
+  {
+   "ref": "spin/MDG",
+   "a": "This island is close to Africa, yet its language has a cousin in Borneo.",
+   "b": "It lies off Mozambique, and it’s the home of the lemurs."
+  },
+  {
+   "ref": "time/1945/philadelphia",
+   "a": "Six women taught a 30-ton computer to work, with no manual.",
+   "b": "It’s a city on the east coast of the United States, between New York and Washington."
+  },
+  {
+   "ref": "time/1960/reggane",
+   "a": "A European country tested its first nuclear bomb here, in somebody else’s desert.",
+   "b": "It’s in the Sahara, in the biggest country in Africa."
+  },
+  {
+   "ref": "spin/PNG",
+   "a": "No country speaks more languages than this one. It has about 840.",
+   "b": "It shares a big island with Indonesia, just north of Australia."
+  }
+ ],
+ "first": [
+  {
+   "y": 859,
+   "t": "A mosque and school opens in Fez. It’s now one of the oldest universities on Earth.",
+   "c": [
+    -4.97,
+    34.06
+   ],
+   "w": "Tradition says a woman, Fatima al-Fihri, paid for it.",
+   "src": [
+    "University of al-Qarawiyyin",
+    "https://en.wikipedia.org/wiki/University_of_al-Qarawiyyin"
+   ]
+  },
+  {
+   "y": 1324,
+   "t": "Mansa Musa of Mali rides into Cairo with a caravan of gold",
+   "c": [
+    31.24,
+    30.04
+   ],
+   "w": "He was on his way to Mecca. People in Cairo talked about the gold for years.",
+   "src": [
+    "Mansa Musa",
+    "https://en.wikipedia.org/wiki/Mansa_Musa"
+   ]
+  },
+  {
+   "y": 1414,
+   "t": "A giraffe from Africa arrives at the Chinese emperor’s palace",
+   "c": [
+    116.4,
+    39.9
+   ],
+   "w": "China was sending huge fleets across the Indian Ocean before Europeans sailed there.",
+   "ref": "find/giraffe"
+  },
+  {
+   "y": 1453,
+   "t": "The Ottomans capture Constantinople",
+   "c": [
+    28.97,
+    41.01
+   ],
+   "w": "It’s the city we now call Istanbul.",
+   "ref": "time/1500/istanbul"
+  },
+  {
+   "y": 1482,
+   "t": "The Portuguese build a fort at Elmina, in today’s Ghana",
+   "c": [
+    -1.35,
+    5.08
+   ],
+   "w": "They came for gold, ten years before Columbus crossed the Atlantic.",
+   "ref": "time/1500/mina"
+  },
+  {
+   "y": 1498,
+   "t": "Vasco da Gama reaches India by sea",
+   "c": [
+    75.78,
+    11.25
+   ],
+   "w": "A pilot from Malindi, in today’s Kenya, showed the way.",
+   "ref": "time/1500/calicut"
+  },
+  {
+   "y": 1517,
+   "t": "A Swiss village writes a rule so nobody can overuse the shared meadow",
+   "c": [
+    7.85,
+    46.24
+   ],
+   "w": "You could only send as many cows as you could feed through the winter.",
+   "ref": "today/commons"
+  },
+  {
+   "y": 1521,
+   "t": "Spanish soldiers and their local allies take the Aztec capital",
+   "c": [
+    -99.13,
+    19.43
+   ],
+   "w": "Without those local allies it could have gone differently.",
+   "ref": "time/1500/mexico"
+  },
+  {
+   "y": 1591,
+   "t": "An army from Morocco breaks the Songhai empire",
+   "c": [
+    -0.04,
+    16.27
+   ],
+   "w": "The army had crossed the Sahara with guns.",
+   "ref": "time/1500/gao"
+  },
+  {
+   "y": 1861,
+   "t": "Britain takes over Lagos",
+   "c": [
+    3.39,
+    6.45
+   ],
+   "w": "Nigeria didn’t exist yet. It was put together 53 years later.",
+   "ref": "time/1960/lagos"
+  },
+  {
+   "y": 1869,
+   "t": "The Suez Canal opens",
+   "c": [
+    32.35,
+    30.2
+   ],
+   "w": "Ships from Europe to Asia no longer had to go round Africa.",
+   "ref": "find/suez"
+  },
+  {
+   "y": 1888,
+   "t": "Slavery ends in Brazil",
+   "c": [
+    -38.5,
+    -12.97
+   ],
+   "w": "Some people alive in Lagos then had been enslaved in Brazil and come home.",
+   "ref": "find/akara"
+  },
+  {
+   "y": 1897,
+   "t": "British troops loot the Benin Bronzes",
+   "c": [
+    5.62,
+    6.34
+   ],
+   "w": "Some of them came home only in 2025.",
+   "ref": "time/1500/benin"
+  },
+  {
+   "y": 1914,
+   "t": "Northern and Southern Nigeria are joined into one colony",
+   "c": [
+    7.49,
+    9.06
+   ],
+   "w": "Nobody asked the people who lived there.",
+   "ref": "time/1960/lagos"
+  },
+  {
+   "y": 1938,
+   "t": "Someone digging a water pit finds the Igbo-Ukwu bronzes",
+   "c": [
+    7.02,
+    6.02
+   ],
+   "w": "The bronzes were already about a thousand years old.",
+   "ref": "find/igbo"
+  },
+  {
+   "y": 1945,
+   "t": "The United Nations charter is signed by fifty countries",
+   "c": [
+    -122.42,
+    37.78
+   ],
+   "w": "Only four of them were African.",
+   "ref": "time/1945/sanfrancisco"
+  },
+  {
+   "y": 1949,
+   "t": "The Dutch finally hand over power in Indonesia",
+   "c": [
+    106.85,
+    -6.2
+   ],
+   "w": "Indonesia had declared independence four years earlier.",
+   "ref": "time/1945/jakarta"
+  },
+  {
+   "y": 1954,
+   "t": "Algeria’s war for independence begins",
+   "c": [
+    5.41,
+    36.19
+   ],
+   "w": "It lasted nearly eight years.",
+   "ref": "time/1945/setif"
+  },
+  {
+   "y": 1958,
+   "t": "Chinua Achebe publishes Things Fall Apart",
+   "c": [
+    6.86,
+    6.24
+   ],
+   "w": "Nigeria was still two years from independence.",
+   "src": [
+    "Things Fall Apart",
+    "https://en.wikipedia.org/wiki/Things_Fall_Apart"
+   ]
+  },
+  {
+   "y": 1960,
+   "t": "Nigeria becomes independent",
+   "c": [
+    3.39,
+    6.45
+   ],
+   "w": "Seventeen countries joined the United Nations that year. Sixteen were African.",
+   "ref": "time/1960/lagos"
+  },
+  {
+   "y": 1962,
+   "t": "Algeria becomes independent from France",
+   "c": [
+    3.06,
+    36.75
+   ],
+   "w": "France kept using its desert test sites for years afterwards.",
+   "ref": "time/1960/reggane"
+  },
+  {
+   "y": 1969,
+   "t": "People walk on the Moon for the first time",
+   "c": [
+    -80.65,
+    28.57
+   ],
+   "w": "Nigeria was in the middle of its civil war.",
+   "src": [
+    "NASA: Apollo 11",
+    "https://www.nasa.gov/mission/apollo-11/"
+   ]
+  },
+  {
+   "y": 1971,
+   "t": "Nigeria joins the oil countries’ club, OPEC",
+   "c": [
+    7.03,
+    4.82
+   ],
+   "w": "Two years later the oil countries raised the price themselves.",
+   "ref": "time/1960/baghdad"
+  },
+  {
+   "y": 1973,
+   "t": "The naira replaces the Nigerian pound",
+   "c": [
+    3.39,
+    6.45
+   ],
+   "w": "One pound became two naira.",
+   "src": [
+    "Central Bank of Nigeria",
+    "https://www.cbn.gov.ng/currency/historycur.html"
+   ]
+  },
+  {
+   "y": 1977,
+   "t": "FESTAC brings Black artists from around the world to Lagos",
+   "c": [
+    3.29,
+    6.47
+   ],
+   "w": "Festac Town was built to house them.",
+   "src": [
+    "FESTAC 77",
+    "https://en.wikipedia.org/wiki/FESTAC_77"
+   ]
+  },
+  {
+   "y": 1986,
+   "t": "Wole Soyinka wins the Nobel Prize for Literature",
+   "c": [
+    3.35,
+    7.15
+   ],
+   "w": "He was the first Black African writer to win it.",
+   "src": [
+    "Nobel Prize: Wole Soyinka",
+    "https://www.nobelprize.org/prizes/literature/1986/soyinka/facts/"
+   ]
+  },
+  {
+   "y": 1991,
+   "t": "Abuja becomes Nigeria’s capital",
+   "c": [
+    7.49,
+    9.06
+   ],
+   "w": "The place had been chosen back in 1976.",
+   "ref": "today/capital",
+   "src": [
+    "Nigerian Embassy, Germany",
+    "https://nigeriaembassygermany.org/about-nigeria/history/"
+   ]
+  },
+  {
+   "y": 1992,
+   "t": "Somebody sends the first text message",
+   "c": [
+    -1.33,
+    51.4
+   ],
+   "w": "It said “Merry Christmas”.",
+   "src": [
+    "BBC News",
+    "https://www.bbc.com/news/technology-63825894"
+   ]
+  },
+  {
+   "y": 1994,
+   "t": "Everyone in South Africa can vote for the first time",
+   "c": [
+    28.19,
+    -25.75
+   ],
+   "w": "The Sharpeville shootings were 34 years earlier.",
+   "ref": "time/1960/sharpeville"
+  },
+  {
+   "y": 1996,
+   "t": "Nigeria’s Dream Team wins Olympic football gold",
+   "c": [
+    -83.36,
+    33.95
+   ],
+   "w": "They beat Argentina 3–2 in the final.",
+   "src": [
+    "Olympics.com",
+    "https://www.olympics.com/en/news/nigeria-dream-team-stunned-world-changed-african-football-forever-atlanta-1996-30-years"
+   ]
+  },
+  {
+   "y": 2005,
+   "t": "Italy sends Ethiopia’s stolen obelisk home",
+   "c": [
+    38.72,
+    14.13
+   ],
+   "w": "Its soldiers had taken it 68 years before.",
+   "ref": "time/1960/rome"
+  },
+  {
+   "y": 2007,
+   "t": "Apple sells its first iPhone",
+   "c": [
+    -122.03,
+    37.33
+   ],
+   "w": "WhatsApp wouldn’t exist for another two years.",
+   "src": [
+    "iPhone (first generation)",
+    "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+   ]
+  },
+  {
+   "y": 2008,
+   "t": "The world’s spare seed store opens in the Arctic",
+   "c": [
+    15.49,
+    78.24
+   ],
+   "w": "Seven years later somebody already needed it.",
+   "ref": "find/seeds"
+  },
+  {
+   "y": 2012,
+   "t": "Armed groups capture Timbuktu, and its books go into hiding",
+   "c": [
+    -3.0,
+    16.77
+   ],
+   "w": "The books began to go home 13 years later.",
+   "ref": "find/timbuktu"
+  },
+  {
+   "y": 2021,
+   "t": "One ship gets stuck and blocks the Suez Canal",
+   "c": [
+    32.35,
+    30.2
+   ],
+   "w": "About 12% of the world’s trade passes through there.",
+   "ref": "find/suez"
+  },
+  {
+   "y": 2022,
+   "t": "ChatGPT is released to the public",
+   "c": [
+    -122.42,
+    37.77
+   ],
+   "w": "Workers in Nairobi had helped to make it safer.",
+   "ref": "ai/nairobi",
+   "src": [
+    "ChatGPT",
+    "https://en.wikipedia.org/wiki/ChatGPT"
+   ]
+  },
+  {
+   "y": 2024,
+   "t": "Four sea cables fail, and much of West Africa loses its internet",
+   "c": [
+    -5.5,
+    2.6
+   ],
+   "w": "Most internet traffic between countries travels along the sea floor.",
+   "ref": "find/octopus"
+  },
+  {
+   "y": 2025,
+   "t": "Ethiopia opens a giant dam on the Blue Nile",
+   "c": [
+    35.09,
+    11.21
+   ],
+   "w": "Egypt gets about 90% of its water from the Nile.",
+   "ref": "today/nile"
+  }
+ ]
+}

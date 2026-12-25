@@ -32,6 +32,8 @@ function cleanExplorerData(value) {
   if (data.threadNow != null && typeof data.threadNow!=="string") throw new Error("Invalid thread record.");
   if (data.timeq != null && (!plainObject(data.timeq) || Object.values(data.timeq).some(v=>![0,1,2,3].includes(v)))) throw new Error("Invalid time record.");
   if (data.race != null && (!plainObject(data.race) || Object.values(data.race).some(v=>![0,1,2].includes(v)))) throw new Error("Invalid AI race record.");
+  if (data.plays != null && (!plainObject(data.plays) || Object.keys(data.plays).length>200 || Object.values(data.plays).some(v=>!Number.isInteger(v) || v<0))) throw new Error("Invalid game record.");
+  if (data.pinDay != null && (!plainObject(data.pinDay) || !Number.isInteger(data.pinDay.d) || !Array.isArray(data.pinDay.s) || data.pinDay.s.length!==5 || data.pinDay.s.some(v=>!Number.isInteger(v) || v<0 || v>100))) throw new Error("Invalid game record.");
   for (const score of Object.values(data.best || {})) if (!Number.isFinite(score) || score<0) throw new Error("Invalid score.");
   for (const r of Object.values(data.srs || {})) {
     if (!plainObject(r) || !Number.isInteger(r.b) || r.b < -1 || r.b>4 || !Number.isInteger(r.d) || r.d<0 || !Number.isInteger(r.w) || r.w<0) throw new Error("Invalid review record.");

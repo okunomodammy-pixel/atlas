@@ -31,7 +31,10 @@ function quickMenu(){
     ["Spin the globe",ACT.spin],
     ["Things to find",ACT.findAll],
     ["The AI race",ACT.race],
-    ["Travel in time",()=>ACT.time()]
+    ["Travel in time",()=>ACT.time()],
+    ["Drop the pin",()=>playStart("pin")],
+    ["Which came first?",()=>playStart("first")],
+    ["The borehole",()=>playStart("borehole")]
   ];
   const o=$("#overlay");
   o.innerHTML=`<div class="dialog pocket-menu" role="dialog" aria-modal="true" aria-labelledby="pocket-title">

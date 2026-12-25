@@ -73,14 +73,14 @@ with sync_playwright() as pw:
     q, e2 = page(b, 390, 844, hash="s/Bayelsa")
     check("shareable link #s/Bayelsa opens Bayelsa's profile", q.inner_text("#panel h2") == "Bayelsa")
     # the state game reads the canonical data
-    p.evaluate("setMode('quiz')"); p.wait_for_timeout(200); p.click('[data-act="game"][data-g="ngstates"]'); p.wait_for_timeout(300); ok_why = 0
+    p.evaluate("setMode('quiz')"); p.wait_for_timeout(200); p.click(".play-old > summary"); p.click('[data-act="game"][data-g="ngstates"]'); p.wait_for_timeout(300); ok_why = 0
     for i in range(10):
         p.click("#panel .opts button >> nth=0"); p.wait_for_timeout(60)
         if re.search(r"\d", p.inner_text("#why")): ok_why += 1
         p.click("#next"); p.wait_for_timeout(60)
     check("state game: 10 rounds, each answer explained with both values", ok_why == 10 and re.search(r"\d+ / 10", p.inner_text("#panel .score") or ""))
     # wrong answers explain the choice
-    p.evaluate("setMode('quiz')"); p.wait_for_timeout(200); p.click('[data-act="game"][data-g="capitals"][data-scope="Africa"]'); p.wait_for_timeout(300); said = False
+    p.evaluate("setMode('quiz')"); p.wait_for_timeout(200); p.click(".play-old > summary"); p.click('[data-act="game"][data-g="capitals"][data-scope="Africa"]'); p.wait_for_timeout(300); said = False
     for i in range(10):
         j = p.evaluate("(() => { const bs = [...panel.querySelectorAll('.opts button')]; return bs.length })()")
         p.click("#panel .opts button >> nth=0"); p.wait_for_timeout(60)

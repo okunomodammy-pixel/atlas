@@ -17,7 +17,7 @@ def real(errs): return [e for e in errs if "ERR_FAILED" not in e and "net::" not
 MODES = ["explore","course","learn","regions","africa","nigeria","ngstory","story","history","borders","geo","politics","money","tools","quiz","about"]
 
 def play_game(p, g, scope, rounds=10):   # a game is 10 questions, then the score
-    p.evaluate("setMode('quiz')"); p.wait_for_timeout(250)
+    p.evaluate("setMode('quiz')"); p.wait_for_timeout(250); p.click(".play-old > summary")   # the older games sit under one heading
     p.click(f'[data-act="game"][data-g="{g}"][data-scope="{scope}"]'); p.wait_for_timeout(350)
     for _ in range(rounds):
         if not p.query_selector("#panel .opts button"): break

@@ -45,6 +45,7 @@ python3 tests/test_time.py          # the time slider, 1500, 1945 and 1960, and 
 python3 tests/test_threads.py       # the four threads, followed with real taps, and every way into and out of them
 python3 tests/test_sea.py           # What if this route closed: all five gates, the ships, and every way in
 python3 tests/test_links.py         # stories in search, on country pages and beside lessons
+python3 tests/test_play.py          # the game room, Drop the pin, Which came first? and The borehole
 python3 tests/test_atlas_pipeline.py   # the atlas with pipeline figures, fallbacks, stale data, offline
 python3 build/verify.py            # optional: proves the build and data are reproducible
 ```

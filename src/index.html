@@ -447,6 +447,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 /* __THREADS_CSS__ */
 /* __SEA_CSS__ */
 /* __LINKS_CSS__ */
+/* __PLAY_CSS__ */
 /* __FAMILY_CSS__ */
 /* __ROUNDS_CSS__ */
 /* __FILM_CSS__ */
@@ -4540,7 +4541,7 @@ MODES.explore = () => { resetView();
   const games = Object.keys(saved.best).length;
   setPanel(`${todayCard()}${globeRow()}${threadHome()}${seaHome()}${journeyHomeCard()}
   ${reviewCard()}
-  <h3 class="home-more">Something lighter</h3>${filmInvite()}${labCover()}
+  <h3 class="home-more">Something lighter</h3>${D.play ? playCard("pin") : ""}${filmInvite()}${labCover()}
   <button class="trail-invite" data-act="trails"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span><b>Border trails</b>Can you get to Ghana from Nigeria in three moves?</span><strong aria-hidden="true">→</strong></button>
   <h2>Explore the map</h2>
   <p>Tap any country on the map, or search above. Every country opens a page with its neighbours, so you can walk across the world one border at a time.</p>
@@ -4690,7 +4691,7 @@ async function boot() {
     D.partners = await get("partners");
     try { D.pl = await get("pipeline"); } catch (e) { D.pl = null; }
     try { D.journeys = await get("journeys"); } catch (e) { D.journeys = null; }
-    for (const n of ["phone","today","finds","time","threads","sea"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
+    for (const n of ["phone","today","finds","time","threads","sea","play"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
   } catch (e) { $("#loading").textContent = "The map data did not load. Reload the page to try again."; return; }
   Object.entries(D.facts).forEach(([k, f]) => { byKey.set(k, f); byC3.set(f.c3, k); }); applyWPP(); plApply();
   buildMap(); render(); $("#loading").hidden = true; IDX = searchIndex();
@@ -4747,5 +4748,6 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
 /* __THREADS_JS__ */
 /* __SEA_JS__ */
 /* __LINKS_JS__ */
+/* __PLAY_JS__ */
 boot();
 </script>
