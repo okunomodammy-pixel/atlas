@@ -17,7 +17,15 @@ Object.assign(FIND_ART, {
   table: ["#2f7fb5", '<g class="m"><path fill="#ffd081" d="M-9-11H-5V-3H-9ZM-2-13H2V-3H-2ZM5-11H9V-3H5Z"/></g><path fill="#fff6e2" d="M-16 0Q0-8 16 0V5Q0-3-16 5Z"/><path fill="#7d3f28" d="M-12 5H-9V13H-12ZM9 5H12V13H9ZM-1.500 2H1.500V13H-1.500Z"/>'],
   barrel: ["#d79a4f", '<g class="m"><path fill="#16232a" d="M-9-12H9V12H-9Z"/><path fill="#43565e" d="M-10-13H10V-10H-10ZM-10-5H10V-3H-10ZM-10 4H10V6H-10ZM-10 11H10V14H-10Z"/><path fill="#ffd081" d="M0-3Q4 1 4 3 3 5 0 5T-4 3Q-4 1 0-3Z" transform="translate(0 -.500)"/></g>'],
   runner: ["#1e8c86", '<path fill="#fff6e2" d="M9-14H12L13 11H8Z"/><path fill="#e3c391" d="M-20 11H20V20H-20Z"/><g class="m"><circle cx="-3" cy="-10" r="3" fill="#5b3413"/><path fill="#dc5841" d="M-7-6H0L-2 2H-7Z"/><path stroke="#5b3413" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M-1-4 4-1M-6-4-11-1M-3 2 2 5 1 10M-6 2-8 7-13 7"/></g>'],
-  sub: ["#143c4c", '<path fill="#0c2733" d="M-20 12Q-8 7 2 13T20 11V20H-20Z"/><g class="m"><path fill="#fff6e2" d="M-13-6Q-13-10-9-10H9Q13-10 13-6T9-2H-9Q-13-2-13-6Z"/><path fill="#dc5841" d="M-4-14H4V-10H-4Z"/><circle cy="3" r="5" fill="#c9d9e0"/><circle cy="3" r="2" fill="#16232a"/><path fill="#ffd081" opacity=".7" d="M0 6 5 14H-5Z"/></g>']
+  sub: ["#143c4c", '<path fill="#0c2733" d="M-20 12Q-8 7 2 13T20 11V20H-20Z"/><g class="m"><path fill="#fff6e2" d="M-13-6Q-13-10-9-10H9Q13-10 13-6T9-2H-9Q-13-2-13-6Z"/><path fill="#dc5841" d="M-4-14H4V-10H-4Z"/><circle cy="3" r="5" fill="#c9d9e0"/><circle cy="3" r="2" fill="#16232a"/><path fill="#ffd081" opacity=".7" d="M0 6 5 14H-5Z"/></g>'],
+  train: ["#f0c987", '<path stroke="#7d3f28" stroke-width="2" d="M-20 13H20"/><g class="m"><path fill="#0d6070" d="M-13-3H4V8H-13ZM4-10H13V8H4Z"/><path fill="#16232a" d="M-11-9H-7V-3H-11Z"/><path fill="#fff6e2" d="M6-7H11V-2H6Z"/><g fill="#dc5841"><circle cx="-8" cy="9" r="3.600"/><circle cx="1" cy="9" r="3.600"/><circle cx="9" cy="9" r="3.600"/></g></g><g class="m"><path fill="#dc5841" d="M-5-17H5L4-10H-4Z"/><path fill="#fff6e2" d="M-3-14.500H3V-12.500H-3Z"/></g>'],
+  lectern: ["#7D5BA6", '<g class="m"><path fill="#a5602f" d="M-9 1H9L7 14H-7Z"/><path fill="#7d3f28" d="M-11-2H11V2H-11Z"/><circle cy="-10" r="3.800" fill="#5b3413"/><path fill="#ffd081" d="M-7-2Q-7-6 0-6T7-2Z"/></g><g fill="#fff6e2"><circle cx="-14" cy="14" r="3"/><circle cx="14" cy="14" r="3"/></g>'],
+  charter: ["#2f7fb5", '<g class="m"><path fill="#fff6e2" d="M-10-13H8V12H-10Z"/><path stroke="#43565e" stroke-width="1.500" d="M-7-9H5M-7-5H5M-7-1H2"/><path stroke="#0d6070" stroke-width="1.600" fill="none" stroke-linecap="round" d="M-7 7q3-5 4 0t4-1"/><path fill="#dc5841" d="M14-9 17-6 6 7 2 8 3 4Z"/></g>'],
+  march: ["#e3c391", '<path fill="#16232a" d="M-6-14H-4V15H-6Z"/><g class="m"><path fill="#2f7d4f" d="M-4-13H4V1H-4Z"/><path fill="#fff" d="M4-13H13V1H4Z"/><path fill="#dc5841" d="M6-10.500A4.500 4.500 0 1 0 6-1.500 5.500 5.500 0 0 1 6-10.500Z"/></g><g fill="#7d4a2c"><circle cx="-13" cy="11" r="3"/><circle cx="2" cy="11" r="3"/><circle cx="10" cy="12" r="3"/></g>'],
+  lantern: ["#143c4c", '<path fill="#0c2733" d="M-20 9Q0 6 20 9V20H-20Z"/><g class="m"><path fill="#ffd081" d="M-7-9H7L6 7H-6Z"/><path fill="#fff6e2" d="M-2 5Q-4 0 0-5 4 0 2 5Z"/><path fill="#7d3f28" d="M-9-11H9V-8H-9ZM-10 7H10V10H-10Z"/></g><path stroke="#ffd081" opacity=".6" stroke-width="1.500" stroke-linecap="round" d="M-6 13.500H6M-3 16.500H3"/>'],
+  redwhite: ["#4f8a5b", '<path fill="#fff6e2" d="M-13-15H-11V16H-13Z"/><g class="m"><path fill="#ce2b37" d="M-11-13H13V-5H-11Z"/><path fill="#fff" d="M-11-5H13V3H-11Z"/></g><path stroke="#ffd081" stroke-width="1.500" fill="none" stroke-linecap="round" d="M1 13 9 8M1 13q-4 2-5-1t4-1Z"/>'],
+  cables: ["#43565e", '<g class="m"><path fill="#16232a" d="M-14-13H14V7H-14Z"/><g fill="#ffd081"><circle cx="-9" cy="-9" r="1.800"/><circle cx="-3" cy="-9" r="1.800"/><circle cx="3" cy="-9" r="1.800"/><circle cx="9" cy="-9" r="1.800"/></g><g fill="none" stroke-width="2" stroke-linecap="round"><path stroke="#dc5841" d="M-9-3Q-6 14 3-3"/><path stroke="#7cc3c9" d="M-3-3Q4 17 9-3"/><path stroke="#fff6e2" d="M-9 3Q-14 14-4 15"/></g></g>'],
+  seven: ["#0d6070", '<g class="m"><ellipse rx="8" ry="6" fill="#a5602f"/><g fill="#ffd081"><circle cy="-12.500" r="3"/><circle cx="10" cy="-8" r="3"/><circle cx="13" cy="2" r="3"/><circle cx="6" cy="11" r="3"/><circle cx="-6" cy="11" r="3"/><circle cx="-13" cy="2" r="3"/><circle cx="-10" cy="-8" r="3"/></g><path fill="#fff6e2" d="M-4-2H4V2H-4Z"/></g>']
 });
 
 let timeYear = "1500", timeSeen = null;
@@ -26,13 +34,23 @@ const timeName = y => y === "now" ? "Today" : y === "200" ? "AD 200" : y;
 const timeKey = (y, p) => y + "-" + p.id;
 const timeStickers = () => (D.time?.years[timeYear]?.places || []).map(p => ({id: timeKey(timeYear, p), n: p.n, c: p.c, art: p.art, met: (saved.times || []).includes(timeKey(timeYear, p)), open: () => timePlace(timeYear, p)}));
 
-/* 1960: who was free, who had just become free, and who wasn't yet. */
+/* 1945: who signed the UN Charter, who was ruled by somebody else, and who was left outside.
+   1960: who was free, who had just become free, and who wasn't yet. */
+const TIME_UN = [["m", "#F2B63C", "Signed the UN Charter"], ["c", "#C9705A", "Ruled from somewhere else"], ["o", "#AEBAC0", "Not in the UN yet"]];
 const TIME_KEY = [["n", "#F2B63C", "Independent in 1960"], ["b", "#4FA39D", "Independent before"], ["l", "#C9705A", "Not independent yet"]];
 /* Some names in the source cover hundreds of separate societies. They are drawn plain, so they don’t look like one state. */
 const TIME_BROAD = /hunter|farmers|peoples|cultures|gatherers|Khoisan|^Arabs$|Polynesians|Siberians|^Islamic|city-states|aboriginal/i;
 function timeFill(y) {
+  if (y === "1945") return p => TIME_UN.find(([g]) => p.NAME in D.time.un[g])?.[1] || "#E6DCC3";
   if (y !== "1960") return p => TIME_BROAD.test(p.NAME || "") ? "#D5C69E" : null;
   return p => { const k = TIME_KEY.find(([g]) => D.time.africa[g][p.NAME]); return k ? k[1] : "#E6DCC3"; };
+}
+const timeRuled = ([by, year]) => `Ruled by ${by}. ${year ? `Independent in ${year}.` : `Still linked to ${by} today.`}`;
+function timeStatus1945(p) {
+  const {m, c, o} = D.time.un, n = p.NAME;
+  if (n in m) return `At the table: it signed the UN Charter. ${m[n]}`.trim();
+  if (n in c) return Array.isArray(c[n]) ? timeRuled(c[n]) : c[n];
+  return o[n] || "";
 }
 function timeStatus(p) {
   const a = D.time.africa, n = a.n[p.NAME], b = a.b[p.NAME], l = a.l[p.NAME];
@@ -42,7 +60,7 @@ function timeStatus(p) {
   return "";
 }
 function timeArea(ev, d) {
-  const y = timeYear, p = d.properties, name = histName(y, p), status = y === "1960" ? timeStatus(p) : "", part = p.SUBJECTO && p.SUBJECTO !== p.NAME ? p.SUBJECTO : "", broad = y !== "1960" && TIME_BROAD.test(name);
+  const y = timeYear, p = d.properties, name = histName(y, p), status = y === "1960" ? timeStatus(p) : y === "1945" ? timeStatus1945(p) : "", part = p.SUBJECTO && p.SUBJECTO !== p.NAME ? p.SUBJECTO : "", broad = !status && TIME_BROAD.test(name);
   showPeekHTML(`<span class="ps">In ${esc(timeName(y))}</span><b class="pn">${esc(name || "No name on this map")}</b>
     ${status || part ? `<span class="ps">${esc(status || "Part of " + part)}</span>` : ""}
     <p class="ps" style="margin:6px 0 8px">${broad ? "This is the source’s broad label for many separate peoples. It wasn’t one state." : name ? `How sure is this border? The source calls it ${histPrecision(p)}.` : "People lived here too. The source just doesn’t say who."}</p>${histToday(ev)}`);
@@ -71,16 +89,16 @@ function timeQuestion(y, q) {
 }
 function timeShow(y) {
   const fresh = timeEnter(y, "time/" + y); S.quiz = {fit: () => resetView()}; if (fresh) { if (W < 600) projection.rotate(S.rot = [-15, 14, 0]); resetView(); } // on a phone, keep Africa clear of the slider
-  const full = D.time.years[y], [, title] = D.time.stops[timeStop(y)];
+  const key = {1945: TIME_UN, 1960: TIME_KEY}[y], full = D.time.years[y], [, title] = D.time.stops[timeStop(y)];
   const top = `<button class="back" data-mode-go="explore">← Globe</button><div class="eyebrow">Travel in time</div><h2>${esc(timeName(y))}: ${esc(title)}</h2>`;
   if (y === "now") setPanel(`<div class="finds-page">${top}<p class="lede">These are the borders you know. Every one of them is younger than it looks.</p>
     <p>Slide back and see which names disappear first.</p><div class="btnrow"><button class="btn primary" data-act="timeGo" data-y="1960">Back to 1960</button><button class="btn" data-act="race">What’s moving now: the AI race</button></div></div>`);
   else setPanel(`<div class="finds-page">${top}
     ${full ? `<p class="lede">${esc(full.x)}</p>` : `<p class="lede">${ERAS[y]}</p>`}
-    ${y === "1960" ? `<ul class="time-key">${TIME_KEY.map(([, c, n]) => `<li><i style="background:${c}"></i>${n}</li>`).join("")}</ul>` : ""}
+    ${key ? `<ul class="time-key">${key.map(([, c, n]) => `<li><i style="background:${c}"></i>${n}</li>`).join("")}</ul>` : ""}
     ${full ? `<p>Tap a drawing, or any place on the map.</p><ul class="today-list">${full.places.map(p => timeRow(y, p)).join("")}</ul>${timeQuestion(y, full.q)}`
       : `<p>Tap any place on the map to see its name then and now. This year’s drawings are still being made.</p><div class="btnrow">${Object.keys(D.time.years).map((v, i) => `<button class="btn${i ? "" : " primary"}" data-act="timeGo" data-y="${v}">Go to ${v}</button>`).join("")}</div>`}
-    <p class="src">Old borders are best guesses. Many states ruled people and roads, and not neat shapes, so treat every line as a sketch.${y === "1960" ? " The source map uses later names and shapes for much of Africa. We’ve put the 1960 names back and coloured it by who was independent." : ""}</p>
+    <p class="src">Old borders are best guesses. Many states ruled people and roads, and not neat shapes, so treat every line as a sketch.${y === "1960" ? " The source map uses later names and shapes for much of Africa. We’ve put the 1960 names back and coloured it by who was independent." : y === "1945" ? " The source map uses some later names and borders, so we’ve put the 1945 names back." : ""}</p>
     ${findSources(TIME_MAPS, "We draw these maps more simply than the source does.")}</div>`);
 }
 function timePlace(y, p) {

@@ -259,6 +259,215 @@
     }
    ]
   },
+  "1945": {
+   "x": "The biggest war in history ends, and the world is planned again. Look at the gold: those countries signed the charter that began the United Nations. Then look at the red, which was ruled from somewhere else. Nigeria is red.",
+   "q": {
+    "q": "You’re in San Francisco in 1945, and the new United Nations needs a way to decide things. Which rule would you argue for?",
+    "o": [
+     "One country, one vote",
+     "The strongest can block anything",
+     "More people, more votes",
+     "Whoever pays most gets the most say"
+    ],
+    "r": [
+     "That’s how the General Assembly works. Nauru, with about 12,000 people, has the same vote as India, with more than 1.4 billion. The catch is that the Assembly can mostly only advise.",
+     "That’s how the Security Council works. China, France, Russia, the UK and the US can each block a decision. The big powers said they wouldn’t join without it. The catch is what happens when one of the five is the problem.",
+     "It sounds fair, and Nigeria would count for a lot. The catch is that India and China together would hold about a third of the votes, and small island countries might never be heard.",
+     "That’s close to how the World Bank and the IMF work. It keeps the big payers in the room. The catch is that the countries most affected by a decision often have the least say in it."
+    ],
+    "w": "Every rule gives power to someone. Should every country have equal power? Try it at home: how does your family decide, and who has the veto?"
+   },
+   "places": [
+    {
+     "id": "lagos",
+     "n": "Lagos",
+     "c": [
+      3.39,
+      6.45
+     ],
+     "art": "train",
+     "t": "The day the trains stopped",
+     "here": "Prices had shot up during the war, and wages hadn’t. On 22 June railwaymen and other government workers walked out. One of their leaders was Michael Imoudu, just back from detention. The strike lasted until 6 August. Market women kept it going: they sold food to strikers on credit and cut their prices.",
+     "power": "The British colonial government set the wages and refused the rise. But it needed those workers to run its trains and offices.",
+     "left": "An inquiry later backed a 50% rise in the cost of living allowance. Historians differ on the numbers: one careful study says about 40,000 strikers, and others say up to 200,000. The question is still alive in Nigeria: what happens when prices run faster than pay?",
+     "src": [
+      [
+       "Lisa Lindsay: the 1945 general strike",
+       "https://historycooperative.org/journal/domesticity-and-difference-male-breadwinners-working-women-and-colonial-citizenship-in-the-1945-nigerian-general-strike/"
+      ],
+      [
+       "Libcom: the 1945 general strike",
+       "https://libcom.org/article/1945-nigerian-general-strike"
+      ]
+     ]
+    },
+    {
+     "id": "manchester",
+     "n": "Manchester",
+     "c": [
+      -2.24,
+      53.47
+     ],
+     "art": "lectern",
+     "t": "The meeting that planned the future",
+     "here": "In October people from Africa, the Caribbean and Britain met in a town hall in Manchester for the fifth Pan-African Congress. Kwame Nkrumah, Jomo Kenyatta, Hastings Banda and Obafemi Awolowo were there. Amy Ashwood Garvey spoke up for Black women, who were often left out.",
+     "power": "On paper, almost none of them had any. Britain ruled many of the places they came from. What they had was one another, and a plan.",
+     "left": "Nkrumah went on to lead Ghana, Kenyatta led Kenya and Banda led Malawi. Awolowo became one of the big voices in Nigeria’s independence. Big changes can start in a borrowed room.",
+     "src": [
+      [
+       "BBC: the Manchester event that changed Africa",
+       "https://www.bbc.com/news/articles/cd67yx3e653o"
+      ],
+      [
+       "History Workshop: the congress, 75 years on",
+       "https://www.historyworkshop.org.uk/black-history/the-fifth-pan-african-congress-75-years-on-a-landmark-moment-in-british-radical-history/"
+      ]
+     ]
+    },
+    {
+     "id": "sanfrancisco",
+     "n": "San Francisco",
+     "c": [
+      -122.42,
+      37.78
+     ],
+     "art": "charter",
+     "t": "Fifty signatures and five vetoes",
+     "here": "On 26 June fifty countries signed the charter of the United Nations, and Poland signed later that year. Only four were African: Egypt, Ethiopia, Liberia and South Africa, which was run by its white minority.",
+     "power": "The five biggest winners of the war gave themselves permanent seats and the power to say no. Egypt objected. It said no country should be both judge and jury in its own case.",
+     "left": "The UN now has 193 members, and 54 are African. The same five seats still have the veto, and Africa is still asking for permanent seats of its own.",
+     "src": [
+      [
+       "UN: the founding members",
+       "https://research.un.org/en/unmembers/founders"
+      ],
+      [
+       "UN Africa Renewal: four African countries in San Francisco",
+       "https://africarenewal.un.org/en/magazine/four-african-countries-founding-un-san-francisco-1945"
+      ]
+     ]
+    },
+    {
+     "id": "setif",
+     "n": "Sétif",
+     "c": [
+      5.41,
+      36.19
+     ],
+     "art": "march",
+     "t": "The other 8 May",
+     "here": "On 8 May Europe danced because the war with Germany was over. In Sétif, in French-ruled Algeria, about 10,000 people marched too, and some carried Algerian flags. Police shot a man holding one. Crowds then killed about 100 Europeans. French troops and settlers killed Algerians for weeks afterwards.",
+     "power": "France. Many Algerians had just fought to free France from the Nazis, and hoped that freedom would reach them too.",
+     "left": "Nobody knows how many Algerians died. Historians’ estimates run from about 3,000 to 30,000, and Algeria says 45,000. Many Algerians stopped believing that talking would work. The war for independence began in 1954. Slide on to 1960 to find it still being fought.",
+     "src": [
+      [
+       "France 24: remembering Sétif",
+       "https://www.france24.com/en/africa/20250509-setif-ve-day-colonial-massacres-that-lost-algeria-france-anniversary"
+      ],
+      [
+       "Sciences Po: Sétif and Guelma, May 1945",
+       "https://www.sciencespo.fr/mass-violence-war-massacre-resistance/en/news/setif-and-guelma-may-1945/"
+      ]
+     ]
+    },
+    {
+     "id": "hiroshima",
+     "n": "Hiroshima",
+     "c": [
+      132.45,
+      34.39
+     ],
+     "art": "lantern",
+     "t": "A girl who crawled towards the light",
+     "here": "On 6 August the United States dropped an atomic bomb on this city. Setsuko Thurlow was 13. She was trapped under a fallen building and crawled out towards the light. Most of the classmates who were with her died. By the end of the year about 140,000 people in Hiroshima were dead.",
+     "power": "The United States, the only country that had the bomb. Three days later it dropped another on Nagasaki. People still argue about whether it had to.",
+     "left": "Survivors are called hibakusha. Many, like Setsuko, have spent their lives telling the story so that it never happens again. In March 2026, 91,105 were still living, and their average age was nearly 87. Nine countries now have nuclear weapons.",
+     "src": [
+      [
+       "Nobel Prize: Setsuko Thurlow’s lecture",
+       "https://www.nobelprize.org/prizes/peace/2017/ican/lecture/"
+      ],
+      [
+       "Hiroshima Peace Media Center: survivors in 2026",
+       "https://www.hiroshimapeacemedia.jp/?p=161560"
+      ]
+     ]
+    },
+    {
+     "id": "jakarta",
+     "n": "Jakarta",
+     "c": [
+      106.85,
+      -6.2
+     ],
+     "art": "redwhite",
+     "t": "A country announced from a house",
+     "here": "Two days after Japan said it would surrender, Sukarno and Mohammad Hatta stood outside Sukarno’s house and declared Indonesia independent. It was 17 August. The red and white flag that went up had been sewn by Fatmawati, Sukarno’s wife.",
+     "power": "For a moment, nobody was sure. Japan had lost, and the Dutch, who had ruled before the war, wanted to come back.",
+     "left": "It took four years of fighting and talking before the Dutch handed over power in December 1949. The Dutch government fully accepted 17 August 1945 as the real date only in 2023. So who decides when a country begins?",
+     "src": [
+      [
+       "National Archives of Australia: Indonesian independence",
+       "https://www.naa.gov.au/help-your-research/fact-sheets/indonesian-independence"
+      ],
+      [
+       "Wikipedia: the proclamation",
+       "https://en.wikipedia.org/wiki/Proclamation_of_Indonesian_Independence"
+      ],
+      [
+       "Wikipedia: the flag",
+       "https://en.wikipedia.org/wiki/Flag_of_Indonesia"
+      ]
+     ]
+    },
+    {
+     "id": "philadelphia",
+     "n": "Philadelphia",
+     "c": [
+      -75.19,
+      39.95
+     ],
+     "art": "cables",
+     "t": "Six women and a room-sized computer",
+     "here": "ENIAC was one of the first electronic computers. It weighed about 30 tons and had no manual. Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas and Ruth Lichterman worked out how to program it from its wiring diagrams. It ran its first big problem in December.",
+     "power": "The US Army, which paid for it. That first problem came from the laboratory that had built the atomic bomb.",
+     "left": "When ENIAC was shown to the world in February 1946, nobody introduced the six women. It took about fifty years for them to get real credit. It’s worth asking about AI today too: whose work is inside the machine, and who gets thanked?",
+     "src": [
+      [
+       "American Physical Society: ENIAC’s first program",
+       "https://www.aps.org/apsnews/2022/11/eniac-first-top-secret-program"
+      ],
+      [
+       "Penn Today: ENIAC’s female computers",
+       "https://penntoday.upenn.edu/news/eniacs-anniversary-nod-its-female-computers"
+      ]
+     ]
+    },
+    {
+     "id": "cairo",
+     "n": "Cairo",
+     "c": [
+      31.24,
+      30.04
+     ],
+     "art": "seven",
+     "t": "Seven countries, one club",
+     "here": "On 22 March Egypt, Iraq, Lebanon, Saudi Arabia, Syria and Transjordan formed the Arab League here, and Yemen joined in May. It’s older than the United Nations.",
+     "power": "Each member had one vote, and a decision only bound the countries that accepted it. Outsiders still mattered too: British troops were still based in Egypt.",
+     "left": "The League now has 22 members, and ten of them are in Africa. That early rule is one reason it often finds it hard to act together. Is a club stronger when nobody can be forced?",
+     "src": [
+      [
+       "Council on Foreign Relations: the Arab League",
+       "https://www.cfr.org/backgrounders/arab-league"
+      ],
+      [
+       "Museum With No Frontiers: how the League began",
+       "https://www.museumwnf.org/league-of-arab-states/?page=LAS-history.php"
+      ]
+     ]
+    }
+   ]
+  },
   "1960": {
    "x": "Seventeen African countries become independent in a single year. Look at the gold on the map. Then look at how much of the continent, mostly in the south and east, is still ruled from somewhere else.",
    "q": {
@@ -504,6 +713,63 @@
    "Korea, Democratic People's Republic of": "North Korea",
    "Korea, Republic of": "South Korea",
    "USSR": "Soviet Union"
+  },
+  "1945": {
+   "Annam": "Annam (Vietnam)",
+   "Tonkin": "Tonkin (Vietnam)",
+   "Cochin China": "Cochin China (Vietnam)",
+   "Angola (Portugal)": "Angola",
+   "Bangladesh": "India (Bengal)",
+   "Pakistan": "India",
+   "Belize": "British Honduras",
+   "Benin": "Dahomey",
+   "Botswana": "Bechuanaland",
+   "Burkina Faso": "Upper Volta",
+   "Burundi": "Urundi",
+   "Rwanda": "Ruanda",
+   "Cameroon": "French Cameroons",
+   "Central African Republic": "Ubangi-Shari",
+   "Congo": "Middle Congo",
+   "Cyraneica (UK Lybia)": "Cyrenaica (Libya)",
+   "Tripolitana (UK Lybia)": "Tripolitania (Libya)",
+   "Fezzan (Frech Lybia)": "Fezzan (Libya)",
+   "Djibouti": "French Somaliland",
+   "Dutch Guinea": "Dutch New Guinea",
+   "Equatorial Guinea": "Spanish Guinea",
+   "Gambia, The": "The Gambia",
+   "Germany (France)": "Germany (French zone)",
+   "Germany (Soviet)": "Germany (Soviet zone)",
+   "Germany (UK)": "Germany (British zone)",
+   "Germany (USA)": "Germany (American zone)",
+   "Guinea": "French Guinea",
+   "Guinea-Bissau (Portugal)": "Portuguese Guinea",
+   "Guyana": "British Guiana",
+   "Israel": "Palestine",
+   "Jamaica (UK)": "Jamaica",
+   "Japan (USA)": "Japan",
+   "Jordan": "Transjordan",
+   "Korea (USA)": "Korea (American zone)",
+   "Korea (USSR)": "Korea (Soviet zone)",
+   "Lesotho": "Basutoland",
+   "Madagascar (France)": "Madagascar",
+   "Malaysia": "Malaya and British Borneo",
+   "Mali": "French Sudan",
+   "Martinique (France)": "Martinique",
+   "Mozambique (Portugal)": "Mozambique",
+   "Namibia": "South West Africa",
+   "Papua New Guinea": "Papua and New Guinea",
+   "Rhodesia": "Southern Rhodesia",
+   "Samoa": "Western Samoa",
+   "Somalia": "Italian Somaliland",
+   "Southern Cameroon": "British Cameroons",
+   "Sri Lanka": "Ceylon",
+   "Suriname": "Dutch Guiana",
+   "Tanzania, United Republic of": "Tanganyika",
+   "Thailand": "Siam",
+   "USSR": "Soviet Union",
+   "United Arab Emirates": "Trucial States",
+   "Western Sahara": "Spanish Sahara",
+   "Zaire": "Belgian Congo"
   }
  },
  "africa": {
@@ -627,6 +893,467 @@
     "Britain, with power kept by a white minority",
     1980
    ]
+  }
+ },
+ "un": {
+  "m": {
+   "Argentina": "",
+   "Australia": "",
+   "Belgium": "",
+   "Bolivia": "",
+   "Brazil": "",
+   "Canada": "",
+   "Chile": "",
+   "China": "",
+   "Colombia": "",
+   "Costa Rica": "",
+   "Cuba": "",
+   "Czechoslovakia": "",
+   "Denmark": "",
+   "Dominican Republic": "",
+   "Ecuador": "",
+   "El Salvador": "",
+   "Greece": "",
+   "Guatemala": "",
+   "Haiti": "",
+   "Honduras": "",
+   "Iran": "",
+   "Iraq": "",
+   "Liberia": "",
+   "Luxembourg": "",
+   "Mexico": "",
+   "Netherlands": "",
+   "New Zealand": "",
+   "Nicaragua": "",
+   "Norway": "",
+   "Panama": "",
+   "Paraguay": "",
+   "Peru": "",
+   "Saudi Arabia": "",
+   "Turkey": "",
+   "United Kingdom": "",
+   "United States": "",
+   "Uruguay": "",
+   "Venezuela": "",
+   "Yugoslavia": "",
+   "France": "",
+   "Egypt": "British troops were still based there.",
+   "Ethiopia": "Italy had occupied it until 1941.",
+   "South Africa": "Only its white minority had real power.",
+   "India": "Britain still ruled it, and it became independent in 1947.",
+   "Pakistan": "Britain still ruled it, and it became independent in 1947. Pakistan was created that same day.",
+   "Bangladesh": "Britain still ruled it, and it became independent in 1947. Bangladesh came later, in 1971.",
+   "Philippines": "The United States still ruled it, and it became independent in 1946.",
+   "Syria": "French troops didn’t leave until 1946.",
+   "Lebanon": "French troops didn’t leave until 1946.",
+   "Poland": "It signed in October, after the others.",
+   "USSR": "Ukraine and Belarus, both inside it, signed as well.",
+   "Xinjiang": "It was part of China.",
+   "Manchuria": "It went back to China after Japan’s defeat."
+  },
+  "c": {
+   "Algeria": [
+    "France",
+    1962
+   ],
+   "Cambodia": [
+    "France",
+    1953
+   ],
+   "Laos": [
+    "France",
+    1953
+   ],
+   "Benin": [
+    "France",
+    1960
+   ],
+   "Burkina Faso": [
+    "France",
+    1960
+   ],
+   "Central African Republic": [
+    "France",
+    1960
+   ],
+   "Chad": [
+    "France",
+    1960
+   ],
+   "Congo": [
+    "France",
+    1960
+   ],
+   "Djibouti": [
+    "France",
+    1977
+   ],
+   "Fezzan (Frech Lybia)": [
+    "France",
+    1951
+   ],
+   "French Guiana": [
+    "France",
+    0
+   ],
+   "Gabon": [
+    "France",
+    1960
+   ],
+   "Guadeloupe": [
+    "France",
+    0
+   ],
+   "Guinea": [
+    "France",
+    1958
+   ],
+   "Ivory Coast": [
+    "France",
+    1960
+   ],
+   "Madagascar (France)": [
+    "France",
+    1960
+   ],
+   "Mali": [
+    "France",
+    1960
+   ],
+   "Martinique (France)": [
+    "France",
+    0
+   ],
+   "Mauritania": [
+    "France",
+    1960
+   ],
+   "Niger": [
+    "France",
+    1960
+   ],
+   "Saint Barthelemy": [
+    "France",
+    0
+   ],
+   "Senegal": [
+    "France",
+    1960
+   ],
+   "Tunisia": [
+    "France",
+    1956
+   ],
+   "Wallis and Futuna Islands": [
+    "France",
+    0
+   ],
+   "Cameroon": [
+    "France",
+    1960
+   ],
+   "Togo": [
+    "France",
+    1960
+   ],
+   "Anguilla": [
+    "Britain",
+    0
+   ],
+   "Antigua and Barbuda": [
+    "Britain",
+    1981
+   ],
+   "Bahamas": [
+    "Britain",
+    1973
+   ],
+   "Barbados": [
+    "Britain",
+    1966
+   ],
+   "Belize": [
+    "Britain",
+    1981
+   ],
+   "Botswana": [
+    "Britain",
+    1966
+   ],
+   "British Somaliland": [
+    "Britain",
+    1960
+   ],
+   "Brunei": [
+    "Britain",
+    1984
+   ],
+   "Burma": [
+    "Britain",
+    1948
+   ],
+   "Cyraneica (UK Lybia)": [
+    "Britain",
+    1951
+   ],
+   "Tripolitana (UK Lybia)": [
+    "Britain",
+    1951
+   ],
+   "Dominica": [
+    "Britain",
+    1978
+   ],
+   "Fiji": [
+    "Britain",
+    1970
+   ],
+   "Gambia, The": [
+    "Britain",
+    1965
+   ],
+   "Gold Coast": [
+    "Britain",
+    1957
+   ],
+   "Grenada": [
+    "Britain",
+    1974
+   ],
+   "Guyana": [
+    "Britain",
+    1966
+   ],
+   "Jamaica (UK)": [
+    "Britain",
+    1962
+   ],
+   "Jordan": [
+    "Britain",
+    1946
+   ],
+   "Kenya": [
+    "Britain",
+    1963
+   ],
+   "Kuwait": [
+    "Britain",
+    1961
+   ],
+   "Lesotho": [
+    "Britain",
+    1966
+   ],
+   "Malaysia": [
+    "Britain",
+    1957
+   ],
+   "Montserrat": [
+    "Britain",
+    0
+   ],
+   "Nigeria": [
+    "Britain",
+    1960
+   ],
+   "Northern Rhodesia": [
+    "Britain",
+    1964
+   ],
+   "Nyasaland": [
+    "Britain",
+    1964
+   ],
+   "Qatar": [
+    "Britain",
+    1971
+   ],
+   "Saint Kitts and Nevis": [
+    "Britain",
+    1983
+   ],
+   "Saint Lucia": [
+    "Britain",
+    1979
+   ],
+   "Saint Vincent and the Grenadines": [
+    "Britain",
+    1979
+   ],
+   "Sierra Leone": [
+    "Britain",
+    1961
+   ],
+   "Southern Cameroon": [
+    "Britain",
+    1961
+   ],
+   "Sri Lanka": [
+    "Britain",
+    1948
+   ],
+   "Swaziland": [
+    "Britain",
+    1968
+   ],
+   "Tanzania, United Republic of": [
+    "Britain",
+    1961
+   ],
+   "Tonga": [
+    "Britain",
+    1970
+   ],
+   "Trinidad": [
+    "Britain",
+    1962
+   ],
+   "Turks and Caicos Islands": [
+    "Britain",
+    0
+   ],
+   "Uganda": [
+    "Britain",
+    1962
+   ],
+   "United Arab Emirates": [
+    "Britain",
+    1971
+   ],
+   "Angola (Portugal)": [
+    "Portugal",
+    1975
+   ],
+   "Guinea-Bissau (Portugal)": [
+    "Portugal",
+    1974
+   ],
+   "Mozambique (Portugal)": [
+    "Portugal",
+    1975
+   ],
+   "Burundi": [
+    "Belgium",
+    1962
+   ],
+   "Rwanda": [
+    "Belgium",
+    1962
+   ],
+   "Zaire": [
+    "Belgium",
+    1960
+   ],
+   "Equatorial Guinea": [
+    "Spain",
+    1968
+   ],
+   "Netherlands Antilles": [
+    "the Netherlands",
+    0
+   ],
+   "Suriname": [
+    "the Netherlands",
+    1975
+   ],
+   "American Samoa": [
+    "the United States",
+    0
+   ],
+   "Puerto Rico": [
+    "the United States",
+    0
+   ],
+   "United States Virgin Islands": [
+    "the United States",
+    0
+   ],
+   "Niue": [
+    "New Zealand",
+    0
+   ],
+   "Samoa": [
+    "New Zealand",
+    1962
+   ],
+   "Papua New Guinea": [
+    "Australia",
+    1975
+   ],
+   "Namibia": [
+    "South Africa",
+    1990
+   ],
+   "Rapa Nui": [
+    "Chile",
+    0
+   ],
+   "Sudan": [
+    "Britain and Egypt",
+    1956
+   ],
+   "Morocco": [
+    "France and Spain",
+    1956
+   ],
+   "Rhodesia": [
+    "Britain, with power kept by a white minority",
+    1980
+   ],
+   "Somalia": [
+    "Britain, which had taken it from Italy in the war",
+    1960
+   ],
+   "Eritrea": [
+    "Britain, which had taken it from Italy in the war",
+    1993
+   ],
+   "Saint Martin": [
+    "France and the Netherlands",
+    0
+   ],
+   "Annam": "France ruled it before the war, and Japan took control during it. In September 1945 Ho Chi Minh declared Vietnam independent, and France came back to fight.",
+   "Tonkin": "France ruled it before the war, and Japan took control during it. In September 1945 Ho Chi Minh declared Vietnam independent, and France came back to fight.",
+   "Cochin China": "France ruled it before the war, and Japan took control during it. In September 1945 Ho Chi Minh declared Vietnam independent, and France came back to fight.",
+   "Indonesia": "It declared independence on 17 August 1945. The Dutch, who had ruled before the war, didn’t accept that until 1949.",
+   "Dutch Guinea": "Ruled by the Netherlands. It has been part of Indonesia since the 1960s.",
+   "Hong Kong": "Ruled by Britain. It was handed to China in 1997.",
+   "Israel": "Ruled by Britain. In 1947 the UN voted to divide it. Israel was declared in 1948, and a war followed that drove most Palestinians from their homes.",
+   "Taiwan": "Japan had ruled it since 1895. China’s government took over in October 1945.",
+   "Western Sahara": "Ruled by Spain. Its status is still disputed today."
+  },
+  "o": {
+   "Afghanistan": "It joined the UN in 1946.",
+   "Albania": "It joined the UN in 1955.",
+   "Andorra": "It joined the UN in 1993.",
+   "Bhutan": "It joined the UN in 1971.",
+   "Bulgaria": "It joined the UN in 1955.",
+   "Finland": "It joined the UN in 1955.",
+   "Hungary": "It joined the UN in 1955.",
+   "Iceland": "It joined the UN in 1946.",
+   "Ireland": "It joined the UN in 1955.",
+   "Italy": "It joined the UN in 1955.",
+   "Mongolia": "It joined the UN in 1961.",
+   "Nepal": "It joined the UN in 1955.",
+   "Oman": "It joined the UN in 1971.",
+   "Portugal": "It joined the UN in 1955.",
+   "Romania": "It joined the UN in 1955.",
+   "Spain": "It joined the UN in 1955.",
+   "Sweden": "It joined the UN in 1946.",
+   "Switzerland": "It joined the UN in 2002.",
+   "Thailand": "It joined the UN in 1946.",
+   "Yemen": "It joined the UN in 1947.",
+   "Germany (France)": "Occupied by the countries that had beaten it. Two Germanys joined the UN in 1973.",
+   "Germany (Soviet)": "Occupied by the countries that had beaten it. Two Germanys joined the UN in 1973.",
+   "Germany (UK)": "Occupied by the countries that had beaten it. Two Germanys joined the UN in 1973.",
+   "Germany (USA)": "Occupied by the countries that had beaten it. Two Germanys joined the UN in 1973.",
+   "Austria": "Occupied by the Allies. It joined the UN in 1955.",
+   "Saar Protectorate": "A piece of Germany held by France. It went back to Germany in 1957.",
+   "Japan (USA)": "Occupied by the United States and its allies after the war. It joined the UN in 1956.",
+   "Korea (USA)": "Freed from Japan in August, then split between American and Soviet troops. Both Koreas joined the UN in 1991.",
+   "Tibet": "It ran its own affairs, though China claimed it. China took control in the 1950s.",
+   "Antarctica": "Nobody’s country, then or now.",
+   "Korea (USSR)": "Freed from Japan in August, then split between American and Soviet troops. Both Koreas joined the UN in 1991."
   }
  }
 }

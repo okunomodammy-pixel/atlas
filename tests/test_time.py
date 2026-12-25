@@ -28,13 +28,18 @@ source = lambda y: {g["properties"].get("NAME") for g in next(iter(hist[y]["obje
 years = [s[0] for s in T["stops"]]
 check("every stop has a map, in order, and ends today", years[-1] == "now" and years[:-1] == sorted(hist, key=int))
 places = [(y, x) for y, v in T["years"].items() for x in v["places"]]
-check("1500 and 1960 each have eight places with three parts and sources", set(T["years"]) == {"1500", "1960"} and len(places) == 16
+check("1500, 1945 and 1960 each have eight places with three parts and sources", set(T["years"]) == {"1500", "1945", "1960"} and len(places) == 24
       and all(x[k] for _, x in places for k in ("n", "t", "here", "power", "left", "src")) and all(s[1].startswith("https://") for _, x in places for s in x["src"]))
 check("every question answers every choice", all(len(v["q"]["o"]) == len(v["q"]["r"]) == 4 for v in T["years"].values()))
 check("every corrected name exists in the source map", all(n in source(y) for y in T["names"] for n in T["names"][y]), [n for y in T["names"] for n in T["names"][y] if n not in source(y)])
 groups = [set(T["africa"][g]) for g in "nbl"]
 check("1960 has seventeen new countries and no country in two groups", len(groups[0]) == 17 and not (groups[0] & groups[1] or groups[0] & groups[2] or groups[1] & groups[2]))
 check("every African name used is on the source map", set().union(*groups) <= source("1960"), set().union(*groups) - source("1960"))
+
+un = [set(T["un"][g]) for g in "mco"]
+check("every place on the 1945 map is in exactly one UN group", set().union(*un) == source("1945") - {None} and sum(map(len, un)) == len(set().union(*un)), set().union(*un) ^ (source("1945") - {None}))
+# 51 founders: Ukraine and Belarus are drawn inside the Soviet Union; Pakistan, Bangladesh, Xinjiang and Manchuria are drawn apart from India and China.
+check("the 1945 map shows all 51 founders of the UN", len(un[0] - {"Pakistan", "Bangladesh", "Xinjiang", "Manchuria"}) + 2 == 51, len(un[0]))
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -68,6 +73,9 @@ with sync_playwright() as pw:
     tap = lambda name: p.evaluate(f"(()=>{{const e=[...document.querySelectorAll('.hpoly')].find(e=>e.querySelector('title').textContent==='{name}');e.dispatchEvent(new MouseEvent('click',{{bubbles:true,clientX:400,clientY:400}}));return document.querySelector('#peek').innerText}})()")
     check("tapping Nigeria gives its date", "1 October" in tap("Nigeria"))
     check("tapping a colony names the ruler and the year it ended", "Portugal" in tap("Angola") and "1975" in tap("Angola"))
+    slide("1945")
+    check("1945 uses the names of 1945 and explains its colours", p.evaluate("(()=>{const t=[...document.querySelectorAll('.hpoly title')].map(e=>e.textContent);return t.includes('Belgian Congo')&&t.includes('Palestine')&&!t.includes('Zaire')&&!t.includes('Bangladesh')&&!t.some(x=>/Lybia|\\(UK|\\(USA/.test(x))})()") and p.locator(".time-key li").count() == 3)
+    check("1945: a founder, a colony and a country left outside", "signed the UN Charter" in tap("Ethiopia") and "Ruled by Britain. Independent in 1960" in tap("Nigeria") and "2002" in tap("Switzerland"))
     slide("1500")
     check("broad labels are explained, not drawn as one state", "many separate peoples" in tap("Bantu peoples"))
     p.locator("[data-act=timePick]").nth(3).click()
@@ -83,7 +91,7 @@ with sync_playwright() as pw:
     p.evaluate("setMode('history')"); p.click("[data-act=era][data-y='1960']")
     check("the history lesson still works and shares the corrected names", p.evaluate("[...document.querySelectorAll('.hpoly title')].some(e=>e.textContent==='Upper Volta')") and "Year of Africa" in p.inner_text("#erainfo"))
     p.reload(); p.wait_for_selector("#loading", state="hidden")
-    check("visits and answers are remembered", p.evaluate("saved.times.length===16 && saved.timeq['1500']===0"))
+    check("visits and answers are remembered", p.evaluate("saved.times.length===24 && saved.timeq['1500']===0"))
     check("damaged saves are refused", p.evaluate("[{times:[1]},{timeq:{a:9}}].every(x=>{try{cleanExplorerData({...structuredClone(saved),...x});return false}catch(e){return true}})"))
     check("no script errors", not errors, errors); ctx.close()
 
