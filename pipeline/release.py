@@ -26,7 +26,7 @@ def main(argv):
     report = {"tests": "skipped" if "--no-tests" in argv else None, "changed": False}
     if run("build/dist.py"): raise SystemExit("build failed")
     if "--no-tests" not in argv:
-        failed = [t for t in ("tests/test_site_version.py", "tests/smoke.py", "tests/test_learning_foundations.py", "tests/test_journeys.py", "tests/test_today.py", "tests/test_finds.py", "tests/test_time.py", "tests/test_threads.py", "tests/test_sea.py", "tests/test_links.py", "tests/test_play.py", "tests/test_explorers.py", "tests/test_offline_updates.py", "tests/test_atlas_pipeline.py", "tests/test_nigeria.py", "tests/test_field_trips.py", "tests/test_summit.py") if run(t)]
+        failed = [t for t in ("tests/test_site_version.py", "tests/smoke.py", "tests/test_learning_foundations.py", "tests/test_journeys.py", "tests/test_today.py", "tests/test_finds.py", "tests/test_time.py", "tests/test_threads.py", "tests/test_sea.py", "tests/test_links.py", "tests/test_play.py", "tests/test_forward.py", "tests/test_explorers.py", "tests/test_offline_updates.py", "tests/test_atlas_pipeline.py", "tests/test_nigeria.py", "tests/test_field_trips.py", "tests/test_summit.py") if run(t)]
         report["tests"] = "failed: " + ", ".join(failed) if failed else "passed"
         if failed:
             json.dump(report, open(os.path.join(R, "out", "release.json"), "w"), indent=1)

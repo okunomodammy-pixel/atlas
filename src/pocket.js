@@ -36,7 +36,8 @@ function quickMenu(){
     ["Which came first?",()=>playStart("first")],
     ["The borehole",()=>playStart("borehole")],
     ["Mystery country",()=>playStart("mystery")],
-    ["More or less?",()=>playStart("more")]
+    ["More or less?",()=>playStart("more")],
+    ["Forwarded many times",()=>playStart("forwarded")]
   ];
   const o=$("#overlay");
   o.innerHTML=`<div class="dialog pocket-menu" role="dialog" aria-modal="true" aria-labelledby="pocket-title">

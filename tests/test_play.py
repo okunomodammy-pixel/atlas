@@ -35,7 +35,7 @@ with sync_playwright() as pw:
 
     # the game room
     p.evaluate("setMode('quiz')")
-    check("flags, capitals and Nigerian states come first, then six games", p.locator(".play-fav button").all_inner_texts() == ["Africa", "World", "Africa", "World", "Find them", "Which is higher?", "Market day"] and p.locator(".play-cards .play-card").count() == 6 and p.locator(".play-usuals").count() == 0)
+    check("flags, capitals and Nigerian states come first, then the new games", p.locator(".play-fav button").all_inner_texts() == ["Africa", "World", "Africa", "World", "Find them", "Which is higher?", "Market day"] and p.locator(".play-cards .play-card").count() == 7 and p.locator(".play-usuals").count() == 0)
     for i in range(7): p.locator(".play-fav button").nth(i).tap(); check(f"favourite {i + 1} starts at once", p.locator(".round .opts button, #banner:visible, #market-choices button").count() >= 1); p.evaluate("setMode('quiz')")
     check("favourites stay put instead of repeating as usuals", p.locator(".play-usuals").count() == 0)
     check("nothing old is lost", p.evaluate("['trails','market','qnb','summit'].every(a=>panel.querySelectorAll(`[data-act=${a}]`).length===1)&&panel.querySelectorAll('[data-act=qloc]').length===2&&Object.keys(GAMES).every(g=>panel.querySelector(`[data-act=game][data-g=${g}]`))"))

@@ -95,7 +95,7 @@ function storyFoot() {
   const lesson = COURSE.find(([id]) => LESSON_STORIES[id]?.includes(ref)), chips = [];
   if (k) chips.push(`<button class="chip" data-go="${k}">${esc(nameOf(k))}${others ? ` · ${others} more ${others === 1 ? "story" : "stories"}` : ""}</button>`);
   if (lesson && !panel.querySelector(`[data-kind=m][data-to="${lesson[0]}"]`)) chips.push(`<button class="chip" data-mode-go="${lesson[0]}">Lesson: ${esc(lesson[1])}</button>`);
-  if (!chips.length) return;
+  if (!chips.length && !playFor(ref)) return;
   const at = panel.querySelector(".sea-foot, .thread-foot, .journey-sources"), html = `<div class="story-on"><h4>Carry on from here</h4><div class="chips">${chips.join("")}</div></div>`;
   at ? at.insertAdjacentHTML("beforebegin", html) : panel.insertAdjacentHTML("beforeend", html);
 }

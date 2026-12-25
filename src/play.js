@@ -25,7 +25,7 @@ const playCount = key => { saved.plays = {...saved.plays, [key]: (saved.plays?.[
 function playStart(id) {
   if (!D.play || !PLAYS[id]) return setMode("quiz");
   setMode("quiz", true); setHash("play/" + id); playCount("play:" + id);
-  ({pin: pinStart, first: firstStart, borehole: boreHome, mystery: mystStart, more: moreStart})[id]();
+  ({pin: pinStart, first: firstStart, borehole: boreHome, mystery: mystStart, more: moreStart, forwarded: fwdHome})[id]();
 }
 const playTop = (id, right = "") => `<div class="play-top"><button class="back" data-mode-go="quiz">← Games</button><span>${right}</span></div>`;
 ACT.play = el => playStart(el.dataset.p);
@@ -318,7 +318,7 @@ function moreStart() {
 }
 
 /* ---------- the game room ---------- */
-const playCard = id => { const g = PLAYS[id], found = id === "mystery" && saved.mystery?.d === DAY() && (saved.mystery.g.length >= 6 || saved.mystery.g.includes(mystToday())), done = id === "pin" && saved.pinDay?.d === DAY(), b = ["borehole", "mystery"].includes(id) ? 0 : saved.best["play:" + id];
+const playCard = id => { const g = PLAYS[id], found = id === "mystery" && saved.mystery?.d === DAY() && (saved.mystery.g.length >= 6 || saved.mystery.g.includes(mystToday())), done = id === "pin" && saved.pinDay?.d === DAY(), b = ["borehole", "mystery", "forwarded"].includes(id) ? 0 : saved.best["play:" + id];
   return `<button class="play-card ${id}" data-act="play" data-p="${id}">${findIcon(g.art)}<span><b>${esc(g.n)}</b>${esc(g.line)}<small>${found ? "Done for today" : done ? `Today’s score: ${saved.pinDay.s.reduce((a, x) => a + x, 0)} of 500` : esc(g.feel) + (b ? ` · best ${b}` : "")}</small></span></button>`; };
 /* Older games the person actually plays come back to the top by themselves. */
 const playOld = {
@@ -357,11 +357,13 @@ MODES.quiz = () => quizHome();
 /* ---------- ways in ---------- */
 const playIndex = searchIndex;
 searchIndex = function () { const out = playIndex(); if (D.play) for (const [id, g] of Object.entries(PLAYS)) out.push({t: g.n, sub: "Game", keys: `${g.n} ${g.line} game play`, go: () => playStart(id)}); return out; };
+/* The game that fits a story, if there is one. */
+function playFor(ref) { return !D.play ? "" : ["today/commons", "today/nile"].includes(ref) ? "borehole" : ["today/rumour", "today/ai-source", "today/voice-note"].includes(ref) ? "forwarded" : ref.startsWith("time/") ? "first" : ref.startsWith("find/") ? "pin" : ""; }
 const playSetPanel = setPanel;
 setPanel = function (html) {
   playSetPanel(html); if (!D.play) return; const at = panel.querySelector(".story-on .chips"); if (!at) return;
   let ref = ""; try { ref = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
-  const id = ["today/commons", "today/nile"].includes(ref) ? "borehole" : ref.startsWith("time/") ? "first" : ref.startsWith("find/") ? "pin" : "";
+  const id = playFor(ref);
   if (id) at.insertAdjacentHTML("beforeend", `<button class="chip" data-act="play" data-p="${id}">Play: ${esc(PLAYS[id].n)}</button>`);
 };
 const routeHashPlay = routeHash;

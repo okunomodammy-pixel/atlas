@@ -570,5 +570,497 @@
    "w": "Egypt gets about 90% of its water from the Nile.",
    "ref": "today/nile"
   }
- ]
+ ],
+ "fwd": {
+  "tricks": {
+   "expert": [
+    "The borrowed expert",
+    "“A professor proved it.” Which one? An expert with no name can’t be asked anything."
+   ],
+   "clock": [
+    "The ticking clock",
+    "“Before midnight!” Hurry is there to stop you thinking."
+   ],
+   "old": [
+    "Old picture, new story",
+    "The picture is real. The words under it aren’t."
+   ],
+   "voice": [
+    "The copied voice",
+    "A computer can copy a voice from a short recording. Look for the same news somewhere else."
+   ],
+   "kind": [
+    "The kind heart",
+    "It asks for your kindness first, so that checking feels rude."
+   ],
+   "day": [
+    "The wrong day",
+    "It doesn’t try to change your mind. It just keeps you at home."
+   ],
+   "crowd": [
+    "The borrowed crowd",
+    "A big crowd proves there was a crowd. It doesn’t say where, when or why."
+   ],
+   "cut": [
+    "The missing half",
+    "Every word was really said. The words around them are gone."
+   ],
+   "loud": [
+    "True, but shouting",
+    "Capitals and bad spelling tell you somebody was in a hurry. They don’t tell you it’s false."
+   ],
+   "plain": [
+    "Plain and checkable",
+    "It says who, where and when, so anybody can check it. Pass these on."
+   ],
+   "open": [
+    "Nobody knows yet",
+    "Sometimes the honest answer is “not yet”. Waiting is an answer too."
+   ]
+  },
+  "nights": [
+   {
+    "n": "An ordinary Saturday",
+    "x": "Onions, free data and strange lights. It’s a normal day in the family group.",
+    "m": [
+     {
+      "who": "remi",
+      "k": "false",
+      "r": 120,
+      "trick": "expert",
+      "t": "Doctors don’t want you to know this!! Put raw onion in your socks at night. It pulls malaria out of the blood. A professor in Germany has PROVED it. Send to 10 people you love.",
+      "c": [
+       [
+        "Look for the professor",
+        "No name, no university, no study. Another copy of the same message says the professor is in India.",
+        1
+       ],
+       [
+        "Ask a nurse you know",
+        "“An onion can’t do that. Malaria needs a test and the right medicine, quickly.”",
+        1
+       ],
+       [
+        "Ask where it came from",
+        "Auntie Remi got it from a friend, who got it from her sister. Nobody knows who wrote it.",
+        0
+       ]
+      ],
+      "end": "It was false. An onion in a sock doesn’t treat malaria, and waiting for it to work can be dangerous.",
+      "p": "onion"
+     },
+     {
+      "who": "chidi",
+      "k": "true",
+      "r": 90,
+      "trick": "plain",
+      "t": "No water tomorrow, 8am to 4pm. They’re mending the big pipe on School Road. Fill your buckets tonight. (From the water office.)",
+      "c": [
+       [
+        "Ring the water office",
+        "A tired man says yes, 8 to 4, “if the pipe behaves”.",
+        1
+       ],
+       [
+        "Ask someone on School Road",
+        "“There’s a digger outside my window. Come and see.”",
+        1
+       ],
+       [
+        "Read it again",
+        "It says who, where and when. It isn’t asking you for anything.",
+        0
+       ]
+      ],
+      "end": "It was true. The families who heard in time had full buckets.",
+      "few": 1
+     },
+     {
+      "who": "zainab",
+      "k": "false",
+      "r": 150,
+      "trick": "clock",
+      "t": "FREE 50GB for the holidays!! Only the first 5,000 people. Tap the link and put in your number and PIN before MIDNIGHT.",
+      "c": [
+       [
+        "Look closely at the link",
+        "The company is spelled “m0bile”, with a zero in place of the o.",
+        1,
+        [
+         50,
+         72,
+         72,
+         24
+        ]
+       ],
+       [
+        "Open the company’s own app",
+        "There’s no offer there. There is a warning about one.",
+        1
+       ],
+       [
+        "Ask Zainab if it worked",
+        "“Not yet. It says I must share it with 12 people first.”",
+        0
+       ]
+      ],
+      "end": "It was a trick to collect phone numbers and PINs. No real company needs your PIN to give you a present.",
+      "p": "data"
+     },
+     {
+      "who": "festus",
+      "k": "old",
+      "r": 60,
+      "trick": "old",
+      "t": "Strange lights over OUR TOWN last night. The government is silent. What are they hiding???",
+      "c": [
+       [
+        "Look at the picture again",
+        "There’s snow on those hills. It has never snowed in your town.",
+        1,
+        [
+         27,
+         76,
+         46,
+         36
+        ]
+       ],
+       [
+        "Search for the picture",
+        "It’s four years old. It shows a rocket crossing the sky, in another country.",
+        1
+       ],
+       [
+        "Ask who saw it",
+        "Eleven people say they saw it. All eleven saw it on a phone.",
+        0
+       ]
+      ],
+      "end": "The picture was real, but it was four years old and from another country. The lights were a rocket.",
+      "p": "sky"
+     },
+     {
+      "who": "ike",
+      "k": "true",
+      "r": 80,
+      "trick": "plain",
+      "t": "The school form closes THIS Friday, not next Friday. Tell the other parents. I saw it on the school gate.",
+      "c": [
+       [
+        "Ask a teacher",
+        "“Yes, this Friday. Please tell people. Half of them think it’s next week.”",
+        1
+       ],
+       [
+        "Look at the school gate",
+        "The notice is there, with this Friday’s date and the head teacher’s name.",
+        1
+       ],
+       [
+        "Ask Grandpa Ike",
+        "“I wrote it on my hand so I wouldn’t forget.” He sends a photo of his hand.",
+        0
+       ]
+      ],
+      "end": "It was true. Grandpa Ike’s hand was a better source than most websites.",
+      "few": 1
+     }
+    ]
+   },
+   {
+    "n": "The night of the big rain",
+    "x": "The power is gone and everybody is frightened. Some of these messages could keep people safe.",
+    "m": [
+     {
+      "who": "remi",
+      "k": "old",
+      "r": 260,
+      "trick": "old",
+      "t": "Market Bridge has COLLAPSED!! Cars are in the river. Keep away from that whole side of town.",
+      "c": [
+       [
+        "Ring someone near the bridge",
+        "“I’m standing on it. It’s wet. That’s all.”",
+        1
+       ],
+       [
+        "Look at the picture again",
+        "The sign on the bridge says “Hill Bridge”. Yours is Market Bridge.",
+        1,
+        [
+         50,
+         34,
+         40,
+         30
+        ]
+       ],
+       [
+        "Read it again",
+        "It doesn’t say when it happened, or who took the picture.",
+        0
+       ]
+      ],
+      "end": "It was another bridge, in another year. The hospital is on that side of town, so people needed to know the way was open.",
+      "p": "bridge"
+     },
+     {
+      "who": "chidi",
+      "k": "true",
+      "r": 200,
+      "trick": "loud",
+      "t": "PLEASE SHARE!!! RIVER IS RISEING BEHIND MILL STREET. MOVE CHILDRIN AND PAPERS UPSTAIRS NOW NOW NOW",
+      "c": [
+       [
+        "Turn on the local radio",
+        "“If you live on Mill Street, move upstairs now.” They say it twice.",
+        1
+       ],
+       [
+        "Ring someone on Mill Street",
+        "“It’s at the back step. I can’t talk.”",
+        1
+       ],
+       [
+        "Look at the spelling",
+        "Two mistakes and a lot of capitals. It could be a trick, or somebody typing with wet hands.",
+        0
+       ]
+      ],
+      "end": "It was true. Whoever typed it was standing in the water."
+     },
+     {
+      "who": "festus",
+      "k": "false",
+      "r": 240,
+      "trick": "voice",
+      "t": "Listen!! This is the MAYOR’S OWN VOICE. They’re opening the dam at midnight and they don’t want us to panic.",
+      "c": [
+       [
+        "Ring the dam office",
+        "“Nobody’s opening anything. And the mayor is standing next to me.”",
+        1
+       ],
+       [
+        "Look at the mayor’s own page",
+        "She posted ten minutes ago: “That voice isn’t me. The dam is shut.”",
+        1
+       ],
+       [
+        "Listen to it again",
+        "It does sound like her. It’s a bit flat, but so is she.",
+        0
+       ]
+      ],
+      "end": "A computer made that voice. Listening harder wouldn’t have helped you. Asking somewhere else did.",
+      "p": "voice"
+     },
+     {
+      "who": "zainab",
+      "k": "open",
+      "r": 120,
+      "trick": "open",
+      "t": "They’re saying there’ll be no light for TWO WEEKS. Two weeks!! Should I cook everything in the freezer?",
+      "c": [
+       [
+        "Look at the power company’s page",
+        "“Our engineers are still looking for the fault. We’ll say more at 6pm.”",
+        1
+       ],
+       [
+        "Ask your cousin the electrician",
+        "“Two days? Two weeks? I can’t tell until somebody finds the fault.”",
+        1
+       ],
+       [
+        "Ask Zainab who “they” are",
+        "“A man at the bus stop. He sounded very sure.”",
+        0
+       ]
+      ],
+      "end": "Nobody knew yet, not even the power company. The light came back in three days."
+     },
+     {
+      "who": "remi",
+      "k": "false",
+      "r": 130,
+      "trick": "kind",
+      "t": "These poor children lost everything in the flood. Send ANY amount to Grace, account below. God is watching how you scroll past.",
+      "c": [
+       [
+        "Ask the relief centre",
+        "“We never ask for money in chats. Bring blankets, please.”",
+        1
+       ],
+       [
+        "Look at the account",
+        "It belongs to one person. There’s no charity, no address and no phone number.",
+        1,
+        [
+         50,
+         76,
+         80,
+         28
+        ]
+       ],
+       [
+        "Ask where it came from",
+        "It came from a friend of a friend. Auntie Remi has already packed a bag of clothes as well.",
+        0
+       ]
+      ],
+      "end": "Grace wasn’t collecting for anyone but Grace. Auntie Remi’s bag of clothes went to the relief centre and helped a real family.",
+      "p": "appeal"
+     }
+    ]
+   },
+   {
+    "n": "Voting week",
+    "x": "The town is choosing a mayor on Saturday, and everybody has something to forward.",
+    "m": [
+     {
+      "who": "festus",
+      "k": "false",
+      "r": 300,
+      "trick": "day",
+      "t": "IMPORTANT CHANGE. Houses with EVEN numbers now vote on MONDAY, to avoid long queues. Tell everyone on your street.",
+      "c": [
+       [
+        "Look at the election office’s page",
+        "“Everybody votes on Saturday. Nothing has changed.”",
+        1
+       ],
+       [
+        "Ring your voting place",
+        "“Monday? We’ll be stacking chairs on Monday. Come on Saturday.”",
+        1
+       ],
+       [
+        "Look at who signed it",
+        "There’s a big stamp. There’s no name and no phone number.",
+        0,
+        [
+         76,
+         60,
+         40,
+         46
+        ]
+       ]
+      ],
+      "end": "It was false. Anybody who waited for Monday would have lost their vote.",
+      "p": "notice"
+     },
+     {
+      "who": "ike",
+      "k": "true",
+      "r": 180,
+      "trick": "plain",
+      "t": "The voting place at the primary school has moved to the church hall across the road. The school roof is leaking.",
+      "c": [
+       [
+        "Walk past the school",
+        "There’s a sign on the door with an arrow to the church hall, and a bucket in the corridor.",
+        1
+       ],
+       [
+        "Look at the election office’s page",
+        "The church hall is on the list, and the school is crossed out.",
+        1
+       ],
+       [
+        "Ask Grandpa Ike",
+        "“I went to see it. I need to know how many steps there are.”",
+        0
+       ]
+      ],
+      "end": "It was true. A message about voting isn’t false just because the last one was.",
+      "few": 1
+     },
+     {
+      "who": "zainab",
+      "k": "old",
+      "r": 160,
+      "trick": "crowd",
+      "t": "Look at this crowd for OUR candidate!!! ONE MILLION PEOPLE in the square. It’s finished!!",
+      "c": [
+       [
+        "Look at the picture again",
+        "There’s a goalpost at the back, and everybody’s in the same football shirt.",
+        1,
+        [
+         78,
+         30,
+         36,
+         40
+        ]
+       ],
+       [
+        "Search for the picture",
+        "It’s from a cup final, two years ago.",
+        1
+       ],
+       [
+        "Ask how big the square is",
+        "It holds about 4,000 people, if nobody brings a bag.",
+        0
+       ]
+      ],
+      "end": "That was a football crowd. The real rally had about 600 people and a very good drummer.",
+      "p": "crowd"
+     },
+     {
+      "who": "remi",
+      "k": "false",
+      "r": 240,
+      "trick": "cut",
+      "t": "She said it with her OWN MOUTH. “I will close the markets.” Watch!! And you people want to vote for her?",
+      "c": [
+       [
+        "Find the whole video",
+        "“Some people tell you I will close the markets. I won’t.” Somebody kept five words.",
+        1
+       ],
+       [
+        "Read her plan",
+        "There are two pages about markets. She wants better roofs and more toilets.",
+        1
+       ],
+       [
+        "Ask Auntie Remi",
+        "“I heard it with my own ears!” She did. She heard two seconds.",
+        0
+       ]
+      ],
+      "end": "She really said those words, but the sentence was cut in half to mean the opposite. You can dislike a candidate and still want her quoted fairly.",
+      "p": "clip"
+     },
+     {
+      "who": "chidi",
+      "k": "open",
+      "r": 220,
+      "trick": "open",
+      "t": "SHE WON!!! It’s over!! Everybody come outside!!",
+      "c": [
+       [
+        "Look at the election office’s page",
+        "They’ve counted 40 boxes out of 110.",
+        1
+       ],
+       [
+        "Turn on the local radio",
+        "“It’s too early to say.” They’ve said it eleven times.",
+        1
+       ],
+       [
+        "Ask Chidi who told him",
+        "A friend at one voting place, where she’s far ahead.",
+        0
+       ]
+      ],
+      "end": "Nobody had won yet. When people celebrate too early, a different result can feel like a theft.",
+      "p": "party"
+     }
+    ]
+   }
+  ]
+ }
 }

@@ -15,3 +15,14 @@ Every older game is still there. "Your usuals" brings back the ones a person pla
 To add a clue: `{ref, a, b}` in `pins`, where `ref` is a story address. Never name the place. Keep the number a multiple of five. To add a moment: `{y, t, c, w}` with either `ref` or `src`, and no year in the text.
 
 Fixed here after a phone screenshot: the neighbour challenge selected the country it asked about, which lit up its neighbours (the answer) and then painted over the green result. Text boxes are now 16px on touch screens, because iPhones zoom the page into smaller ones and stay there.
+
+## Forwarded many times
+
+`src/forward.js`, `src/forward.css`, the `fwd` part of `src/data/play.json`, and `tests/test_forward.py`.
+
+One family group, three evenings of five messages. Checking costs battery, and there isn't enough for everything. Then you choose how to answer: pass it on, say it's wrong in front of everyone, message the sender alone, or ask people to wait. How much the family listens to you decides how far you can hold a rumour back.
+
+- Some messages are true, and one true message looks fake. Rejecting everything must never win; the test plays that way 200 times to make sure.
+- Clues in pictures can be tapped for free, and the same clue is always available as an ordinary check.
+- Everything is invented: no real party, person, place or platform inside the messages.
+- To add a message: `{who, k, r, trick, t, c, end}`; `k` is `true`, `false`, `old` or `open`, `r` is how many people it could reach, and each check is `[label, finding, settles it, spot?]`.
