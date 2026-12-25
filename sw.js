@@ -1,6 +1,6 @@
 // One canonical document, bounded assets, and explicit activation of updates.
-const C = "mma-49c8422ea9";
-const PAGE = "75517111e647d4bf17599490da75d5097521711e243f3e8d91b22d443ed1b036";
+const C = "mma-9290354fa5";
+const PAGE = "1ccc007304c2ac5f38fa06d91d582a757df4d18931f384a02eecaddcc2daf6b9";
 const DIGESTS = {"manifest.webmanifest":"5d152f0ed95038d95a66e302acdb93c80a58b0dc69e54bb220f31323129c1cd2","icon-192.png":"d9e57805fe147efebcf3c2733511d70affc4c806eaa302e630744f16769a683e","icon-512.png":"b5f2f38f209e3746e487b589fa6ee2b65d22e5607a198ff25da82bf51ea79f77","history.json":"50f05616bf0c12224047f7275f3123ee60be59cb08648fa57bd4f21f286d04cd"};
 const PREFIX = "atlas:" + self.registration.scope;
 const CACHE = PREFIX + C;
