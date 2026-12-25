@@ -120,7 +120,7 @@ with sync_playwright() as pw:
     plain = fill("250"); p.wait_for_timeout(250); check("the neighbour challenge doesn't light up the answer", fill("076") == fill("032") == fill("250") and p.locator("path.country.nb").count() == 0)
     p.evaluate("S.quiz.onClick('076');S.quiz.onClick('604')"); p.wait_for_timeout(250); check("a picked country shows", fill("076") != plain)
     p.evaluate("ACT.qnbcheck()"); p.wait_for_timeout(400); green, red = fill("076"), fill("604")
-    check("neighbours turn green, mistakes turn red, and both are named", green == fill("032") and len({green, red, plain}) == 3 and p.locator("#panel .chip").all_inner_texts() == ["Argentina", "Brazil"] and "Peru" in p.inner_text("#panel"), (green, red, plain))
+    check("neighbours turn green, mistakes turn red, and both are named", green == fill("032") and len({green, red, plain}) == 3 and p.locator("#panel .chip").all_inner_texts() == ["🇦🇷 Argentina", "🇧🇷 Brazil"] and "Peru" in p.inner_text("#panel"), (green, red, plain))
     small = p.evaluate("[...document.querySelectorAll('input:not([type=checkbox],[type=radio],[type=range]),select,textarea')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.id)")
     check("no box is small enough to make an iPhone zoom in", not small and p.evaluate("getComputedStyle(document.querySelector('nav.primary button')).touchAction") == "manipulation", small)
 

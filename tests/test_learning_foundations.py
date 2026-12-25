@@ -109,7 +109,7 @@ with sync_playwright() as pw:
     p.evaluate(start["states"])
     before = p.inner_text("#panel")
     p.clock.fast_forward(2500)
-    check("replacing a quiz cancels the previous round's callback", p.inner_text("#panel") == before and "Nigeria's states" in before)
+    check("replacing a quiz cancels the previous round's callback", p.inner_text("#panel") == before and "Nigeria’s states" in before)
     check("quiz cancellation produces no script errors", not errors, errors)
     ctx.close()
 

@@ -120,14 +120,15 @@ function mcGame(id, scope, practice = null) {
     const graphic=template.content.querySelector(".bigflag,.shape,.clues");
     graphic?.remove();
     const question=template.innerHTML;
-    const place=answered && r.show ? byKey.get(r.show) : null;
-    const visual=!answered && graphic ? graphic.outerHTML :
+    const place=answered && r.show && id!=="bigger" ? byKey.get(r.show) : null;
+    const scene=!graphic || answered ? roundScene(r,id,answered) : "";
+    const visual=!answered && graphic ? graphic.outerHTML : scene ? scene :
       place || (answered && r.pins?.length) ? '<canvas width="640" height="640" aria-hidden="true"></canvas>' : '';
     const hint=answered?"":roundHint(r,id);
     const label=place ? [place.n,place.sub].filter(Boolean).join(" · ") : "";
-    const legend=answered && r.pins?.length===2 ? r.opts.map((o,j)=>"AB"[j]+" · "+o.split(" (")[0]).join("     /     ") : "";
+    const legend=answered && !scene && r.pins?.length===2 ? r.opts.map((o,j)=>"AB"[j]+" · "+o.split(" (")[0]).join("     /     ") : "";
     const explanation=!correct && r.wrong?.[choice] ? esc(r.wrong[choice])+". " : "";
-    setPanel(`<section class="round">${header()}<div class="round-body">
+    setPanel(`<section class="round" data-game="${id}">${header()}<div class="round-body">
       <div class="round-art">${visual}${legend?`<span>${esc(legend)}</span>`:""}${label?`<span>${esc(label)}</span><button class="round-tool" id="round-scale">Show globe</button>`:""}${hint?`<button class="round-tool" id="round-hint">✧ &nbsp; Give me a clue</button><span role="status" id="round-clue"></span>`:""}</div>
       <div class="round-sheet"><div class="q">${question}</div>
       ${answered ? `<div id="why" role="status"><strong class="${correct?"good":"again"}">${correct?"Right.":"Not quite."}</strong>
@@ -184,11 +185,12 @@ function mcGame(id, scope, practice = null) {
   }
   function finish() {
     if (!practice && !hints) {saved.best[key]=Math.max(saved.best[key]||0,score);store.set(saved);}
-    setPanel(`<section class="round">${header()}<div class="round-result">
-      <h2>${practice?"Practice complete":"Round complete"}</h2><p class="score">${score} / ${N}</p>
+    setPanel(`<section class="round" data-game="${id}">${header()}<div class="round-result">
+      <h2>${practice?"Practice complete":"Round complete"}</h2>${gameStamp(score,N)}<p class="score">${score} / ${N}</p>
       <p>Clues used · ${hints}<br>Longest streak · ${longest}${practice?"":hints?"<br>Practice with clues keeps your best unchanged.":" &nbsp; Personal best · "+saved.best[key]+"/10"}</p>
       ${missed.length ? `<button class="round-next" id="retry-round">Retry ${missed.length} missed ${missed.length===1?"question":"questions"} →</button>`:""}
       <div class="btnrow"><button class="btn" data-act="game" data-g="${id}" data-scope="${scope}">Play again</button><button class="btn" data-mode-go="quiz">All games</button></div>
+      ${missed.length ? `<h3 class="round-look">What you missed</h3><ul class="round-missed">${missed.map(r=>`<li><i aria-hidden="true">${r.show && byKey.get(r.show)?.flag || "✎"}</i><span>${r.show && !r.why.includes(byKey.get(r.show)?.n) && !r.why.includes(nameOf(r.show)) ? `<b>${esc(nameOf(r.show))}.</b> ` : ""}${esc(r.why)}</span></li>`).join("")}</ul>`:""}
     </div></section>`);
     if (missed.length) $("#retry-round").onclick=()=>mcGame(id,scope,shuffle(missed).map(r=>{
       const order=shuffle(r.opts.map((_,j)=>j));

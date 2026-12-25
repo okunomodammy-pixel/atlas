@@ -13,7 +13,10 @@ with sync_playwright() as pw:
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.set_default_timeout(5000)
         p.goto(site.as_uri())
-        p.click('[data-dlg="trails"]')
+        p.wait_for_selector('#loading', state='hidden')
+        p.evaluate("closeOverlay();setMode('quiz')")
+        p.click(".play-old > summary")
+        p.click('.play-old [data-act="trails"]')
         assert p.locator(".trail-list button").count() == 8
         p.click('[data-id="0"]')
         p.evaluate("onCountryClick('288')")

@@ -1271,16 +1271,18 @@ ACT.qloc = el => {
   svg.classed("picking", true);
   if (scope === "Africa") flyToKeys(Object.keys(D.facts).filter(k => D.facts[k].reg === "Africa" && D.facts[k].un), {pad: .95, maxk: 4}); else resetView();
   $("#L-labels").checked = false; applyLayers();
-  const ask = () => { G.countries.selectAll("path").classed("hit miss pick", false); locked = false;
-    banner(`Tap: ${nameOf(qs[i])}`);
-    setPanel(`<div class="eyebrow">Find it in ${scope === "Africa" ? "Africa" : "the world"}</div><div class="progress"><i style="width:${i * 10}%"></i></div><p class="q">Where is <b>${esc(nameOf(qs[i]))}</b>?</p><p>Tap it on the map. Country names are hidden.</p><p class="score">${score} / ${i}</p><p><button class="btn" data-act="qstop">Stop</button></p>`); };
-  S.quiz = { onClick(k) { if (locked) return; locked = true; const ok = k === qs[i]; if (ok) score++;
+  const title = `Find it in ${scope === "Africa" ? "Africa" : "the world"}`, got = [];
+  const draw = (say = "Tap it on the map. Country names are hidden.") => { const k = qs[Math.min(i, 9)];
+    setPanel(`<div class="play-page">${drillHead(title, got)}<div class="drill"><span class="flag" aria-hidden="true">${esc(byKey.get(k).flag || "")}</span><p class="q">Where is <b>${esc(nameOf(k))}</b>?</p></div><p class="drill-say" role="status">${say}</p></div>`); };
+  const ask = () => { G.countries.selectAll("path").classed("hit miss pick", false); locked = false; banner(`Tap: ${nameOf(qs[i])}`); draw(); };
+  S.quiz = { onClick(k) { if (locked) return; locked = true; const ok = k === qs[i]; if (ok) score++; got.push(ok);
       G.countries.selectAll("path").classed("hit", d => d.key === qs[i]).classed("miss", d => !ok && d.key === k);
       banner(ok ? `Correct: ${nameOf(qs[i])}` : `That was ${nameOf(k)}. ${nameOf(qs[i])} is shown in green.`);
+      draw(ok ? "<b class='yes'>You found it!</b>" : `<b class='no'>That was ${esc(nameOf(k))}.</b> The green one is ${esc(nameOf(qs[i]))}.`);
       i++; quizLater(() => { if (i < 10) ask(); else finish(); }, ok ? 900 : 2200); },
     onSea() {}, stop() { svg.classed("picking", false); banner(null); $("#L-labels").checked = true; applyLayers(); G.countries.selectAll("path").classed("hit miss pick", false); } };
   const finish = () => { stopQuiz(); saved.best.loc = Math.max(saved.best.loc || 0, score); store.set(saved);
-    setPanel(`<div class="eyebrow">Result</div><p class="score">${score} / 10</p><p>${score >= 8 ? "Strong. Try the other scope next." : score >= 5 ? "Good base. Explore the ones you missed, then try again." : "Spend a few minutes in Explore and Africa, then come back."}</p><div class="btnrow"><button class="btn primary" data-act="qloc" data-scope="${scope}">Play again</button><button class="btn" data-mode-go="quiz">All quizzes</button></div>`); };
+    setPanel(drillEnd(title, got, qs.map(k => `<button class="chip" data-go="${k}">${esc(byKey.get(k).flag || "")} ${esc(nameOf(k))}</button>`), score >= 8 ? "Strong. Try the other map next." : score >= 5 ? "You know your way round. Visit the ones you missed, then try again." : "Every map starts like this. Visit a few of these, then come back.", `<button class="btn primary" data-act="qloc" data-scope="${scope}">Play again</button><button class="btn" data-mode-go="quiz">All games</button>`)); };
   ask(); };
 ACT.qstop = () => setMode("quiz");
 ACT.qnb = () => {
@@ -1290,14 +1292,14 @@ ACT.qnb = () => {
   // Selecting the country would light up its neighbours, which is the answer. Colour it alone.
   S.sel = null; S.color = x => x === k ? "var(--sel)" : null; paint(); const fit = () => flyTo(featByKey.get(k), {pad: .2, maxk: 6}); fit(); svg.classed("picking", true); $("#L-labels").checked = false; applyLayers();
   banner(`Tap every neighbour of ${nameOf(k)}`);
-  const draw = () => setPanel(`<div class="eyebrow">Neighbour challenge</div><p class="q">Which countries share a land border with <b>${esc(nameOf(k))}</b>?</p><p>Tap them on the map (tap again to undo), then check. Names are hidden.</p><p>Picked: ${picked.size ? [...picked].map(x => esc(nameOf(x))).join(", ") : "none yet"}</p><div class="btnrow"><button class="btn primary" data-act="qnbcheck">Check</button><button class="btn" data-act="qstop">Stop</button></div>`);
+  const draw = () => setPanel(`<div class="play-page">${playTop("", "Neighbour challenge")}<div class="drill"><span class="flag" aria-hidden="true">${esc(byKey.get(k).flag || "")}</span><p class="q">Who shares a land border with <b>${esc(nameOf(k))}</b>?</p></div><p>Tap every neighbour on the map. Tap again to change your mind.</p>${picked.size ? `<div class="chips">${[...picked].map(x => `<span class="chip">${esc(byKey.get(x)?.flag || "")} ${esc(nameOf(x))}</span>`).join("")}</div>` : ""}<div class="btnrow"><button class="btn primary" data-act="qnbcheck" ${picked.size ? "" : "disabled"}>${picked.size ? `Check my ${picked.size}` : "Tap the map first"}</button></div></div>`);
   S.quiz = { fit, onClick(x) { if (x === k) return; picked.has(x) ? picked.delete(x) : picked.add(x); G.countries.selectAll("path").classed("pick", d => picked.has(d.key)); draw(); },
     onSea() {}, check() { const hit = [...picked].filter(x => truth.has(x)), wrong = [...picked].filter(x => !truth.has(x)), missed = [...truth].filter(x => !picked.has(x));
       G.countries.selectAll("path").classed("pick", false).classed("hit", d => truth.has(d.key)).classed("miss", d => wrong.includes(d.key));
       $("#L-labels").checked = true; applyLayers(); banner(null); S.quiz.onClick = () => {}; fit();
-      setPanel(`<div class="eyebrow">Result</div><p class="score">${hit.length} / ${truth.size}</p>
+      setPanel(`<div class="play-page">${playTop("", "Neighbour challenge")}<div class="drill-end">${gameStamp(Math.max(0, hit.length - wrong.length), truth.size)}<p class="score">${hit.length} / ${truth.size}</p></div>
       ${missed.length ? `<p><b>Missed:</b> ${missed.map(x => esc(nameOf(x))).join(", ")}</p>` : ""}${wrong.length ? `<p><b>Not neighbours:</b> ${wrong.map(x => esc(nameOf(x))).join(", ")}</p>` : ""}
-      <p>${wrong.length ? "Green countries share the border. Red ones don’t." : "Green countries share the border."} Tap one to visit it.</p><div class="chips">${[...truth].map(x => `<button class="chip" data-go="${x}">${esc(nameOf(x))}</button>`).join("")}</div><div class="btnrow"><button class="btn primary" data-act="qnb">Another country</button><button class="btn" data-mode-go="quiz">All quizzes</button></div>`); },
+      <p>${wrong.length ? "Green countries share the border. Red ones don’t." : "Green countries share the border."} Tap one to visit it.</p><div class="chips">${[...truth].map(x => `<button class="chip" data-go="${x}">${esc(byKey.get(x)?.flag || "")} ${esc(nameOf(x))}</button>`).join("")}</div><div class="btnrow"><button class="btn primary" data-act="qnb">Another country</button><button class="btn" data-mode-go="quiz">All games</button></div></div>`); },
     stop() { svg.classed("picking", false); banner(null); S.color = null; paint(); $("#L-labels").checked = true; applyLayers(); G.countries.selectAll("path").classed("hit miss pick", false); } };
   draw(); };
 ACT.qnbcheck = () => S.quiz && S.quiz.check && S.quiz.check();
@@ -1626,15 +1628,16 @@ ACT.qstates = () => {
     .on("click", (ev, d) => { ev.stopPropagation(); if (S.quiz && S.quiz.onState) S.quiz.onState(d.properties.name); });
   render(); flyTo(featByKey.get("566"), {pad: .9, maxk: 14}); svg.classed("picking", true); $("#L-labels").checked = false; applyLayers();
   const qs = shuffle(st.map(f => f.properties.name)).slice(0, 10); let i = 0, score = 0, locked = false;
-  const ask = () => { locked = false; G.states.selectAll("path").style("fill", "var(--land)"); banner(`Tap: ${stName(qs[i])}`);
-    setPanel(`<div class="eyebrow">Nigeria's states</div><div class="progress"><i style="width:${i * 10}%"></i></div><p class="q">Where is <b>${esc(stName(qs[i]))}</b>?</p><p>Tap the state on the map. Names are hidden.</p><p class="score">${score} / ${i}</p><p><button class="btn" data-act="qstop">Stop</button></p>`); };
+  const got = [], draw = (say = "Tap the state on the map. Names are hidden.") => setPanel(`<div class="play-page">${drillHead("Nigeria’s states", got)}<div class="drill">${findIcon("ngart")}<p class="q">Where is <b>${esc(stName(qs[Math.min(i, 9)]))}</b>?</p></div><p class="drill-say" role="status">${say}</p></div>`);
+  const ask = () => { locked = false; G.states.selectAll("path").style("fill", "var(--land)"); banner(`Tap: ${stName(qs[i])}`); draw(); };
   S.quiz = { onClick() {}, onSea() {},
-    onState(s) { if (locked) return; locked = true; const ok = s === qs[i]; if (ok) score++;
+    onState(s) { if (locked) return; locked = true; const ok = s === qs[i]; if (ok) score++; got.push(ok);
       G.states.selectAll("path").style("fill", d => d.properties.name === qs[i] ? "var(--hit)" : (!ok && d.properties.name === s) ? "var(--miss)" : "var(--land)");
       banner(ok ? `Correct: ${stName(qs[i])} (${zoneOf(qs[i])})` : `That was ${stName(s)}. ${stName(qs[i])} is in green, in the ${zoneOf(qs[i])}.`);
+      draw(ok ? `<b class='yes'>You found it!</b> It’s in the ${esc(zoneOf(qs[i]))}.` : `<b class='no'>That was ${esc(stName(s))}.</b> The green one is ${esc(stName(qs[i]))}, in the ${esc(zoneOf(qs[i]))}.`);
       i++; quizLater(() => { if (i < 10) ask(); else { stopQuiz(); saved.best.states = Math.max(saved.best.states || 0, score); store.set(saved);
-        setPanel(`<div class="eyebrow">Result</div><p class="score">${score} / 10</p><div class="btnrow"><button class="btn primary" data-act="qstates">Play again</button><button class="btn" data-mode-go="nigeria">Study the zones</button><button class="btn" data-mode-go="quiz">All games</button></div>`); } }, ok ? 900 : 2200); },
-    stop() { svg.classed("picking", false); banner(null); $("#L-labels").checked = true; applyLayers(); G.states.selectAll("*").remove(); } };
+        setPanel(drillEnd("Nigeria’s states", got, qs.map(n => `<button class="chip" data-act="drillState" data-k="${esc(n)}">${esc(stName(n))}</button>`), score >= 8 ? "You could give directions anywhere." : score >= 5 ? "More than half the country is in your head." : "Thirty-six states and the FCT is a lot. Ten at a time is how it sticks.", `<button class="btn primary" data-act="qstates">Play again</button><button class="btn" data-mode-go="nigeria">Study the zones</button><button class="btn" data-mode-go="quiz">All games</button>`)); } }, ok ? 900 : 2200); },
+    stop() { svg.classed("picking", false); banner(null); $("#L-labels").checked = true; applyLayers(); G.states.selectAll("*").remove(); G.countries.selectAll("path").classed("dim", false); } };
   ask(); };
 
 /* ---------- batch 3: the rest of Africa ---------- */

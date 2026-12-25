@@ -119,12 +119,11 @@ function summitCard(){
 }
 ACT.summit=()=>{
   setMode("quiz",true);setHash("summit");resetView();
-  setPanel(`<button class="lnk" data-mode-go="quiz">‹ All games</button>
-  <h2>The negotiating table</h2><p>You speak for Nigeria. Win both signatures in three moves. These are fictional talks with invented voting rules.</p>
-  <div class="opts talks">${summits.map((m,i)=>`<button data-act="deal" data-id="${i}">
+  setPanel(`<div class="play-page">${playTop("")}<div class="trail-head">${findIcon("speech","#7d5ba6")}<h2>The negotiating table</h2></div><p>You speak for Nigeria. Win both signatures in three moves. These are fictional talks with invented voting rules.</p>
+  <div class="opts talks">${summits.map((m,i)=>`<button class="talk-row" data-act="deal" data-id="${i}">${talkArt(i)}<span>
     <small>0${i+1} · ${m.concept}${saved.summits?.[i]?" · Signed ✓":""}</small>
-    <b>${m.title} →</b>${m.route}</button>`).join("")}</div>
-  <button class="btn" data-mode-go="politics">World politics on the map →</button>`);
+    <b>${m.title} →</b>${m.route}</span></button>`).join("")}</div>
+  <button class="btn" data-mode-go="politics">World politics on the map →</button></div>`);
 };
 ACT.deal=el=>{
   const id=+el.dataset.id, m=summits[id], geo={type:"LineString",coordinates:m.points};
@@ -141,8 +140,8 @@ function displayDeal(id,moves){
   if(done && !left.length){saved.summits ||= {};saved.summits[id]=true;store.set(saved);}
   setPanel(`<section class="deal">
     <button class="lnk" data-act="summit">‹ All talks</button>
-    <div class="eyebrow">${m.route}</div><h2>${m.title}</h2>
-    <div class="votes">${m.teams.map((t,i)=>`<div>${t}<b>${scores[i]>=2?"✓ Ready":scores[i]+" / 2"}</b>
+    <div class="deal-head">${talkArt(id)}<div><div class="eyebrow">${m.route}</div><h2>${m.title}</h2></div></div>
+    <div class="votes">${m.teams.map((t,i)=>`<div>${boreFace(BORE_NAMES[(id*2+i)%5])}${t}<b>${scores[i]>=2?"✓ Ready":scores[i]+" / 2"}</b>
       <progress max="2" value="${Math.min(2,scores[i])}"></progress></div>`).join("")}</div>
     ${!step?`<p>${m.intro}</p><p class="src">Each side signs at two points. Watch their support change as you draft the deal.</p>`:
       `<blockquote role="status">${offers.at(-1)[3]}</blockquote>`}
@@ -185,11 +184,10 @@ ACT.market=()=>{
     setPins(pair.map(d=>({c:d3.geoCentroid(d),t:name(d)})));
     G.pins.selectAll("circle").on("click.market",(ev,d)=>{ev.stopPropagation();choose(d.t);});
     render();
-    setPanel(`<button class="lnk" data-mode-go="quiz">‹ All games</button>
-      <div class="eyebrow">Market day · ${i+1}/4 · April 2024</div><h2>${food}</h2>
-      <p>Where did a kilo cost more on average? Tap a highlighted state or its name.</p><div class="opts" id="market-choices">${shuffle([a,b]).map(k=>`<button>${k}</button>`).join("")}</div>
+    setPanel(`<div class="play-page">${playTop("",`Market day · ${i+1} of 4 · April 2024`)}
+      <div class="market-head">${foodArt(food)}<div><h2>${food}</h2><p>Where did a kilo cost more?</p></div></div><div class="opts" id="market-choices">${shuffle([a,b]).map(k=>`<button>${k}</button>`).join("")}</div>
       <div role="status" id="receipt"></div>
-      <p class="src"><a href="https://www.nigerianstat.gov.ng/pdfuploads/Selected_Food_April_2024.pdf">NBS Food Price Watch</a> · Highest and lowest state averages that month. Today's prices will differ.</p>`);
+      <p class="src"><a href="https://www.nigerianstat.gov.ng/pdfuploads/Selected_Food_April_2024.pdf">NBS Food Price Watch</a> · Highest and lowest state averages that month. Today's prices will differ.</p></div>`);
     panel.querySelectorAll("#market-choices button").forEach(btn=>btn.onclick=()=>choose(btn.textContent));
     function choose(k){
       if(locked)return;
@@ -198,8 +196,8 @@ ACT.market=()=>{
       const right=k===a;if(right)score++;
       $("#market-choices").hidden=true;
       $("#receipt").innerHTML=`<h3>${right?"You got it!":"It was "+a+"."} · ${score}/${i+1}</h3>
-        <p>${a} · ₦${x.toFixed(2)}<br>${b} · ₦${y.toFixed(2)}</p>
-        <p>That’s a ₦${(x-y).toFixed(2)} gap per kilo. What could distance, storage or harvest timing explain? Prices alone can’t tell us the cause.</p>
+        <div class="receipt"><div class="high"><span>${a}</span><span>₦${x.toFixed(2)}</span></div><div><span>${b}</span><span>₦${y.toFixed(2)}</span></div><div class="gap"><span>Gap, one kilo</span><span>₦${(x-y).toFixed(2)}</span></div></div>
+        <p>What could distance, storage or harvest timing explain? Prices alone can’t tell us the cause.</p>
         <button class="btn primary" id="next-food">${i===3?"Play again":"Next basket →"}</button>`;
       $("#next-food").onclick=()=>++i===4?ACT.market():play();
     }

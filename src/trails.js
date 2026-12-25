@@ -38,15 +38,15 @@ function trailGraph(id) {
 const crossings = n => n + (n === 1 ? " border" : " borders");
 function trailMenu() {
   setMode("quiz");
-  setPanel(`<button class="back" data-mode-go="quiz">← All games</button>
-    <h2>Border trails</h2><p>How few borders can you cross? Move between neighbouring UN member countries in the same region. Use the map or choose a name.</p>
+  const flag = k => esc(byKey.get(k).flag || "");
+  setPanel(`<div class="play-page">${playTop("")}<div class="trail-head">${findIcon("trailart")}<h2>Border trails</h2></div><p>How few borders can you cross? Move between neighbouring UN member countries in the same region. Use the map or choose a name.</p>
     <div class="trail-list">${trails.map((_,i) => {
       const {start,goal,distance,key} = trailGraph(i);
       const best = saved.best[key];
-      return `<button class="cardbtn" data-act="trailStart" data-id="${i}">
+      return `<button class="cardbtn" data-act="trailStart" data-id="${i}"><i class="trail-flags" aria-hidden="true">${flag(start)}<em>→</em>${flag(goal)}</i>
         <b>${esc(nameOf(start))} → ${esc(nameOf(goal))}</b>
         <span>Shortest · ${crossings(distance.get(start))}${best ? " · Best "+best+(best===distance.get(start)?" ✓":"") : ""}</span></button>`;
-    }).join("")}</div><p class="src">Based on shared land borders in the atlas. These puzzles don’t describe roads or open border crossings.</p>`);
+    }).join("")}</div><p class="src">Based on shared land borders in the atlas. These puzzles don’t describe roads or open border crossings.</p></div>`);
 }
 
 function startTrail(id) {
@@ -83,7 +83,7 @@ function startTrail(id) {
       <div class="eyebrow">Return trip · ${route.length-recall.index} of ${route.length-1}</div>
       <h2>What came before ${esc(nameOf(here))}?</h2>
       <p role="status" class="trail-status">Retrace your own route to ${esc(nameOf(start))}. Tap the unlabelled map or choose a name.</p>
-      <div class="trail-options">${options.map(n=>`<button class="btn" data-act="trailMove" data-key="${n}">${esc(nameOf(n))}</button>`).join("")}</div>`);
+      <div class="trail-options">${options.map(n=>`<button class="btn" data-act="trailMove" data-key="${n}"><i aria-hidden="true">${esc(byKey.get(n).flag || "")}</i>${esc(nameOf(n))}</button>`).join("")}</div>`);
   }
   function move(k) {
     if (recall) return recallStep(k);
@@ -141,7 +141,7 @@ function startTrail(id) {
         <button class="btn" data-act="trailStart" data-id="${id}">Try again</button>
         <button class="btn" data-go="${goal}">Explore ${esc(nameOf(goal))}</button></div>` :
       `<p role="status" class="trail-status">${feedback}</p>
-        <div class="trail-options">${options.map(k=>`<button class="btn" data-act="trailMove" data-key="${k}">${esc(nameOf(k))}</button>`).join("")}</div>
+        <div class="trail-options">${options.map(k=>`<button class="btn" data-act="trailMove" data-key="${k}"><i aria-hidden="true">${esc(byKey.get(k).flag || "")}</i>${esc(nameOf(k))}</button>`).join("")}</div>
         <div class="btnrow"><button class="btn" data-act="trailHint">Hint</button>
         <button class="btn" data-act="trailStart" data-id="${id}">Restart</button></div>
         ${count ? `<p class="src">${pathText}</p>` : ""}`}
