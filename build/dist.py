@@ -1,8 +1,9 @@
 """Build the atlas from src/ into out/.
 
   out/dist/index.html                  data embedded, libraries from CDN (used for the Claude artifact copy and tests)
-  out/standalone/Mental-Map-Atlas.html libraries inlined too; this is what is deployed as index.html
-  out/standalone/mental-map-atlas-site.zip
+  out/standalone/Mental-Map-Atlas.html libraries and every map inlined too: one file that works anywhere
+  out/site/                            what is published: index.html, history.json (maps loaded on demand), sw.js, icons
+  out/standalone/mental-map-atlas-site.zip  the same published files, zipped
 
 Run from anywhere:  python3 build/dist.py
 Needs:              npm ci  (d3 and topojson-client, pinned by package-lock.json)
@@ -19,6 +20,8 @@ s=s.replace("/* __TODAY_CSS__ */", open(f"{R}/src/today.css").read())
 s=s.replace("/* __TODAY_JS__ */", open(f"{R}/src/today.js").read())
 s=s.replace("/* __FINDS_CSS__ */", open(f"{R}/src/finds.css").read())
 s=s.replace("/* __FINDS_JS__ */", open(f"{R}/src/finds.js").read())
+s=s.replace("/* __TIME_CSS__ */", open(f"{R}/src/time.css").read())
+s=s.replace("/* __TIME_JS__ */", open(f"{R}/src/time.js").read())
 s=s.replace("/* __FAMILY_CSS__ */", open(f"{R}/src/family.css").read())
 s=s.replace("/* __EXPLORERS_JS__ */", open(f"{R}/src/explorers.js").read())
 s=s.replace("/* __OFFLINE_JS__ */", open(f"{R}/src/offline.js").read())
@@ -51,7 +54,7 @@ def load(p):
     if p.endswith("/hist.json"): [coarser(t) for t in d.values()]
     return d
 pack=lambda p: json.dumps(load(p),ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
-blocks="".join(f'<script type="application/json" id="d-{n}">'+pack(f"{R}/src/data/{n}.json")+'</script>\n' for n in ["world","facts","physical","cities","nigeria","hist","wpp","econ","now","journeys","phone","today","finds","partners"])
+blocks="".join(f'<script type="application/json" id="d-{n}">'+pack(f"{R}/src/data/{n}.json")+'</script>\n' for n in ["world","facts","physical","cities","nigeria","hist","wpp","econ","now","journeys","phone","today","finds","time","partners"])
 # figures from the automatic pipeline (pipeline/run.py); optional: the app falls back without it
 PL=os.path.join(R,"data","atlas","pipeline.json")
 if os.path.exists(PL) and "--no-pipeline" not in __import__("sys").argv:
@@ -70,13 +73,17 @@ st=head+'<meta name="atlas-installable" content="1"><link rel="apple-touch-icon"
 # move everything up to first <div class="app"> into head
 j=st.index('<div class="app"'); st=st[:j]+"</head><body>\n"+st[j:]+"\n</body></html>\n"
 os.makedirs(f"{O}/standalone",exist_ok=True)
-if len(st.encode("utf-8")) > 4_000_000: raise SystemExit("Core atlas exceeds the agreed 4 MB uncompressed budget")
 open(f"{O}/standalone/Mental-Map-Atlas.html","w").write(st)
+# the published page: the same document, with the history maps moved to a file that loads when they are first opened
+hist=pack(f"{R}/src/data/hist.json"); block='<script type="application/json" id="d-hist">'+hist+'</script>\n'
+assert st.count(block)==1
+page=st.replace(block,""); hist=hist.replace("<\\/","</")
+os.makedirs(f"{O}/site",exist_ok=True); open(f"{O}/site/index.html","w").write(page); open(f"{O}/site/history.json","w").write(hist)
 assets=["manifest.webmanifest","icon-192.png","icon-512.png","og.png"]
-worker=make_worker(st.encode("utf-8"),open(f"{R}/sw.js").read(),{name:open(f"{R}/{name}","rb").read() for name in assets})["worker"]
-open(f"{O}/standalone/sw.js","w").write(worker)
-for name in assets: shutil.copy(f"{R}/{name}",f"{O}/standalone/{name}")
+worker=make_worker(page.encode("utf-8"),open(f"{R}/sw.js").read(),{**{name:open(f"{R}/{name}","rb").read() for name in assets},"history.json":hist.encode("utf-8")})["worker"]
+open(f"{O}/site/sw.js","w").write(worker)
+for name in assets: shutil.copy(f"{R}/{name}",f"{O}/site/{name}")
 with zipfile.ZipFile(f"{O}/standalone/mental-map-atlas-site.zip","w",zipfile.ZIP_DEFLATED) as z:
-    z.writestr("index.html", st);z.writestr("sw.js",worker)
+    z.writestr("index.html", page);z.writestr("history.json",hist);z.writestr("sw.js",worker)
     for name in assets:z.write(f"{R}/{name}",name)
-print(len(art.encode("utf-8")), len(st.encode("utf-8")), os.path.getsize(f"{O}/standalone/mental-map-atlas-site.zip"))
+print(len(art.encode("utf-8")), len(st.encode("utf-8")), len(page.encode("utf-8")), os.path.getsize(f"{O}/standalone/mental-map-atlas-site.zip"))

@@ -4,7 +4,7 @@
 
 1. Rebuilds the data files into out/check/ and compares each with src/data/ byte for byte.
    (wpp.json only when --wpp gives the WPP workbook, which is not stored in the repo.)
-2. Builds the app and compares out/standalone/Mental-Map-Atlas.html with the committed index.html.
+2. Builds the app and compares out/site/index.html with the committed index.html.
 Exits non-zero on any difference. Needs `npm ci` and the Natural Earth clone (see BUILD.md).
 """
 import subprocess, sys, os, filecmp
@@ -22,6 +22,6 @@ for n in sorted(os.listdir(CHK)):
 skipped = sorted(set(os.listdir(os.path.join(R, "src", "data"))) - set(os.listdir(CHK)))
 for n in skipped: print("not checked src/data/" + n, "(source file not given)")
 run("build/dist.py")
-same = filecmp.cmp(os.path.join(R, "out", "standalone", "Mental-Map-Atlas.html"), os.path.join(R, "index.html"), shallow=False)
+same = filecmp.cmp(os.path.join(R, "out", "site", "index.html"), os.path.join(R, "index.html"), shallow=False)
 print(("same     " if same else "DIFFERENT"), "index.html (built vs committed)"); same or bad.append("index.html")
 sys.exit(1 if bad else 0)

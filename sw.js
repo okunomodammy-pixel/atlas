@@ -5,7 +5,7 @@ const DIGESTS = {"manifest.webmanifest":"5d152f0ed95038d95a66e302acdb93c80a58b0d
 const PREFIX = "atlas:" + self.registration.scope;
 const CACHE = PREFIX + C;
 const INDEX = new URL("index.html", self.registration.scope).href;
-const ASSETS = ["manifest.webmanifest", "icon-192.png", "icon-512.png"].map(p=>new URL(p,self.registration.scope).href);
+const ASSETS = ["manifest.webmanifest", "icon-192.png", "icon-512.png", "history.json"].map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener("install",e=>e.waitUntil((async()=>{
   try {
     const response=await fetch(new Request(INDEX,{cache:"reload"}));

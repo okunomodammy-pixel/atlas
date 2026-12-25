@@ -1,0 +1,30 @@
+/* Travel in time: the slider on the globe and the pages for each year. */
+.timebar { position: absolute; left: 12px; right: 78px; bottom: 16px; max-width: 620px; z-index: 2; padding: 10px 16px 12px; border-radius: 18px; background: #143c4c; color: #fff6e2; box-shadow: var(--shadow); }
+.timehead { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.timehead b { font: 600 30px/1.1 var(--serif); color: #ffd081; font-variant-numeric: tabular-nums; }
+.timehead span { font: 600 14px/1.3 var(--sans); min-width: 0; }
+.timebar input { display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; -webkit-appearance: none; appearance: none; touch-action: none; }
+.timebar input::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: #7cc3c9; }
+.timebar input::-moz-range-track { height: 6px; border-radius: 6px; background: #7cc3c9; }
+.timebar input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; border-radius: 50%; border: 4px solid #fff6e2; background: #dc5841; box-shadow: 0 2px 5px rgb(0 0 0 / .35); }
+.timebar input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 4px solid #fff6e2; background: #dc5841; }
+.timebar input:focus-visible { outline: 3px solid #ffd081; outline-offset: -4px; border-radius: 12px; }
+.timeticks { display: flex; justify-content: space-between; padding: 0 15px; margin-top: -3px; font: 600 12px var(--sans); color: #cfe0df; pointer-events: none; }
+.timeticks i { position: relative; width: 0; height: 14px; font-style: normal; }
+.timeticks i span { position: absolute; left: 0; transform: translateX(-50%); }
+.timeticks .full { color: #ffd081; }
+.mapwrap:has(.timebar:not([hidden])) .coords { display: none; }
+.time-part { margin: 0 0 16px; }
+.time-part h3 { margin: 0 0 4px; }
+.time-part.today { background: var(--tag); border-radius: 16px; padding: 14px 16px; }
+.time-part p { margin: 0; }
+.finds-page .time-key { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; margin: 0 0 16px; font-size: 14px; }
+.time-key i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 7px; vertical-align: -2px; border: 1px solid rgb(0 0 0 / .2); }
+@media (max-width: 860px) {
+  .timebar { left: 10px; right: 10px; bottom: 22px; padding: 8px 14px 9px; }
+  .timehead b { font-size: 24px; } .timehead span { font-size: 13px; }
+  .timebar input { height: 36px; }
+  .timeticks i:not(.key) span { display: none; }
+  .mapwrap:has(.timebar:not([hidden])) .zoom { display: none; }
+  .mapwrap:has(.timebar:not([hidden])) .peek { bottom: 128px; }
+}

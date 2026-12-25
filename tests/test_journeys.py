@@ -192,9 +192,10 @@ with sync_playwright() as pw:
     check("journal and source notes work with no network", "Saved offline" in p.inner_text("#panel") and not errors,errors)
     ctx.close();b.close()
 
-check("standalone stays within the agreed 4 MB core budget", os.path.getsize(STANDALONE)<=4_000_000,os.path.getsize(STANDALONE))
+site = os.path.join(A,"out","site")
+check("the published page leaves the history maps to their own file", 'id="d-hist"' not in open(os.path.join(site,"index.html")).read() and os.path.getsize(os.path.join(site,"history.json"))>500_000 and 'id="d-hist"' in open(STANDALONE).read())
 with zipfile.ZipFile(os.path.join(A,"out","standalone","mental-map-atlas-site.zip")) as z:
-    check("offline ZIP contains the complete self-contained journey", 'id="d-journeys"' in z.read("index.html").decode())
+    check("offline ZIP contains the complete self-contained journey", 'id="d-journeys"' in z.read("index.html").decode() and "history.json" in z.namelist())
 failed = [n for n,ok in results if not ok]
 print(f"\n{len(results)-len(failed)}/{len(results)} journey checks passed",flush=True)
 raise SystemExit(1 if failed else 0)

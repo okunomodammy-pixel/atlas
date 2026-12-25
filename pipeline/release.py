@@ -14,7 +14,7 @@ import hashlib, json, os, re, shutil, subprocess, sys
 from build.site_version import make_worker
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE_FILES = ["index.html", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "og.png"]
+SITE_FILES = ["index.html", "history.json", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "og.png"]
 
 
 def run(*cmd):
@@ -26,16 +26,17 @@ def main(argv):
     report = {"tests": "skipped" if "--no-tests" in argv else None, "changed": False}
     if run("build/dist.py"): raise SystemExit("build failed")
     if "--no-tests" not in argv:
-        failed = [t for t in ("tests/test_site_version.py", "tests/smoke.py", "tests/test_learning_foundations.py", "tests/test_journeys.py", "tests/test_today.py", "tests/test_finds.py", "tests/test_explorers.py", "tests/test_offline_updates.py", "tests/test_atlas_pipeline.py", "tests/test_nigeria.py", "tests/test_field_trips.py", "tests/test_summit.py") if run(t)]
+        failed = [t for t in ("tests/test_site_version.py", "tests/smoke.py", "tests/test_learning_foundations.py", "tests/test_journeys.py", "tests/test_today.py", "tests/test_finds.py", "tests/test_time.py", "tests/test_explorers.py", "tests/test_offline_updates.py", "tests/test_atlas_pipeline.py", "tests/test_nigeria.py", "tests/test_field_trips.py", "tests/test_summit.py") if run(t)]
         report["tests"] = "failed: " + ", ".join(failed) if failed else "passed"
         if failed:
             json.dump(report, open(os.path.join(R, "out", "release.json"), "w"), indent=1)
             print("::error::site tests failed; the live site was not changed: " + ", ".join(failed))
             raise SystemExit(1)
-    built = open(os.path.join(R, "out", "standalone", "Mental-Map-Atlas.html"), "rb").read()
-    cur_p = os.path.join(R, "index.html")
-    if not os.path.exists(cur_p) or open(cur_p, "rb").read() != built:
-        open(cur_p + ".tmp", "wb").write(built); os.replace(cur_p + ".tmp", cur_p); report["changed"] = True
+    built = open(os.path.join(R, "out", "site", "index.html"), "rb").read()
+    for name in ("index.html", "history.json"):
+        new, cur_p = open(os.path.join(R, "out", "site", name), "rb").read(), os.path.join(R, name)
+        if not os.path.exists(cur_p) or open(cur_p, "rb").read() != new:
+            open(cur_p + ".tmp", "wb").write(new); os.replace(cur_p + ".tmp", cur_p); report["changed"] = True
     sw_p = os.path.join(R, "sw.js"); sw = open(sw_p).read()
     bundle=make_worker(built,sw,{f:open(os.path.join(R,f),"rb").read() for f in SITE_FILES if f not in ("index.html","sw.js")})
     sw2 = bundle["worker"]

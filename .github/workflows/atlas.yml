@@ -7,7 +7,7 @@
 #
 # The site is published only after tests/smoke.py and tests/test_atlas_pipeline.py pass on the new build.
 # If anything fails, the live site stays as it was.
-# Publishing = pushing the six tested site files to the gh-pages branch, which GitHub Pages serves
+# Publishing = pushing the tested site files to the gh-pages branch, which GitHub Pages serves
 # (Settings -> Pages -> Deploy from a branch -> gh-pages). Runs on other branches publish to the
 # claude/site-preview branch instead, never to the live site.
 name: atlas
@@ -84,9 +84,9 @@ jobs:
         id: release
         if: github.event_name != 'issue_comment' || steps.approve.outputs.ok == 'true'
         run: |
-          before=$(sha256sum index.html sw.js | sha256sum)
+          before=$(cat index.html history.json sw.js 2>/dev/null | sha256sum)
           python3 -m pipeline.release
-          after=$(sha256sum index.html sw.js | sha256sum)
+          after=$(cat index.html history.json sw.js 2>/dev/null | sha256sum)
           force=false; case "${{ github.event_name }}" in workflow_dispatch|push) force=true;; esac
           if [ "$before" != "$after" ] || [ "$force" = true ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; else echo "publish=false" >> "$GITHUB_OUTPUT"; fi
       - name: Commit data and site to this branch
@@ -94,7 +94,7 @@ jobs:
         run: |
           git config user.name "atlas-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data pipeline/config/definitions.json pipeline/config/approvals.json
-          [ "${{ steps.release.outcome }}" = success ] && git add index.html sw.js
+          [ "${{ steps.release.outcome }}" = success ] && git add index.html history.json sw.js
           if git diff --cached --quiet; then echo "::notice::nothing to commit"; exit 0; fi
           git commit -q -m "atlas-bot: ${{ github.event_name }} $(date -u +%FT%TZ)"
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

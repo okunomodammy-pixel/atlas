@@ -22,4 +22,4 @@ Three things live on the globe itself. Content is in `src/data/finds.json`, code
 - Company shares (Nvidia, memory, 2Africa) and `.ai` income change quickly. Recheck them twice a year.
 
 ## Size
-- `build/dist.py` now embeds data without spaces and rounds the historical maps to about 1 km. The source files are unchanged. The 4 MB limit stays; about 17 KB is free.
+- `build/dist.py` now embeds data without spaces and rounds the historical maps to about 1 km. The source files are unchanged. The 4 MB limit applied at this stage and was lifted in Stage 6.

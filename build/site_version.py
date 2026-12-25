@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 
-PRECACHE = ("manifest.webmanifest", "icon-192.png", "icon-512.png")
+PRECACHE = ("manifest.webmanifest", "icon-192.png", "icon-512.png", "history.json")
 
 
 def make_worker(page, source, assets):

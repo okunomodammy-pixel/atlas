@@ -77,7 +77,8 @@ check("a source down for a day is not reported yet (no issue noise)", N(root) ==
 # ---- the release gate: a failing test leaves the site untouched
 import subprocess
 R = os.path.dirname(HERE)
-snap = {f: open(os.path.join(R, f), "rb").read() for f in ("index.html", "sw.js")}
+had_history = os.path.exists(os.path.join(R, "history.json"))
+snap = {f: open(os.path.join(R, f), "rb").read() for f in ("index.html", "history.json", "sw.js") if os.path.exists(os.path.join(R, f))}
 broken = os.path.join(R, "tests", "smoke.py"); keep = open(broken).read()
 try:
     open(broken, "w").write("raise SystemExit(1)\n")
@@ -89,9 +90,10 @@ check("release: a failing site test stops the release and leaves index.html and 
 rc = subprocess.run([sys.executable, "-m", "pipeline.release", "--no-tests"], cwd=R, capture_output=True, text=True).returncode
 rel = json.load(open(os.path.join(R, "out", "release.json")))
 sw = open(os.path.join(R, "sw.js")).read()
-check("release: the offline cache name is the page's hash, and _site has exactly the six site files",
+check("release: the offline cache name is the page's hash, and _site has exactly the site files",
       rc == 0 and f'"{rel["cache"]}"' in sw and sorted(os.listdir(os.path.join(R, "_site"))) == sorted(rel["site_files"]))
 for f, b in snap.items(): open(os.path.join(R, f), "wb").write(b)   # leave the working copy as it was
+if not had_history and os.path.exists(os.path.join(R, "history.json")): os.remove(os.path.join(R, "history.json"))
 srv.shutdown()
 failed = [n for n, ok in RES if not ok]
 print(f"\n{len(RES) - len(failed)}/{len(RES)} release checks passed")

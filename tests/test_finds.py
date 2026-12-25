@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
     ctx, p, errors = app(b)
     shown = "[...document.querySelectorAll('.find')].filter(e=>e.getAttribute('display')!=='none')"
-    check("the home globe carries stickers and a spin button", p.evaluate(shown + ".length") >= 6 and p.locator("#spinbtn").is_visible() and p.locator(".globe-row button").count() == 3)
+    check("the home globe carries stickers and a spin button", p.evaluate(shown + ".length") >= 6 and p.locator("#spinbtn").is_visible() and p.locator(".globe-row button").count() == 4)
     check("stickers never cover each other", p.evaluate(f"(()=>{{const r={shown}.map(e=>e.querySelector('.ring').getBoundingClientRect());return r.every((a,i)=>r.every((c,j)=>i===j||Math.hypot(a.x-c.x,a.y-c.y)>=a.width*.95))}})()"))
     check("every drawing exists", p.evaluate("[...D.finds.wonders,...D.finds.race.places].every(x=>FIND_ART[x.art])"))
     p.locator(".find[aria-label*='Malindi']").click()

@@ -12,7 +12,8 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from build.site_version import make_worker
-BASE=(ROOT/'out/standalone/Mental-Map-Atlas.html').read_bytes()
+BASE=(ROOT/'out/site/index.html').read_bytes()
+HISTORY=(ROOT/'out/site/history.json').read_bytes()
 WORKER=(ROOT/'sw.js').read_text()
 versions={1:BASE,2:BASE.replace(b'"title":"Meet Nigeria again"',b'"title":"Meet Nigeria again - edition two"',1),3:BASE.replace(b'"title":"Meet Nigeria again"',b'"title":"Meet Nigeria again - edition three"',1)}
 versions[4]=versions[3]
@@ -30,7 +31,8 @@ class Site(http.server.BaseHTTPRequestHandler):
             body=versions[Site.version];kind='text/html; charset=utf-8'
         elif path=='/atlas/sw.js':
             source=WORKER+('\n// worker-only update\n' if Site.version==4 else '')
-            body=make_worker(versions[Site.version],source,{n:(ROOT/n).read_bytes() for n in ['manifest.webmanifest','icon-192.png','icon-512.png','og.png']})['worker'].encode();kind='application/javascript'
+            body=make_worker(versions[Site.version],source,{**{n:(ROOT/n).read_bytes() for n in ['manifest.webmanifest','icon-192.png','icon-512.png','og.png']},'history.json':HISTORY})['worker'].encode();kind='application/javascript'
+        elif path=='/atlas/history.json':body=HISTORY;kind='application/json'
         elif path.startswith('/atlas/') and path.rsplit('/',1)[-1] in ['manifest.webmanifest','icon-192.png','icon-512.png']:
             if Site.fail_asset and path.endswith('icon-512.png'):
                 self.send_response(503);self.end_headers();return
@@ -48,13 +50,15 @@ try:
     p.wait_for_function('offlineState.ready',timeout=30000)
     check('published bundle reports confirmed offline readiness',p.evaluate('offlineState.ready'))
     keys=p.evaluate("async()=>{const n=(await caches.keys()).find(k=>k.startsWith('atlas:'));return (await (await caches.open(n)).keys()).map(r=>r.url)}")
-    check('cache holds one canonical document and three bounded assets',len(keys)==4 and sum(u.endswith('index.html') for u in keys)==1 and not any(u.endswith('/atlas/') for u in keys),keys)
+    check('cache holds one canonical document, the history maps and three bounded assets',len(keys)==5 and any(u.endswith('history.json') for u in keys) and sum(u.endswith('index.html') for u in keys)==1 and not any(u.endswith('/atlas/') for u in keys),keys)
     p.evaluate("markSeen('566');journeyRecord().notes.lagos='Kept through the update';store.set(saved)")
     ctx.set_offline(True);started=time.monotonic();p.reload();p.wait_for_selector('#loading',state='hidden',timeout=10000)
     check('offline reopening uses the cache without waiting for a network timeout',time.monotonic()-started<8)
     p.click('#panel [data-act=jresume]');check('offline journey and saved notes reopen',p.evaluate("journeyRecord().notes.lagos==='Kept through the update'"))
+    p.evaluate("setMode('time')");p.wait_for_selector('.hpoly',state='attached',timeout=15000)
+    check('the history maps open with the network off, though they are a separate file',p.evaluate("!document.getElementById('d-hist') && document.querySelectorAll('.hpoly').length>100"))
     p.goto(URL+'index.html?offline-route=1');p.wait_for_selector('#loading',state='hidden',timeout=10000)
-    check('query-string navigation reuses the same document cache',p.evaluate("async()=>{const n=(await caches.keys()).find(k=>k.startsWith('atlas:'));return (await (await caches.open(n)).keys()).length===4}"))
+    check('query-string navigation reuses the same document cache',p.evaluate("async()=>{const n=(await caches.keys()).find(k=>k.startsWith('atlas:'));return (await (await caches.open(n)).keys()).length===5}"))
     ctx.set_offline(False);p.wait_for_function('!!offlineState.registration');
     p.evaluate("async()=>{await (await caches.open('unrelated-app')).put('/other/data',new Response('keep'));await (await caches.open('mma-other')).put('/elsewhere/index.html',new Response('keep'));await (await caches.open('mma-legacy')).put('/atlas/index.html',new Response('old'));}")
     Site.version=2;p.evaluate('offlineState.registration.update()');p.wait_for_function('!!offlineState.registration.waiting',timeout=30000);p.wait_for_function('offlineState.update',timeout=10000)

@@ -443,6 +443,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 /* __JOURNEYS_CSS__ */
 /* __TODAY_CSS__ */
 /* __FINDS_CSS__ */
+/* __TIME_CSS__ */
 /* __FAMILY_CSS__ */
 /* __ROUNDS_CSS__ */
 /* __FILM_CSS__ */
@@ -531,6 +532,10 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
       <div class="peek" id="peek" role="dialog" aria-label="Place card" hidden></div>
       <div class="banner" id="banner" role="status" hidden></div>
       <div class="legend" id="legend" hidden></div>
+      <div class="timebar" id="timebar" hidden>
+        <div class="timehead"><b id="timeyear"></b><span id="timetitle"></span></div>
+        <input type="range" id="timeslider" min="0" step="1" aria-label="Travel in time"><div class="timeticks" id="timeticks" aria-hidden="true"></div>
+      </div>
       <button class="spinbtn" id="spinbtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.500h-4.500"/></svg>Spin</button>
       <div class="zoom" role="group" aria-label="Zoom">
         <button id="zin" aria-label="Zoom in">+</button>
@@ -2583,29 +2588,63 @@ const HPAL = ["#E2B657","#8DB0D6","#E39A8B","#96C394","#C4A0D2","#74BDB9","#D982
 const hcol = s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return HPAL[h % HPAL.length]; };
 G.hist = root.insert("g", ".lakes").attr("class", "hist");
 G.histlabels = root.append("g").attr("class", "labels histl");
+/* The history maps are a file of their own on the published site, so the globe opens without waiting for them. */
+let histLoad = null;
+function loadHist() {
+  if (D.hist) return Promise.resolve(D.hist);
+  return histLoad ||= fetch("history.json").then(r => { if (!r.ok) throw new Error("history"); return r.json(); }).then(h => D.hist = h).catch(e => { histLoad = null; throw e; });
+}
+const HIST_MISSING = "The old maps haven’t loaded. Connect to the internet and try again. After that they stay on this device.";
+/* The source draws some years with later names, or with slips. These corrections keep its shapes and fix the words. */
+const histName = (y, p) => p.NAME ? D.time?.names?.[y]?.[p.NAME] || p.NAME : "";
+const histCache = {};
+function histTidy(ring) {
+  const p = ring.slice(0, -1), same = (a, b) => Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6;
+  for (let go = true; go && p.length > 2;) { go = false;
+    for (let i = 0; i < p.length && p.length > 2; i++) { const a = p[(i + p.length - 1) % p.length], c = p[(i + 1) % p.length];
+      if (same(a, p[i]) || same(a, c)) { p.splice(i--, 1); go = true; } } }
+  return p.length > 2 ? [...p, p[0]] : null;
+}
+function histFeatures(y) {
+  if (histCache[y]) return histCache[y];
+  const t = D.hist[y]; let fs = topojson.feature(t, Object.values(t.objects)[0]).features.filter(f => f.geometry);
+  // some source outlines run out and straight back along themselves, and on a round globe such a hairline can fill the whole world
+  fs.forEach(f => { const many = f.geometry.type === "MultiPolygon", parts = (many ? f.geometry.coordinates : [f.geometry.coordinates]).map(p => p.map(histTidy)).filter(p => p[0]).map(p => p.filter(Boolean));
+    f.geometry = parts.length ? {type: "MultiPolygon", coordinates: parts} : null; });
+  fs = fs.filter(f => f.geometry);
+  // some source polygons are wound the wrong way and would cover the whole globe; flip them
+  fs.forEach(f => { if (d3.geoArea(f) > 2 * Math.PI) { const g = f.geometry; const flip = r => r.reverse();
+    if (g.type === "Polygon") g.coordinates.forEach(flip); else if (g.type === "MultiPolygon") g.coordinates.forEach(p => p.forEach(flip)); }
+    if (d3.geoArea(f) > 2 * Math.PI) f.geometry = null; });
+  return histCache[y] = fs.filter(f => f.geometry);
+}
+/* Draws one year. Areas the source leaves unnamed stay plain, so they don't look like one more power. */
+function drawEra(y, fill, onTap) {
+  const keep = histFeatures(y);
+  G.countrylabels.attr("display", "none"); G.seas.attr("display", "none"); G.phys.attr("display", "none");
+  G.hist.selectAll("*").remove(); G.histlabels.selectAll("*").remove();
+  G.hist.selectAll("path").data(keep).join("path").attr("class", "hpoly").style("fill", d => fill?.(d.properties) || (d.properties.NAME ? hcol(d.properties.SUBJECTO || d.properties.NAME) : "#E6DCC3"))
+    .on("click", (ev, d) => { ev.stopPropagation(); onTap(ev, d); }).append("title").text(d => histName(y, d.properties));
+  const lab = keep.filter(f => f.properties.NAME).map(f => ({c: labelPoint(f), t: histName(y, f.properties), a: d3.geoArea(f)})).sort((a, b) => b.a - a.a).slice(0, 70)
+    .map(d => ({...d, minz: d.a > .02 ? 0 : d.a > .004 ? 2 : 4}));
+  G.histlabels.selectAll("text").data(lab).join("text").text(d => d.t);
+  render();
+}
+const histPrecision = p => ["", "approximate", "moderately precise", "precise"][p.BORDERPRECISION] || "unknown";
+function histToday(ev) { const c = invertPointer(ev), now = c && [...featByKey.values()].find(f => d3.geoContains(f, c));
+  return now ? `<div class="pb"><button class="btn" data-peek="open" data-k="${esc(now.key)}">Today: ${esc(nameOf(now.key))}</button></div>` : ""; }
 function showEra(y) {
   G.hist.selectAll("*").remove(); G.histlabels.selectAll("*").remove();
   G.countries.selectAll("path").classed("dim", false);
   document.querySelectorAll("[data-act='era']").forEach(b => b.classList.toggle("on", b.dataset.y === y));
   if (y === "now") { G.countrylabels.attr("display", null); G.seas.attr("display", null); G.phys.attr("display", null); $("#erainfo").innerHTML = "Today's borders, from Natural Earth. Compare them with any year above."; return; }
-  const t = D.hist[y], fs = topojson.feature(t, Object.values(t.objects)[0]).features.filter(f => f.geometry);
-  // some source polygons are wound the wrong way and would cover the whole globe; flip them
-  fs.forEach(f => { if (d3.geoArea(f) > 2 * Math.PI) { const g = f.geometry; const flip = r => r.reverse();
-    if (g.type === "Polygon") g.coordinates.forEach(flip); else if (g.type === "MultiPolygon") g.coordinates.forEach(p => p.forEach(flip)); }
-    if (d3.geoArea(f) > 2 * Math.PI) f.geometry = null; });
-  const keep = fs.filter(f => f.geometry);
-  G.countrylabels.attr("display", "none"); G.seas.attr("display", "none"); G.phys.attr("display", "none");
-  G.hist.selectAll("path").data(keep).join("path").attr("class", "hpoly").style("fill", d => hcol(d.properties.SUBJECTO || d.properties.NAME))
-    .on("click", (ev, d) => { ev.stopPropagation(); const p = d.properties, prec = ["", "approximate", "moderately precise", "precise"][p.BORDERPRECISION] || "unknown";
-      $("#erainfo").innerHTML = `<b>${esc(p.NAME || "Unnamed area")}</b>${p.SUBJECTO && p.SUBJECTO !== p.NAME ? ` · part of ${esc(p.SUBJECTO)}` : ""}<br><span class="src">Border precision in the source: ${prec}.</span><p>${ERAS[y]}</p>`;
-      const c = invertPointer(ev), now = c && [...featByKey.values()].find(f => d3.geoContains(f, c));
-      showPeekHTML(`<span class="ps">In ${esc(y)}</span><b class="pn">${esc(p.NAME || "Unnamed area")}</b>${p.SUBJECTO && p.SUBJECTO !== p.NAME ? `<span class="ps">Part of ${esc(p.SUBJECTO)}</span>` : ""}
-        <p class="ps" style="margin:6px 0 8px">Border precision in the source: ${prec}.</p>${now ? `<div class="pb"><button class="btn" data-peek="open" data-k="${esc(now.key)}">Today: ${esc(nameOf(now.key))}</button></div>` : ""}`); })
-    .append("title").text(d => d.properties.NAME || "");
-  const lab = keep.filter(f => f.properties.NAME).map(f => ({c: labelPoint(f), t: f.properties.NAME, a: d3.geoArea(f)})).filter(d => d.a < 2 * Math.PI).sort((a, b) => b.a - a.a).slice(0, 70)
-    .map(d => ({...d, minz: d.a > .02 ? 0 : d.a > .004 ? 2 : 4}));
-  G.histlabels.selectAll("text").data(lab).join("text").text(d => d.t);
-  render(); $("#erainfo").innerHTML = `<p>${ERAS[y]}</p><p class="src">Tap any area to see its name. Coloured by ruling power.</p>`; }
+  if (!D.hist) { const wait = $("#erainfo"); wait.innerHTML = "<p>Unrolling the old maps…</p>";
+    loadHist().then(() => { if (wait.isConnected && S.mode === "history" && document.querySelector("[data-act='era'].on")?.dataset.y === y) showEra(y); }, () => { wait.textContent = HIST_MISSING; }); return; }
+  drawEra(y, null, (ev, d) => { const p = d.properties, name = esc(histName(y, p) || "Unnamed area"), part = p.SUBJECTO && p.SUBJECTO !== p.NAME ? esc(p.SUBJECTO) : "";
+    $("#erainfo").innerHTML = `<b>${name}</b>${part ? ` · part of ${part}` : ""}<br><span class="src">Border precision in the source: ${histPrecision(p)}.</span><p>${ERAS[y]}</p>`;
+    showPeekHTML(`<span class="ps">In ${esc(y)}</span><b class="pn">${name}</b>${part ? `<span class="ps">Part of ${part}</span>` : ""}
+      <p class="ps" style="margin:6px 0 8px">Border precision in the source: ${histPrecision(p)}.</p>${histToday(ev)}`); });
+  $("#erainfo").innerHTML = `<p>${ERAS[y]}</p><p class="src">Tap any area to see its name. Coloured by ruling power.</p>`; }
 function historyMode() {
   resetView();
   setPanel(`<div class="eyebrow">History on the map</div><h2>The world map through time</h2>
@@ -4388,7 +4427,7 @@ routeHash = function (initial) { let h = ""; try { h = decodeURIComponent((locat
    Map labels no longer pile on top of each other: after each zoom or pan settles, labels are placed in order of
    importance (Nigerian states, countries, cities, oceans and seas, landforms) and any label that would overlap
    one already placed is hidden until there is room for it. */
-const DECLUTTER = [["stateslabels", null], ["cities", null, d => d.force], ["countrylabels", (a, b) => a.minz - b.minz],
+const DECLUTTER = [["stateslabels", null], ["cities", null, d => d.force], ["histlabels", (a, b) => b.a - a.a], ["countrylabels", (a, b) => a.minz - b.minz],
   ["cities", (a, b) => (b.cap ? 1 : 0) - (a.cap ? 1 : 0), d => !d.force], ["seas", (a, b) => a.minz - b.minz || (a.c === "ocean" ? -1 : 0)], ["phys", (a, b) => a.minz - b.minz]];
 function declutter() { const placed = [], box = el => { const t = el.tagName === "g" ? el.querySelector("text") || el : el, r = t.getBoundingClientRect(); return r.width ? [r.left - 2, r.top - 1, r.right + 2, r.bottom + 1] : null; };
   const rect=svg.node().getBoundingClientRect(), [tx,ty]=projection.translate();
@@ -4425,10 +4464,10 @@ const COURSE = [
   ["politics", "World politics on the map", "Sovereignty, power, geopolitics, blocs and the theories behind them"],
   ["money", "Money and economies on the map", "Currencies, the CFA franc and the Eco, the naira, GDP and what economies sell"]];
 const COURSE_IDS = COURSE.map(c => c[0]);
-const NAV_LABEL = {explore: "Explore", journeys: "Journeys", today: "today’s question", find: "things to find", spin: "the spin", race: "the AI race", course: "the course", quiz: "Play", tools: "Tools", about: "About"};
+const NAV_LABEL = {explore: "Explore", journeys: "Journeys", today: "today’s question", find: "things to find", spin: "the spin", race: "the AI race", time: "travel in time", course: "the course", quiz: "Play", tools: "Tools", about: "About"};
 COURSE.forEach(([id, n]) => NAV_LABEL[id] = n);
 saved.lessons = saved.lessons || {};
-const groupOf = m => COURSE_IDS.includes(m) || m === "course" ? "learn" : ["journeys", "today", "find", "spin", "race"].includes(m) ? "explore" : m;
+const groupOf = m => COURSE_IDS.includes(m) || m === "course" ? "learn" : ["journeys", "today", "find", "spin", "race", "time"].includes(m) ? "explore" : m;
 const shortNum = n => n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 2) + " billion" : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + " million" : fmt(n);
 const UNKEYS = () => Object.keys(D.facts).filter(k => D.facts[k].un || D.facts[k].obs);
 
@@ -4636,14 +4675,15 @@ async function boot() {
     const get = n => { const el = document.getElementById("d-" + n); return el ? Promise.resolve(JSON.parse(el.textContent)) : fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }); };
     const [world, facts, phys, cities, ng] = await Promise.all(["world", "facts", "physical", "cities", "nigeria"].map(get));
     D = {world, facts, phys, cities, ng};
-    try { D.hist = await get("hist"); } catch (e) { D.hist = null; }
+    // the published page keeps the history maps in history.json; they load the first time they are needed
+    D.hist = document.getElementById("d-hist") ? await get("hist") : null;
     try { D.wpp = await get("wpp"); } catch (e) { D.wpp = null; }
     try { D.econ = await get("econ"); } catch (e) { D.econ = null; }
     try { D.now = await get("now"); } catch (e) { D.now = null; }
     D.partners = await get("partners");
     try { D.pl = await get("pipeline"); } catch (e) { D.pl = null; }
     try { D.journeys = await get("journeys"); } catch (e) { D.journeys = null; }
-    for (const n of ["phone", "today", "finds"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
+    for (const n of ["phone", "today", "finds", "time"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
   } catch (e) { $("#loading").textContent = "The map data did not load. Reload the page to try again."; return; }
   Object.entries(D.facts).forEach(([k, f]) => { byKey.set(k, f); byC3.set(f.c3, k); }); applyWPP(); plApply();
   buildMap(); render(); $("#loading").hidden = true; IDX = searchIndex();
@@ -4696,5 +4736,6 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
 /* __OFFLINE_JS__ */
 /* __CONTENT_JS__ */
 /* __FINDS_JS__ */
+/* __TIME_JS__ */
 boot();
 </script>

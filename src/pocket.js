@@ -30,7 +30,8 @@ function quickMenu(){
     ["The Phone in Your Hand",()=>ACT.jopen({dataset:{j:"phone-in-hand"}})],
     ["Spin the globe",ACT.spin],
     ["Things to find",ACT.findAll],
-    ["The AI race",ACT.race]
+    ["The AI race",ACT.race],
+    ["Travel in time",()=>ACT.time()]
   ];
   const o=$("#overlay");
   o.innerHTML=`<div class="dialog pocket-menu" role="dialog" aria-modal="true" aria-labelledby="pocket-title">

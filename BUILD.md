@@ -10,7 +10,7 @@ index.html, sw.js, manifest.webmanifest, icon-*.png, og.png   the deployed site 
 src/index.html            app markup, shared map styles and core scripts
 src/journeys.js, journeys.css   guided journey interface, map tasks and field journal
 src/data/*.json           map and learning data embedded into the build
-build/dist.py             src/ -> out/dist/index.html and out/standalone/Mental-Map-Atlas.html
+build/dist.py             src/ -> out/dist/index.html, out/site/ (published) and out/standalone/Mental-Map-Atlas.html
 build/build_data.py       rebuilds world, facts, physical, cities, nigeria, hist .json
 build/build_econ.py       rebuilds econ.json (currencies)
 build/build_wpp.py        rebuilds wpp.json from the UN WPP 2024 workbook
@@ -41,6 +41,7 @@ python3 tests/test_learning_foundations.py   # quiz exits, old saves, delayed re
 python3 tests/test_journeys.py      # full journey, map input, notes, resuming, hints, later review, offline
 python3 tests/test_today.py         # Today's question and The Phone in Your Hand, on desktop, phone and offline
 python3 tests/test_finds.py         # things to find, spin and land, and the AI race
+python3 tests/test_time.py          # the time slider, 1500 and 1960, and the maps loading from their own file
 python3 tests/test_atlas_pipeline.py   # the atlas with pipeline figures, fallbacks, stale data, offline
 python3 build/verify.py            # optional: proves the build and data are reproducible
 ```
@@ -55,7 +56,7 @@ Stage 3 adds `tests/test_explorers.py`, `tests/test_offline_updates.py` and
 `tests/test_site_version.py` to the release gate. Offline tests exercise real
 service-worker installation, waiting updates, failed downloads and preserved saves.
 `build/site_version.py` versions the complete offline bundle, including worker logic
-and installation assets. The offline ZIP includes all six hosting files.
+and installation assets. The offline ZIP includes all the hosting files.
 
 Progress now lives in `mma.explorers.v1`; `mma.v1` is retained as a migration archive.
 See [combined release notes and family pilot](docs/STAGE-3.md).
@@ -65,7 +66,7 @@ delayed-recall, saving, modal-focus and small-phone regressions stop publication
 
 Automatic, from `.github/workflows/atlas.yml` (see pipeline/README.md): a push to `main` that changes the
 app, a weekly data check, a manual run, or an approval comment. Each run builds, runs the site tests and
-only then publishes by pushing the six site files to the `gh-pages` branch, which GitHub Pages
+only then publishes by pushing the site files to the `gh-pages` branch, which GitHub Pages
 serves (Settings → Pages → Deploy from a branch → `gh-pages`, folder `/ (root)`). Every published
 version stays in that branch's history, so any earlier version can be restored. `python3 -m pipeline.release` does the
 same locally: build, test, refresh `index.html` and the offline cache name in `sw.js`, assemble `_site/`.

@@ -1,0 +1,632 @@
+{
+ "stops": [
+  [
+   "200",
+   "Two giants, far apart"
+  ],
+  [
+   "1500",
+   "The oceans begin to join"
+  ],
+  [
+   "1783",
+   "A new country, a terrible trade"
+  ],
+  [
+   "1815",
+   "After Napoleon"
+  ],
+  [
+   "1880",
+   "Before the scramble"
+  ],
+  [
+   "1914",
+   "Africa carved up"
+  ],
+  [
+   "1938",
+   "Between two wars"
+  ],
+  [
+   "1945",
+   "The war ends"
+  ],
+  [
+   "1960",
+   "The Year of Africa"
+  ],
+  [
+   "1994",
+   "New flags again"
+  ],
+  [
+   "now",
+   "Where you’re standing"
+  ]
+ ],
+ "years": {
+  "1500": {
+   "x": "Nobody runs the world. Songhai, Ming China, the Ottomans and the Inca each rule huge lands. Portuguese ships have just reached India and Brazil, and places that have never met are about to.",
+   "q": {
+    "q": "It’s 1500 and you have to bet on who will shape the next few centuries. Where does your money go?",
+    "o": [
+     "Ming China",
+     "The Ottoman Empire",
+     "Songhai",
+     "Portugal"
+    ],
+    "r": [
+     "A sensible bet. Ming China was enormous, rich and well organised. Its rulers had stopped sending great fleets across the ocean decades earlier, and that choice mattered later.",
+     "A sensible bet. The Ottomans held the crossroads of three continents and were still growing. They stayed powerful for centuries.",
+     "A fair bet. Songhai was the strongest state in West Africa. In 1591 an army from Morocco crossed the desert with guns, and the empire broke apart.",
+     "Bold. Portugal was small, and few people would have picked it. Its ships helped to start a world of ocean trade, forts, slavery and empire."
+    ],
+    "w": "Whoever looks strongest in one year isn’t always the one who shapes the next hundred. What would you bet on in 2026, and what might you be missing?"
+   },
+   "places": [
+    {
+     "id": "benin",
+     "n": "Benin City",
+     "c": [
+      5.62,
+      6.34
+     ],
+     "art": "bronze",
+     "t": "The city of the brass casters",
+     "here": "Benin City was the capital of a strong kingdom, with an Oba, a palace and organised brass casters. Portuguese ships had begun to call. They brought coral and brass rings called manillas. They left with pepper, cloth and stone beads, and with people they had bought as slaves.",
+     "power": "The Oba. For centuries Benin’s rulers set the terms when Europeans came to trade.",
+     "left": "Most of the famous palace plaques were made a little later, in the 1500s. British troops looted them in 1897. Some are coming home: the Netherlands handed 119 objects back to Nigeria in June 2025. The British Museum still holds a large collection.",
+     "src": [
+      [
+       "Smarthistory: a Benin plaque",
+       "https://smarthistory.org/?p=6281"
+      ],
+      [
+       "The Met: plaque with Portuguese traders",
+       "https://www.metmuseum.org/art/collection/search/316490"
+      ],
+      [
+       "Al Jazeera: 119 sculptures returned (2025)",
+       "https://www.aljazeera.com/news/2025/6/21/the-netherlands-returns-119-stolen-sculptures-to-nigeria"
+      ]
+     ]
+    },
+    {
+     "id": "gao",
+     "n": "Gao, capital of Songhai",
+     "c": [
+      -0.04,
+      16.27
+     ],
+     "art": "mudtomb",
+     "t": "The emperor back from Mecca",
+     "here": "Gao was the capital of Songhai, the biggest power in West Africa. Askia Muhammad had taken the throne in 1493, and had not long returned from a pilgrimage to Mecca.",
+     "power": "The Askia, whose empire controlled the rich trade across the Sahara, where salt and gold changed hands.",
+     "left": "Songhai broke apart after a Moroccan army with guns won the battle of Tondibi in 1591. The mud-built tomb linked to Askia Muhammad still stands in Gao, in today’s Mali, and is a World Heritage Site.",
+     "src": [
+      [
+       "UNESCO: Tomb of Askia",
+       "https://whc.unesco.org/en/list/1139"
+      ],
+      [
+       "History Today: the fall of Songhai",
+       "https://www.historytoday.com/node/55948"
+      ]
+     ]
+    },
+    {
+     "id": "mina",
+     "n": "Elmina",
+     "c": [
+      -1.35,
+      5.08
+     ],
+     "art": "fort",
+     "t": "A fort built for gold",
+     "here": "The Portuguese built this fort in 1482 to trade for gold. They also bought people in the kingdom of Benin and sold them here to African merchants, for more gold.",
+     "power": "It was shared. The Portuguese held a fort by the sea. The gold, and the roads to it, were in African hands.",
+     "left": "The trade in gold later gave way to a trade in people, sent across the Atlantic. Elmina Castle still stands in Ghana with its dungeons, and visitors come from all over the world to remember them.",
+     "src": [
+      [
+       "Lowcountry Digital History: launching the slave trade",
+       "https://ldhi.library.cofc.edu/exhibits/show/african_laborers_for_a_new_emp/launching_the_portuguese_slave"
+      ],
+      [
+       "P. Manning: slavery and slave trade in West Africa",
+       "https://www.aehnetwork.org/wp-content/uploads/2016/01/Manning.Slavery-and-Slave-Trade-in-West-Africa-1450-1930.pdf"
+      ],
+      [
+       "UNESCO: forts and castles of Ghana",
+       "https://whc.unesco.org/en/list/34"
+      ]
+     ]
+    },
+    {
+     "id": "mexico",
+     "n": "Tenochtitlan",
+     "c": [
+      -99.13,
+      19.43
+     ],
+     "art": "lakecity",
+     "t": "A great city on a lake",
+     "here": "The Mexica, often called the Aztecs, lived in a city on an island in a lake. Many estimates put about 200,000 people there, though they range very widely. Farmers grew food on plots built up out of the shallow water.",
+     "power": "The Mexica rulers, who took tribute from their neighbours. Some of those neighbours later sided with the Spanish.",
+     "left": "Spanish soldiers and their local allies took the city in 1521. Mexico City stands on the same spot. Most of the lake is gone, and parts of the city are sinking by almost half a metre a year.",
+     "src": [
+      [
+       "Wikipedia: history of Mexico City",
+       "https://en.wikipedia.org/wiki/History_of_Mexico_City"
+      ],
+      [
+       "Eos: Mexico City’s sinking ground",
+       "https://eos.org/research-spotlights/the-looming-crisis-of-sinking-ground-in-mexico-city"
+      ]
+     ]
+    },
+    {
+     "id": "brazil",
+     "n": "Porto Seguro",
+     "c": [
+      -39.06,
+      -16.44
+     ],
+     "art": "caravel",
+     "t": "The ships that turned up",
+     "here": "On 22 April 1500 a Portuguese fleet on its way to India reached this coast. Many different peoples already lived here.",
+     "power": "The peoples who lived here. But in 1494 Spain and Portugal had already drawn a line through the ocean and shared out the lands on either side of it, without asking anyone who lived there.",
+     "left": "That line is a big part of why Brazil speaks Portuguese while most of its neighbours speak Spanish. Brazil’s 2022 census counted 1.7 million Indigenous people and 295 Indigenous languages.",
+     "src": [
+      [
+       "History Today: Cabral reaches Brazil",
+       "https://www.historytoday.com/archive/months-past/cabral-discovers-brazil"
+      ],
+      [
+       "IBGE: Indigenous peoples in the 2022 census",
+       "https://agenciadenoticias.ibge.gov.br/en/agencia-news/2184-news-agency/news/44866-2022-census-brazil-has-391-indigenous-ethnicities-and-295-indigenous-languages"
+      ]
+     ]
+    },
+    {
+     "id": "istanbul",
+     "n": "Istanbul",
+     "c": [
+      28.97,
+      41.01
+     ],
+     "art": "domes",
+     "t": "The city that filled up again",
+     "here": "Constantinople had been Ottoman since 1453, and the sultans were bringing people and trade back to it. When Spain expelled its Jews in 1492, Sultan Bayezid II let many of them settle in his lands.",
+     "power": "The Ottoman sultan, whose growing empire sat where Europe and Asia meet.",
+     "left": "The Grand Bazaar, begun in the 1450s, is still selling. The narrow strait beside the city still matters too: every ship between the Black Sea and the Mediterranean has to pass through it.",
+     "src": [
+      [
+       "History of Istanbul: Mehmed’s city",
+       "https://istanbultarihi.ist/376-sultan-mehmed-the-conquerors-istanbul"
+      ],
+      [
+       "Bayezid II and the refugees from Spain",
+       "https://historyofinformation.com/detail.php?entryid=2731"
+      ]
+     ]
+    },
+    {
+     "id": "calicut",
+     "n": "Calicut",
+     "c": [
+      75.78,
+      11.25
+     ],
+     "art": "pepper",
+     "t": "The pepper port",
+     "here": "Calicut was one of the great pepper markets. Vasco da Gama had arrived in 1498, after a pilot from Malindi, in today’s Kenya, guided him across the ocean. His gifts looked poor, and he left without the trade deal he wanted.",
+     "power": "The city’s ruler, known to Europeans as the Zamorin, and merchants from all around the Indian Ocean. The Portuguese were the newcomers.",
+     "left": "Portugal came back with guns and built forts. Calicut is now Kozhikode, in India, and most of the world’s trade still travels by sea.",
+     "src": [
+      [
+       "World History Encyclopedia: Vasco da Gama",
+       "https://www.worldhistory.org/Vasco_da_Gama/"
+      ],
+      [
+       "Fordham: a journal of the 1497–99 voyage",
+       "https://sourcebooks.web.fordham.edu/mod/1497degama.asp"
+      ]
+     ]
+    },
+    {
+     "id": "venice",
+     "n": "Venice",
+     "c": [
+      12.34,
+      45.44
+     ],
+     "art": "press",
+     "t": "Books for everyone (almost)",
+     "here": "Printing with movable metal type was about fifty years old in Europe, though printing in East Asia was far older. One historian estimates that a third of the books printed in the late 1490s came from Venice.",
+     "power": "Printers, and the merchants who paid them. Rulers and churches soon worried about what was being printed.",
+     "left": "Books became smaller and cheaper, and ideas became harder to control. People now ask the same thing about AI: when anyone can make anything, who checks if it’s true?",
+     "src": [
+      [
+       "Smarthistory: Venice and print culture",
+       "https://smarthistory.org/?p=36349"
+      ],
+      [
+       "National Library of Scotland: Aldus Manutius",
+       "https://www.nls.uk/collections/rare-books/collections/aldus-manutius"
+      ]
+     ]
+    }
+   ]
+  },
+  "1960": {
+   "x": "Seventeen African countries become independent in a single year. Look at the gold on the map. Then look at how much of the continent, mostly in the south and east, is still ruled from somewhere else.",
+   "q": {
+    "q": "On 1 October 1960 Nigeria’s flag changed at once. Which of these do you think takes longest to change?",
+    "o": [
+     "The people in government",
+     "The borders",
+     "Who the country trades with",
+     "How people think about power"
+    ],
+    "r": [
+     "Often quicker than people expect. Nigeria’s first government lasted until a coup in January 1966. Who holds office can change overnight, while the way an office works can stay the same.",
+     "A strong answer. In 1964 Africa’s leaders agreed to keep the borders they had at independence. Most are still where colonial officials drew them.",
+     "A strong answer. Ports, roads and railways had been built to send goods to Europe, and new routes take decades to build.",
+     "Perhaps the slowest of all, and the hardest to measure. Laws can change in a day. Habits, fears and expectations pass from parents to children."
+    ],
+    "w": "This one is a matter of judgement, so argue with us. Ask someone who remembers the 1960s what changed first, and what never did."
+   },
+   "places": [
+    {
+     "id": "lagos",
+     "n": "Lagos",
+     "c": [
+      3.39,
+      6.45
+     ],
+     "art": "flag",
+     "t": "A new flag over the Race Course",
+     "here": "Nigeria became independent on 1 October. At the Lagos Race Course the British flag came down and a green and white one went up. Taiwo Akinkunmi had designed it while he was a 23-year-old student.",
+     "power": "Prime Minister Abubakar Tafawa Balewa led the new government. The big regions, each with strong leaders of its own, pulled hard in different directions.",
+     "left": "The Race Course is now Tafawa Balewa Square. Nigerians are still arguing over the question it began with: how should power and money be shared across the country?",
+     "src": [
+      [
+       "Pulse Nigeria: 1 October 1960",
+       "https://www.pulse.ng/story/october-1-1960-nigerias-independence-day-2025100111131381495"
+      ],
+      [
+       "Horniman Museum: Nigeria 60",
+       "https://horniman.ac.uk/story/nigeria60-realisation-of-a-99-year-dream"
+      ]
+     ]
+    },
+    {
+     "id": "kinshasa",
+     "n": "Léopoldville (Kinshasa)",
+     "c": [
+      15.3,
+      -4.32
+     ],
+     "art": "mic",
+     "t": "The speech nobody expected",
+     "here": "Congo became independent from Belgium on 30 June. At the ceremony, with the Belgian king listening, Prime Minister Patrice Lumumba spoke plainly about the cruelty of colonial rule. Within months he was pushed from power, and in January 1961 he was killed.",
+     "power": "Everyone was pulling at once: the new government, the army, Belgium, the breakaway mining province of Katanga, and both sides of the Cold War.",
+     "left": "In 2002 a Belgian inquiry found Belgium “morally responsible” for his death. The mines still draw the world in. DR Congo dug about 73% of the world’s cobalt in 2025, and much of it goes into batteries.",
+     "src": [
+      [
+       "NPR: Belgium returns Lumumba’s tooth (2022)",
+       "https://www.npr.org/2022/06/21/1106280226/belgium-colonialism-democratic-republic-congo-lumumba-tooth"
+      ],
+      [
+       "USGS: cobalt, 2026",
+       "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "reggane",
+     "n": "Reggane",
+     "c": [
+      0.17,
+      26.72
+     ],
+     "art": "blast",
+     "t": "A bomb in somebody else’s desert",
+     "here": "On 13 February France tested its first nuclear bomb here, in the Algerian Sahara, while Algerians were fighting for independence. Radioactive dust travelled far beyond the desert.",
+     "power": "France still ruled Algeria. African governments pushed back all the same. Ghana froze French assets, and Nigeria expelled France’s ambassador in January 1961.",
+     "left": "Algeria became independent in 1962. The two countries still disagree about the test sites and who should clean them up.",
+     "src": [
+      [
+       "Bulletin of the Atomic Scientists: fallout in Algeria",
+       "https://thebulletin.org/2021/03/french-report-grapples-with-nuclear-fallout-from-algerian-war/"
+      ],
+      [
+       "The Thinker: African reactions to the tests",
+       "https://journals.uj.ac.za/index.php/The_Thinker/article/view/3212"
+      ],
+      [
+       "New Lines: France’s atomic legacy",
+       "https://newlinesmag.com/reportage/frances-atomic-legacy-in-algeria/"
+      ]
+     ]
+    },
+    {
+     "id": "sharpeville",
+     "n": "Sharpeville",
+     "c": [
+      27.87,
+      -26.69
+     ],
+     "art": "passbook",
+     "t": "The day the police opened fire",
+     "here": "On 21 March people gathered to protest against the pass laws, which forced Black South Africans to carry a passbook wherever they went. Police fired into the crowd. The official count was 69 dead. Research published in 2023 found at least 91.",
+     "power": "A government chosen by the white minority. The country ran its own affairs, but most of its people had no say.",
+     "left": "21 March is now Human Rights Day in South Africa, and the UN’s day against racial discrimination. The first election open to everyone came in 1994. Slide on to see it.",
+     "src": [
+      [
+       "South African Government: 21 March",
+       "https://www.gov.za/news/events/commemorative-events/international-day-elimination-racial-discrimination-2021"
+      ],
+      [
+       "Daily Maverick: new research on the numbers",
+       "https://www.dailymaverick.co.za/article/2023-12-07-sharpeville-new-research-on-1960-south-african-massacre-shows-the-number-of-dead-and-injured-was-massively-undercounted/"
+      ]
+     ]
+    },
+    {
+     "id": "newyork",
+     "n": "The United Nations, New York",
+     "c": [
+      -73.97,
+      40.75
+     ],
+     "art": "table",
+     "t": "Seventeen new chairs",
+     "here": "Seventeen countries joined the United Nations in 1960, and sixteen were African. In December the Assembly voted 89 to 0, with nine countries abstaining, to call for an end to colonial rule.",
+     "power": "In the Assembly every country had one vote. In the Security Council five countries could block a decision, and none of them was African.",
+     "left": "African countries now hold 54 of the 193 seats in the Assembly. They still have no permanent seat on the Security Council, and they are still asking for one.",
+     "src": [
+      [
+       "UN: growth in membership",
+       "https://www.un.org/en/about-us/growth-in-un-membership"
+      ],
+      [
+       "UN: resolutions of 1960",
+       "https://research.un.org/en/docs/ga/quick/regular/15"
+      ]
+     ]
+    },
+    {
+     "id": "baghdad",
+     "n": "Baghdad",
+     "c": [
+      44.37,
+      33.31
+     ],
+     "art": "barrel",
+     "t": "Five countries and a barrel",
+     "here": "In September Iran, Iraq, Kuwait, Saudi Arabia and Venezuela met here and formed OPEC. A few big Western companies had been setting the price of their oil.",
+     "power": "Mostly the oil companies. That was the complaint.",
+     "left": "Nigeria joined in 1971. OPEC still tries to steer the price of oil, although the United Arab Emirates left in May 2026. What it decides can reach a petrol pump in Lagos.",
+     "src": [
+      [
+       "EBSCO: OPEC is founded",
+       "https://ebsco.com/research-starters/history/opec-founded"
+      ],
+      [
+       "Al Jazeera: the UAE leaves OPEC (2026)",
+       "https://www.aljazeera.com/news/2026/4/28/uae-leaves-opec-and-opec"
+      ]
+     ]
+    },
+    {
+     "id": "rome",
+     "n": "Rome",
+     "c": [
+      12.49,
+      41.89
+     ],
+     "art": "runner",
+     "t": "Barefoot past the obelisk",
+     "here": "Abebe Bikila of Ethiopia ran the Olympic marathon with no shoes, and won it in world record time: 2 hours, 15 minutes and 16 seconds. He was the first Black African to win Olympic gold.",
+     "power": "Look at what stood beside the course: an obelisk that Italian troops had taken from Aksum, in Ethiopia, in 1937. He made his move close to it.",
+     "left": "Italy sent the obelisk home in 2005, and it stands in Aksum again. Runners from Ethiopia and Kenya have been winning marathons ever since.",
+     "src": [
+      [
+       "World Athletics: Bikila in Rome",
+       "https://worldathletics.org/heritage/news/abebe-bikila-1960-olympic-marathon-victory"
+      ],
+      [
+       "UN News: the obelisk is reinstalled",
+       "https://news.un.org/en/node/268092"
+      ]
+     ]
+    },
+    {
+     "id": "trieste",
+     "n": "The Challenger Deep",
+     "c": [
+      142.2,
+      11.35
+     ],
+     "art": "sub",
+     "t": "The bottom of the world",
+     "here": "On 23 January Jacques Piccard and Don Walsh sank almost 11 km to the deepest known place in the sea, in a craft called Trieste. They stayed for about 20 minutes.",
+     "power": "It was a US Navy mission in the middle of the Cold War, when going higher or deeper than anyone else was a way to show strength.",
+     "left": "Most of the sea floor is still a mystery. By April 2026 only 28.7% of it had been mapped in detail.",
+     "src": [
+      [
+       "US Navy: Trieste’s deepest dive",
+       "https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html"
+      ],
+      [
+       "Seabed mapping reaches 28.7% (2026)",
+       "https://iho.int/en/global-seabed-mapping-reaches-new-milestone-as-five-million-square-kilometres-added-in-a-year"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "names": {
+  "1500": {
+   "Congo": "Kongo",
+   "Britany": "Brittany",
+   "Castille": "Castile",
+   "Sámi": "Sámi",
+   "Plateau fichers and hunter gatherers": "Plateau fishers and hunter-gatherers",
+   "Tlinoit": "Tlingit"
+  },
+  "1960": {
+   "Zaire": "Congo (Léopoldville)",
+   "Congo": "Congo (Brazzaville)",
+   "Benin": "Dahomey",
+   "Burkina Faso": "Upper Volta",
+   "Botswana": "Bechuanaland",
+   "Burundi": "Urundi",
+   "Rwanda": "Ruanda",
+   "Djibouti": "French Somaliland",
+   "Equatorial Guinea": "Spanish Guinea",
+   "Gambia, The": "The Gambia",
+   "Guinea-Bissau": "Portuguese Guinea",
+   "Lesotho": "Basutoland",
+   "Malawi": "Nyasaland",
+   "Namibia": "South West Africa",
+   "Tanzania, United Republic of": "Tanganyika",
+   "Western Sahara": "Spanish Sahara",
+   "Zambia": "Northern Rhodesia",
+   "Zimbabwe": "Southern Rhodesia",
+   "Sri Lanka": "Ceylon",
+   "Belize": "British Honduras",
+   "Guyana": "British Guiana",
+   "Malaysia": "Malaya and British Borneo",
+   "Korea, Democratic People's Republic of": "North Korea",
+   "Korea, Republic of": "South Korea",
+   "USSR": "Soviet Union"
+  }
+ },
+ "africa": {
+  "n": {
+   "Cameroon": "1 January",
+   "Togo": "27 April",
+   "Madagascar": "26 June",
+   "Zaire": "30 June, from Belgium",
+   "Somalia": "1 July",
+   "Benin": "1 August",
+   "Niger": "3 August",
+   "Burkina Faso": "5 August",
+   "Ivory Coast": "7 August",
+   "Chad": "11 August",
+   "Central African Republic": "13 August",
+   "Congo": "15 August",
+   "Gabon": "17 August",
+   "Senegal": "June, joined with Mali, then on its own from August",
+   "Mali": "June, joined with Senegal, then on its own from September",
+   "Nigeria": "1 October",
+   "Mauritania": "28 November"
+  },
+  "b": {
+   "Ethiopia": "never became a colony, though Italy occupied it from 1936 to 1941",
+   "Liberia": "independent since 1847",
+   "Egypt": "independent on paper since 1922",
+   "Libya": "independent since 1951",
+   "Sudan": "independent since 1956",
+   "Morocco": "independent since 1956",
+   "Tunisia": "independent since 1956",
+   "Ghana": "independent since 1957",
+   "Guinea": "independent since 1958",
+   "South Africa": "governed itself since 1910, with power kept by its white minority"
+  },
+  "l": {
+   "Algeria": [
+    "France",
+    1962
+   ],
+   "Angola": [
+    "Portugal",
+    1975
+   ],
+   "Botswana": [
+    "Britain",
+    1966
+   ],
+   "Burundi": [
+    "Belgium",
+    1962
+   ],
+   "Rwanda": [
+    "Belgium",
+    1962
+   ],
+   "Djibouti": [
+    "France",
+    1977
+   ],
+   "Equatorial Guinea": [
+    "Spain",
+    1968
+   ],
+   "Eritrea": [
+    "Ethiopia, which it had been joined to in 1952",
+    1993
+   ],
+   "Gambia, The": [
+    "Britain",
+    1965
+   ],
+   "Guinea-Bissau": [
+    "Portugal",
+    1974
+   ],
+   "Kenya": [
+    "Britain",
+    1963
+   ],
+   "Lesotho": [
+    "Britain",
+    1966
+   ],
+   "Malawi": [
+    "Britain",
+    1964
+   ],
+   "Mozambique": [
+    "Portugal",
+    1975
+   ],
+   "Namibia": [
+    "South Africa",
+    1990
+   ],
+   "Sierra Leone": [
+    "Britain",
+    1961
+   ],
+   "Swaziland": [
+    "Britain",
+    1968
+   ],
+   "Tanzania, United Republic of": [
+    "Britain",
+    1961
+   ],
+   "Uganda": [
+    "Britain",
+    1962
+   ],
+   "Western Sahara": [
+    "Spain",
+    0
+   ],
+   "Zambia": [
+    "Britain",
+    1964
+   ],
+   "Zimbabwe": [
+    "Britain, with power kept by a white minority",
+    1980
+   ]
+  }
+ }
+}
