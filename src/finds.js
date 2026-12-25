@@ -77,6 +77,7 @@ const findScale = updateLabelScale; updateLabelScale = function () { findScale()
 const findPaint = paint; paint = function () { findPaint(); drawFinds(); };
 
 const findSources = (src, note = "Checked on 24 December 2026.") => `<details class="journey-detail journey-sources"><summary>Sources</summary>${src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}<p>${note} The drawings are ours.</p></details>`;
+const findParts = s => s.map(([h, t]) => `<section class="find-part"><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("");
 const lagosLine = c => { const d = km(LAGOS, c); return `<b>${fmt(Math.round(d / 10) * 10)} km</b> from Lagos, heading ${COMPASS_W[compass(bearing(LAGOS, c))]}`; };
 function findEnter(mode, hash) { if (S.mode !== mode) setMode(mode, true); else stopQuiz(); setHash(hash); }
 
@@ -96,7 +97,7 @@ function findShow(w) {
   setPanel(`<div class="finds-page"><div class="journey-top"><button class="back" data-mode-go="explore">← Globe</button><button class="lnk" data-act="findAll">${foundCount()} of ${findData().wonders.length} found</button></div>
     <div class="find-hero">${findIcon(w.art, "", "big")}<div><small>${first ? "You found it" : "Found"} · ${esc(w.n)}</small><h2>${esc(w.t)}</h2></div></div>
     <p class="lede">${esc(w.x)}</p>
-    ${w.s.map(([h, t]) => `<section class="find-part"><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}
+    ${findParts(w.s)}
     <div class="field-note"><b>Wonder about it</b><p>${esc(w.w)}</p></div>
     <p>${lagosLine(w.c)}.</p>
     <div class="btnrow"><button class="btn primary" data-act="findNext">Find another</button><button class="btn" data-act="findGo" data-kind="${w.go[1]}" data-to="${esc(w.go[2])}">${esc(w.go[0])}</button></div>
@@ -205,7 +206,7 @@ function raceHome() {
   findEnter("race", "ai"); raceMap(null);
   const {places, groups, now} = findData().race, seen = saved.race || {};
   setPanel(`<div class="finds-page"><button class="back" data-mode-go="explore">← Globe</button><div class="eyebrow">The AI race</div><h2>AI looks weightless. It isn’t.</h2>
-    <p class="lede">Behind every clever answer are rocks, machines, electricity, cables and people. Visit ten places that hold it up, and at each one ask: what if this stopped?</p>
+    <p class="lede">AI is a computer program that learned from huge numbers of examples. It runs on chips, tiny slices of silicon that do the sums, and the race is about who gets the best ones. Behind every clever answer are rocks, machines, electricity, cables and people. Visit ten places that hold it up, and at each one ask: what if this stopped?</p>
     <div class="btnrow"><button class="btn primary" data-act="raceNext">${Object.keys(seen).length ? "Carry on" : "Start with a rock"}</button></div>
     <section class="race-now"><small>${esc(now.t)} · ${esc(now.date)}</small><ul>${now.x.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p><b>${esc(now.w)}</b></p><p>This story is moving. Check the news for what has happened since.</p></section>
     ${groups.map(([id, n, colour]) => `<h4>${esc(n)}</h4><ul class="today-list">${places.filter(p => p.g === id).map(p => `<li><button class="today-row find-row" data-act="raceOpen" data-id="${p.id}">${findIcon(p.art, colour)}<span><b>${esc(p.t)}</b><small>${esc(p.n)}${seen[p.id] != null ? " · explored" : ""}</small></span></button></li>`).join("")}</ul>`).join("")}
@@ -219,12 +220,13 @@ function raceShow(p) {
   setPanel(`<div class="finds-page"><div class="journey-top"><button class="back" data-act="race">← The AI race</button><span>${i + 1} / ${places.length}</span></div>
     <div class="find-hero">${findIcon(p.art, g[2], "big")}<div><small>${esc(g[1])} · ${esc(p.n)}</small><h2>${esc(p.t)}</h2></div></div>
     <p class="lede">${esc(p.x)}</p>
+    ${findParts(p.s)}
     <h3>What if this stopped?</h3><p>${esc(p.q)}</p>
     ${done ? `<div class="today-verdict" role="status" id="race-verdict" tabindex="-1"><b>${pick === 0 ? "That’s our best reading too" : "We’d lean another way"}</b><p>You chose: ${esc(p.o[pick])}.${pick ? ` We’d say: <b>${esc(p.o[0])}</b>.` : ""}</p><p>${esc(p.r)}</p></div>
       <dl class="race-facts"><dt>Who could step in?</dt><dd>${esc(p.b)}</dd><dt>What nobody knows yet</dt><dd>${esc(p.u)}</dd></dl>
       <div class="btnrow"><button class="btn primary" data-act="raceOpen" data-id="${next.id}">Next: ${esc(next.n)}</button><button class="btn" data-act="raceAgain" data-id="${p.id}">Think again</button></div>`
       : `<div class="opts">${order.map(n => `<button data-act="racePick" data-id="${p.id}" data-i="${n}">${esc(p.o[n])}</button>`).join("")}</div>`}
-    ${findSources(p.src, "Checked on 24 December 2026. The “what if” answers are our interpretation of these facts.")}</div>`);
+    ${findSources(p.src, "Checked on 25 December 2026. The “what if” answers are our interpretation of these facts.")}</div>`);
 }
 const racePlace = el => findData().race.places.find(p => p.id === el.dataset.id);
 ACT.race = raceHome;

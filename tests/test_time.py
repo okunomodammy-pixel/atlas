@@ -28,6 +28,8 @@ source = lambda y: {g["properties"].get("NAME") for g in next(iter(hist[y]["obje
 years = [s[0] for s in T["stops"]]
 check("every stop has a map, in order, and ends today", years[-1] == "now" and years[:-1] == sorted(hist, key=int))
 places = [(y, x) for y, v in T["years"].items() for x in v["places"]]
+check("every old story gives the background before it begins, and is long enough to stand alone",
+      all(len(x["x"].split()) >= 25 and len(" ".join((x["x"], x["here"], x["power"], x["left"])).split()) >= 115 for _, x in places))
 check("1500, 1945 and 1960 each have eight places with three parts and sources", set(T["years"]) == {"1500", "1945", "1960"} and len(places) == 24
       and all(x[k] for _, x in places for k in ("n", "t", "here", "power", "left", "src")) and all(s[1].startswith("https://") for _, x in places for s in x["src"]))
 check("every question answers every choice", all(len(v["q"]["o"]) == len(v["q"]["r"]) == 4 for v in T["years"].values()))

@@ -37,6 +37,8 @@ check("written landings name real countries", len({s["c3"] for s in spins}) == 1
 check("ten AI places in five groups, each saying who could step in and what is unknown",
       len(places) == 10 and {p["g"] for p in race["places"]} == {g[0] for g in race["groups"]}
       and all(len(p["o"]) == 3 and p["b"] and p["u"] and p["src"] and p["c3"] in codes for p in race["places"]))
+check("every AI place says what it is and why it matters before it asks what if",
+      all(len(p["s"]) >= 3 and all(h and len(t.split()) >= 12 for h, t in p["s"]) and len((p["x"] + " " + " ".join(t for _, t in p["s"])).split()) >= 120 for p in race["places"]))
 check("the news box carries a date and sources", race["now"]["date"] and len(race["now"]["src"]) >= 2)
 links = [s[1] for x in wonders + race["places"] for s in x["src"]] + [s["src"][1] for s in spins if "src" in s] + [s[1] for s in race["now"]["src"]]
 check("every source is a secure link", all(u.startswith("https://") for u in links))

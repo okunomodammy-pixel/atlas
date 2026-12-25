@@ -10,7 +10,7 @@
    "stops": [
     {
      "ref": "time/1500/venice",
-     "say": "Printing made books cheaper and ideas harder to stop. Now printers, and the merchants who paid them, helped to decide what people could read. Rulers and churches soon worried about it.",
+     "say": "Books in Europe used to be copied by hand, so few people had any. Printing made them cheaper, and ideas became harder to stop. Now printers, and the merchants who paid them, helped to decide what people could read. Rulers and churches soon worried about it.",
      "next": "A press sent ideas out on paper. Today most of them cross the sea as light. Who owns the road they travel on?",
      "diff": "A printer chose what to print. A cable carries whatever is sent through it, but somebody still chooses where it goes."
     },
@@ -31,7 +31,7 @@
     },
     {
      "ref": "ai/abuja",
-     "say": "English makes up more than 40% of one of the biggest public collections of web pages. In late 2025, 24 African languages together made up less than 0.05%. N-ATLAS, Nigeria’s own open language model, is one answer.",
+     "say": "AI learns from what people have written, and English makes up more than 40% of one of the biggest public collections of web pages. In late 2025, 24 African languages together made up less than 0.05%. N-ATLAS, an AI made in Nigeria that learns from Yoruba, Hausa and Igbo voices, is one answer.",
      "also": "today/ai-yoruba"
     }
    ],
@@ -64,25 +64,25 @@
     },
     {
      "ref": "time/1960/baghdad",
-     "say": "Iran, Iraq, Kuwait, Saudi Arabia and Venezuela met here and formed OPEC. Selling together gave them a stronger voice. Nigeria joined in 1971.",
+     "say": "A few big Western companies pumped these countries’ oil and set its price. So Iran, Iraq, Kuwait, Saudi Arabia and Venezuela met here and formed a club, called OPEC. Together they were harder to ignore. Nigeria joined in 1971.",
      "next": "But what if you dig up most of something, and the next steps happen somewhere else?",
      "diff": "OPEC is a club of countries. With cobalt, one country does most of the digging."
     },
     {
      "ref": "journey/phone-in-hand/kolwezi",
-     "say": "DR Congo dug about 73% of the world’s cobalt in 2025. There are huge mines around this town, and people digging by hand too. Most of it is refined in other countries before it goes into a battery.",
+     "say": "Cobalt is a metal used in many phone and car batteries. DR Congo dug about 73% of the world’s supply in 2025. There are huge mines around this town, and people digging by hand too. Most of it is refined in other countries before it goes into a battery.",
      "next": "Mining a rock and earning the most from it are two different things. Go and see the step in the middle.",
      "diff": "The next stop is about other minerals, called rare earths. The rock changes. The question doesn’t."
     },
     {
      "ref": "ai/baotou",
-     "say": "In 2024 China did about 60% of the mining for magnet metals, but 91% of the refining. Plenty of countries have the rock. Far fewer do the hard, dirty part.",
+     "say": "Rare earths are the metals inside strong magnets, the kind that turn electric motors. In 2024 China did about 60% of the mining for them, but 91% of the refining, which means separating them and making them pure. Plenty of countries have the rock. Far fewer do the hard, dirty part.",
      "next": "Now bring the question home, to a country with plenty of oil that was still buying petrol.",
      "diff": "For China, refining is the strong link. For Nigeria, it was the weak one."
     },
     {
      "ref": "today/petrol",
-     "say": "Cars can’t run on crude oil. In 2023 Nigeria imported nearly 400,000 barrels of refined fuel a day. The Dangote refinery opened here in 2024, and by the middle of 2026 imports had fallen below 130,000.",
+     "say": "Cars can’t run on oil straight from the ground. It has to be refined into petrol first, and Nigeria’s own refineries were hardly working. In 2023 it imported nearly 400,000 barrels of refined fuel a day. The Dangote refinery opened here in 2024, and by the middle of 2026 imports had fallen below 130,000.",
      "c": [
       4.0,
       6.44
@@ -115,19 +115,19 @@
    "stops": [
     {
      "ref": "time/1500/benin",
-     "say": "Benin’s casters worked for the Oba’s palace. British troops looted it in 1897. In June 2025 the Netherlands handed 119 objects back to Nigeria. The British Museum still holds a large collection.",
+     "say": "The Oba was the king of Benin, in today’s Edo State, and his casters made brass heads and plaques for his palace. British troops attacked the city and looted it in 1897. In June 2025 the Netherlands handed 119 objects back to Nigeria. The British Museum still holds a large collection.",
      "next": "Benin’s treasures ended up in museums. Another African treasure ended up beside a road in Rome.",
      "diff": "Many of Benin’s works were small enough to carry off and scatter. The next one is a stone tower."
     },
     {
      "ref": "time/1960/rome",
-     "say": "Italian troops took this obelisk from Aksum, in Ethiopia, in 1937. In 1960 Abebe Bikila of Ethiopia ran past it, barefoot, to win the Olympic marathon. Italy sent it home in 2005.",
+     "say": "This obelisk is a carved stone tower from Aksum, in Ethiopia. Italy invaded Ethiopia in 1935, and its troops took the tower to Rome in 1937. In 1960 Abebe Bikila of Ethiopia ran past it, barefoot, to win the Olympic marathon. Italy sent it home in 2005.",
      "next": "Some treasures are carried off by an army. Others are carried off by the people who love them.",
      "diff": "The next story isn’t about theft, or about giving something back. It’s about neighbours hiding their own books so that they would survive."
     },
     {
      "ref": "find/timbuktu",
-     "say": "Armed groups took the city in 2012. Librarians and families packed old manuscripts into about 2,400 metal chests and slipped them out by road and river.",
+     "say": "Armed groups linked to al-Qaeda took this city in 2012 and began to smash its holy places. Families feared for their old handwritten books, which show how much West Africans had studied and written. In secret they packed them into about 2,400 metal chests and slipped them out by road and river.",
      "next": "A book fits in a chest. What can you keep when you’re allowed to take nothing?",
      "diff": "Timbuktu’s families chose to send their books away. The people in the next story had no choice."
     },
@@ -159,19 +159,19 @@
    "stops": [
     {
      "ref": "time/1500/istanbul",
-     "say": "Every ship between the Black Sea and the Mediterranean has to pass this city. In 1500 the Ottoman sultan ruled it.",
+     "say": "Every ship between the Black Sea and the Mediterranean has to pass this city, through a channel less than 1 km wide in places. Whoever holds the city can watch the ships, tax them or stop them. In 1500 that was the Ottoman sultan.",
      "next": "Nature made this narrow place. People dug the next one.",
      "diff": "There’s no other way out of the Black Sea by ship. Ships can avoid the next place, if they go all the way round Africa."
     },
     {
      "ref": "find/suez",
-     "say": "About 12% of the world’s trade normally uses this canal. In March 2021 one ship got stuck for six days, and at least 369 others had to wait.",
+     "say": "This canal, dug through Egypt, saves ships from sailing all the way round Africa. About 12% of the world’s trade normally uses it. In March 2021 one ship got stuck across it for six days, and at least 369 others had to wait.",
      "next": "That was an accident. What happens when people make a narrow place dangerous on purpose?",
      "diff": "In Suez the way was blocked. At the next stop it stayed open, but many ships stopped using it."
     },
     {
      "ref": "today/red-sea",
-     "say": "Ships were attacked near here from late 2023, so many went round southern Africa. That added about 12 days between Asia and Europe, and carrying goods cost more, even on other routes.",
+     "say": "This narrow strait is the southern way in to the Suez Canal. From late 2023 the Houthis, an armed group in Yemen, attacked ships near here and said it was because of the war in Gaza. So many ships went round southern Africa. That added about 12 days between Asia and Europe, and carrying goods cost more, even on other routes.",
      "next": "The last narrow place has no ships in it at all.",
      "diff": "A ship can take a longer road. For the most advanced chips there’s hardly another road to take. What’s scarce here is factories and skill, and not a stretch of water.",
      "c": [
@@ -184,7 +184,7 @@
     },
     {
      "ref": "ai/hsinchu",
-     "say": "One industry study estimated that in 2022 Taiwan had about 69% of the world’s capacity for the most advanced logic chips. New factories elsewhere take years to build."
+     "say": "Phones, cars and AI all need chips, and the best ones are extremely hard to make. One industry study estimated that in 2022 Taiwan had about 69% of the world’s capacity for the most advanced logic chips, the kind that do the thinking. New factories elsewhere take years to build."
     }
    ],
    "help": "Why powerful countries pay so much attention to small places. When there are few other ways to get something, whoever holds the narrow place matters to everyone. It also gives everyone else a reason to find another way.",

@@ -107,6 +107,7 @@ function timePlace(y, p) {
   S.quiz = {fit: () => flyToPoint(p.c, 1.9)};
   setPanel(`<div class="finds-page"><div class="journey-top"><button class="back" data-act="timeGo" data-y="${y}">← ${esc(timeName(y))}</button><span>${i + 1} / ${list.length}</span></div>
     <div class="find-hero">${findIcon(p.art, "", "big")}<div><small>${esc(p.n)} · ${esc(timeName(y))}</small><h2>${esc(p.t)}</h2></div></div>
+    <p class="lede">${esc(p.x)}</p>
     <section class="time-part"><h3>What was happening</h3><p>${esc(p.here)}</p></section>
     <section class="time-part"><h3>Who had the power</h3><p>${esc(p.power)}</p></section>
     <section class="time-part today"><h3>What it left behind</h3><p>${esc(p.left)}</p></section>
