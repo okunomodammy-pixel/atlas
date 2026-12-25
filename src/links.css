@@ -1,0 +1,10 @@
+/* Stories inside country pages, lessons and other stories */
+.stories-slot:not(:empty) { margin: 18px 0; }
+.stories-slot h3, .lesson-stories h3 { margin-bottom: 8px; }
+.stories-slot .today-list, .lesson-stories .today-list { margin: 0 0 10px; }
+.stories-more > summary { min-height: 44px; display: flex; align-items: center; font: 600 15px/1.4 var(--sans); color: var(--accent); cursor: pointer; }
+.stories-more > summary::before { content: "+"; width: 22px; font-size: 20px; }
+.stories-more[open] > summary::before { content: "–"; }
+.story-row .find-icon { flex: none; }
+.story-on { margin: 18px 0 4px; }
+.story-on .chip { min-height: 44px; }

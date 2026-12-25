@@ -446,6 +446,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 /* __TIME_CSS__ */
 /* __THREADS_CSS__ */
 /* __SEA_CSS__ */
+/* __LINKS_CSS__ */
 /* __FAMILY_CSS__ */
 /* __ROUNDS_CSS__ */
 /* __FILM_CSS__ */
@@ -494,7 +495,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
         <div class="search">
           <label for="q" class="vh">Search countries, capitals, cities and features</label>
           <svg class="sicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
-          <input id="q" type="search" placeholder="Search a country, city, sea…" autocomplete="off" enterkeyhint="search">
+          <input id="q" type="search" placeholder="Search a place or a story…" autocomplete="off" enterkeyhint="search">
           <kbd class="slash" aria-hidden="true">/</kbd>
           <div class="results" id="results" hidden></div>
         </div>
@@ -861,13 +862,16 @@ function searchIndex() {
   CONT.forEach(c => out.push({t: c, sub: "Continent", go: () => { setMode("regions"); openRegion(c); }, keys: c}));
   [...new Set(Object.values(D.facts).map(f => f.sub).filter(Boolean))].forEach(s => out.push({t: s, sub: "Region", go: () => { setMode("regions"); openRegion(null, s); }, keys: s}));
   return out; }
+/* A long list of towns should not push every story out of sight. */
+const keepStories = (list, q) => { const top = list.slice(0, 12), left = Math.max(0, (q.length > 2 ? 4 : 0) - top.filter(e => e.deep).length), more = list.slice(12).filter(e => e.deep).slice(0, left); return [...top.slice(0, 12 - more.length), ...more]; };
 let IDX = [], resIdx = -1, resList = [];
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 function doSearch(q) {
   const box = $("#results"); q = norm(q.trim());
   if (!q) { box.hidden = true; return; }
-  resList = IDX.map(e => { const t = norm(e.t), k = norm(e.keys); const s = t === q ? 0 : t.startsWith(q) ? 1 : k.includes(" " + q) || k.startsWith(q) ? 2 : k.includes(q) ? 3 : 9; return [s, e]; })
-    .filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || (a[1].sub.startsWith("Country") ? -1 : 0) - (b[1].sub.startsWith("Country") ? -1 : 0) || a[1].t.length - b[1].t.length).slice(0, 12).map(x => x[1]);
+  resList = IDX.map(e => { const t = norm(e.t), k = norm(e.keys); const s = t === q ? 0 : t.startsWith(q) ? 1 : k.includes(" " + q) || k.startsWith(q) ? 2 : k.includes(q) ? 3 : e.deep && q.length > 3 && e.deep().includes(q) ? 4 : 9; return [s, e]; })
+    .filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || (a[1].sub.startsWith("Country") ? -1 : 0) - (b[1].sub.startsWith("Country") ? -1 : 0) || a[1].t.length - b[1].t.length).map(x => x[1]);
+  resList = keepStories(resList, q);
   resIdx = -1;
   box.innerHTML = resList.length ? resList.map((e, i) => `<button data-i="${i}"><span>${esc(e.t)}</span><small>${esc(e.sub)}</small></button>`).join("") : `<div style="padding:10px 12px;color:var(--muted)">No match. Try another spelling.</div>`;
   box.hidden = false; }
@@ -920,6 +924,7 @@ function countryPanel(k) {
     <div class="tile"><small>Land neighbours</small><b>${nbs.length}</b><em>${f.land ? "landlocked" : f.b.length === 0 ? "island state" : "has a coast"}</em></div>
   </div>
   <div class="actrow"><button class="btn" data-act="share" data-c3="${esc(f.c3)}">Share</button>${f.un || f.obs ? `<button class="btn" data-act="vs" data-c3="${esc(f.c3)}">Compare</button>` : ""}<button class="btn" data-act="random">Surprise me</button>${S.sel === k && nbs.length ? `<button class="btn" data-act="walk" data-k="${k}">Next door</button>` : ""}</div>
+  <div class="stories-slot" data-k="${esc(k)}"></div>
   <dl class="facts">
     <dt>Centre (approx.)</dt><dd style="font-family:var(--mono);font-size:13px">${latStr(c[1])}, ${lonStr(c[0])}</dd>
     <dt>Exact area</dt><dd>${fmt(f.a)} km²</dd>
@@ -4741,5 +4746,6 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
 /* __TIME_JS__ */
 /* __THREADS_JS__ */
 /* __SEA_JS__ */
+/* __LINKS_JS__ */
 boot();
 </script>

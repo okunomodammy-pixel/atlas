@@ -44,6 +44,7 @@ python3 tests/test_finds.py         # things to find, spin and land, and the AI 
 python3 tests/test_time.py          # the time slider, 1500, 1945 and 1960, and the maps loading from their own file
 python3 tests/test_threads.py       # the four threads, followed with real taps, and every way into and out of them
 python3 tests/test_sea.py           # What if this route closed: all five gates, the ships, and every way in
+python3 tests/test_links.py         # stories in search, on country pages and beside lessons
 python3 tests/test_atlas_pipeline.py   # the atlas with pipeline figures, fallbacks, stale data, offline
 python3 build/verify.py            # optional: proves the build and data are reproducible
 ```
