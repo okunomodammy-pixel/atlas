@@ -93,8 +93,11 @@ with sync_playwright() as pw:
     check("an AI place can be shared by address", "Hsinchu" in p.inner_text("#panel"))
     p.click("[data-act=race]"); p.click("[data-mode-go=explore]")
     check("leaving puts the ordinary globe back", p.evaluate("!S.color && document.querySelector('#legend').hidden && !findActive"))
+    # A random spin above may or may not reach Anguilla, which has a story but is not one of the 194. Land there on purpose, so the total is always 195.
+    p.evaluate("spinLand(byC3.get('AIA'))")
+    kept = p.evaluate("[saved.found,saved.landed,saved.race]")
     p.reload(); p.wait_for_selector("#loading", state="hidden")
-    check("finds, landings and answers are remembered", p.evaluate("saved.found.length===12 && saved.landed.length===194 && Object.keys(saved.race).length===9"))
+    check("finds, landings and answers are remembered", p.evaluate("[saved.found,saved.landed,saved.race]") == kept and [len(x) for x in kept] == [12, 195, 9], [len(x) for x in kept])
     check("damaged saves are refused", p.evaluate("""[{found:[1]},{landed:'x'},{race:{a:7}}].every(x=>{try{cleanExplorerData({...structuredClone(saved),...x});return false}catch(e){return true}})"""))
     check("no script errors", not errors, errors); ctx.close()
 
