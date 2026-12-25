@@ -64,7 +64,7 @@ with sync_playwright() as pw:
     stood = []
     for go in ("ACT.findOpen({dataset:{id:'timbuktu'}})", "storyGo('time/1960/lagos')", "threadShow(threadBy('taken'),1)", "raceHome()", "ACT.seaAll()", "setProjection('equal');setMode('explore')"):
         p.evaluate("()=>{" + go + "}"); p.wait_for_timeout(1300); stood += [(go[:28], x) for x in p.evaluate(STAND) if "hides" not in x or go.startswith("setP")]
-    check("the same holds in every other view", not stood, stood); p.evaluate("saved.found=[];saved.times={};saved.threads={};store.set(saved);setProjection('globe');setMode('explore')"); p.wait_for_timeout(400)
+    check("the same holds in every other view", not stood, stood); p.evaluate("saved.found=[];saved.times=[];store.set(saved);setProjection('globe');setMode('explore')"); p.wait_for_timeout(400)
     check("every drawing exists", p.evaluate("[...D.finds.wonders,...D.finds.race.places].every(x=>FIND_ART[x.art])"))
     p.locator(".find[aria-label*='Malindi']").click()
     check("tapping one opens its story and counts it", "giraffe" in p.inner_text("#panel h2") and "1 of 12" in p.inner_text("#panel") and p.evaluate("location.hash") == "#find/giraffe")
