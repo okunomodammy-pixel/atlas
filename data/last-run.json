@@ -1,12 +1,12 @@
 {
- "time": "2026-12-24T22:35:57Z",
+ "time": "2026-12-25T09:13:24Z",
  "dry_run": false,
  "results": [
   {
    "indicator": "gdp_usd",
    "source": "imf",
    "code": "NGDPD",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-10",
    "places": 198,
    "hash": "00b4cb0660e5ff19",
@@ -16,7 +16,7 @@
    "indicator": "gdp_pc",
    "source": "imf",
    "code": "NGDPDPC",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-10",
    "places": 198,
    "hash": "d42a31086be1fafd",
@@ -26,7 +26,7 @@
    "indicator": "gdp_growth",
    "source": "imf",
    "code": "NGDP_RPCH",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-10",
    "places": 198,
    "hash": "43f31ddad289db7e",
@@ -36,7 +36,7 @@
    "indicator": "cpi_avg",
    "source": "imf",
    "code": "PCPIPCH",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-10",
    "places": 198,
    "hash": "45e2166545b206f1",
@@ -46,7 +46,7 @@
    "indicator": "ca",
    "source": "imf",
    "code": "BCA_NGDPD",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-10",
    "places": 197,
    "hash": "9a102c1dbe1cfa56",
@@ -56,7 +56,7 @@
    "indicator": "unemp",
    "source": "imf",
    "code": "LUR",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-10",
    "places": 118,
    "hash": "42467357a27c1ca4",
@@ -66,7 +66,7 @@
    "indicator": "gdp_pc_obs",
    "source": "worldbank",
    "code": "NY.GDP.PCAP.CD",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-12-16",
    "places": 212,
    "hash": "44b9537dd7708953",
@@ -81,7 +81,7 @@
    "indicator": "income_group",
    "source": "worldbank_country",
    "code": "incomeLevel",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": null,
    "places": 216,
    "hash": "8a39647d87cdb5d3",
@@ -91,7 +91,7 @@
    "indicator": "ng_cpi",
    "source": "nbs",
    "code": "cpi:All-Items",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "CPI Nov-2026",
    "places": 1,
    "hash": "5356d5655541a154",
@@ -105,42 +105,27 @@
    "indicator": "ng_cpi_core",
    "source": "nbs",
    "code": "cpi:Core",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "CPI Nov-2026",
    "places": 1,
    "hash": "89c551bb6524f0a8",
-   "status_counts": {
-    "observed": 13
-   },
-   "notes": [
-    "new edition: NBS, CPI Oct-2026 -> NBS, CPI Nov-2026",
-    "1 new periods"
-   ],
-   "outcome": "published"
+   "outcome": "no change"
   },
   {
    "indicator": "ng_cpi_food",
    "source": "nbs",
    "code": "cpi:Food",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "CPI Nov-2026",
    "places": 1,
    "hash": "80aed597822f1e3b",
-   "status_counts": {
-    "observed": 1
-   },
-   "notes": [
-    "new edition: NBS, CPI Oct-2026 -> NBS, CPI Nov-2026",
-    "1 new periods",
-    "Food inflation: the monthly history on the NBS page is malformed (10.84,8.89,12.12,14.31,16.06,16.96,17.52,20.31.19.57,19.59,19.13,17.94); only the latest month was used"
-   ],
-   "outcome": "published"
+   "outcome": "no change"
   },
   {
    "indicator": "ng_petrol",
    "source": "nbs",
    "code": "fuel:PMS",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "PMS May-2026",
    "places": 1,
    "hash": "cabef482a6cb26c5",
@@ -150,7 +135,7 @@
    "indicator": "ng_diesel",
    "source": "nbs",
    "code": "fuel:AGO",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "AGO May-2026",
    "places": 1,
    "hash": "a3931220ac2461ce",
@@ -160,7 +145,7 @@
    "indicator": "ng_kerosene",
    "source": "nbs",
    "code": "fuel:NHK",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "NHK May-2026",
    "places": 1,
    "hash": "0ff8ce3a6a56348c",
@@ -170,7 +155,7 @@
    "indicator": "ng_lpg",
    "source": "nbs",
    "code": "fuel:LPG",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "LPG April-2026",
    "places": 1,
    "hash": "5548ad874222af6a",
@@ -180,7 +165,7 @@
    "indicator": "ng_gdp_q",
    "source": "nbs",
    "code": "gdp:real_yoy",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "GDP Q1 2026",
    "places": 1,
    "hash": "f184737968954a49",
@@ -190,24 +175,17 @@
    "indicator": "ng_fx_usd",
    "source": "cbn",
    "code": "US DOLLAR:sellingrate",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-12-24",
    "places": 1,
    "hash": "62c1b686246fc29c",
-   "status_counts": {
-    "observed": 274
-   },
-   "notes": [
-    "new edition: CBN rates to 2026-12-18 -> CBN rates to 2026-12-24",
-    "4 new periods"
-   ],
-   "outcome": "published"
+   "outcome": "no change"
   },
   {
    "indicator": "debt",
    "source": "imf",
    "code": "GGXWDG_NGDP",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-10",
    "places": 193,
    "hash": "b90286717732c8e2",
@@ -217,19 +195,11 @@
    "indicator": "balance",
    "source": "worldbank",
    "code": "NE.RSB.GNFS.ZS",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-12-16",
    "places": 184,
    "hash": "d467b99a711a9eb8",
-   "status_counts": {
-    "reported": 883
-   },
-   "notes": [
-    "new edition: WDI, updated 2026-11-11 -> WDI, updated 2026-12-16",
-    "369 values revised within the threshold",
-    "26 new country-years"
-   ],
-   "outcome": "held for review",
+   "outcome": "held for review (unchanged since last run)",
    "review": [
     "20 revisions beyond the threshold {'abs': 8}: ARE 2021: 18.37579809104 -> 32.4910569652838; ARE 2022: 18.3623169307558 -> 35.9440901279349; CAF 2021: -17.7042000015938 -> -9.11825427912442; CAF 2022: -20.6325700043215 -> -7.78257993192838; CAF 2025: -14.2171358383446 -> -5.68443857244849; GAB 2022: 43.0943775365891 -> 25.0972321074377; GAB 2023: 35.9779022414204 -> 24.2640633814225; GAB 2024: 37.109791445146 -> 25.7258022895204; GAB 2025: 26.0932849901729 -> 13.0894421308839; GIN 2021: -2.7582662326144 -> 21.218386962847; GIN 2022: -3.32796982965131 -> 12.3863419902452; GIN 2023: -7.56540065962922 -> 17.0371141503023; GIN 2024: -14.9918041906303 -> 12.5253666679122; GIN 2025: -20.8541420666124 -> 10.6517450262411; GMB 2025: -36.7105303073071 -> -20.846375376407; LBN 2021: -26.7773650170967 -> -50.1163091624547; LBN 2022: -45.2307197735727 -> -62.4918563017618; LBY 2025: 5.76837605260171 -> -5.63250437887647; SOM 2024: -67.9034010194702 -> -53.3851635892452; SOM 2025: -69.5664553107758 -> -54.3675381592867",
     "3 large year-on-year movements in new or changed values (threshold {'abs': 30}): MAC 2022->2023: -0.784840346165324 -> 38.9591821757365; TLS 2022->2023: 13.4546161452149 -> -43.4649070436006; TLS 2023->2024: -43.4649070436006 -> -73.9511737530805"
@@ -240,50 +210,31 @@
    "indicator": "asylum",
    "source": "worldbank",
    "code": "SM.POP.RHCR.EA",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-12-16",
    "places": 184,
    "hash": "1768f3e26daab189",
-   "status_counts": {
-    "reported": 886
-   },
-   "notes": [
-    "new edition: WDI, updated 2026-11-11 -> WDI, updated 2026-12-16"
-   ],
-   "outcome": "published"
+   "outcome": "no change"
   },
   {
    "indicator": "origin",
    "source": "worldbank",
    "code": "SM.POP.RHCR.EO",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-12-16",
    "places": 202,
    "hash": "ec3c85d620fffcc3",
-   "status_counts": {
-    "reported": 985
-   },
-   "notes": [
-    "new edition: WDI, updated 2026-11-11 -> WDI, updated 2026-12-16"
-   ],
-   "outcome": "published"
+   "outcome": "no change"
   },
   {
    "indicator": "jobs",
    "source": "worldbank",
    "code": "SL.UEM.TOTL.ZS",
-   "time": "2026-12-24T22:35:57Z",
+   "time": "2026-12-25T09:13:24Z",
    "edition": "2026-12-16",
    "places": 187,
    "hash": "6c61ff7f2b9acd2f",
-   "status_counts": {
-    "reported": 921
-   },
-   "notes": [
-    "new edition: WDI, updated 2026-11-11 -> WDI, updated 2026-12-16",
-    "5 values revised within the threshold"
-   ],
-   "outcome": "published"
+   "outcome": "no change"
   }
  ]
 }
