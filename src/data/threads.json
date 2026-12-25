@@ -1,0 +1,204 @@
+{
+ "threads": [
+  {
+   "id": "heard",
+   "t": "Who gets to be heard?",
+   "q": "Who decides what a whole society knows and believes?",
+   "c": "#7D5BA6",
+   "art": "speech",
+   "x": "Start with a printing press and finish with a machine that is learning to speak Yoruba. At each stop, ask who holds the microphone.",
+   "stops": [
+    {
+     "ref": "time/1500/venice",
+     "say": "Printing made books cheaper and ideas harder to stop. Now printers, and the merchants who paid them, helped to decide what people could read. Rulers and churches soon worried about it.",
+     "next": "A press sent ideas out on paper. Today most of them cross the sea as light. Who owns the road they travel on?",
+     "diff": "A printer chose what to print. A cable carries whatever is sent through it, but somebody still chooses where it goes."
+    },
+    {
+     "ref": "ai/lagos",
+     "say": "About 99% of the internet traffic between countries runs through cables on the seabed. One of the newest, 2Africa, comes ashore here. Its leading backer is Meta, an American company.",
+     "next": "So the message has arrived. Being heard is one thing. Being believed is another.",
+     "diff": "A cable is a machine outside you. The next stop is inside your head."
+    },
+    {
+     "ref": "today/rumour",
+     "say": "A sentence you’ve met before is easier to take in, and your mind can mistake easy for true. In experiments this happened even to people who knew the right answer.",
+     "next": "So it matters whose words get repeated most. AI learns from words that people have already put on the web. Whose are missing?",
+     "diff": "You can be fooled by what you hear too often. An AI has another problem as well: it knows little about things that were never written down.",
+     "n": "Inside your head",
+     "art": "head",
+     "t": "The tenth time you hear it"
+    },
+    {
+     "ref": "ai/abuja",
+     "say": "English makes up more than 40% of one of the biggest public collections of web pages. In late 2025, 24 African languages together made up less than 0.05%. N-ATLAS, Nigeria’s own open language model, is one answer.",
+     "also": "today/ai-yoruba"
+    }
+   ],
+   "help": "Why governments, companies and campaigners compete over newspapers, cables, apps and now AI. Whoever controls the channel has an advantage. You can still ask who is speaking, who paid for it, and who is missing.",
+   "think": "Whose voice do you hear every day without choosing to? Whose do you almost never hear?",
+   "go": [
+    [
+     "An AI gives you a perfect answer. What do you do first?",
+     "today/ai-source"
+    ],
+    [
+     "The people who taught the machine",
+     "ai/nairobi"
+    ]
+   ]
+  },
+  {
+   "id": "ground",
+   "t": "What’s under the ground?",
+   "q": "Why doesn’t treasure under your feet always make a country rich?",
+   "c": "#D98A12",
+   "art": "rock",
+   "x": "Follow gold, oil and two kinds of rock, and end up at a petrol station in Lagos. Watch who digs, who does the clever part, and who sets the price.",
+   "stops": [
+    {
+     "ref": "time/1500/mina",
+     "say": "Portugal built this fort in 1482 to trade for gold. It held the fort by the sea. The gold, and the roads to it, were in African hands.",
+     "next": "Nearly five hundred years later the treasure was oil, and five countries were tired of other people naming the price.",
+     "diff": "At Elmina the power was shared. By 1960 a few big Western companies had been setting the price of oil on their own."
+    },
+    {
+     "ref": "time/1960/baghdad",
+     "say": "Iran, Iraq, Kuwait, Saudi Arabia and Venezuela met here and formed OPEC. Selling together gave them a stronger voice. Nigeria joined in 1971.",
+     "next": "But what if you dig up most of something, and the next steps happen somewhere else?",
+     "diff": "OPEC is a club of countries. With cobalt, one country does most of the digging."
+    },
+    {
+     "ref": "journey/phone-in-hand/kolwezi",
+     "say": "DR Congo dug about 73% of the world’s cobalt in 2025. There are huge mines around this town, and people digging by hand too. Most of it is refined in other countries before it goes into a battery.",
+     "next": "Mining a rock and earning the most from it are two different things. Go and see the step in the middle.",
+     "diff": "The next stop is about other minerals, called rare earths. The rock changes. The question doesn’t."
+    },
+    {
+     "ref": "ai/baotou",
+     "say": "In 2024 China did about 60% of the mining for magnet metals, but 91% of the refining. Plenty of countries have the rock. Far fewer do the hard, dirty part.",
+     "next": "Now bring the question home, to a country with plenty of oil that was still buying petrol.",
+     "diff": "For China, refining is the strong link. For Nigeria, it was the weak one."
+    },
+    {
+     "ref": "today/petrol",
+     "say": "Cars can’t run on crude oil. In 2023 Nigeria imported nearly 400,000 barrels of refined fuel a day. The Dangote refinery opened here in 2024, and by the middle of 2026 imports had fallen below 130,000.",
+     "c": [
+      4.0,
+      6.44
+     ],
+     "n": "Lekki, Lagos",
+     "art": "barrel",
+     "t": "Selling oil, buying petrol"
+    }
+   ],
+   "help": "Why countries build refineries, team up on prices, or try to stop raw rock leaving. Treasure in the ground is only the start. Skills, electricity, fair dealing and a strong hand in bargaining help to decide who gets rich from it.",
+   "think": "Say your country finds something the whole world wants. What would you build first, and who would you not want to depend on?",
+   "go": [
+    [
+     "The ten places behind the AI race",
+     "ai"
+    ],
+    [
+     "Léopoldville, 1960: the speech nobody expected",
+     "time/1960/kinshasa"
+    ]
+   ]
+  },
+  {
+   "id": "taken",
+   "t": "Taken, and coming home",
+   "q": "Who should look after the past, and who gets to decide?",
+   "c": "#C2412D",
+   "art": "bronze",
+   "x": "A palace, a stolen monument, a midnight rescue and a snack. Four ways that something precious can leave home.",
+   "stops": [
+    {
+     "ref": "time/1500/benin",
+     "say": "Benin’s casters worked for the Oba’s palace. British troops looted it in 1897. In June 2025 the Netherlands handed 119 objects back to Nigeria. The British Museum still holds a large collection.",
+     "next": "Benin’s treasures ended up in museums. Another African treasure ended up beside a road in Rome.",
+     "diff": "Many of Benin’s works were small enough to carry off and scatter. The next one is a stone tower."
+    },
+    {
+     "ref": "time/1960/rome",
+     "say": "Italian troops took this obelisk from Aksum, in Ethiopia, in 1937. In 1960 Abebe Bikila of Ethiopia ran past it, barefoot, to win the Olympic marathon. Italy sent it home in 2005.",
+     "next": "Some treasures are carried off by an army. Others are carried off by the people who love them.",
+     "diff": "The next story isn’t about theft, or about giving something back. It’s about neighbours hiding their own books so that they would survive."
+    },
+    {
+     "ref": "find/timbuktu",
+     "say": "Armed groups took the city in 2012. Librarians and families packed old manuscripts into about 2,400 metal chests and slipped them out by road and river.",
+     "next": "A book fits in a chest. What can you keep when you’re allowed to take nothing?",
+     "diff": "Timbuktu’s families chose to send their books away. The people in the next story had no choice."
+    },
+    {
+     "ref": "find/akara",
+     "say": "Enslaved West Africans carried this recipe across the Atlantic in their heads. Akara became acarajé, and Brazil now protects the sellers’ craft as national heritage."
+    }
+   ],
+   "help": "Why countries argue over museums, statues, songs and food. An object can carry a people’s memory, so the argument is about who tells the story as well as who owns the thing.",
+   "think": "A museum has looked after something for more than a hundred years. Does that give it a right to keep it? What would change your mind?",
+   "go": [
+    [
+     "The beads that travelled to Igbo-Ukwu",
+     "find/igbo"
+    ],
+    [
+     "Did the statues walk?",
+     "find/moai"
+    ]
+   ]
+  },
+  {
+   "id": "narrow",
+   "t": "Narrow places",
+   "q": "How can one small place hold up the whole world?",
+   "c": "#2F7FB5",
+   "art": "ship",
+   "x": "Squeeze past Istanbul, get stuck in Suez, take the long way round Africa, and finish at a narrow place with no water in it.",
+   "stops": [
+    {
+     "ref": "time/1500/istanbul",
+     "say": "Every ship between the Black Sea and the Mediterranean has to pass this city. In 1500 the Ottoman sultan ruled it.",
+     "next": "Nature made this narrow place. People dug the next one.",
+     "diff": "There’s no other way out of the Black Sea by ship. Ships can avoid the next place, if they go all the way round Africa."
+    },
+    {
+     "ref": "find/suez",
+     "say": "About 12% of the world’s trade normally uses this canal. In March 2021 one ship got stuck for six days, and at least 369 others had to wait.",
+     "next": "That was an accident. What happens when people make a narrow place dangerous on purpose?",
+     "diff": "In Suez the way was blocked. At the next stop it stayed open, but many ships stopped using it."
+    },
+    {
+     "ref": "today/red-sea",
+     "say": "Ships were attacked near here from late 2023, so many went round southern Africa. That added about 12 days between Asia and Europe, and carrying goods cost more, even on other routes.",
+     "next": "The last narrow place has no ships in it at all.",
+     "diff": "A ship can take a longer road. For the most advanced chips there’s hardly another road to take. What’s scarce here is factories and skill, and not a stretch of water.",
+     "c": [
+      43.3,
+      12.6
+     ],
+     "n": "Bab el-Mandeb",
+     "art": "detour",
+     "t": "The long way round"
+    },
+    {
+     "ref": "ai/hsinchu",
+     "say": "One industry study estimated that in 2022 Taiwan had about 69% of the world’s capacity for the most advanced logic chips. New factories elsewhere take years to build."
+    }
+   ],
+   "help": "Why powerful countries pay so much attention to small places. When there are few other ways to get something, whoever holds the narrow place matters to everyone. It also gives everyone else a reason to find another way.",
+   "think": "What’s the narrow place in your own life: the one road, app or person that everything depends on? What would your spare route be?",
+   "go": [
+    [
+     "Rival armies are neighbours here",
+     "spin/DJI"
+    ],
+    [
+     "The machine that makes the chips",
+     "ai/veldhoven"
+    ]
+   ]
+  }
+ ]
+}

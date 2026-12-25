@@ -42,12 +42,13 @@ let findShown = "", findActive = null;
 function findList() {
   if (S.mode === "race") return findData().race.places.map(p => ({id: p.id, n: p.n, c: p.c, art: p.art, colour: raceGroup(p.g)[2], open: () => raceShow(p)}));
   if (S.mode === "time") return timeStickers();
+  if (S.mode === "thread") return threadStickers();
   const home = S.mode === "explore" && !S.sel && !S.theme && !S.color && !S.tool && !S.quiz && !VIEW.length;
   return home || S.mode === "find" ? findData().wonders.map(w => ({id: w.id, n: w.n, c: w.c, art: w.art, met: (saved.found || []).includes(w.id), open: () => findShow(w)})) : [];
 }
 function drawFinds() {
   if (!D.finds || !G.finds) return;
-  const list = findList(), key = ["race", "time"].includes(S.mode) ? S.mode : list.length ? "wonders" : "";
+  const list = findList(), key = ["race", "time", "thread"].includes(S.mode) ? S.mode : list.length ? "wonders" : "";
   $("#spinbtn").hidden = !["explore", "find", "spin"].includes(S.mode);
   if (key !== findShown) { findShown = key; svg.attr("role", key ? "group" : "img"); }
   const g = G.finds.selectAll("g.find").data(list, d => d.id).join(enter => {
@@ -57,7 +58,7 @@ function drawFinds() {
     n.append("g").attr("clip-path", "url(#findclip)").html(d => findDraw(d.art, d.colour));
     return n;
   }).attr("class", d => `find${d.met ? " met" : ""}${d.id === findActive ? " on" : ""}`)
-    .attr("aria-label", d => `${S.mode === "race" ? "AI race" : S.mode === "time" ? "In " + timeYear : d.met ? "Found" : "Something to find"}: ${d.n}`)
+    .attr("aria-label", d => `${S.mode === "race" ? "AI race" : S.mode === "time" ? "In " + timeYear : S.mode === "thread" ? "On this thread" : d.met ? "Found" : "Something to find"}: ${d.n}`)
     .on("click", (e, d) => { e.stopPropagation(); d.open(); })
     .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); d.open(); } });
   // Neighbours never cover each other: the later one waits until there is room, so zooming in uncovers more.
