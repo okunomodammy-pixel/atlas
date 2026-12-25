@@ -1,0 +1,884 @@
+{
+ "note": "Sea paths simplified from the searoute package (Apache-2.0), which adapts Eurostat's SeaRoute network. Extra days assume about 14 knots.",
+ "things": [
+  [
+   "petrol",
+   "Petrol",
+   "barrel"
+  ],
+  [
+   "bread",
+   "Bread",
+   "wheat"
+  ],
+  [
+   "goods",
+   "Phones and clothes",
+   "crate"
+  ],
+  [
+   "oil",
+   "Nigeria’s oil money",
+   "coin"
+  ]
+ ],
+ "links": {
+  "find/suez": "suez",
+  "today/red-sea": "suez",
+  "today/petrol": "hormuz",
+  "time/1500/istanbul": "turkish",
+  "time/1960/baghdad": "hormuz"
+ },
+ "gates": [
+  {
+   "id": "hormuz",
+   "n": "Strait of Hormuz",
+   "where": "Between Iran and Oman",
+   "c": [56.5, 26.5],
+   "art": "barrel",
+   "col": "#C2412D",
+   "near": [
+    "364",
+    "512",
+    "784",
+    "634",
+    "414",
+    "368",
+    "048"
+   ],
+   "x": "A narrow bend of sea between Iran and Oman. Iraq, Kuwait, Qatar, the Emirates and Saudi Arabia all have oil on the shores behind it, and for most of that oil this is the only way out by ship. In early 2025, about a quarter of all the oil that travels by sea came through here.",
+   "before": [
+    [
+     "gulf-china",
+     "sea"
+    ],
+    [
+     "gulf-europe",
+     "sea"
+    ]
+   ],
+   "after": [
+    [
+     "saudi-pipe",
+     "land"
+    ],
+    [
+     "uae-pipe",
+     "land"
+    ]
+   ],
+   "old": [
+    "gulf-china",
+    "gulf-europe"
+   ],
+   "stuck": [
+    [50.4, 27.6],
+    [51.6, 26.5],
+    [53.2, 26],
+    [54.8, 25.9],
+    [59.2, 24.6],
+    [61, 23]
+   ],
+   "view": [
+    [62, 18],
+    1
+   ],
+   "view2": [
+    [52, 25],
+    3.4
+   ],
+   "road": "No way round",
+   "extra": "",
+   "go": "Look behind the gate: that sea is a dead end. Ships inside have to wait, and ships outside turn back. Two pipelines (the dotted lines) can carry some oil over land to another coast, but they had room for only about 4.7 million extra barrels a day. Nearly 21 million used to pass here by ship.",
+   "ask": "Nigeria pumps its own oil. So what happens to the price of petrol in Lagos?",
+   "o": [
+    "It gets cheaper",
+    "It stays the same",
+    "It goes up"
+   ],
+   "a": 2,
+   "why": "It goes up. Oil is sold around the world at roughly one price. When a big share of it is stuck behind a gate, everyone rushes to buy what is left, Nigeria’s oil included. The big refinery in Lagos has to pay those higher prices for its crude too, and some of that crude comes from abroad.",
+   "lagos": {
+    "petrol": [
+     2,
+     "Follows the world price of oil"
+    ],
+    "bread": [
+     1,
+     "Diesel moves the flour and often runs the bakery"
+    ],
+    "goods": [
+     1,
+     "Ships and lorries burn fuel too"
+    ],
+    "oil": [
+     2,
+     "Each barrel Nigeria sells earns more"
+    ]
+   },
+   "real": [
+    "This one really happened",
+    "At the end of February 2026, the United States and Israel went to war with Iran, and ships almost stopped using the strait. The average price of petrol in Nigeria went from ₦1,051 a litre in February to ₦1,289 in March, about 23% more in one month. In Lagos it averaged ₦1,163, the lowest in the country. It isn’t over. From July to September, less than half the usual oil got through, and in December tankers were still being attacked."
+   ],
+   "help": "Why a war thousands of kilometres away can reach a filling station in Ajah within days. And why having your own oil doesn’t keep you safe from the world price.",
+   "think": "If a country has its own oil, should its people pay less for petrol than the rest of the world? Who would pay for the difference?",
+   "src": [
+    [
+     "US Energy Information Administration, World oil transit chokepoints",
+     "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+    ],
+    [
+     "US Energy Information Administration, oil through each chokepoint up to September 2026",
+     "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php"
+    ],
+    [
+     "UN Trade and Development, Strait of Hormuz disruptions, 2026",
+     "https://unctad.org/publication/strait-hormuz-disruptions-implications-global-trade-and-development"
+    ],
+    [
+     "Business Post Nigeria, petrol prices in March 2026 (National Bureau of Statistics figures)",
+     "https://businesspost.ng/general/petrol-prices-in-nigeria-rise-22-55-in-march-2026-on-hormuz-closure/"
+    ],
+    [
+     "BBC News Pidgin, Africa and the Strait of Hormuz, March 2026",
+     "https://www.bbc.com/pidgin/articles/cx2r4vrn07ro"
+    ],
+    [
+     "Oil & Gas Journal, Iran war and oil markets, updated 17 December 2026",
+     "https://www.ogj.com/IranWar"
+    ]
+   ]
+  },
+  {
+   "id": "suez",
+   "n": "Suez Canal and Red Sea",
+   "where": "Between Africa and Arabia",
+   "c": [32.55, 30.3],
+   "art": "ship",
+   "col": "#0D6070",
+   "near": [
+    "818",
+    "887",
+    "262",
+    "232"
+   ],
+   "x": "In 1869 a canal opened through the Egyptian desert and joined two seas. A ship from China to Europe could now cut through the Red Sea instead of sailing all the way round Africa. In 2023, more than a fifth of the world’s sea containers went this way.",
+   "before": [
+    [
+     "china-europe",
+     "sea"
+    ],
+    [
+     "china-lagos",
+     "lagos"
+    ]
+   ],
+   "after": [
+    [
+     "china-europe-cape",
+     "sea"
+    ],
+    [
+     "china-lagos",
+     "lagos"
+    ]
+   ],
+   "old": [
+    "china-europe"
+   ],
+   "view": [
+    [62, 14],
+    1
+   ],
+   "view2": [
+    [58, 2],
+    1
+   ],
+   "road": "Round the bottom of Africa",
+   "extra": "About 6,100 km further, or 10 to 12 more days at sea",
+   "go": "Ships between China and Europe turn away and sail right round Africa. Now find the gold line. That is a ship from China to Lagos, and it hasn’t moved at all. It was already going round the Cape.",
+   "ask": "The ship to Lagos never needed the canal. So what happens to the price of sending a container there?",
+   "o": [
+    "Nothing. Its route is the same",
+    "It goes up a little",
+    "It more than doubles"
+   ],
+   "a": 2,
+   "why": "It more than doubled. A ship that takes the long way is busy for longer, so there are fewer free ships in the world. Everybody has to compete for the ones that are left, including people whose own route never changed.",
+   "lagos": {
+    "petrol": [
+     1,
+     "Fuel ships take longer trips as well"
+    ],
+    "bread": [
+     1,
+     "Wheat needs ships too"
+    ],
+    "goods": [
+     2,
+     "Phones, clothes and spare parts come in containers"
+    ],
+    "oil": [
+     1,
+     "Buyers in Europe may want oil from nearer home"
+    ]
+   },
+   "real": [
+    "What happened in 2024",
+    "From late 2023, Houthi fighters in Yemen attacked ships near the southern end of the Red Sea. Most big shipping lines went round Africa instead. The canal itself was never shut. By the middle of 2024, sending one container from Shanghai to West Africa cost about $5,563, up 137% on late 2023. Some lines had begun to come back when the war with Iran started in 2026, and they turned away again. Long before that, a war kept the canal shut for eight years, from 1967 to 1975."
+   ],
+   "help": "Why prices in Lagos can jump because of a place your goods never pass through. Ships are shared by the whole world, so trouble is shared too.",
+   "think": "A small armed group made most of the world’s big ships change their route. Whose job should it be to keep the sea open?",
+   "src": [
+    [
+     "UN Trade and Development, Navigating troubled waters, 2024",
+     "https://unctad.org/publication/navigating-troubled-waters-impact-global-trade-disruption-shipping-routes-red-sea-black"
+    ],
+    [
+     "UN Trade and Development, High freight rates strain global supply chains, 2024",
+     "https://unctad.org/news/high-freight-rates-strain-global-supply-chains-threaten-vulnerable-economies"
+    ],
+    [
+     "BBC News Pidgin, Africa and the Strait of Hormuz, March 2026",
+     "https://www.bbc.com/pidgin/articles/cx2r4vrn07ro"
+    ],
+    [
+     "Centre for Economic Policy Research, The 1967–75 Suez Canal closure",
+     "https://cepr.org/voxeu/columns/1967-75-suez-canal-closure-lessons-trade-and-trade-income-link"
+    ],
+    [
+     "Mighty Shipping, China to West Africa routes",
+     "https://www.mightyshipping.com/en/routes/china-to-west-africa"
+    ]
+   ]
+  },
+  {
+   "id": "malacca",
+   "n": "Strait of Malacca",
+   "where": "Between Malaysia and Indonesia",
+   "c": [101.2, 2.7],
+   "art": "detour",
+   "col": "#3F7467",
+   "near": [
+    "458",
+    "702",
+    "360"
+   ],
+   "x": "A long, thin sea between Malaysia and the Indonesian island of Sumatra, with Singapore at the end of it. More oil passes here than through any other narrow sea on Earth: over 23 million barrels a day in early 2025. Almost half of the oil being delivered was on its way to China.",
+   "before": [
+    [
+     "gulf-china",
+     "sea"
+    ],
+    [
+     "china-lagos-singapore",
+     "lagos"
+    ]
+   ],
+   "after": [
+    [
+     "gulf-china-sunda",
+     "sea"
+    ],
+    [
+     "gulf-china-lombok",
+     "sea"
+    ],
+    [
+     "china-lagos",
+     "lagos"
+    ]
+   ],
+   "old": [
+    "gulf-china"
+   ],
+   "view": [
+    [88, 6],
+    1
+   ],
+   "view2": [
+    [104, 0],
+    1.7
+   ],
+   "road": "Through other gaps in Indonesia",
+   "extra": "About 1,200 to 2,300 km further, or 2 to 4 more days at sea",
+   "go": "Indonesia is made of thousands of islands, so there are other gaps. Many ships could use the Sunda Strait. It is shallow in places, so the biggest tankers would go further east, past Bali, to the Lombok Strait. The gold line is a ship to Lagos. Many of those stop at Singapore, so it bends as well.",
+   "ask": "What would you notice first in a Lagos market?",
+   "o": [
+    "No new phones or clothes at all",
+    "Things arrive later and cost a bit more",
+    "Nothing would change"
+   ],
+   "a": 1,
+   "why": "Later, and a bit dearer. The way round is short, so the goods still come. But a few extra days for thousands of ships means fewer free ships, more fuel and dearer insurance. We saw with Suez how quickly that spreads.",
+   "lagos": {
+    "petrol": [
+     1,
+     "Oil still reaches Asia, only later"
+    ],
+    "bread": [
+     0,
+     "Nigeria’s wheat comes from the other direction"
+    ],
+    "goods": [
+     1,
+     "Many ships from China stop at Singapore on the way"
+    ],
+    "oil": [
+     1,
+     "Asian buyers may look for other sellers"
+    ]
+   },
+   "real": [
+    "This one is a thought experiment",
+    "We didn’t find a modern case of the whole strait being shut, so nobody knows exactly what would happen. But some people have planned for it. An oil pipeline already runs across Myanmar into China, so that some of China’s oil can skip the strait completely."
+   ],
+   "help": "Why China watches a sea so far from its own coast so closely. Being rich doesn’t help much if your oil has to come through a gate you don’t control.",
+   "think": "If most of what your family needs came through one gate, and somebody else held the key, what would you do about it?",
+   "src": [
+    [
+     "US Energy Information Administration, World oil transit chokepoints",
+     "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+    ],
+    [
+     "GIS Reports, The next chokepoint crisis could be in Southeast Asia",
+     "https://www.gisreportsonline.com/r/next-chokepoint-crisis/"
+    ],
+    [
+     "Hinrich Foundation, Why the Malacca Strait matters to global trade",
+     "https://www.hinrichfoundation.com/research/article/trade-geopolitics/why-the-malacca-strait-matters-to-global-trade"
+    ],
+    [
+     "Mighty Shipping, China to West Africa routes",
+     "https://www.mightyshipping.com/en/routes/china-to-west-africa"
+    ]
+   ]
+  },
+  {
+   "id": "turkish",
+   "n": "The Turkish Straits",
+   "where": "Through the middle of Istanbul",
+   "c": [29.05, 41.1],
+   "art": "wheat",
+   "col": "#A8640A",
+   "near": [
+    "792",
+    "804",
+    "643",
+    "642",
+    "100",
+    "268"
+   ],
+   "x": "Two thin channels in Türkiye, the Bosphorus and the Dardanelles. One runs right through the city of Istanbul. Behind them is the Black Sea, where Ukraine, Russia and Romania load ships with wheat to feed much of the world. This is the only way out for those ships.",
+   "before": [
+    [
+     "blacksea-lagos",
+     "lagos"
+    ],
+    [
+     "blacksea-europe",
+     "sea"
+    ]
+   ],
+   "after": [
+    [
+     "grain-train",
+     "land"
+    ]
+   ],
+   "old": [
+    "blacksea-lagos",
+    "blacksea-europe"
+   ],
+   "stuck": [
+    [31.2, 43.9],
+    [33.2, 43.2],
+    [35, 43.7],
+    [36.8, 43.2],
+    [25.2, 39.6],
+    [24.6, 38.6]
+   ],
+   "view": [
+    [14, 28],
+    1.1
+   ],
+   "view2": [
+    [28, 45],
+    3.2
+   ],
+   "road": "No way round",
+   "extra": "",
+   "go": "The Black Sea has one door, and you just shut it. Wheat can still leave by train, lorry and river (the dotted line), across Europe to other ports. But a train carries only a small part of what one ship can hold, so most of the wheat waits.",
+   "ask": "What would get more expensive in Lagos first?",
+   "o": [
+    "Bread",
+    "Rice",
+    "Phones"
+   ],
+   "a": 0,
+   "why": "Bread. Nigeria grows very little wheat and buys almost all of it from other countries. Wheat from around the Black Sea is usually the cheap kind, and bakers mix it with better wheat from the United States and Canada. When the cheap kind is stuck, everyone has to pay for the other.",
+   "lagos": {
+    "petrol": [
+     1,
+     "Some Russian and Kazakh oil leaves this way too"
+    ],
+    "bread": [
+     2,
+     "Flour is made from imported wheat"
+    ],
+    "goods": [
+     0,
+     "Containers from China don’t come this way"
+    ],
+    "oil": [
+     1,
+     "Less oil from there makes other oil worth more"
+    ]
+   },
+   "real": [
+    "Something close happened in 2022",
+    "The straits stayed open to trading ships, but the ports behind them were blocked. Russia invaded Ukraine in February 2022, and its navy kept Ukraine’s ports shut for more than four months. The world price of wheat rose from about $374 a tonne in January to $486 in March. Late that year, a baker in Abuja said a bag of flour that used to cost under ₦10,000 was now about ₦30,000. The war wasn’t the only reason. Diesel, sugar and butter had gone up as well."
+   ],
+   "help": "Why a war in Ukraine was felt at breakfast in Nigeria. And why whoever holds Istanbul has mattered so much for so many centuries.",
+   "think": "Nigeria grows plenty of cassava, millet and maize. Should more of our bread be made from them, even if it tastes different?",
+   "src": [
+    [
+     "World Grain, War in Ukraine impacting Nigerian flour millers, 2022",
+     "https://www.world-grain.com/articles/17650-war-in-ukraine-impacting-nigerian-flour-millers"
+    ],
+    [
+     "Council of the European Union, Ukrainian grain exports explained",
+     "https://www.consilium.europa.eu/en/infographics/ukrainian-grain-exports-explained/"
+    ],
+    [
+     "Pathfinders, Black Sea Grain Initiative (wheat prices)",
+     "https://www.sdg16.plus/policies/black-sea-grain-initiative/"
+    ],
+    [
+     "African Development Media Network, Nigeria’s taste for bread, 2022",
+     "https://www.admn.press/stories/inflaction-of-prices/223-how-russia-s-invasion-is-affecting-nigeria-s-taste-for-bread"
+    ],
+    [
+     "US Naval Institute, Turkey and the Montreux Convention, 2022",
+     "https://www.usni.org/magazines/proceedings/2022/march/turkey-montreux-convention-and-russian-navy-transits-turkish"
+    ],
+    [
+     "US Energy Information Administration, World oil transit chokepoints",
+     "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+    ]
+   ]
+  },
+  {
+   "id": "panama",
+   "n": "Panama Canal",
+   "where": "Between two oceans",
+   "c": [-79.75, 9.1],
+   "art": "lock",
+   "col": "#2F7FB5",
+   "near": [
+    "591"
+   ],
+   "x": "A canal that takes ships over a hill. Giant steps filled with water, called locks, lift each ship up to a lake and let it down to the ocean on the other side. Every crossing uses fresh water from that lake, so this is a gate the weather can close.",
+   "before": [
+    [
+     "china-ny",
+     "sea"
+    ]
+   ],
+   "after": [
+    [
+     "china-ny-suez",
+     "sea"
+    ],
+    [
+     "china-ny-cape",
+     "sea"
+    ]
+   ],
+   "old": [
+    "china-ny"
+   ],
+   "view": [
+    [-140, 25],
+    1
+   ],
+   "view2": [
+    [-14, 8],
+    1
+   ],
+   "road": "The other way round the world",
+   "extra": "About 3,200 km further through Suez, or 7,100 km round Africa: 5 to 11 more days",
+   "go": "Follow a ship from China to New York. It used to cross the Pacific. Now it heads the other way, past India, then through the Suez Canal or all the way round Africa. Close one gate and you crowd the next one.",
+   "ask": "How much would you feel this one in Lagos?",
+   "o": [
+    "A lot",
+    "A little",
+    "Not at all"
+   ],
+   "a": 1,
+   "why": "A little. Most of what Nigeria buys doesn’t come through Panama. But remember the lesson from Suez: longer trips keep ships busy, and everyone shares the same ships.",
+   "lagos": {
+    "petrol": [
+     1,
+     "American fuel for Asia takes a longer trip"
+    ],
+    "bread": [
+     0,
+     "Most of Nigeria’s wheat doesn’t cross here"
+    ],
+    "goods": [
+     1,
+     "Fewer free ships everywhere"
+    ],
+    "oil": [
+     0,
+     "Nigeria’s oil doesn’t go this way"
+    ]
+   },
+   "real": [
+    "The rain didn’t come",
+    "In 2023 a long drought left the lake too low. The canal cut its crossings from about 36 ships a day to 22 by early 2024, and long queues formed at both ends. It is a worry again now. November 2026 was the driest November on record there, and in early December the canal was letting 34 ships through each day."
+   ],
+   "help": "Why a dry season can do what we usually expect from a war. As the climate changes, water and weather can move prices too.",
+   "think": "The same lake gives people in Panama their drinking water. When it runs low, who should come first, the ships or the taps?",
+   "src": [
+    [
+     "US Energy Information Administration, World oil transit chokepoints",
+     "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+    ],
+    [
+     "UN Trade and Development, Navigating troubled waters, 2024",
+     "https://unctad.org/publication/navigating-troubled-waters-impact-global-trade-disruption-shipping-routes-red-sea-black"
+    ],
+    [
+     "Woodwell Climate Research Center, Drought, climate and the Panama Canal",
+     "https://www.woodwellclimate.org/drought-panama-canal-7-graphics/"
+    ],
+    [
+     "The Maritime Executive, Panama Canal after the driest November on record, December 2026",
+     "https://maritime-executive.com/article/panama-canal-cuts-neopanamax-draft-after-driest-november-on-record"
+    ]
+   ]
+  }
+ ],
+ "paths": {
+  "gulf-china": [
+   [50.24, 26.81],
+   [51.6, 26.3],
+   [56.76, 26.42],
+   [57.1, 25.5],
+   [60.4, 22.7],
+   [64.5, 20.08],
+   [68.8, 14.68],
+   [80.1, 5.8],
+   [90, 6.47],
+   [98.13, 5.81],
+   [100.6, 3.2],
+   [103.6, 1.1],
+   [104.48, 1.34],
+   [111.05, 11.61],
+   [112.97, 15.73],
+   [122.24, 28.58],
+   [122.89, 30.9],
+   [121.84, 31.26]
+  ],
+  "gulf-europe": [
+   [50.24, 26.81],
+   [51.6, 26.3],
+   [56.55, 26.51],
+   [60.4, 22.7],
+   [56.88, 17.38],
+   [45, 12],
+   [43.3, 12.7],
+   [42.54, 13.68],
+   [37, 23.6],
+   [33.23, 28.44],
+   [32.1, 31.7],
+   [23, 34.8],
+   [11, 37.5],
+   [3.1, 37.2],
+   [-5.75, 35.95],
+   [-9.25, 36.8],
+   [-9.98, 40.78],
+   [-9.5, 43],
+   [-6.7, 47.34],
+   [-5.5, 48.67],
+   [4.07, 51.99]
+  ],
+  "china-europe": [
+   [121.84, 31.26],
+   [122.89, 30.9],
+   [122.24, 28.58],
+   [112.97, 15.73],
+   [111.05, 11.61],
+   [104.48, 1.34],
+   [103.6, 1.1],
+   [100.6, 3.2],
+   [98.13, 5.81],
+   [90, 6.47],
+   [80.1, 5.8],
+   [59.89, 11.08],
+   [53.62, 13.3],
+   [45, 12],
+   [43.75, 12.4],
+   [42.54, 13.68],
+   [37, 23.6],
+   [33.23, 28.44],
+   [32.1, 31.7],
+   [23, 34.8],
+   [11, 37.5],
+   [3.1, 37.2],
+   [-5.75, 35.95],
+   [-9.25, 36.8],
+   [-9.98, 40.78],
+   [-9.5, 43],
+   [-6.7, 47.34],
+   [-5.5, 48.67],
+   [4.07, 51.99]
+  ],
+  "china-europe-cape": [
+   [121.84, 31.26],
+   [122.89, 30.9],
+   [122.24, 28.58],
+   [112.97, 15.73],
+   [110.03, 10.17],
+   [109.8, 3.7],
+   [107.25, -2.5],
+   [106.8, -5.2],
+   [100, -10],
+   [80.0, -21.41],
+   [72.36, -24.87],
+   [61.11, -28.95],
+   [52.46, -31.31],
+   [42.88, -33.13],
+   [18, -35],
+   [-10, -0.0],
+   [-17, 11],
+   [-18, 15],
+   [-18, 21],
+   [-15.13, 28.0],
+   [-15.17, 29.34],
+   [-10.06, 43.4],
+   [-5.5, 48.67],
+   [4.07, 51.99]
+  ],
+  "china-lagos": [
+   [121.84, 31.26],
+   [122.89, 30.9],
+   [122.24, 28.58],
+   [112.97, 15.73],
+   [110.03, 10.17],
+   [109.8, 3.7],
+   [107.25, -2.5],
+   [106.8, -5.2],
+   [95.06, -13.1],
+   [77.6, -22.54],
+   [64.68, -27.79],
+   [50.0, -31.84],
+   [35.01, -34.07],
+   [18, -35],
+   [14.53, -26.86],
+   [13.81, -22.91],
+   [11, -19],
+   [2.5, 5],
+   [3.41, 6.38]
+  ],
+  "gulf-china-sunda": [
+   [50.24, 26.81],
+   [51.6, 26.3],
+   [56.76, 26.42],
+   [57.1, 25.5],
+   [60.4, 22.7],
+   [64.5, 20.08],
+   [68.8, 14.68],
+   [80.1, 5.8],
+   [81.9, 5.9],
+   [90, -0.0],
+   [92.51, -2.54],
+   [104, -7],
+   [106.8, -5.2],
+   [107.25, -2.5],
+   [109.8, 3.7],
+   [110.03, 10.17],
+   [112.97, 15.73],
+   [122.24, 28.58],
+   [122.89, 30.9],
+   [121.84, 31.26]
+  ],
+  "gulf-china-lombok": [
+   [50.24, 26.81],
+   [51.6, 26.3],
+   [56.76, 26.42],
+   [57.1, 25.5],
+   [60.4, 22.7],
+   [64.5, 20.08],
+   [67.65, 15.72],
+   [77, 8],
+   [80.1, 5.8],
+   [81.9, 5.9],
+   [90, -0.0],
+   [92.51, -2.54],
+   [104, -7],
+   [115.6, -9.1],
+   [116.95, -5.4],
+   [118.45, -3.19],
+   [119.5, 1.1],
+   [119.5, 5.4],
+   [120.71, 11.96],
+   [119.4, 17],
+   [120, 19],
+   [120, 25.7],
+   [122.88, 30.18],
+   [122.89, 30.9],
+   [121.84, 31.26]
+  ],
+  "china-ny": [
+   [121.84, 31.26],
+   [122.9, 31.3],
+   [139.74, 41.26],
+   [143.4, 41.7],
+   [153.69, 46.2],
+   [161.44, 48.48],
+   [170.2, 50.24],
+   [174.14, 50.69],
+   [-180, 50],
+   [-167.34, 47.06],
+   [-152.4, 44.46],
+   [-134.55, 37.77],
+   [-116.13, 27.99],
+   [-111.01, 22.31],
+   [-105.5, 18],
+   [-81.4, 6.9],
+   [-79.67, 7.42],
+   [-79.49, 8.8],
+   [-80, 9.75],
+   [-73.9, 20],
+   [-74.01, 40.53]
+  ],
+  "china-ny-suez": [
+   [121.84, 31.26],
+   [122.89, 30.9],
+   [122.24, 28.58],
+   [112.97, 15.73],
+   [111.05, 11.61],
+   [104.48, 1.34],
+   [103.6, 1.1],
+   [100.6, 3.2],
+   [98.13, 5.81],
+   [90, 6.47],
+   [80.1, 5.8],
+   [59.89, 11.08],
+   [53.62, 13.3],
+   [45, 12],
+   [43.75, 12.4],
+   [42.54, 13.68],
+   [37, 23.6],
+   [33.23, 28.44],
+   [32.1, 31.7],
+   [23, 34.8],
+   [11, 37.5],
+   [3.1, 37.2],
+   [-5.75, 35.95],
+   [-20, 40],
+   [-38.33, 42.65],
+   [-51.04, 42.73],
+   [-69.5, 40.3],
+   [-74.01, 40.53]
+  ],
+  "china-ny-cape": [
+   [121.84, 31.26],
+   [122.89, 30.9],
+   [122.24, 28.58],
+   [112.97, 15.73],
+   [110.03, 10.17],
+   [109.8, 3.7],
+   [107.25, -2.5],
+   [106.8, -5.2],
+   [100, -10],
+   [80.0, -21.41],
+   [72.36, -24.87],
+   [61.11, -28.95],
+   [52.46, -31.31],
+   [42.88, -33.13],
+   [18, -35],
+   [10, -30],
+   [-2.65, -20.04],
+   [-6.63, -16.73],
+   [-14.3, -8],
+   [-54.69, 25.3],
+   [-74.01, 40.53]
+  ],
+  "blacksea-lagos": [
+   [37.83, 44.59],
+   [26.77, 40.44],
+   [24.06, 37.62],
+   [21.9, 38.35],
+   [9.14, 37.98],
+   [-5.75, 35.95],
+   [-7.1, 34.4],
+   [-8.75, 33.62],
+   [-13.96, 27.41],
+   [-18, 21],
+   [-18, 15],
+   [-17, 11],
+   [-11.5, 5.5],
+   [-7.5, 3.5],
+   [-6.47, 4.54],
+   [-4.03, 4.87],
+   [-2.09, 4.44],
+   [3.41, 6.38]
+  ],
+  "blacksea-europe": [
+   [37.83, 44.59],
+   [26.77, 40.44],
+   [24.06, 37.62],
+   [21.9, 38.35],
+   [15.7, 37.89],
+   [15.73, 38.37],
+   [13.4, 38.29],
+   [-5.75, 35.95],
+   [-9.25, 36.8],
+   [-9.98, 40.78],
+   [-8.5, 44.93],
+   [-5.5, 48.67],
+   [4.07, 51.99]
+  ],
+  "china-lagos-singapore": [
+   [121.84, 31.26],
+   [122.89, 30.9],
+   [122.24, 28.58],
+   [112.97, 15.73],
+   [111.05, 11.61],
+   [104.48, 1.34],
+   [103.6, 1.1],
+   [105.06, -2.17],
+   [106.1, -3],
+   [106.8, -5.2],
+   [95.06, -13.1],
+   [77.6, -22.54],
+   [64.68, -27.79],
+   [50.0, -31.84],
+   [35.01, -34.07],
+   [18, -35],
+   [14.53, -26.86],
+   [13.81, -22.91],
+   [11, -19],
+   [2.5, 5],
+   [3.41, 6.38]
+  ],
+  "saudi-pipe": [
+   [49.7, 25.9],
+   [44.5, 24.4],
+   [38.06, 24.09]
+  ],
+  "uae-pipe": [
+   [53.6, 23.8],
+   [56.36, 25.18]
+  ],
+  "grain-train": [
+   [30.7, 46.5],
+   [24, 49.8],
+   [18.65, 54.35]
+  ]
+ }
+}

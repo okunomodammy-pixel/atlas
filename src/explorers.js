@@ -27,7 +27,7 @@ function cleanExplorerData(value) {
   for (const r of Object.values(data.today || {})) {
     if (!plainObject(r) || [r, r.p].some(x => x != null && (!plainObject(x) || !Number.isInteger(x.g) || x.g<0 || !Number.isInteger(x.d) || x.d<0)) || (r.n != null && (typeof r.n!=="string" || r.n.length>600))) throw new Error("Invalid question record.");
   }
-  for (const key of ["found","landed","times"]) if (data[key] != null && (!Array.isArray(data[key]) || data[key].length>400 || data[key].some(x=>typeof x!=="string"))) throw new Error("Invalid globe record.");
+  for (const key of ["found","landed","times","sea"]) if (data[key] != null && (!Array.isArray(data[key]) || data[key].length>400 || data[key].some(x=>typeof x!=="string"))) throw new Error("Invalid globe record.");
   if (data.threads != null && (!plainObject(data.threads) || Object.values(data.threads).some(v=>!plainObject(v) || !Number.isInteger(v.i) || v.i<-1 || v.i>20 || typeof v.done!=="boolean"))) throw new Error("Invalid thread record.");
   if (data.threadNow != null && typeof data.threadNow!=="string") throw new Error("Invalid thread record.");
   if (data.timeq != null && (!plainObject(data.timeq) || Object.values(data.timeq).some(v=>![0,1,2,3].includes(v)))) throw new Error("Invalid time record.");

@@ -10,4 +10,4 @@ A thread is one big question pulled through stories the atlas already has. Conte
 - Addresses: `#thread/all`, `#thread/ground`, `#thread/ground/3`, `#thread/ground/end`.
 - Rule for everything new: don't just say what happened. Say what it helps explain.
 
-Next: 1945, then one simulation of a closed sea route.
+Next: see STAGE-8.
