@@ -845,7 +845,7 @@ function resetView() { svg.interrupt("orbit"); if (S.proj === "globe") { S.k = 1
 
 function setPins(list) { G.pins.selectAll("circle").data(list).join("circle").attr("class", "pin"); if (G.pinlab) { const lab = list.filter(d => d.t); G.pinlab.selectAll("text").data(lab).join("text").attr("dx", ".7em").text(d => d.t); G.countrylabels.style("opacity", lab.length > 3 ? .35 : null); } render(); }
 function setRoutes(list) { G.routes.selectAll("path").data(list).join("path").attr("class", d => "route" + (d.thin ? " thin" : "")); render(); }
-function banner(text) { const b = $("#banner"); if (text) { b.textContent = text; b.hidden = false; } else b.hidden = true; }
+function banner(text, corner) { const b = $("#banner"); b.classList.toggle("corner", !!corner); if (text) { b.textContent = text; b.hidden = false; } else b.hidden = true; }
 function legend(items) { const l = $("#legend"); l.classList.remove("open"); if (!items) { l.hidden = true; return; } l.innerHTML = items.map(([c, t]) => `<div><i style="background:var(${c})"></i>${esc(t)}</div>`).join(""); l.hidden = false; }
 
 /* ---------- names, search ---------- */

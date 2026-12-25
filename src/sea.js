@@ -69,7 +69,7 @@ function seaMap(move) {
   // The last step pulls back until Lagos is in sight too.
   const [c, k] = !shut ? g.view : step === "lagos" && g.view2[1] > 1.5 ? [d3.geoInterpolate(g.c, LAGOS)(.45), 1] : g.view2;
   S.quiz = {fit: () => flyToPoint(c, k)}; if (move || step === "lagos") S.quiz.fit();
-  banner(shut ? `${g.n}: closed` : null); drawFinds(); seaPlace();
+  banner(shut ? `${g.n}: closed` : null, true); drawFinds(); seaPlace();
 }
 function seaEnter(g, step) {
   const move = !seaView || seaView.g !== g || (seaView.step === "open") !== (step === "open") || S.mode !== "sea";

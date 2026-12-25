@@ -34,11 +34,11 @@ let threadView = null; // {t, i}: i is -1 at the start and one past the last sto
 const threadStickers = () => threadView ? threadView.t.stops.map((s, i) => ({...threadStop(s), id: threadView.t.id + "-" + i, met: i <= threadView.i, open: () => threadShow(threadView.t, i)})).filter(s => s.c) : [];
 function threadBorders(y) {
   const plain = () => { G.hist.selectAll("*").remove(); G.histlabels.selectAll("*").remove(); for (const g of ["countrylabels", "seas", "phys"]) G[g].attr("display", null); };
-  banner(y ? `The borders of ${y}` : null);
+  banner(y ? `The borders of ${y}` : null, true);
   if (!y) return plain();
   if (!D.hist) plain();
   const here = threadView, draw = () => { if (S.mode !== "thread" || threadView !== here) return; timeYear = y; timeSeen = null; drawEra(y, timeFill(y), timeArea); render(); };
-  loadHist().then(draw, () => { if (S.mode === "thread" && threadView === here) banner("The old borders need a connection. Showing today’s."); });
+  loadHist().then(draw, () => { if (S.mode === "thread" && threadView === here) banner("The old borders need a connection. Showing today’s.", true); });
 }
 function threadMap() {
   const {t, i} = threadView, at = t.stops.map(threadStop), now = at[i];

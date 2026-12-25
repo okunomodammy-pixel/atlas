@@ -1,6 +1,10 @@
 /* Stickers on the globe, and the three pages behind them. */
 :root { --race0: #D98A12; --race1: #2F7FB5; --race2: #C2412D; --race3: #1E8C86; --race4: #7D5BA6; }
 .find { cursor: pointer; outline: none; }
+.find .spot { fill: #dc5841; stroke: #fff6e2; stroke-width: 2.5; }
+.find .stalk { fill: none; stroke: #fff6e2; stroke-width: 4; stroke-linecap: round; }
+.banner.corner { left: 10px; top: auto; bottom: 46px; transform: none; padding: 7px 12px; font-size: 13px; text-align: left; max-width: calc(100% - 180px); }
+@media (prefers-reduced-motion: no-preference) { .find .pic { transition: transform .2s ease-out; } }
 .find .ring { fill: #fff6e2; stroke: #16232a; stroke-opacity: .3; stroke-width: 1; }
 .find:not(.met) .ring { fill: #ffd081; }
 .find:hover .ring, .find:focus-visible .ring { stroke: #dc5841; stroke-opacity: 1; stroke-width: 4; }
@@ -42,6 +46,6 @@
 .race-facts dd { margin: 4px 0 0; }
 .finds-page .opts { margin: 10px 0 18px; }
 .finds-page .opts button { min-height: 52px; font-size: 16px; }
-@media (max-width: 860px) { .spinbtn { left: 10px; bottom: 24px; } .find-hero h2 { font-size: 21px; } .find-icon.big { width: 76px; height: 76px; } }
+@media (max-width: 860px) { .spinbtn, .banner.corner { left: 10px; bottom: 24px; } .find-hero h2 { font-size: 21px; } .find-icon.big { width: 76px; height: 76px; } }
 @media (max-width: 520px) { .mapwrap:has(.finds .find) .legend { max-width: calc(100% - 166px); } }
 .finds-page .journey-top span { font-family: var(--sans); }

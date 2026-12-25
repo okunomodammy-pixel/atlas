@@ -11,3 +11,9 @@ Every question now opens on a picture, and every game has its own colour and ico
 
 Files: `src/gameart.js`, `src/gameart.css`, with small changes in `src/rounds.js`, `src/summit.js`, `src/trails.js` and `src/index.html`.
 `test_rounds` and `test_trails` pass again. They are still outside the publishing check.
+
+## The pictures on the map
+
+A story's picture used to sit on top of its place and hide it. Now a small dot marks the place and a smaller picture stands beside it.
+When the map stops moving, each picture picks the side that hides least: names first, then other pictures and lines, then land.
+A name with a dot on it moves just above or below. The code is `drawFinds` and `findSettle` in `src/finds.js`; `tests/test_finds.py` checks it in every view.

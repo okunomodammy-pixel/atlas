@@ -1,7 +1,7 @@
 /* Threads: beads on a string, and a line of light on the globe. */
-#map .route.thread-string { stroke: var(--thread); stroke-width: 3.5; stroke-linecap: round; }
-#map .route.thread-glow { stroke: #fff6e2; stroke-width: 9; stroke-opacity: .85; stroke-linecap: round; }
-#map .route.thread-ahead { stroke: var(--thread); stroke-width: 3; stroke-dasharray: 1 7; stroke-linecap: round; }
+#map .route.thread-string { stroke: var(--thread); stroke-width: 2.5; stroke-linecap: round; }
+#map .route.thread-glow { stroke: #fff6e2; stroke-width: 5.5; stroke-opacity: .85; stroke-linecap: round; }
+#map .route.thread-ahead { stroke: var(--thread); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; }
 @media (prefers-reduced-motion: no-preference) {
   #map .route.thread-new { stroke-dasharray: 9 6; animation: thread-run 1.6s linear infinite; }
   @keyframes thread-run { to { stroke-dashoffset: -30; } }

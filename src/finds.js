@@ -53,24 +53,69 @@ function drawFinds() {
   if (key !== findShown) { findShown = key; svg.attr("role", key ? "group" : "img"); }
   const g = G.finds.selectAll("g.find").data(list, d => d.id).join(enter => {
     const n = enter.append("g").attr("tabindex", 0).attr("role", "button");
-    n.append("circle").attr("r", 27).attr("fill", "transparent");
-    n.append("circle").attr("class", "ring").attr("r", 23);
-    n.append("g").attr("clip-path", "url(#findclip)").html(d => findDraw(d.art, d.colour));
+    n.append("path").attr("class", "stalk");
+    n.append("circle").attr("class", "spot").attr("r", 5.5);
+    const pic = n.append("g").attr("class", "pic");
+    pic.append("circle").attr("class", "touch").attr("fill", "transparent");
+    pic.append("circle").attr("class", "ring").attr("r", 23);
+    pic.append("g").attr("clip-path", "url(#findclip)").html(d => findDraw(d.art, d.colour));
     return n;
   }).attr("class", d => `find${d.met ? " met" : ""}${d.id === findActive ? " on" : ""}`)
     .attr("aria-label", d => `${S.mode === "race" ? "AI race" : S.mode === "time" ? "In " + timeYear : S.mode === "thread" ? "On this thread" : S.mode === "sea" ? "Sea gate" : d.met ? "Found" : "Something to find"}: ${d.n}`)
     .on("click", (e, d) => { e.stopPropagation(); d.open(); })
     .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); d.open(); } });
-  // Neighbours never cover each other: the later one waits until there is room, so zooming in uncovers more.
-  const k = S.proj === "globe" ? 1 : S.k, size = W < 600 ? .8 : 1, placed = [];
+  // A dot marks the place and the picture stands beside it, so it never hides what it is about.
+  // Neighbours never crowd each other: the later one waits until there is room, so zooming in uncovers more.
+  const k = S.proj === "globe" ? 1 : S.k, size = findSize(), gap = W < 600 ? 38 : 46, placed = [];
   const order = [...list].sort((a, b) => (b.id === findActive) - (a.id === findActive));
   const spot = new Map(order.map(d => {
     const p = projection(d.c), at = p && (S.proj === "globe" ? p : S.t.apply(p));
-    if (!p || !visibleOnGlobe(d.c) || placed.some(q => Math.hypot(q[0] - at[0], q[1] - at[1]) < 46 * size)) return [d.id, null];
+    if (!p || !visibleOnGlobe(d.c) || placed.some(q => Math.hypot(q[0] - at[0], q[1] - at[1]) < gap)) return [d.id, null];
     placed.push(at); return [d.id, p];
   }));
-  g.attr("display", d => spot.get(d.id) ? null : "none")
-    .attr("transform", d => { const p = spot.get(d.id); return p ? `translate(${p}) scale(${size * (d.id === findActive ? 1.35 : 1) / k})` : null; });
+  g.attr("display", d => spot.get(d.id) && !findSide.get(d.id)?.wait ? null : "none")
+    .attr("transform", d => { const p = spot.get(d.id); return p ? `translate(${p}) scale(${size * (d.id === findActive ? 1.2 : 1) / k})` : null; });
+  g.select(".touch").attr("r", d => Math.max(24, 22 / (size * (d.id === findActive ? 1.2 : 1))));
+  findStand(g); clearTimeout(findTimer); findTimer = setTimeout(findSettle, 170);
+}
+const FIND_ARM = 36, FIND_SIDES = [-90, -45, -135, 0, 180, 45, 135, 90], findSide = new Map(); let findTimer = 0;
+const findSize = () => W < 600 ? .58 : .72;
+const findAt = (id, less = 0) => { const a = (findSide.get(id)?.a ?? -90) * Math.PI / 180, arm = (findSide.get(id)?.arm || FIND_ARM) - less; return [Math.cos(a) * arm, Math.sin(a) * arm]; };
+function findStand(g) { g.select(".pic").attr("transform", d => `translate(${findAt(d.id)})`); g.select(".stalk").attr("d", d => `M0 0L${findAt(d.id, 22)}`); }
+/* Once the map stops moving, each picture picks the side that hides least: names first, then other pictures and lines, then land. */
+function findSettle() {
+  if (!G.finds || !W) return;
+  const rect = svg.node().getBoundingClientRect(), all = G.finds.selectAll("g.find"), k = S.proj === "globe" ? 1 : S.k, used = [], size = findSize();
+  const spots = new Map(all.data().map(d => { const p = projection(d.c), at = p && visibleOnGlobe(d.c) && (S.proj === "globe" ? p : S.t.apply(p)); return [d.id, at]; }));
+  const on = all.filter(function (d) { return spots.get(d.id) && (this.getAttribute("display") !== "none" || findSide.get(d.id)?.wait); });
+  // A name with a dot on it moves just above or below the dot. Buttons and tags count as things to keep clear of.
+  const texts = [...svg.node().querySelectorAll(".labels text, .histlabels text, .pinlab text")], dots = on.data().map(d => spots.get(d.id));
+  for (const t of texts) { if (!t.closest(".countrylabels, .countries, .histlabels")) continue; t.removeAttribute("dy"); const r = t.getBoundingClientRect(); if (!r.width) continue;
+    const q = dots.find(q => q[0] > r.left - rect.left - 5 && q[0] < r.right - rect.left + 5 && q[1] > r.top - rect.top - 4 && q[1] < r.bottom - rect.top + 4);
+    if (q) t.setAttribute("dy", q[1] > (r.top + r.bottom) / 2 - rect.top ? "-.95em" : ".95em"); }
+  const names = [...texts, ...document.querySelectorAll(".mapwrap .zoom, #spinbtn, #banner, #timebar, .mapwrap .legend")].map(t => t.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - rect.left, r.top - rect.top, r.right - rect.left, r.bottom - rect.top]);
+  const top = Math.max(0, ...[...document.querySelectorAll(".mapwrap .search")].map(e => e.getBoundingClientRect().bottom - rect.top)), line = [];
+  G.routes.selectAll("path").each(function () { const n = this.getTotalLength(); for (let i = 0; i <= 30 && n; i++) { const q = this.getPointAtLength(n * i / 30); line.push(S.proj === "globe" ? [q.x, q.y] : S.t.apply([q.x, q.y])); } });
+  const data = on.data().sort((a, b) => (b.id === findActive) - (a.id === findActive));
+  for (const d of data) {
+    const at = spots.get(d.id), s = size * (d.id === findActive ? 1.2 : 1), r = 23 * s, was = findSide.get(d.id)?.a;
+    let best = null;
+    for (const arm of [FIND_ARM, 54, 74]) FIND_SIDES.forEach((a, i) => {
+      const x = at[0] + Math.cos(a * Math.PI / 180) * arm * s, y = at[1] + Math.sin(a * Math.PI / 180) * arm * s, near = (q, m) => Math.hypot(q[0] - x, q[1] - y) < m;
+      const crowd = used.some(q => near(q, r + q[2] + 1));
+      let cost = i * .05 + (arm - FIND_ARM) * .05 - (a === was ? .3 : 0) + (crowd ? 20 : 0);
+      for (const n of names) if (Math.hypot(x - Math.max(n[0], Math.min(x, n[2])), y - Math.max(n[1], Math.min(y, n[3]))) < r) cost += 4;
+      for (const o of data) if (o !== d && near(spots.get(o.id), r + 4)) cost += 3;
+      if (line.some(q => near(q, r))) cost += 1.5;
+      if (x < r || x > W - r || y < top + r || y > H - r) cost += 6;
+      if (document.elementsFromPoint(x + rect.left, y + rect.top).some(e => e.parentNode === G.countries.node())) cost += .6;
+      if (!best || cost < best.cost) best = {a, arm, cost, x, y, crowd};
+    });
+    const wait = best.crowd && d.id !== findActive;
+    if (!wait) used.push([best.x, best.y, r]);
+    findSide.set(d.id, {a: best.a, arm: best.arm, wait});
+  }
+  on.attr("display", d => findSide.get(d.id).wait ? "none" : null); findStand(all);
 }
 const findRender = render; render = function () { findRender(); drawFinds(); };
 const findScale = updateLabelScale; updateLabelScale = function () { findScale(); drawFinds(); };

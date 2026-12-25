@@ -49,6 +49,22 @@ with sync_playwright() as pw:
     shown = "[...document.querySelectorAll('.find')].filter(e=>e.getAttribute('display')!=='none')"
     check("the home globe carries stickers and a spin button", p.evaluate(shown + ".length") >= 6 and p.locator("#spinbtn").is_visible() and p.locator(".globe-row button").count() == 4)
     check("stickers never cover each other", p.evaluate(f"(()=>{{const r={shown}.map(e=>e.querySelector('.ring').getBoundingClientRect());return r.every((a,i)=>r.every((c,j)=>i===j||Math.hypot(a.x-c.x,a.y-c.y)>=a.width*.95))}})()"))
+    p.wait_for_timeout(400)
+    # Each picture stands beside its place. The dot is exact, small, and nothing is hidden by the thing that points to it.
+    STAND = """(()=>{const map=document.querySelector('#map').getBoundingClientRect(),seen=e=>e.getBoundingClientRect().width>0,bad=[];
+      const names=[...document.querySelectorAll('.labels text,.histlabels text')].map(t=>[t.textContent,t.getBoundingClientRect()]).filter(([,r])=>r.width);
+      for(const e of [...document.querySelectorAll('.find')].filter(seen)){const d=e.__data__,dot=e.querySelector('.spot').getBoundingClientRect(),pic=e.querySelector('.ring').getBoundingClientRect(),q=projection(d.c),at=S.proj==='globe'?q:S.t.apply(q),dx=dot.x+dot.width/2-map.x,dy=dot.y+dot.height/2-map.y,px=pic.x+pic.width/2,py=pic.y+pic.height/2;
+        if(Math.hypot(dx-at[0],dy-at[1])>1.5)bad.push(d.n+' dot is off');
+        if(Math.hypot(px-map.x-at[0],py-map.y-at[1])<pic.width/2+1)bad.push(d.n+' covers its place');
+        if(pic.width>innerWidth*.095&&innerWidth<600)bad.push(d.n+' is too big');
+        if(e.querySelector('.touch').getBoundingClientRect().width<43.5)bad.push(d.n+' is hard to tap');
+        for(const [t,r] of names)if(Math.hypot(px-Math.max(r.left,Math.min(px,r.right)),py-Math.max(r.top,Math.min(py,r.bottom)))<pic.width/2-5)bad.push(d.n+' hides '+t);}
+      return bad})()"""
+    stood = p.evaluate(STAND); check("on the home globe, no picture hides its place or a name", not stood, stood)
+    stood = []
+    for go in ("ACT.findOpen({dataset:{id:'timbuktu'}})", "storyGo('time/1960/lagos')", "threadShow(threadBy('taken'),1)", "raceHome()", "ACT.seaAll()", "setProjection('equal');setMode('explore')"):
+        p.evaluate("()=>{" + go + "}"); p.wait_for_timeout(1300); stood += [(go[:28], x) for x in p.evaluate(STAND) if "hides" not in x or go.startswith("setP")]
+    check("the same holds in every other view", not stood, stood); p.evaluate("saved.found=[];saved.times={};saved.threads={};store.set(saved);setProjection('globe');setMode('explore')"); p.wait_for_timeout(400)
     check("every drawing exists", p.evaluate("[...D.finds.wonders,...D.finds.race.places].every(x=>FIND_ART[x.art])"))
     p.locator(".find[aria-label*='Malindi']").click()
     check("tapping one opens its story and counts it", "giraffe" in p.inner_text("#panel h2") and "1 of 12" in p.inner_text("#panel") and p.evaluate("location.hash") == "#find/giraffe")
