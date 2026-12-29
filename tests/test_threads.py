@@ -65,6 +65,7 @@ with sync_playwright() as pw:
     p.evaluate("selectCountry('710')"); check("leaving altogether clears the old borders and the line", p.evaluate("S.mode==='explore'&&!document.querySelectorAll('.hpoly').length&&!document.querySelectorAll('.route').length") and not p.locator("#banner").is_visible())
     p.locator("#panel .back", has_text="your thread").tap(); check("the back link returns to the same stop", p.evaluate("location.hash") == "#thread/ground/2")
     p.reload(); p.wait_for_selector("#loading", state="hidden"); p.evaluate("setMode('explore')")
+    p.tap("#map-return")
     check("after closing the atlas, the home screen kept the place", "waiting · stop 2 of 5" in p.inner_text("#panel .thread-card"))
     p.go_back(); check("the browser’s back button works", p.evaluate("location.hash") == "#thread/ground/2" and "Baghdad" in p.inner_text(".find-hero"))
     p.evaluate("location.hash='thread/banana'"); p.wait_for_timeout(150); check("a broken address lists all threads", p.locator("#panel .thread-card").count() == 4)
