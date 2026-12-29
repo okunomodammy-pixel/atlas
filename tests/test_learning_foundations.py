@@ -178,6 +178,7 @@ with sync_playwright() as pw:
         p.click("#mapbtn")
         p.wait_for_timeout(350)
         check(f"{w}x{h}: More map expands the map", p.locator("#mapwrap").bounding_box()["height"] > map_before + 100)
+        p.focus("#map-return"); p.keyboard.press("Enter")
         p.focus("#readingbtn")
         p.keyboard.press("Enter")
         p.wait_for_timeout(350)

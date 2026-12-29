@@ -20,6 +20,7 @@ with sync_playwright() as pw:
     click('[data-style="grid"]')
     page.select_option("#proj","equal")
     click("#layerDone")
+    click("#map-return")
     click("#quickbtn")
     click('[data-jump="0"]')
     assert page.input_value("#proj")=="globe"
@@ -29,9 +30,11 @@ with sync_playwright() as pw:
     assert "Lagos → Accra" in page.inner_text("#flightout")
     click("#mapbtn")
     page.wait_for_timeout(350)
+    click("#map-return")
     click("#splitbtn")
     assert page.get_attribute("#splitbtn","aria-pressed")=="true"
     click('[data-nav="explore"]')
+    click("#map-return")
     click(".lab-cover")
     assert page.locator("[data-act=caseFile]").count()==5,errors
     for i in range(5):

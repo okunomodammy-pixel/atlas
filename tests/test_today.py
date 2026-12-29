@@ -19,6 +19,7 @@ def app(browser, width=1280, height=800, hash="", day=0, offline=False):
     p.route("**/*", route)
     p.goto(("file://" + STANDALONE if offline else "http://127.0.0.1:8765/_t.html") + hash)
     p.wait_for_selector("#loading", state="hidden"); p.evaluate("closeOverlay()")
+    if p.is_visible("#map-return"): p.click("#map-return")
     return ctx, p, errors
 
 
@@ -54,6 +55,7 @@ with sync_playwright() as pw:
     p.click("[data-act=todayAgain]"); p.locator("[data-act=todayPick]").nth(1).click()
     check("a second try on the same day is not reported as a change of mind", not p.evaluate(f"saved.today['{qid}'].p"))
     p.evaluate(f"saved.today['{qid}'].d -= 14; store.set(saved); setMode('explore')")
+    p.click("#map-return")
     check("a fortnight later the question is fresh again", "Make a guess" in p.inner_text(".today-card"))
     p.click("#panel [data-act=today]")
     check("the page says it was answered before", "You answered this on" in p.inner_text("#panel"))
@@ -99,6 +101,7 @@ with sync_playwright() as pw:
     p.evaluate("setMode('journeys');ACT.jjournal()")
     check("finishing earns this journey's own stamp", "THE PHONE IN YOUR HAND" in p.inner_text(".journal-stamp"))
     p.evaluate("for (const t of journeyTasks()) saved.srs[journeyTaskKey(t)].d = DAY(); store.set(saved); setMode('journeys'); ACT.jpick({dataset:{j:'nigeria-again'}}); setMode('explore')")
+    p.click("#map-return")
     check("due reviews appear even when the other journey is open", p.locator("[data-act=jreview]").count() == 1 and "The Phone in Your Hand" in p.inner_text("#panel"))
     p.click("[data-act=jreview]")
     check("review opens the right journey", p.evaluate("journeyData().id==='phone-in-hand' && !!currentJourneyTask()"))

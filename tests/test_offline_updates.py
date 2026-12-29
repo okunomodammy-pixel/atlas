@@ -54,6 +54,7 @@ try:
     p.evaluate("markSeen('566');journeyRecord().notes.lagos='Kept through the update';store.set(saved)")
     ctx.set_offline(True);started=time.monotonic();p.reload();p.wait_for_selector('#loading',state='hidden',timeout=10000)
     check('offline reopening uses the cache without waiting for a network timeout',time.monotonic()-started<8)
+    p.click("#map-return")
     p.click('#panel [data-act=jresume]');check('offline journey and saved notes reopen',p.evaluate("journeyRecord().notes.lagos==='Kept through the update'"))
     p.evaluate("setMode('time')");p.wait_for_selector('.hpoly',state='attached',timeout=15000)
     check('the history maps open with the network off, though they are a separate file',p.evaluate("!document.getElementById('d-hist') && document.querySelectorAll('.hpoly').length>100"))
