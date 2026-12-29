@@ -46,6 +46,7 @@ with sync_playwright() as pw:
         said = sorted(int(x.replace(",", "")) for x in __import__("re").findall(r"\d,\d{3}", text)); ok.append(len(said) == len(real) and all(abs(a - r) < 120 for a, r in zip(said, sorted(real))))
     check("the extra distance on the page matches the line on the globe", all(ok) and len(ok) == 3, longer)
 
+    p.click("#map-return")
     card = p.locator("#panel .sea-card"); check("one invitation on the home screen", card.count() == 1 and "What if this route closed?" in card.inner_text())
     card.tap(); check("it opens on five gates", p.evaluate("location.hash") == "#sea" and p.locator("#panel .today-row").count() == 5 and p.evaluate("document.querySelectorAll('.find').length") == 5)
     p.locator("#panel .today-row").first.tap()

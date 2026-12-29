@@ -76,7 +76,7 @@ ACT.shelfPage=b=>{
 MODES.discover=()=>{
   setPanel(`<div class="edition-hub">
     ${editionTitle("The Lagos desk · Field notes","Look","closer.")}
-    <article class="dispatch">${editionArt}<div>
+    <article class="edition-lead">${editionArt}<div>
     <small>West Africa · Trade & diplomacy</small>
     <h3>Can a tomato survive three borders?</h3>
     <p>“By the time we reach Accra, I’ll be selling stew.” Aunty Sade is stuck in a queue. You’ve got three moves to get four neighbours to agree on inspections.</p>
@@ -124,17 +124,43 @@ const focusRead=$("#focus-read"), mainAtlas=$("#main");
 function focusArticle(active){
   mainAtlas.classList.toggle("paper-open",active);
   focusRead.setAttribute("aria-pressed",String(active));
-  focusRead.textContent=active?"Show map":"Full page";
+  focusRead.textContent=active?"Split view":"Full page";
 }
 focusRead.addEventListener("click",()=>focusArticle(!mainAtlas.classList.contains("paper-open")));
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape" && $("#overlay").hidden && mainAtlas.classList.contains("paper-open"))focusArticle(false);
+  if(e.key==="Escape" && $("#overlay").hidden && !mainAtlas.classList.contains("map-focus") && mainAtlas.classList.contains("paper-open"))focusArticle(false);
 });
+// The same reader stays in its grid cell, keeping selections, scroll and unsaved inputs.
+const returnNotes=$("#map-return"), artButton=$("#map-art");
+function foldNotes(home=false){
+  if(mainAtlas.classList.contains("map-focus"))return;
+  const title=panel.querySelector("h2,.q")?.textContent.trim();
+  returnNotes.querySelector("span").textContent=home?"Open field notes":("Resume · "+(title||"Reading"));
+  artButton.hidden=!(S.mode==="explore" && !S.sel && panel.querySelector(".globe-row"));
+  mainAtlas.classList.add("map-focus");
+  $("#side").inert=true;
+  refit(true,true);
+  if(!home)returnNotes.focus({preventScroll:true});
+}
+function unfoldNotes(resume=true){
+  if(!mainAtlas.classList.contains("map-focus"))return;
+  mainAtlas.classList.remove("map-focus");
+  $("#side").inert=false;
+  refit(true,resume);
+  if(resume)$("#mapbtn").focus({preventScroll:true});
+}
+returnNotes.onclick=()=>unfoldNotes();
+artButton.onclick=()=>{
+  showStoryPins=!showStoryPins;
+  artButton.setAttribute("aria-pressed",String(showStoryPins));
+  drawFinds();
+};
 const editionPanel=setPanel;
 setPanel=function(html){
+  unfoldNotes(false);
   focusArticle(false);
   editionPanel(html);
-  const canRead=COURSE_IDS.includes(S.mode)||S.mode==="about"||S.mode==="explore"&&S.sel||
+  const canRead=COURSE_IDS.includes(S.mode)||S.mode==="about"||S.mode==="explore"||
     ["today","find","race","time","thread","sea"].includes(S.mode);
   focusRead.hidden=!canRead;
 };

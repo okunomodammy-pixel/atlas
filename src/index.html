@@ -549,9 +549,13 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
       </div>
       <div class="coords" id="coords">Tap the sea or land to read coordinates</div>
     </div>
+    <div id="map-dock">
+      <button id="map-return" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg><span>Open field notes</span></button>
+      <button id="map-art" aria-pressed="false" aria-controls="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>Story pins</button>
+    </div>
     <aside class="side" id="side">
       <button class="grip" id="grip" aria-label="Resize map and reading panel"><i></i></button>
-      <div class="viewcontrols" role="group" aria-label="Screen space"><button id="readingbtn" aria-pressed="false" aria-controls="main">Read</button><button id="splitbtn" aria-pressed="true" aria-controls="main">Split</button><button id="mapbtn" aria-pressed="false" aria-controls="main">Map</button><button id="focus-read" hidden aria-pressed="false" aria-controls="main">Full page</button><button id="quickbtn" aria-haspopup="dialog">☰ Menu</button></div>
+      <div class="viewcontrols" role="group" aria-label="Screen space"><button id="readingbtn" aria-pressed="false" aria-controls="main">Read</button><button id="splitbtn" aria-pressed="true" aria-controls="main">Split</button><button id="mapbtn" aria-pressed="false" aria-controls="main" title="Minimise reading panel">Map ↓</button><button id="focus-read" hidden aria-pressed="false" aria-controls="main">Full page</button><button id="quickbtn" aria-haspopup="dialog">☰ Menu</button></div>
       <div class="crumb" id="crumb" hidden></div>
       <div class="toc" id="toc" hidden><button class="tocbtn" id="tocbtn" aria-expanded="false" aria-controls="toclist"><span class="tl">On this page</span><b id="toccur"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="toclist" id="toclist" hidden></div></div>
       <div class="panel" id="panel" tabindex="-1"></div>
@@ -1025,7 +1029,7 @@ function setMode(m, silent) {
   setRoutes([]); setPins([]); svg.classed("picking", false);
   updateNav(m); if (!silent) setHash(m);
   paint();
-  if (!silent) { MODES[m](); afterMode(m); } }
+  if (!silent) { MODES[m](); afterMode(m); if (m === "explore" && !S.sel) foldNotes(true); } }
 
 const MODES = {
   explore() { resetView(); setPanel(`<h2>Explore the map</h2>
@@ -4643,7 +4647,7 @@ $("#helpbtn").addEventListener("click", () => showWelcome(true));
 $("#explorersbtn").addEventListener("click", () => explorerSheet());
 
 /* Phone: lessons start with room to read; explicit controls also work with a keyboard. */
-function readingLayout(mode) { const root = document.documentElement;
+function readingLayout(mode) { unfoldNotes(false); const root = document.documentElement;
   const reading = COURSE_IDS.includes(mode) || mode === "course" || mode === "about" || mode === "journeys";
   const changed = root.dataset.reading !== String(reading) || root.style.getPropertyValue("--mh");
   const main = $("#main"), transition = main.style.transition; main.style.transition = "none";
@@ -4652,12 +4656,12 @@ function readingLayout(mode) { const root = document.documentElement;
   $("#splitbtn").setAttribute("aria-pressed", String(!reading));
   if (changed && matchMedia("(max-width: 860px)").matches) refit(true);
   main.style.transition = transition; }
-function setMapHeight(px) { const vh = window.innerHeight, cl = Math.max(vh * .2, Math.min(vh * .76, px));
+function setMapHeight(px) { const vh = window.innerHeight, cl = Math.max(vh * .2, Math.min($("#main").clientHeight - 168, px));
   document.documentElement.style.setProperty("--mh", cl + "px");
   $("#splitbtn").setAttribute("aria-pressed", String(cl > vh*.32 && cl < vh*.5));
   $("#readingbtn").setAttribute("aria-pressed", String(cl <= vh * .32)); $("#mapbtn").setAttribute("aria-pressed", String(cl >= vh * .5)); }
 $("#readingbtn").addEventListener("click", () => { setMapHeight(innerHeight * .25); setTimeout(() => refit(true), motionTime(280)); });
-$("#mapbtn").addEventListener("click", () => { setMapHeight(innerHeight * .58); setTimeout(() => refit(true), motionTime(280)); });
+$("#mapbtn").addEventListener("click", () => foldNotes());
 /* Drag or tap the original handle as well. */
 (() => { const g = $("#grip"); let y0 = null, h0 = 0, moved = 0;
   const done = () => setTimeout(() => refit(true), motionTime(280));
@@ -4717,11 +4721,18 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { toggleLayers(false); $("#results").hidden = true; closeOverlay(); hidePeek(); tocOpen(false); }
   if (e.key === "/" && $("#overlay").hidden && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
 let rz, lastSize = [0, 0]; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(refit, 200); });
-var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwrap").getBoundingClientRect();
+var refit = function (force, preserveCamera = false) { if (force) lastSize = [0, 0]; const r = $("#mapwrap").getBoundingClientRect();
   if (Math.abs(r.width - lastSize[0]) < 2 && Math.abs(r.height - lastSize[1]) < 90) return; // phone URL bar showing/hiding: keep the view
   lastSize = [r.width, r.height]; const keep = S.proj, oldScale=S.k;
   if(keep==="globe") S.rot=projection.rotate();
+  const centre = preserveCamera && keep !== "globe" ? projection.invert(S.t.invert([W/2,H/2])) : null;
   sizeMap(); setProjection(keep); paint();
+  if (preserveCamera && S.mode !== "nigeria" && S.mode !== "journeys" && !S.quiz?.fit) {
+    const [x,y] = centre ? projection(centre) : [0,0];
+    const view = centre ? d3.zoomIdentity.translate(W/2-x*oldScale,H/2-y*oldScale) : d3.zoomIdentity;
+    svg.call(zoom.transform,view.scale(oldScale));
+    return;
+  }
   if(keep==="globe" && !S.sel && S.mode!=="journeys") svg.call(zoom.transform,d3.zoomIdentity.scale(oldScale));
   if (S.mode === "journeys" && typeof fitJourneyMap === "function") fitJourneyMap();
   else if (S.mode==="nigeria") focusNigeria();

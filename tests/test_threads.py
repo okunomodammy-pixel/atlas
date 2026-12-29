@@ -32,6 +32,7 @@ with sync_playwright() as pw:
     ctx, p, errors = app(b)
     refs = p.evaluate("threadList().flatMap(t=>t.stops.map(s=>{const o=threadStop(s);return [s.ref,!!(o.n&&o.t&&FIND_ART[o.art]&&o.src.length&&o.short)]}))")
     check("every stop finds its story, drawing and sources", all(ok for _, ok in refs), [r for r, ok in refs if not ok])
+    p.click("#map-return")
     home = p.locator("#panel .thread-card"); check("one invitation on the home screen", home.count() == 1 and "Pull a thread" in home.inner_text())
     home.tap(); check("it opens on the question", p.locator("#panel h2").inner_text().endswith("?") and p.locator(".thread-beads li").count() >= 4)
     for t in T:   # with real taps, from the first page to the last

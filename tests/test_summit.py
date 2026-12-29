@@ -14,6 +14,7 @@ with sync_playwright() as pw:
     p.wait_for_selector(".lens", state="attached")
     p.evaluate("closeOverlay()")
     for selector in ["#mapbtn", "#readingbtn"]:
+        if selector == "#readingbtn": p.click("#map-return")
         p.click(selector)
         p.wait_for_timeout(450)
         assert p.evaluate("""() => {

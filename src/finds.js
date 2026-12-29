@@ -38,13 +38,14 @@ const findIcon = (art, colour, cls = "") => { const id = "fc" + (++findClip); re
 /* ---------- the stickers on the map ---------- */
 G.finds = root.append("g").attr("class", "finds");
 svg.append("defs").append("clipPath").attr("id", "findclip").append("circle").attr("r", 20);
+let showStoryPins = false;
 let findShown = "", findActive = null;
 function findList() {
   if (S.mode === "race") return findData().race.places.map(p => ({id: p.id, n: p.n, c: p.c, art: p.art, colour: raceGroup(p.g)[2], open: () => raceShow(p)}));
   if (S.mode === "time") return timeStickers();
   if (S.mode === "thread") return threadStickers();
   const home = S.mode === "explore" && !S.sel && !S.theme && !S.color && !S.tool && !S.quiz && !VIEW.length;
-  return home || S.mode === "find" ? findData().wonders.map(w => ({id: w.id, n: w.n, c: w.c, art: w.art, met: (saved.found || []).includes(w.id), open: () => findShow(w)})) : [];
+  return (home && showStoryPins) || S.mode === "find" ? findData().wonders.map(w => ({id: w.id, n: w.n, c: w.c, art: w.art, met: (saved.found || []).includes(w.id), open: () => findShow(w)})) : [];
 }
 function drawFinds() {
   if (!D.finds || !G.finds) return;
@@ -61,12 +62,17 @@ function drawFinds() {
     .attr("aria-label", d => `${S.mode === "race" ? "AI race" : S.mode === "time" ? "In " + timeYear : S.mode === "thread" ? "On this thread" : S.mode === "sea" ? "Sea gate" : d.met ? "Found" : "Something to find"}: ${d.n}`)
     .on("click", (e, d) => { e.stopPropagation(); d.open(); })
     .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); d.open(); } });
+  // Keep the touch target generous while reducing the artwork on Explore.
+  const homePins = S.mode === "explore";
+  g.select(".ring").attr("r", homePins ? 15 : 23);
+  g.select("g").attr("transform", homePins ? "scale(.65)" : null);
+  g.select("circle").attr("r", homePins ? 28 : 27);
   // Neighbours never cover each other: the later one waits until there is room, so zooming in uncovers more.
   const k = S.proj === "globe" ? 1 : S.k, size = W < 600 ? .8 : 1, placed = [];
   const order = [...list].sort((a, b) => (b.id === findActive) - (a.id === findActive));
   const spot = new Map(order.map(d => {
     const p = projection(d.c), at = p && (S.proj === "globe" ? p : S.t.apply(p));
-    if (!p || !visibleOnGlobe(d.c) || placed.some(q => Math.hypot(q[0] - at[0], q[1] - at[1]) < 46 * size)) return [d.id, null];
+    if (!p || !visibleOnGlobe(d.c) || placed.some(q => Math.hypot(q[0] - at[0], q[1] - at[1]) < (homePins ? 56 : 46) * size)) return [d.id, null];
     placed.push(at); return [d.id, p];
   }));
   g.attr("display", d => spot.get(d.id) ? null : "none")
@@ -86,7 +92,7 @@ function globeRow() {
   if (!D.finds) return "";
   const n = foundCount(), all = findData().wonders.length, r = Object.keys(saved.race || {}).length;
   const tile = (act, art, colour, title, text) => `<button data-act="${act}">${findIcon(art, colour)}<b>${title}</b><span>${text}</span></button>`;
-  return `<section class="globe-row" aria-label="Play with the globe">${tile("spin", "globe", "", "Spin the globe", "Land somewhere new")}${D.time ? tile("time", "hourglass", "#7D5BA6", "Travel in time", "Slide back to 1500") : ""}${tile("findAll", "octopus", "", "Things to find", n ? `${n} of ${all} found` : "Tap the little pictures")}${tile("race", "chip", "#2F7FB5", "The AI race", r ? `${r} of ${findData().race.places.length} explored` : "Ten places behind it")}</section>`;
+  return `<section class="globe-row" aria-label="Play with the globe">${tile("spin", "globe", "", "Spin the globe", "Land somewhere new")}${D.time ? tile("time", "hourglass", "#7D5BA6", "Travel in time", "Slide back to 1500") : ""}${tile("findAll", "octopus", "", "Things to find", n ? `${n} of ${all} found` : "Browse the clues")}${tile("race", "chip", "#2F7FB5", "The AI race", r ? `${r} of ${findData().race.places.length} explored` : "Ten places behind it")}</section>`;
 }
 
 /* ---------- things to find ---------- */

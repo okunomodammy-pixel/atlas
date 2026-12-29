@@ -21,6 +21,7 @@ def app(browser, width=1280, height=800, seed=None, offline=False):
     p.route("**/*", route)
     p.goto("file://" + STANDALONE if offline else "http://127.0.0.1:8765/_t.html")
     p.wait_for_selector("#loading",state="hidden"); p.evaluate("closeOverlay()")
+    if p.is_visible("#map-return"): p.click("#map-return")
     return ctx, p, errors
 
 
@@ -93,6 +94,7 @@ with sync_playwright() as pw:
     p.evaluate("setMode('tools')")
     check("leaving a journey restores the ordinary map", p.evaluate("document.querySelectorAll('.journey-marker').length===0 && document.querySelector('#map').getAttribute('role')==='img' && S.quiz===null"))
     p.evaluate("setMode('explore')")
+    p.click("#map-return")
     check("Explore offers a return to the saved journal", "Continue journey" in p.inner_text("#panel"))
     # Advance a real calendar day. The review uses the same spatial tasks and due scheduler.
     p.evaluate("window.journeyTestNow=Date.now();Date.now=()=>journeyTestNow+86400000")

@@ -48,6 +48,7 @@ with sync_playwright() as pw:
     ctx, p, errors = app(b)
     slide = lambda y: (p.evaluate(f"(()=>{{const s=document.querySelector('#timeslider');s.value={years.index(y)};s.dispatchEvent(new Event('input',{{bubbles:true}}));s.dispatchEvent(new Event('change',{{bubbles:true}}))}})()"))
     check("the slider stays out of the way until asked for", not p.locator("#timebar").is_visible())
+    p.click("#map-return")
     p.click(".globe-row [data-act=time]")
     check("travel in time opens on 1500, still on the globe", p.locator("#timebar").is_visible() and p.inner_text("#timeyear") == "1500" and p.evaluate("S.proj==='globe' && document.querySelectorAll('.hpoly').length>100"))
     check("every drawing exists", p.evaluate("Object.values(D.time.years).every(y=>y.places.every(x=>FIND_ART[x.art]))"))
