@@ -448,6 +448,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 /* __SEA_CSS__ */
 /* __LINKS_CSS__ */
 /* __PLAY_CSS__ */
+/* __EDITION_CSS__ */
 /* __FAMILY_CSS__ */
 /* __ROUNDS_CSS__ */
 /* __FILM_CSS__ */
@@ -478,10 +479,10 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
   </button>
   <nav class="primary" aria-label="Main sections">
     <button data-nav="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></button>
+    <button data-nav="discover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 2 2 4v15q6-2 10 1 4-3 10-1V4q-6-2-10 2v14"/></svg><span>Discover</span></button>
     <button data-nav="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l9-3.5 9 3.5-9 3.5z"/><path d="M7 8.5V14c0 1.5 2.5 3 5 3s5-1.5 5-3V8.5"/></svg><span>Learn</span></button>
     <button data-nav="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="17.5" cy="13.5" r=".8"/></svg><span>Play</span></button>
-    <button data-nav="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4"/><path d="M7 17l1.5 1.5M10 14l1.5 1.5M13 11l1.5 1.5M16 8l1.5 1.5"/></svg><span>Tools</span></button>
-    <button data-nav="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>About</span></button>
+    <button data-nav="passport"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="4.5"/><path d="M8 18h8M8 10h8m-4-4q-3 4 0 8 3-4 0-8"/></svg><span>Passport</span></button>
   </nav>
   <div class="actions">
     <button class="iconbtn" id="explorersbtn" aria-label="Explorers and backups" title="Explorers and backups"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg></button>
@@ -550,7 +551,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
     </div>
     <aside class="side" id="side">
       <button class="grip" id="grip" aria-label="Resize map and reading panel"><i></i></button>
-      <div class="viewcontrols" role="group" aria-label="Screen space"><button id="readingbtn" aria-pressed="false" aria-controls="main">Read</button><button id="splitbtn" aria-pressed="true" aria-controls="main">Split</button><button id="mapbtn" aria-pressed="false" aria-controls="main">Map</button><button id="quickbtn" aria-haspopup="dialog">☰ Menu</button></div>
+      <div class="viewcontrols" role="group" aria-label="Screen space"><button id="readingbtn" aria-pressed="false" aria-controls="main">Read</button><button id="splitbtn" aria-pressed="true" aria-controls="main">Split</button><button id="mapbtn" aria-pressed="false" aria-controls="main">Map</button><button id="focus-read" hidden aria-pressed="false" aria-controls="main">Full page</button><button id="quickbtn" aria-haspopup="dialog">☰ Menu</button></div>
       <div class="crumb" id="crumb" hidden></div>
       <div class="toc" id="toc" hidden><button class="tocbtn" id="tocbtn" aria-expanded="false" aria-controls="toclist"><span class="tl">On this page</span><b id="toccur"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="toclist" id="toclist" hidden></div></div>
       <div class="panel" id="panel" tabindex="-1"></div>
@@ -4473,7 +4474,7 @@ const COURSE = [
   ["politics", "World politics on the map", "Sovereignty, power, geopolitics, blocs and the theories behind them"],
   ["money", "Money and economies on the map", "Currencies, the CFA franc and the Eco, the naira, GDP and what economies sell"]];
 const COURSE_IDS = COURSE.map(c => c[0]);
-const NAV_LABEL = {explore: "Explore", journeys: "Journeys", today: "today’s question", find: "things to find", spin: "the spin", race: "the AI race", time: "travel in time", thread: "your thread", course: "the course", quiz: "Play", tools: "Tools", about: "About"};
+const NAV_LABEL = {discover:"Discover",passport:"Passport",explore: "Explore", journeys: "Journeys", today: "today’s question", find: "things to find", spin: "the spin", race: "the AI race", time: "travel in time", thread: "your thread", course: "the course", quiz: "Play", tools: "Tools", about: "About"};
 COURSE.forEach(([id, n]) => NAV_LABEL[id] = n);
 saved.lessons = saved.lessons || {};
 const groupOf = m => COURSE_IDS.includes(m) || m === "course" ? "learn" : ["journeys", "today", "find", "spin", "race", "time", "thread", "sea"].includes(m) ? "explore" : m;
@@ -4481,7 +4482,7 @@ const shortNum = n => n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 2) + " billio
 const UNKEYS = () => Object.keys(D.facts).filter(k => D.facts[k].un || D.facts[k].obs);
 
 function updateNav(m) {
-  const g = groupOf(m);
+  const g = ["journeys","today","find","race","time","thread","sea"].includes(m) ? "discover" : m==="tools" ? "explore" : m==="about" ? "passport" : groupOf(m);
   document.querySelectorAll("nav.primary button").forEach(b => b.dataset.nav === g ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const cb = $("#crumb"), i = COURSE_IDS.indexOf(m);
   if (i < 0) { cb.hidden = true; return; }
@@ -4539,41 +4540,32 @@ function progressBars() {
 MODES.explore = () => { resetView();
   const cd = countryOfDay(), cf = cd && byKey.get(cd), cp = cf && PROFILES[cf.c3];
   const li = saved.lastLesson ? COURSE_IDS.indexOf(saved.lastLesson) : -1;
-  const games = Object.keys(saved.best).length;
-  setPanel(`${todayCard()}${globeRow()}${threadHome()}${seaHome()}${journeyHomeCard()}
-  ${reviewCard()}
-  <h3 class="home-more">Something lighter</h3>${D.play ? playCard("pin") : ""}${filmInvite()}${labCover()}
-  <button class="trail-invite" data-act="trails"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span><b>Border trails</b>Can you get to Ghana from Nigeria in three moves?</span><strong aria-hidden="true">→</strong></button>
-  <h2>Explore the map</h2>
-  <p>Tap any country on the map, or search above. Every country opens a page with its neighbours, so you can walk across the world one border at a time.</p>
-  ${li >= 0 ? `<div class="card accent"><h4>Continue the course</h4><p style="margin:0">Lesson ${li + 1} of ${COURSE.length}: <b>${esc(COURSE[li][1])}</b></p><button class="btn primary go" data-mode-go="${COURSE[li][0]}">Continue</button></div>` : ""}
-  ${cf ? `<div class="card"><h4>Country of the day</h4><div class="cotd"><span class="fl">${esc(cf.flag)}</span><div><b style="font-size:17px">${esc(cf.n)}</b><br><span class="src" style="margin:0">${esc(cf.sub || continentOf(cf))}</span></div></div>
-    ${cp ? `<p style="margin:10px 0 6px">${cp.memo}</p>` : ""}<button class="btn go" data-go="${cd}">Open ${esc(cf.n)}</button></div>` : ""}
-  <h4>Where to next</h4>
-  <div class="cards">
-    <button class="cardbtn wide" data-act="ngstateshome"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><b>Nigeria, state by state</b><span>Thirty-six states and the FCT, each with its own profile: what poverty is made of there, and which states look alike</span></button>
-    <button class="cardbtn" data-mode-go="course"><svg class="ic" aria-hidden="true"><use href="#i-learn"/></svg><b>Take the course</b><span>${COURSE.length} short lessons, in order</span></button>
-    <button class="cardbtn" data-mode-go="quiz"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><b>Play a game</b><span>Places, flags, shapes, and a gut-check on Nigeria's states</span></button>
-    <button class="cardbtn" data-mode-go="tools"><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg><b>Measure the world</b><span>Distances and true sizes</span></button>
-    <button class="cardbtn" data-act="random"><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg><b>Surprise me</b><span>A country you have not opened yet</span></button>
-    <button class="cardbtn" data-act="themes"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><b>Today's world</b><span>Income, growth, wars, minerals, ageing and currencies on the map</span></button>
-    <button class="cardbtn" data-act="vs" data-c3="${esc((() => { const k = saved.seen[saved.seen.length - 1], f = k && byKey.get(k); return f && (f.un || f.obs) ? f.c3 : "NGA"; })())}"><svg class="ic" aria-hidden="true"><use href="#i-vs"/></svg><b>Compare two countries</b><span>Any pair, side by side, on every figure the atlas holds</span></button>
+  setPanel(`${todayCard()}${globeRow()}
+  <div class="atlas-shortcuts">
+    <button data-mode-go="tools">Map tools</button><button data-act="vs" data-c3="${esc(byKey.get(saved.seen.at(-1))?.c3||'NGA')}">Compare</button>
+    <button data-act="ngstateshome">Nigeria by state</button>
   </div>
-  <h4>A first walk across Africa</h4><div class="chips">${["566","204","562","148","120","288","710","818","231"].map(k => `<button class="chip" data-go="${k}">${esc(nameOf(k))}</button>`).join("")}</div>
-  <h4>Your progress</h4>${progressBars()}
-  <p class="src">${games ? `Games with a saved best score: ${games}. ` : ""}Progress is saved in this browser only. Counting convention: 193 UN member states plus 2 UN observer states (Holy See (mapped as Vatican City) and Palestine) = 195.</p>`); };
+  ${li>=0?`<button class="return-lesson" data-mode-go="${COURSE_IDS[li]}">Resume lesson ${li+1} · ${esc(COURSE[li][1])} →</button>`:""}
+  ${reviewCard()}
+  <div class="edition-rule"><h3>On the globe</h3><button class="lnk" data-mode-go="discover">All stories →</button></div>
+  ${threadHome()}${seaHome()}${journeyHomeCard()}
+  ${cf?`<div class="day-place"><small>Country of the day</small><h3>${esc(cf.flag)} ${esc(cf.n)}</h3>
+  ${cp?`<p>${cp.memo}</p>`:""}<button class="btn" data-go="${cd}">Visit ${esc(cf.n)} →</button></div>`:""}
+  ${labCover()}
+  <div class="atlas-shortcuts"><button data-act="random">Surprise me</button><button data-act="themes">Map layers</button><button data-mode-go="passport">My progress</button></div>`); }
 
 /* course hub */
 MODES.course = () => { resetView();
   const next = COURSE.find(([id]) => saved.checks[id] == null), done = COURSE.filter(([id]) => saved.lessons[id]).length, passed = COURSE.filter(([id]) => saved.checks[id] != null).length;
   const go = next ? next[0] : saved.lastLesson || COURSE_IDS[0];
-  setPanel(`${chapter("The course","11 lessons","sea")}${labTools()}
+  setPanel(`${editionTitle("The course · 11 lessons","Learn the","world.")}
   <p>Follow the map as you read. Each lesson ends with three questions. Miss one and it comes back in daily review.</p>
   ${reviewCard()}
   <div class="progress"><i style="width:${passed / COURSE.length * 100}%"></i></div><p class="src" style="margin-top:-8px">${passed} of ${COURSE.length} checks passed · ${done} lessons opened · ${COURSE.filter(([id]) => remembered(id)).length} remembered later</p>
+  <div class="btnrow"><button class="btn primary" data-mode-go="${go}">${done === 0 ? "Start lesson 1" : next ? "Continue with lesson " + (COURSE_IDS.indexOf(next[0]) + 1) : "Review the last lesson"}</button><button class="btn" data-mode-go="quiz">Games</button></div>
   <ol class="lessons">${COURSE.map(([id, n, d], i) => { const s = lessonStatus(id), m = saved.checks[id] != null;
     return `<li class="${m ? "done" : saved.lessons[id] ? "seen" : ""}"><button data-mode-go="${id}"><span class="num">${m ? '<svg class="ck" aria-hidden="true"><use href="#i-check"/></svg>' : i + 1}</span><span><b>${esc(n)}</b><span>${esc(d)}</span>${s && saved.lessons[id] ? `<span class="stat ${s.k}">${esc(s.t)}</span>` : ""}</span><span class="arr"><svg class="cv" aria-hidden="true"><use href="#i-next"/></svg></span></button></li>`; }).join("")}</ol>
-  <div class="btnrow"><button class="btn primary" data-mode-go="${go}">${done === 0 ? "Start lesson 1" : next ? "Continue with lesson " + (COURSE_IDS.indexOf(next[0]) + 1) : "Review the last lesson"}</button><button class="btn" data-mode-go="quiz">Games</button></div>`); };
+  ${labTools()}`); };
 
 /* theme */
 const THEMES = ["auto", "light", "dark"], THEME_TXT = {auto: "automatic (follows your device)", light: "light", dark: "dark"};
@@ -4750,5 +4742,6 @@ var refit = function (force) { if (force) lastSize = [0, 0]; const r = $("#mapwr
 /* __SEA_JS__ */
 /* __LINKS_JS__ */
 /* __PLAY_JS__ */
+/* __EDITION_JS__ */
 boot();
 </script>
