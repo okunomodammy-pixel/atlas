@@ -18,7 +18,7 @@ function quickMenu(){
     ["Nigeria journey",()=>{useJourney("nigeria-again");setMode("journeys");}],
     ["State postcards",ACT.postcards],
     ["Field trips",ACT.field],
-    ["Family film",()=>renderFilm(filmNext())],
+    ["Family film",()=>renderFilm(filmCount()?filmNext():-1)],
     ["Trade & migration",()=>ACT.trade({dataset:{c:byKey.get(S.sel)?.c3||"NGA"}})],
     ["Border trails",ACT.trails],
     ["Lesson remix",ACT.reviewRound],

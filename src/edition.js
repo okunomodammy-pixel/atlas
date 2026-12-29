@@ -86,7 +86,7 @@ MODES.discover=()=>{
     <small id="save-info" role="status">Use the bookmark to save a story to Passport.</small>
     <div class="subjects">${readingLists.map(([title],i)=>`<button class="chip" data-act="shelfPage" data-cat="${i}" data-page="0" aria-pressed="${!i}">${title}</button>`).join("")}</div>
     <div id="shelf">${shelfPage(0,0)}</div>
-    <h3>From the family archive</h3>${filmInvite()}${labCover()}
+    <h3>Join the family</h3><p>Help Teni edit a birthday film or check Uncle Bayo’s claims before he goes on air. Each story stands on its own.</p>${filmInvite()}${labCover()}
   </div>`);
 };
 ACT.startBorder=()=>{ACT.summit();ACT.deal({dataset:{id:0}});};
@@ -107,6 +107,7 @@ MODES.passport=()=>{
     ${reviewCard()}
     <h3>Saved stories</h3>${list.length?libraryList(list):"<p>Bookmark a story in Discover to keep it here.</p>"}
     <button class="btn" data-mode-go="discover">Browse Discover →</button>
+    ${filmCount()?`<h3>My family film</h3>${filmInvite()}`:""}
     <h3>My field notes</h3>${notes.join("")||"<p>Write a note at a journey stop and it will appear here.</p>"}
     ${journeyList().map(journeyRow).join("")}
     <h3>Postcard collection</h3>
