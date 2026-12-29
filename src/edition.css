@@ -1,0 +1,96 @@
+/* Printed field notes. The paper texture stays outside the reading column. */
+:root{--paper:#faf8f0;--print:#142d3b;--rust:#ad431f;--rule:#dbd8cb;--wash:#f7e6d9;--dot:#c9bda64d}
+:root[data-theme=dark]{--paper:#102530;--print:#fff4de;--rust:#ffad79;--rule:#375160;--wash:#283b41;--dot:#83a0ae33}
+@media screen{
+.brand,.actions,nav.primary,.main .side{background:var(--paper);color:var(--print)}
+button.brand{letter-spacing:-.025em}
+nav.primary button[aria-current=page]{color:var(--rust)}
+.main:has(.edition-head),.main.paper-open{position:relative}
+.main:is(:has(.edition-head),.paper-open)>.mapwrap{visibility:hidden}
+.main:is(:has(.edition-head),.paper-open)>.side{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none}
+.main:has(.edition-head) :is(.grip,.viewcontrols,.toc,.crumb),.paper-open :is(.grip,.viewcontrols button:not(#focus-read)){display:none}
+.main.paper-open .viewcontrols{display:flex;justify-content:flex-end;padding:6px 16px;border-bottom:1px solid var(--rule)}
+.main.paper-open #focus-read{display:block;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:8px 16px;min-height:40px}
+#focus-read[hidden]{display:none}
+.main:is(:has(.edition-head),.paper-open) #panel{padding:22px max(18px,calc((100% - 700px)/2)) 66px;background:var(--paper);color:var(--print)}
+.main:has(.edition-head) #panel{background-image:radial-gradient(var(--dot) .85px,transparent 1px);background-size:17px 17px}
+.main.paper-open #panel{font-size:17px;line-height:1.68}
+.main.paper-open :is(.toc,.crumb){width:min(100%,740px);margin-inline:auto}
+.main.paper-open .panel>h2{font-size:clamp(30px,6vw,48px);letter-spacing:-.035em}
+.edition-head{border-top:2px solid var(--print);padding:14px 0 18px;position:relative}
+.edition-head small,.dispatch small,.passport-cover small,.day-place small,.panel .today-card small{font:600 11.5px/1.45 var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--rust)}
+.panel .edition-head h2{margin:6px 0 0;letter-spacing:-.054em;line-height:1.04;font:700 clamp(38px,8.8vw,59px)/1.01 Georgia,var(--serif);color:var(--print);overflow-wrap:anywhere}
+.edition-head em{color:var(--rust);font-weight:500}
+.edition-head small{overflow-wrap:anywhere}
+.edition-hub h3,.panel:has(.edition-head)>h3{font-size:24px;letter-spacing:-.03em}
+.edition-hub .dispatch{border:1px solid var(--rule);background:var(--panel);border-radius:17px;overflow:hidden}
+.edition-art{display:block;width:100%;height:auto}
+.dispatch>div{padding:18px}
+.dispatch h3{font-size:clamp(25px,4vw,34px);line-height:1.09;margin:7px 0}
+.dispatch p,.edition-hub p{line-height:1.54}
+.dispatch .lnk{margin-left:6px;min-height:44px}
+.subjects,.atlas-shortcuts,.edition-rule,.shelf-pages{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+.subjects button,.atlas-shortcuts button,.edition-hub .btn,.return-lesson,.shelf-pages button,.edition-rule button{min-height:44px}
+.subjects button,.atlas-shortcuts button,.return-lesson,.edition-rule .lnk{font:600 14px/1.3 var(--sans);color:var(--print);background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:9px 12px;cursor:pointer}
+.subjects [aria-pressed=true]{background:var(--print);color:var(--paper)}
+.shelf-pages,.edition-rule{justify-content:space-between}
+.shelf-pages button:disabled{opacity:.5;cursor:default}
+#save-info,.shelf-pages span{color:var(--muted);font:500 14px/1.35 var(--sans)}
+.library-list li{display:flex;align-items:center;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding-right:4px}
+.library-list .today-row{flex:1;min-width:0;border:0;padding:12px;overflow-wrap:anywhere}
+.library-list .today-row:hover{background:var(--tag)}
+.library-list .today-row span{min-width:0}
+.library-list .today-row b{font:600 16px/1.3 var(--serif)}
+.library-list .find-icon{width:40px;height:40px}
+.bookmark{display:grid;place-items:center;background:transparent;color:var(--rust);width:46px;height:48px;flex:none;border:0;cursor:pointer}
+.bookmark svg{height:25px;width:25px;fill:none;stroke:currentColor;stroke-width:1.7}
+.bookmark[aria-pressed=true] svg{fill:currentColor}
+.passport-cover{position:relative;isolation:isolate;overflow:hidden;border-radius:6px 22px 22px 6px;background:linear-gradient(110deg,#092d3a,#145663);padding:23px;color:#fff8dd;border-left:7px double #092c38;box-shadow:0 6px 16px #162c391f}
+.passport-cover:after{content:"";position:absolute;z-index:-1;right:-36px;top:20px;width:176px;height:176px;transform:rotate(-25deg);border:3px double #ffd28a73;border-radius:50%;background:repeating-radial-gradient(ellipse 22% 55%,transparent 0 16px,#e7cc8a4d 17px 18px),repeating-linear-gradient(0deg,transparent 0 26px,#e7cc8a4d 27px 28px)}
+.passport-cover small{color:#ffd390}
+.passport-cover b{display:block;font:600 50px/1 var(--serif);letter-spacing:-.05em;margin:15px 0 2px}
+.passport-cover i{font-size:23px;font-weight:400;letter-spacing:0}
+.passport-cover .btn{background:#ffda98;color:#112d3e;border:0}
+.edition-hub blockquote,.day-place{background:var(--wash);border-left:3px solid var(--rust);margin:12px 0;padding:16px;overflow-wrap:anywhere}
+.edition-hub cite{display:block;font-size:13px;margin-top:10px}
+.subjects .stamp-link{border:3px double var(--rust);color:var(--rust);border-radius:5px;letter-spacing:.06em;text-transform:uppercase}
+.edition-hub .bar{background:var(--paper)}
+.panel .today-card{background:none;color:var(--print);border-top:2px solid currentColor;border-radius:0;padding:11px 0 0;margin:4px 0 17px}
+.panel .today-card h2{font:700 clamp(22px,5.8vw,30px)/1.11 Georgia,var(--serif);letter-spacing:-.028em;margin:5px 0 11px}
+.panel .today-card .btn.primary{background:var(--rust);color:var(--paper);border:none;box-shadow:none;min-height:44px;padding:10px 18px}
+.panel .today-card .btn:after{content:"  →"}
+.atlas-shortcuts button{flex:auto;font-size:13px;padding:8px}
+.return-lesson{width:100%;text-align:left;background:var(--wash)}
+.day-place h3,.edition-rule h3{margin:4px 0}
+.edition-rule{padding-top:12px;border-top:1px solid var(--rule)}
+.edition-rule .lnk{background:none;border:none;color:var(--rust)}
+.panel>.eyebrow{color:var(--rust);letter-spacing:.07em}
+.panel>.eyebrow+h2,.panel>.back+h2{font-family:Georgia,var(--serif);font-size:31px;color:var(--print);letter-spacing:-.03em}
+.panel .lessons button,.panel .play-fav,.panel .game-list article{background:var(--panel);border:1px solid var(--rule);border-radius:14px}
+.panel .lessons .num{color:var(--rust);background:var(--wash)}
+.panel .play-fav button{background:var(--wash);color:var(--print)}
+.panel .play-card{box-shadow:none;border-radius:16px 16px 16px 4px}
+.panel .play-card.summit{grid-column:1/-1}
+@media(min-width:861px) and (max-width:1060px){
+  nav.primary button{font-size:13px;gap:4px;padding:7px}
+  .app .brand{padding-right:8px;font-size:16px}
+}
+@media(max-width:860px){
+  nav.primary button[aria-current=page] svg{background:var(--wash);color:var(--rust)}
+  nav.primary button{padding-inline:0;min-width:0}
+  .main .viewcontrols:has(#focus-read:not([hidden])){grid-template-columns:1fr 1fr 1fr 1.45fr 1.28fr;gap:3px;padding-inline:8px}
+  .main .viewcontrols button{font-size:12px;padding:3px 1px;min-height:38px}
+  .main .viewcontrols #focus-read{color:var(--rust);background:var(--wash)}
+  .main .side{box-sizing:border-box}
+}
+@media(max-height:700px) and (max-width:860px){
+  :root[data-reading=false]:has(.today-card){--mh:38dvh}
+  .panel .today-card h2{font-size:20px}
+  .panel .today-card{padding-top:7px}
+}
+@media(min-width:861px){
+  .viewcontrols:has(#focus-read:not([hidden])){display:flex;justify-content:flex-end;padding:6px 14px}
+  .viewcontrols button:not(#focus-read){display:none}
+  #focus-read{border:1px solid var(--rule);background:var(--wash);color:var(--rust);border-radius:12px;padding:8px 14px;font:600 14px var(--sans);cursor:pointer}
+}
+}

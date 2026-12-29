@@ -37,7 +37,9 @@ function quickMenu(){
     ["The borehole",()=>playStart("borehole")],
     ["Mystery country",()=>playStart("mystery")],
     ["More or less?",()=>playStart("more")],
-    ["Forwarded many times",()=>playStart("forwarded")]
+    ["Forwarded many times",()=>playStart("forwarded")],
+    ["Map tools",()=>setMode("tools")],
+    ["About & sources",()=>setMode("about")]
   ];
   const o=$("#overlay");
   o.innerHTML=`<div class="dialog pocket-menu" role="dialog" aria-modal="true" aria-labelledby="pocket-title">

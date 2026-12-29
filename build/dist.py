@@ -46,6 +46,8 @@ s=s.replace("/* __SUMMIT_JS__ */", open(f"{R}/src/summit.js").read())
 s=s.replace("/* __POCKET_CSS__ */", open(f"{R}/src/pocket.css").read())
 s=s.replace("/* __STATE_DATA__ */", open(f"{R}/src/data/state-series.json").read())
 s=s.replace("/* __SUMMIT_CSS__ */", open(f"{R}/src/summit.css").read())
+s=s.replace("/* __EDITION_CSS__ */", open(f"{R}/src/edition.css").read())
+s=s.replace("/* __EDITION_JS__ */", open(f"{R}/src/edition.js").read())
 # data is embedded without the spaces that make the source files readable
 def coarser(topo,by=3):
     """Round a quantised TopoJSON grid to every third step (about 1 km), far finer than the small-scale maps it draws."""
