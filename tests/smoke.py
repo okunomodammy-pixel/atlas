@@ -36,6 +36,7 @@ with sync_playwright() as pw:
         empty = []
         for m in MODES:
             p.evaluate(f"setMode('{m}')"); p.wait_for_timeout(300)
+            if m == "explore": p.click("#map-return")
             if len(p.inner_text("#panel").strip()) < 40: empty.append(m)
         check(f"{tag}: all {len(MODES)} modes open with content", not empty, ",".join(empty))
         # country profile
@@ -143,6 +144,7 @@ with sync_playwright() as pw:
     empty = []
     for m in MODES:
         q.evaluate(f"setMode('{m}')"); q.wait_for_timeout(200)
+        if m == "explore": q.click("#map-return")
         if len(q.inner_text("#panel").strip()) < 40: empty.append(m)
     q.evaluate("setMode('explore'); selectCountry('566', false)"); q.wait_for_timeout(300)
     check("offline: standalone opens with no network", q.evaluate("document.querySelectorAll('path.country').length") > 200 and not empty, ",".join(empty))
