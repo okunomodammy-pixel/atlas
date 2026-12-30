@@ -718,12 +718,7 @@
         "Look at the picture again",
         "There’s snow on those hills. It has never snowed in your town.",
         1,
-        [
-         27,
-         76,
-         46,
-         36
-        ]
+        [50, 73, 90, 32]
        ],
        [
         "Search for the picture",
@@ -787,12 +782,7 @@
         "Look at the picture again",
         "The sign on the bridge says “Hill Bridge”. Yours is Market Bridge.",
         1,
-        [
-         50,
-         34,
-         40,
-         30
-        ]
+        [76, 18, 44, 36]
        ],
        [
         "Read it again",
@@ -895,12 +885,7 @@
         "Look at the account",
         "It belongs to one person. There’s no charity, no address and no phone number.",
         1,
-        [
-         50,
-         76,
-         80,
-         28
-        ]
+        [50, 82, 90, 30]
        ],
        [
         "Ask where it came from",
@@ -986,12 +971,7 @@
         "Look at the picture again",
         "There’s a goalpost at the back, and everybody’s in the same football shirt.",
         1,
-        [
-         78,
-         30,
-         36,
-         40
-        ]
+        [78, 24, 42, 34]
        ],
        [
         "Search for the picture",

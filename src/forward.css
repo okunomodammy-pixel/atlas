@@ -2,7 +2,7 @@
 .play-card.forwarded { background: #2f6b4a; }
 .fwd, .fwd-home, .fwd-end { --bad: #c2412d; --good: #22704a; --wall: color-mix(in srgb, var(--panel) 84%, #d98a12); --mine: color-mix(in srgb, var(--panel) 78%, #2f8f5b); }
 .fwd-cover { background: var(--wall); border-radius: 22px 22px 22px 6px; padding: 18px 16px; margin: 0 0 16px; }
-.fwd-cover > div { display: flex; } .fwd-cover .bore-face { width: 58px; height: 58px; margin-right: -9px; border: 3px solid var(--wall); border-radius: 50%; box-sizing: content-box; }
+.fwd-cover > div { display: flex; align-items: flex-end; } .fwd-cover img { width: 24%; min-width: 0; margin-right: -5%; filter: drop-shadow(0 2px 3px #0004); }
 .fwd-cover p { margin: 12px 0 0 30px; padding: 10px 14px; background: var(--panel); border-radius: 4px 16px 16px; width: fit-content; font-size: 16px; }
 .fwd-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font: italic 13px/1.4 var(--sans); } .fwd-label svg { width: 17px; }
 .fwd-phone { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
@@ -59,3 +59,4 @@
 .fwd .fwd-note { margin: 0 0 12px 44px; background: #ffe2a8; color: #3a2508; } .fwd .fwd-note small { color: #6b4a12; } .fwd .fwd-note small::before { content: "Your check · "; } .fwd .fwd-after { margin: 16px 0 4px; padding: 16px; border-radius: 20px; background: var(--panel); } .fwd .fwd-after h2 { margin: 0 0 4px; font: 600 22px/1.2 var(--serif); } .fwd .fwd-after p { margin: 0 0 8px; }
 @media (min-width: 700px) { .playing #panel:has(.chat-screen) { background: var(--tag); } .chat-screen { height: calc(100% - 40px); margin: 20px auto; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 40px rgb(0 0 0 / .16); } }
 @media (prefers-reduced-motion: reduce) { .pop, .chat-dots i { animation: none; } }
+.chat-screen .bore-face, .fwd-list .bore-face { border-radius: 50%; }
