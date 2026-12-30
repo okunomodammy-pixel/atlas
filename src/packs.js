@@ -149,8 +149,11 @@ const packMode = setMode; setMode = function (m, silent) { packClear(); return p
 /* The sticker book in the passport: a card you have met leaves its sticker, and the shapes that are left are ways in. */
 const packGot = (t, i) => { const r = threadSaved(t); return r.done || i <= (r.far ?? r.i) && i < t.stops.length; };
 function stickerBook() {
-  const packs = threadList().filter(packIs), all = packs.reduce((n, t) => n + t.stops.length + 1, 0), got = packs.reduce((n, t) => n + [...t.stops, 0].filter((_, i) => packGot(t, i)).length, 0);
-  return `<h3>My stickers</h3><p>${got === all ? `All ${all} found.` : `${got} of ${all} found. Tap a shape to go looking for it.`}</p><div class="sticker-book">${packs.map(t => `<section style="--g:${t.pack.foil || t.c}"><h4>${esc(t.t)}</h4><div>${[...t.stops.map(s => s.sticker), t.pack.last].map(([n], i) => {
-    const on = packGot(t, i), name = i < t.stops.length ? threadStop(t.stops[i]).short : "the last card";
-    return `<button class="${on ? "got" : ""}" data-act="${on ? "threadOpen" : "threadIntro"}" data-t="${t.id}" data-i="${i}" aria-label="${on ? esc(name) : "Not found yet"}"><img src="${STICKERS[n]}" alt="" draggable="false"></button>`; }).join("")}</div></section>`).join("")}</div>`;
+  const rows = threadList().filter(packIs).map(t => ({t: t.t, g: t.pack.foil || t.c, list: [...t.stops.map((s, i) => ({art: "st-" + s.sticker[0], n: threadStop(s).short, on: packGot(t, i), got: `data-act="threadOpen" data-t="${t.id}" data-i="${i}"`, way: `data-act="threadIntro" data-t="${t.id}"`})),
+    {art: "st-" + t.pack.last[0], n: "The last card", on: packGot(t, t.stops.length), got: `data-act="threadOpen" data-t="${t.id}" data-i="${t.stops.length}"`, way: `data-act="threadIntro" data-t="${t.id}"`}]}));
+  rows.push({t: "Things to find", g: "#0d6070", list: findData().wonders.map(w => ({art: w.art, n: w.n, on: (saved.found || []).includes(w.id), got: `data-act="findOpen" data-id="${w.id}"`, way: 'data-mode-go="find"'}))});
+  for (const [y, v] of Object.entries(D.time?.years || {})) if (v.places) rows.push({y, t: "In " + y, g: "#c4633f", list: v.places.map(p => ({art: p.art, n: p.n, on: (saved.times || []).includes(timeKey(y, p)), got: `data-act="timeOpen" data-y="${y}" data-id="${p.id}"`, way: `data-act="timeGo" data-y="${y}"`}))});
+  const all = rows.flatMap(r => r.list), got = all.filter(x => x.on).length;
+  const page = r => `<section style="--g:${r.g}"><h4>${esc(r.t)}</h4><div>${r.list.map(x => `<button class="${x.on ? "got" : ""}" ${x.on ? x.got : x.way} aria-label="${x.on ? esc(x.n) : "Not found yet"}">${x.art.startsWith("st-") ? `<img src="${STICKERS[x.art.slice(3)]}" alt="" draggable="false">` : findIcon(x.art)}</button>`).join("")}</div></section>`, years = rows.filter(r => r.y);
+  return `<h3>My stickers</h3><p>${got === all.length ? `All ${got} found.` : `${got} of ${all.length} found. Tap a shape to go looking for it.`}</p><div class="sticker-book">${rows.filter(r => !r.y).map(page).join("")}<details class="journey-detail"><summary>Stickers from ${years.map(r => r.y).join(", ")}</summary><div class="sticker-book">${years.map(page).join("")}</div></details></div>`;
 }

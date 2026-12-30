@@ -72,7 +72,7 @@
       5.62,
       6.34
      ],
-     "art": "bronze",
+     "art": "st-benin",
      "t": "The city of the brass casters",
      "here": "Benin City was the capital of a strong kingdom, with an Oba, a palace and organised brass casters. Portuguese ships had begun to call. They brought coral and brass rings called manillas. They left with pepper, cloth and stone beads, and with people they had bought as slaves.",
      "power": "The Oba. For centuries Benin’s rulers set the terms when Europeans came to trade.",
@@ -100,7 +100,7 @@
       -0.04,
       16.27
      ],
-     "art": "mudtomb",
+     "art": "st-askia",
      "t": "The emperor back from Mecca",
      "here": "Gao was the capital of Songhai, the biggest power in West Africa. Askia Muhammad had taken the throne in 1493, and had not long returned from a pilgrimage to Mecca.",
      "power": "The Askia, whose empire controlled the rich trade across the Sahara, where salt and gold changed hands.",
@@ -124,7 +124,7 @@
       -1.35,
       5.08
      ],
-     "art": "fort",
+     "art": "st-fort",
      "t": "A fort built for gold",
      "here": "The Portuguese built this fort in 1482 to trade for gold. They also bought people in the kingdom of Benin and sold them here to African merchants, for more gold.",
      "power": "It was shared. The Portuguese held a fort by the sea. The gold, and the roads to it, were in African hands.",
@@ -152,7 +152,7 @@
       -99.13,
       19.43
      ],
-     "art": "lakecity",
+     "art": "st-mexico",
      "t": "A great city on a lake",
      "here": "The Mexica, often called the Aztecs, lived in a city on an island in a lake. Many estimates put about 200,000 people there, though they range very widely. Farmers grew food on plots built up out of the shallow water.",
      "power": "The Mexica rulers, who took tribute from their neighbours. Some of those neighbours later sided with the Spanish.",
@@ -176,7 +176,7 @@
       -39.06,
       -16.44
      ],
-     "art": "caravel",
+     "art": "st-carrack",
      "t": "The ships that turned up",
      "here": "On 22 April 1500 a Portuguese fleet on its way to India reached this coast. Many different peoples already lived here.",
      "power": "The peoples who lived here. But in 1494 Spain and Portugal had already drawn a line through the ocean and shared out the lands on either side of it, without asking anyone who lived there.",
@@ -200,7 +200,7 @@
       28.97,
       41.01
      ],
-     "art": "domes",
+     "art": "st-istanbul",
      "t": "The city that filled up again",
      "here": "Constantinople had been Ottoman since 1453, and the sultans were bringing people and trade back to it. When Spain expelled its Jews in 1492, Sultan Bayezid II let many of them settle in his lands.",
      "power": "The Ottoman sultan, whose growing empire sat where Europe and Asia meet.",
@@ -224,7 +224,7 @@
       75.78,
       11.25
      ],
-     "art": "pepper",
+     "art": "st-pepper",
      "t": "The pepper port",
      "here": "Calicut was one of the great pepper markets. Vasco da Gama had arrived in 1498, after a pilot from Malindi, in today’s Kenya, guided him across the ocean. His gifts looked poor, and he left without the trade deal he wanted.",
      "power": "The city’s ruler, known to Europeans as the Zamorin, and merchants from all around the Indian Ocean. The Portuguese were the newcomers.",
@@ -248,7 +248,7 @@
       12.34,
       45.44
      ],
-     "art": "press",
+     "art": "st-press",
      "t": "Books for everyone (almost)",
      "here": "Printing with movable metal type was about fifty years old in Europe, though printing in East Asia was far older. One historian estimates that a third of the books printed in the late 1490s came from Venice.",
      "power": "Printers, and the merchants who paid them. Rulers and churches soon worried about what was being printed.",
@@ -293,7 +293,7 @@
       3.39,
       6.45
      ],
-     "art": "train",
+     "art": "st-train",
      "t": "The day the trains stopped",
      "here": "Prices had shot up during the war, and wages hadn’t. On 22 June railwaymen and other government workers walked out. One of their leaders was Michael Imoudu, just back from detention. The strike lasted until 6 August. Market women kept it going: they sold food to strikers on credit and cut their prices.",
      "power": "The British colonial government set the wages and refused the rise. But it needed those workers to run its trains and offices.",
@@ -317,7 +317,7 @@
       -2.24,
       53.47
      ],
-     "art": "lectern",
+     "art": "st-lectern",
      "t": "The meeting that planned the future",
      "here": "In October people from Africa, the Caribbean and Britain met in a town hall in Manchester for the fifth Pan-African Congress. Kwame Nkrumah, Jomo Kenyatta, Hastings Banda and Obafemi Awolowo were there. Amy Ashwood Garvey spoke up for Black women, who were often left out.",
      "power": "On paper, almost none of them had any. Britain ruled many of the places they came from. What they had was one another, and a plan.",
@@ -341,7 +341,7 @@
       -122.42,
       37.78
      ],
-     "art": "charter",
+     "art": "st-charter",
      "t": "Fifty signatures and five vetoes",
      "here": "On 26 June fifty countries signed the charter of the United Nations, and Poland signed later that year. Only four were African: Egypt, Ethiopia, Liberia and South Africa, which was run by its white minority.",
      "power": "The five biggest winners of the war gave themselves permanent seats and the power to say no. Egypt objected. It said no country should be both judge and jury in its own case.",
@@ -365,7 +365,7 @@
       5.41,
       36.19
      ],
-     "art": "march",
+     "art": "st-shoes",
      "t": "The other 8 May",
      "here": "On 8 May Europe danced because the war with Germany was over. In Sétif, in French-ruled Algeria, about 10,000 people marched too, and some carried Algerian flags. Police shot a man holding one. Crowds then killed about 100 Europeans. French troops and settlers killed Algerians for weeks afterwards.",
      "power": "France. Many Algerians had just fought to free France from the Nazis, and hoped that freedom would reach them too.",
@@ -413,7 +413,7 @@
       106.85,
       -6.2
      ],
-     "art": "redwhite",
+     "art": "st-sewing",
      "t": "A country announced from a house",
      "here": "Two days after Japan said it would surrender, Sukarno and Mohammad Hatta stood outside Sukarno’s house and declared Indonesia independent. It was 17 August. The red and white flag that went up had been sewn by Fatmawati, Sukarno’s wife.",
      "power": "For a moment, nobody was sure. Japan had lost, and the Dutch, who had ruled before the war, wanted to come back.",
@@ -441,7 +441,7 @@
       -75.19,
       39.95
      ],
-     "art": "cables",
+     "art": "st-computer",
      "t": "Six women and a room-sized computer",
      "here": "ENIAC was one of the first electronic computers. It weighed about 30 tons and had no manual. Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas and Ruth Lichterman worked out how to program it from its wiring diagrams. It ran its first big problem in December.",
      "power": "The US Army, which paid for it. That first problem came from the laboratory that had built the atomic bomb.",
@@ -465,7 +465,7 @@
       31.24,
       30.04
      ],
-     "art": "seven",
+     "art": "st-coffee",
      "t": "Seven countries, one club",
      "here": "On 22 March Egypt, Iraq, Lebanon, Saudi Arabia, Syria and Transjordan formed the Arab League here, and Yemen joined in May. It’s older than the United Nations.",
      "power": "Each member had one vote, and a decision only bound the countries that accepted it. Outsiders still mattered too: British troops were still based in Egypt.",
@@ -510,7 +510,7 @@
       3.39,
       6.45
      ],
-     "art": "flag",
+     "art": "st-flag",
      "t": "A new flag over the Race Course",
      "here": "Nigeria became independent on 1 October. At the Lagos Race Course the British flag came down and a green and white one went up. Taiwo Akinkunmi had designed it while he was a 23-year-old student.",
      "power": "Prime Minister Abubakar Tafawa Balewa led the new government. The big regions, each with strong leaders of its own, pulled hard in different directions.",
@@ -534,7 +534,7 @@
       15.3,
       -4.32
      ],
-     "art": "mic",
+     "art": "st-podium",
      "t": "The speech nobody expected",
      "here": "Congo became independent from Belgium on 30 June. At the ceremony, with the Belgian king listening, Prime Minister Patrice Lumumba spoke plainly about the cruelty of colonial rule. Within months he was pushed from power, and in January 1961 he was killed.",
      "power": "Everyone was pulling at once: the new government, the army, Belgium, and Katanga, a province full of minerals that tried to break away. The United States and the Soviet Union, rivals in the Cold War, each feared that the other would get Congo.",
@@ -558,7 +558,7 @@
       0.17,
       26.72
      ],
-     "art": "blast",
+     "art": "st-geiger",
      "t": "A bomb in somebody else’s desert",
      "here": "On 13 February France exploded its first nuclear bomb here, in the Sahara, while Algerians were fighting a war to be free of French rule. Poisonous radioactive dust drifted far beyond the desert, over other African countries.",
      "power": "France still ruled Algeria. African governments pushed back all the same. Ghana froze French assets, and Nigeria expelled France’s ambassador in January 1961.",
@@ -586,7 +586,7 @@
       27.87,
       -26.69
      ],
-     "art": "passbook",
+     "art": "st-passbook",
      "t": "The day the police opened fire",
      "here": "On 21 March people gathered to protest against the pass laws, which forced Black South Africans to carry a passbook wherever they went. Police fired into the crowd. The official count was 69 dead. Research published in 2023 found at least 91.",
      "power": "A government chosen by the white minority. The country ran its own affairs, but most of its people had no say.",
@@ -610,7 +610,7 @@
       -73.97,
       40.75
      ],
-     "art": "table",
+     "art": "st-chairs",
      "t": "Seventeen new chairs",
      "here": "Seventeen countries joined the United Nations in 1960, and sixteen were African. In December the Assembly voted 89 to 0, with nine countries abstaining, to call for an end to colonial rule.",
      "power": "In the Assembly every country had one vote. In the Security Council five countries could block a decision, and none of them was African.",
@@ -634,7 +634,7 @@
       44.37,
       33.31
      ],
-     "art": "barrel",
+     "art": "st-oil",
      "t": "Five countries and a barrel",
      "here": "In September Iran, Iraq, Kuwait, Saudi Arabia and Venezuela met here and formed OPEC, a club of countries that sell oil. One country on its own was easy to ignore. Five of them together were not.",
      "power": "Mostly the oil companies, and that was the complaint. It took about ten years for the balance to tip. In late 1973 the oil countries raised the price themselves, and by the end of the year it was about four times as high. People queued for petrol in rich countries.",
@@ -666,7 +666,7 @@
       12.49,
       41.89
      ],
-     "art": "runner",
+     "art": "st-runner",
      "t": "Barefoot past the obelisk",
      "here": "Abebe Bikila of Ethiopia ran the Olympic marathon with no shoes, and won it in world record time: 2 hours, 15 minutes and 16 seconds. He was the first Black African to win Olympic gold.",
      "power": "Look at what stood beside the course: an obelisk that Italian troops had taken from Aksum, in Ethiopia, in 1937. He made his move close to it.",
@@ -690,7 +690,7 @@
       142.2,
       11.35
      ],
-     "art": "sub",
+     "art": "st-trieste",
      "t": "The bottom of the world",
      "here": "On 23 January Jacques Piccard and Don Walsh sank almost 11 km to the deepest known place in the sea, in a craft called Trieste. They stayed for about 20 minutes.",
      "power": "It was a US Navy mission in the middle of the Cold War, when going higher or deeper than anyone else was a way to show strength.",

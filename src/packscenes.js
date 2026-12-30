@@ -1,7 +1,3 @@
-/* The stickers in the packs: cut-out pictures in src/stickers, one object each, put on a plain coloured card.
-   build/dist.py fills STICKERS with the ones the packs in threads.json ask for. */
-const STICKERS = {/* __STICKERS__ */};
-for (const n in STICKERS) FIND_ART["st-" + n] = ["#143c4c", `<image href="${STICKERS[n]}" x="-16" y="-16" width="32" height="32"/>`];
 /* A sticker is [name, card colour, and sometimes a second one that joins it where there is room]. */
 const packStick = ([n, g, too], cls = "") => { const im = x => `<img src="${STICKERS[x]}" alt="" draggable="false">`; return `<span class="pack-scene pack-stick ${cls}" style="--g:${g}">${im(n)}${too && cls === "live" ? im(too) : ""}</span>`; };
 /* The back of a card, for the ones you haven't turned over. */

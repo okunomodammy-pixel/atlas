@@ -5,6 +5,9 @@ const findKept = (key, id) => { const a = saved[key] || []; if (!a.includes(id))
 const foundCount = () => findData().wonders.filter(w => (saved.found || []).includes(w.id)).length;
 const raceGroup = id => findData().race.groups.find(g => g[0] === id);
 
+/* Cut-out pictures from src/stickers. build/dist.py puts in the ones the stories ask for, by the name "st-…". */
+const STICKERS = {/* __STICKERS__ */};
+const STICKER_BG = {"ship": "#f0bf4c", "cable": "#f0bf4c", "trunk": "#34477f", "akara": "#f0bf4c", "igbo": "#0d6070", "giraffe": "#7cc3c9", "jollof": "#2f7fb5", "seeds": "#5b4a86", "penguin": "#7cc3c9", "benin": "#0d6070", "askia": "#2f7fb5", "fort": "#e08a3c", "mexico": "#f0bf4c", "carrack": "#7cc3c9", "istanbul": "#c4633f", "pepper": "#0d6070", "press": "#0d6070", "train": "#f0bf4c", "lectern": "#7cc3c9", "charter": "#2f7fb5", "shoes": "#5f9fc4", "sewing": "#7cc3c9", "computer": "#e08a3c", "coffee": "#5b4a86", "flag": "#f0bf4c", "podium": "#7cc3c9", "geiger": "#c4633f", "passbook": "#5f9fc4", "chairs": "#0d6070", "oil": "#f0bf4c", "runner": "#c4633f", "trieste": "#174c60"};
 /* Each drawing fits a circle of radius 20 around 0,0. The part marked "m" moves when it is opened. */
 const FIND_ART = {
   ship: ["#7cc3c9", '<path fill="#e9c98f" d="M-20-20H20V-11H-20Z"/><g class="m"><path fill="#16232a" d="M-16 5H17L13 12H-12Z"/><path fill="#dc5841" d="M-11-1h7v6h-7z"/><path fill="#ffd081" d="M-3-1h7v6h-7zM-7-7h7v6h-7z"/><path fill="#0d6070" d="M5-1h6v6H5z"/><path fill="#fff6e2" d="M12-6h3V5h-3z"/></g><path stroke="#fff6e2" stroke-width="1.6" fill="none" d="M-19 15q4-3 8 0t8 0 8 0 8 0"/>'],
@@ -31,9 +34,10 @@ const FIND_ART = {
   people: ["", '<g class="m"><g fill="#fff"><circle cx="-6" cy="-5" r="4"/><path d="M-13 9Q-12 1-6 1T1 9Z"/></g><g fill="#ffd081"><circle cx="6" cy="-3" r="4"/><path d="M-1 11Q0 3 6 3T13 11Z"/></g></g>'],
   globe: ["#0d6070", '<g class="m"><circle r="12" fill="#7cc3c9"/><path fill="#ffd081" d="M-4-10Q3-11 5-5 2-2 5 2 1 9-1 4-5 1-6-3Z"/><ellipse rx="17" ry="5" fill="none" stroke="#fff6e2" stroke-width="2" transform="rotate(-20)"/></g>']
 };
+for (const n in STICKERS) FIND_ART["st-" + n] = [STICKER_BG[n] || "#143c4c", `<image class="m" href="${STICKERS[n]}" x="-16" y="-16" width="32" height="32"/>`];
 const findDraw = (art, colour) => { const a = FIND_ART[art]; return `<circle r="20" fill="${colour || a[0]}"/>${a[1]}`; };
 let findClip = 0;
-const findIcon = (art, colour, cls = "") => { const id = "fc" + (++findClip); return `<svg class="find-icon ${cls}" viewBox="-22 -22 44 44" aria-hidden="true"><clipPath id="${id}"><circle r="20"/></clipPath><circle r="22" fill="#fff6e2"/><g clip-path="url(#${id})">${findDraw(art, colour)}</g></svg>`; };
+const findIcon = (art, colour, cls = "") => { if (cls === "big" && art.startsWith("st-")) return `<span class="find-stick" style="--g:${colour || FIND_ART[art][0]}" aria-hidden="true"><img src="${STICKERS[art.slice(3)]}" alt="" draggable="false"></span>`; const id = "fc" + (++findClip); return `<svg class="find-icon ${cls}" viewBox="-22 -22 44 44" aria-hidden="true"><clipPath id="${id}"><circle r="20"/></clipPath><circle r="22" fill="#fff6e2"/><g clip-path="url(#${id})">${findDraw(art, colour)}</g></svg>`; };
 
 /* ---------- the stickers on the map ---------- */
 G.finds = root.append("g").attr("class", "finds");

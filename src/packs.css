@@ -69,10 +69,11 @@
 .sticker-book section>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px}
 .sticker-book button{height:64px;padding:4px;border:0;border-radius:12px;background:none;cursor:pointer}
 .sticker-book button:focus-visible{outline:3px solid var(--accent)}
-.sticker-book img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(0) opacity(.2)}
-.sticker-book .got img{filter:drop-shadow(0 2px 3px #0005)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sticker-book button:not(.got) img{filter:brightness(0) invert(1) opacity(.22)}}
-:root[data-theme=dark] .sticker-book button:not(.got) img{filter:brightness(0) invert(1) opacity(.22)}
+.sticker-book .find-icon{display:block;width:44px;height:44px;margin:auto}
+.sticker-book img,.sticker-book .find-icon{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(0) opacity(.2)}
+.sticker-book .got :is(img,.find-icon){filter:drop-shadow(0 2px 3px #0005)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sticker-book button:not(.got) :is(img,.find-icon){filter:brightness(0) invert(1) opacity(.22)}}
+:root[data-theme=dark] .sticker-book button:not(.got) :is(img,.find-icon){filter:brightness(0) invert(1) opacity(.22)}
 .passport-me{float:right;padding:0;border:4px solid #fff;border-radius:50%;background:none;cursor:pointer;box-shadow:0 3px 10px #0004}
 .passport-me .explorer-face{width:84px;height:84px}
 .panel .thread-think .pack-chat p{margin:2px 0 0;font:16px/1.45 var(--sans);color:#16232a}.pack-chat .film-line>div{background:#fff6e2}.pack-chat .film-line b{color:#0d6070}

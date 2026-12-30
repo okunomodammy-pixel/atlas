@@ -7,7 +7,7 @@
     32.35,
     30.2
    ],
-   "art": "ship",
+   "art": "st-ship",
    "hint": "A very long ship got stuck in a very short cut.",
    "t": "The ship that got stuck",
    "x": "In March 2021 one giant ship got stuck in a narrow canal in Egypt, and shops and factories around the world felt it.",
@@ -57,7 +57,7 @@
     -5.5,
     2.6
    ],
-   "art": "octopus",
+   "art": "st-cable",
    "hint": "Something with eight arms is minding the internet.",
    "t": "The internet lives with the fish",
    "x": "Most of the internet travels through cables lying on the sea floor. In March 2024 several broke at once near here, and much of West Africa slowed down or went offline.",
@@ -153,7 +153,7 @@
     7.02,
     6.02
    ],
-   "art": "pot",
+   "art": "st-igbo",
    "hint": "Zoom in on southern Nigeria. Somebody’s treasure is under a compound.",
    "t": "The beads that travelled",
    "x": "A man digging in his own compound found treasure about a thousand years old. It changed what the world thought it knew about Nigeria’s past.",
@@ -199,7 +199,7 @@
     -3.0,
     16.77
    ],
-   "art": "books",
+   "art": "st-trunk",
    "hint": "At the edge of the Sahara, a library went into hiding.",
    "t": "The great book rescue",
    "x": "When fighters who destroyed holy places took over the city of Timbuktu, ordinary people secretly smuggled out hundreds of thousands of old handwritten pages and books. They saved most of them.",
@@ -249,7 +249,7 @@
     40.1,
     -3.2
    ],
-   "art": "giraffe",
+   "art": "st-giraffe",
    "hint": "A very tall passenger once left this coast by boat.",
    "t": "The giraffe that went to China",
    "x": "About 600 years ago a giraffe from East Africa ended up at the palace of the emperor of China. It wasn’t only a present. Everyone involved wanted something.",
@@ -295,7 +295,7 @@
     -38.5,
     -12.97
    ],
-   "art": "akara",
+   "art": "st-akara",
    "hint": "Follow the smell of hot oil across the Atlantic.",
    "t": "Akara, with a Brazilian passport",
    "x": "The akara you know is also sold on the streets of Brazil, where it’s called acarajé. It got there with West Africans who were taken across the ocean by force.",
@@ -341,7 +341,7 @@
     -16.5,
     16.03
    ],
-   "art": "rice",
+   "art": "st-jollof",
    "hint": "An argument is cooking on Africa’s western edge.",
    "t": "Sorry, Nigeria. Sorry, Ghana.",
    "x": "Nigerians and Ghanaians argue about who makes the best jollof. The name itself comes from Senegal.",
@@ -433,7 +433,7 @@
     15.49,
     78.24
    ],
-   "art": "vault",
+   "art": "st-seeds",
    "hint": "Far north, there is a door in a frozen hill.",
    "t": "The world’s spare seeds",
    "x": "Deep inside a frozen mountain in the Arctic there’s a store of spare seeds, in case the world loses the crops we eat. It has already been needed once.",
@@ -533,7 +533,7 @@
     18.45,
     -34.2
    ],
-   "art": "penguin",
+   "art": "st-penguin",
    "hint": "Not every penguin has met snow.",
    "t": "Penguins on an African beach",
    "x": "Yes, there are penguins in Africa. They live on warm beaches, and they’re in serious trouble.",

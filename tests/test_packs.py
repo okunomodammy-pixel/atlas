@@ -62,13 +62,16 @@ with sync_playwright() as pw:
     check("the sticker book keeps what you found, even after you turn back", row.locator(".got").count() == 3 and row.locator("button").count() == 6)
     row.locator(".got").nth(2).click(); check("a found sticker opens its card", "Card 3 of 6" in p.inner_text(".pack-card"))
     p.evaluate("setMode('passport')"); p.locator(".sticker-book section", has_text="Who gets to be heard").locator("button").first.click(); check("a shape leads to its pack", p.locator(".pack-stage .pack").count() == 1)
+    p.evaluate("findShow(findData().wonders.find(w=>w.id==='jollof'));timePlace('1960',D.time.years['1960'].places[0]);setMode('passport')")
+    check("stories found on the globe and in time leave stickers too", p.locator('.sticker-book .got[data-id=jollof]').count() == 1 and p.locator('.sticker-book details .got[data-id=lagos][data-y="1960"]').count() == 1)
+    p.click(".sticker-book summary"); p.click('.sticker-book .got[data-y="1960"]'); check("and open the story again, with its picture", p.evaluate("document.querySelector('.find-stick img').naturalWidth") > 150)
     p.evaluate("threadEnd(threadBy('taken'))"); check("two of the family disagree before you do", p.locator(".pack-chat .film-line").count() == 2 and "ladder" in p.inner_text(".pack-chat"))
     p.evaluate("setMode('passport')"); p.click(".passport-me"); p.locator("#explorer-face label").nth(5).click()
     check("a new picture is kept and shows in the passport", p.evaluate("JSON.stringify([activeExplorer().icon,document.querySelector('.passport-me img').src===PORTRAITS.giraffe,document.querySelector('.explorer-choice[aria-current] img').src===PORTRAITS.giraffe])") == '["☀️",true,true]', p.evaluate("activeExplorer().icon")); p.evaluate("closeOverlay()")
     check("the family and the explorers all have pictures", p.evaluate("Object.keys(familyCast).every(k=>PORTRAITS[k.toLowerCase()])&&EXPLORER_FACES.every(f=>PORTRAITS[f[0]])&&Object.keys(PORTRAITS).length===12"))
     p.evaluate("threadKeep(threadBy('narrow'),2);threadIntro(threadBy('narrow'))")
     check("a thread half followed before it was a pack can carry on", "Carry on from" in p.inner_text("#panel")); p.click("#panel [data-act=threadOpen]"); check("from the right card", "Card 3 of 5" in p.inner_text(".pack-card"))
-    used = p.evaluate("[...new Set(threadList().flatMap(t=>[t.pack.face,t.pack.last,...t.stops.map(s=>s.sticker)]).flat().filter(x=>x[0]!=='#'))]")
+    used = p.evaluate("[...new Set(threadList().flatMap(t=>[t.pack.face,t.pack.last,...t.stops.map(s=>s.sticker)]).flat().filter(x=>x[0]!=='#').concat([...findData().wonders,...Object.values(D.time.years).flatMap(y=>y.places)].map(p=>p.art).filter(a=>a.startsWith('st-')).map(a=>a.slice(3))))]")
     check("every sticker made is used, and every picture opens", len(used) == len(list((Path(__file__).resolve().parents[1] / "src/stickers").glob("*.webp"))) and p.evaluate("async()=>(await Promise.all(Object.values(STICKERS).map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>150||i.naturalHeight>150);i.onerror=()=>r(false);i.src=u})))).every(Boolean)"), used)
 
     bad = []
