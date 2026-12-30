@@ -40,4 +40,4 @@ The stickers are in `src/stickers`: made by the atlas's owner with an image tool
 The sticker book in the passport is worked out from `saved.threads` (`far` is the furthest card reached). `pack.chat` in `threads.json` holds the two family lines on each last card: opinions, not facts, and they leave the question open.
 
 The discoveries and the stories in 1500, 1945 and 1960 use the same stickers: `art` is `st-` and the file's name, and `STICKER_BG` in `finds.js` has its colour. Each found story joins the sticker book.
-Four still use the older flat drawings while their pictures are redone: the thunderstones, the Aral Sea boat, the moai and the Hiroshima story.
+The app icon is made from `src/app-icon.webp` by `build/icons.py`.

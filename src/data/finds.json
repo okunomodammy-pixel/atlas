@@ -103,7 +103,7 @@
     5.62,
     6.33
    ],
-   "art": "axe",
+   "art": "st-thunder",
    "hint": "After heavy rain, look at the ground.",
    "t": "The stone that fell from the sky",
    "x": "After heavy rain, people in southern Nigeria sometimes find smooth, sharp stones on the ground. There are two stories about where they come from, and both tell you something true.",
@@ -387,7 +387,7 @@
     59.02,
     43.77
    ],
-   "art": "wreck",
+   "art": "st-aral",
    "hint": "These ships are parked in a desert.",
    "t": "The sea that walked away",
    "x": "These fishing boats are sitting in a desert. They didn’t move. The sea did.",
@@ -483,7 +483,7 @@
     -109.35,
     -27.12
    ],
-   "art": "moai",
+   "art": "st-moai",
    "hint": "In the emptiest part of the Pacific, somebody big is waiting.",
    "t": "Did the statues walk?",
    "x": "On a tiny island in the Pacific, people carved nearly a thousand giant stone statues and moved hundreds of them for kilometres, without wheels or big animals. How?",
