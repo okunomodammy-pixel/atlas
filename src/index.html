@@ -921,8 +921,8 @@ function countryPanel(k) {
   const seen = saved.seen.length;
   const vsNg = f.c3 === "NGA" ? "the reference size" : ratio >= 1 ? (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + "× Nigeria" : (1 / ratio >= 100 ? fmt(1 / ratio) : (1 / ratio).toFixed(1)) + "× smaller than Nigeria";
   return `${backLink()}<div class="eyebrow">${esc(f.sub || cont || "")}</div>
-  <h2>${esc(f.flag)} ${esc(f.n)}</h2>${labLink(f.c3)}${filmInvite(f.c3)}<div class="sub">${esc(f.o)}</div>${status}${statusNote}
-  ${filmScenes.some(s=>s.id===f.c3)?"":countryArgument(f)}
+  <h2>${esc(f.flag)} ${esc(f.n)}</h2><div class="sub">${esc(f.o)}</div>${status}${statusNote}
+  ${guideCover(f)}
   <div class="tiles">
     <div class="tile"><small>Capital</small><b>${esc((f.cap || []).join(", ") || "—")}</b></div>
     <div class="tile"><small>Population</small><b>${f.pop ? shortNum(f.pop) : "—"}</b>${f.pop ? `<em>${f.w ? "UN, mid-2026" : f.popY + " estimate"}</em>` : ""}</div>
@@ -930,6 +930,7 @@ function countryPanel(k) {
     <div class="tile"><small>Land neighbours</small><b>${nbs.length}</b><em>${f.land ? "landlocked" : f.b.length === 0 ? "island state" : "has a coast"}</em></div>
   </div>
   <div class="actrow"><button class="btn" data-act="share" data-c3="${esc(f.c3)}">Share</button>${f.un || f.obs ? `<button class="btn" data-act="vs" data-c3="${esc(f.c3)}">Compare</button>` : ""}<button class="btn" data-act="random">Surprise me</button>${S.sel === k && nbs.length ? `<button class="btn" data-act="walk" data-k="${k}">Next door</button>` : ""}</div>
+  ${labLink(f.c3)}
   <div class="stories-slot" data-k="${esc(k)}"></div>
   <dl class="facts">
     <dt>Centre (approx.)</dt><dd style="font-family:var(--mono);font-size:13px">${latStr(c[1])}, ${lonStr(c[0])}</dd>
@@ -940,7 +941,6 @@ function countryPanel(k) {
     ${capPt && f.c3 !== "NGA" ? `<dt>From Lagos</dt><dd>${fmt(km(lagos, capPt))} km to ${esc(capCity.n)}, heading ${COMPASS_W[compass(bearing(lagos, capPt))]}</dd>` : ""}
   </dl>
   ${demographyHTML(f)}
-  ${f.c3==="CHN"?`<button class="lnk" data-act="familyFilm" data-scene="6">See the projection with Uncle Bayo’s 100 chairs →</button>`:""}
   ${econHTML(f)}
   ${nowHTML(f)}
   <h4>Neighbours by land</h4>
@@ -976,7 +976,7 @@ function onCountryClick(k) {
   if (inStackMode()) { showPeek(k); return; } // lessons keep their place: show a place card instead of leaving
   selectCountry(k, true); }
 function selectCountry(k, fly = true, keepMode = false) {
-  if (!keepMode && S.mode !== "explore") { const prev = S.mode; setMode("explore", true); S.back = prev; }
+  if (!keepMode && S.mode !== "explore") { const prev = S.mode; setMode("explore", true); S.back = prev==="guide"?null:prev; }
   if (!keepMode || S.mode === "explore") setHash(countryHash(k));
   S.sel = k; paint(); setPins([]); setRoutes([]);
   if (fly && featByKey.has(k)) flyTo(featByKey.get(k));
@@ -4085,7 +4085,7 @@ function stateProfileHTML(k) {
   const sharePoor = d ? r.poor / N.poor_m * 100 : null, popShare = d ? d.pop_share : null;
   const outCount = d && d.school ? d.school.children_m * d.school.out_of_school_pct / 100 : null;
   const line = s => `<li><b>${esc(s.i.name)}.</b> ${pctS(s.v)} of people are poor and ${esc(DEP_PHRASE[s.i.key])}, against ${pctS(s.n)} nationally.</li>`;
-  return `${backLink()}<div class="eyebrow">${esc(z)} zone, Nigeria</div><h2>${esc(stTitle(k))}</h2>${stateDispatch(k)}${filmInvite(k) || stateArgument(k)}
+  return `${backLink()}<div class="eyebrow">${esc(z)} zone, Nigeria</div><h2>${esc(stTitle(k))}</h2>${stateDispatch(k)}${stateGuide(k,sim[0]?.x)}
   <p class="lede">${k === "FCT" ? `Not a state: the Federal Capital Territory is run by the federal government through a minister, and is divided into six area councils rather than local government areas. Abuja has been Nigeria's capital since 1991.` : `Capital: <b>${esc(ST_CAP[k] || "")}</b>.`} Covering about ${fmt(round2(area))} km², it is ${sizeTxt}${k === "FCT" ? " states and territories" : ""}.${cs.length ? ` Other places on this map: ${cs.slice(0, 4).map(c => esc(c.n)).join(", ")}.` : ""}</p>
   ${stateLens(k)}
   ${d ? `<div class="tiles">
@@ -4512,6 +4512,7 @@ function routeHash(initial) {
   let h = ""; try { h = decodeURIComponent((location.hash || "").slice(1)); } catch (e) {}
   routing = true;
   try {
+    if (h.startsWith("guide/") && byC3.has(h.slice(6))) { openGuide(h.slice(6)); return; }
     if (h==="summit") { ACT.summit(); return; }
     if (h==="field") { ACT.field(); return; }
     if (h.startsWith("c/")) { const id = h.slice(2), k = byC3.has(id) ? byC3.get(id) : featByKey.has(id) || byKey.has(id) ? id : null;

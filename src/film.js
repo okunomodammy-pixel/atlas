@@ -281,6 +281,7 @@ function renderFilm(i,reply=null) {
       closeOverlay();
       if(byC3.has(scene.id)) selectCountry(byC3.get(scene.id));
       else {setMode("nigeria");statePanel(GEO_NAME(scene.id));}
+      panel.insertAdjacentHTML("afterbegin",filmInvite(scene.id));
       const invite=panel.querySelector(".film-invite");
       if(invite){
         invite.dataset.act="resumeFilm";
@@ -310,67 +311,114 @@ function renderFilm(i,reply=null) {
 ACT.resumeFilm=b=>{const i=Number(b.dataset.scene);renderFilm(i,filmChoice(i));};
 ACT.familyFilm=b=>renderFilm(Number(b.dataset.scene));
 
-// Short, optional arguments elsewhere in the atlas. The explanation is derived
-// from the same records as the profile so there is no second set of figures.
-function familyBars(rows) {
-  const max=Math.max(...rows.map(r=>r[1]));
-  return `<div class="family-bars">${rows.map(([label,value,display])=>
-    `<div><span>${esc(label)}</span><b>${esc(display)}</b><i style="width:${100*value/max}%"></i></div>`).join("")}</div>`;
+MODES.guide=()=>openGuide("RWA");
+// Country companions use the atlas itself. The birthday film stays in Discover.
+const familyTrips=[
+  {id:"central",title:"Dar es Salaam",codes:["RWA","TZA"],places:["Kigali","Dar es Salaam"],
+    note:"One border. Tanzania connects Rwanda to the Indian Ocean. A hold-up at the crossing can delay the coffee before it even reaches the ship."},
+  {id:"north",title:"Mombasa",codes:["RWA","UGA","KEN"],places:["Kigali","Kampala","Mombasa"],
+    note:"Two borders. The coffee travels through Uganda to Kenya. If one port is congested, a second corridor gives exporters another option, even with more border paperwork."},
+  {id:"coast",title:"Accra",codes:["NGA","BEN","TGO","GHA"],places:["Lagos","Cotonou","Lomé","Accra"],
+    note:"Three borders on one stretch of coast. A delay at any one of them eats into the time a trader has to sell fresh tomatoes. Think you could get all four governments to agree?"}
+];
+function guideHook(f){
+  if(f.c3==="RWA")return "How does coffee leave a country with no seaport?";
+  if(f.c3==="NGA")return "How many borders stand between Lagos and Accra?";
+  if(f.c3==="GHA")return "Follow the tomatoes from Lagos to Accra";
+  if(f.c3==="BEN"||f.c3==="TGO")return "Where does the Lagos–Accra road cross "+f.n+"?";
+  return f.b.length?"Where could we go from "+f.n+" by land?":"What’s across the water from "+f.n+"?";
 }
-function settleThis(topic,setup,first,second,hint,reason,rows,scene,link) {
-  const order=shuffle([0,1]);
-  return `<details class="settle"><summary>${familyIcon("Bayo")}<span><b>Family challenge</b>${esc(topic)}</span></summary>
-    <p>${esc(setup)}</p><details class="film-hint"><summary>Show the clue</summary>${esc(hint)}</details>
-    <small>Tap the reply you’d send</small>
-    ${order.map((j,i)=>`<button data-act="takeSide" data-right="${j===0}" aria-pressed="false">${familyIcon(i?"Bayo":"Teni")}<span><b>${i?"Uncle Bayo":"Teni"}</b>${esc([first,second][j])}</span></button>`).join("")}
-    <div hidden class="settle-result" role="status"><strong></strong>${familyBars(rows)}<p>${esc(reason)}</p>
-    <button class="lnk" data-act="familyFilm" data-scene="${scene}">${esc(link)} →</button></div>
-    </details>`;
+function guideCover(f){
+  return `<button class="guide-start" data-act="guideStart" data-code="${esc(f.c3)}">${familyIcon("Teni")}
+    <span><small>Teni · ${esc(f.n)}</small><b>${esc(guideHook(f))}</b></span><i aria-hidden="true">→</i></button>`;
 }
-ACT.takeSide=b=>{
-  const block=b.closest(".settle"), reply=block.querySelector(".settle-result");
-  const correct=block.querySelector('[data-right="true"] b').textContent;
-  reply.querySelector("strong").textContent=b.dataset.right==="true" ? "You got it with "+correct+"!" : correct+" has it this time. Here’s why.";
-  reply.hidden=false;
-  block.querySelectorAll("[data-right]").forEach(x=>x.setAttribute("aria-pressed",String(b===x)));
-  reply.scrollIntoView({block:"nearest"});
+function guideLine(who,line){
+  return `<div class="guide-line">${familyIcon(who)}<div><b>${familyCast[who][0]}</b>${esc(line)}</div></div>`;
+}
+function guideOptions(f){
+  const partner=f.c3==="NGA"?"GHA":"NGA", story=storiesOf(byC3.get(f.c3))[0];
+  return `<div class="guide-options">
+    <button data-act="guideMemory" aria-expanded="false">${familyIcon("Bayo")}<span><b>Uncle Bayo</b>Give me a way to remember ${esc(f.n)}</span></button>
+    <div id="guide-memory" hidden>${esc(PROFILES[f.c3]?.memo || guideFact(f))}${story?`<button data-act="storyOpen" data-ref="${esc(story.ref)}">${esc(story.t)} →</button>`:""}</div>
+    ${vsKey(f.c3)?`<button data-act="guideCompare" data-a="${esc(f.c3)}" data-b="${partner}">${familyIcon("Mei")}<span><b>Mei</b>Compare ${esc(f.n)} with ${esc(nameOf(byC3.get(partner)))} →</span></button>`:""}
+    </div>`;
+}
+function guideFact(f){
+  return [f.n,f.sub||f.reg,f.cap?.join(", ")].filter(Boolean).join(" · ");
+}
+ACT.guideMemory=b=>{
+  const note=$("#guide-memory");note.hidden=!note.hidden;
+  b.setAttribute("aria-expanded",String(!note.hidden));
+  if(!note.hidden)note.scrollIntoView({block:"nearest"});
 };
-function countryArgument(f) {
-  const w=f.w, name=f.n, ref=D.wpp?.NGA;
-  if(!w || !ref || f.c3==="NGA")return "";
-  if(w.ma && ref.ma && Math.abs(w.ma-ref.ma)>2 && name.length%2) {
-    const older=w.ma>ref.ma, age=x=>Math.round(x)+" years";
-    return settleThis(`Which has the higher median age, ${name} or Nigeria?`,
-      "Teni lines everyone up by age in each country. She wants to know where the person in the middle would be older.",
-      older?`${name}. I’ll put my last plantain on it.`:"Nigeria. Keep the plantain warm.",
-      older?"Nigeria. I’ve done the maths in my head.":`${name}. I’m quite certain.`,
-      `Nigeria’s median is about ${age(ref.ma)}. In ${name} it’s about ${age(w.ma)}.`,
-      "Half the population falls on either side of the median age. A country with more people can still have a younger population. These are UN projections for 2026.",
-      [[name,w.ma,age(w.ma)],["Nigeria",ref.ma,age(ref.ma)]],7,"Work out who gets the microphone");
-  }
-  if(w.p2050 && w.p2026 && Math.abs(w.p2050/w.p2026-1)>.015) {
-    const count=Math.round(100*w.p2050/w.p2026), more=count>100;
-    const add="More chairs. The population grows.",remove="Fewer chairs. The population shrinks.";
-    return settleThis(`Will ${name} have more or fewer people in 2050?`,
-      `Uncle Bayo uses 100 chairs to show ${name}’s entire population in 2026. Each chair represents the same number of people in both years. What should he put in the 2050 shot?`,
-      more?add:remove,more?remove:add,
-      `Compare the UN figures. In 2026, about ${fmt(w.p2026)} people. In 2050, about ${fmt(w.p2050)}.`,
-      `The UN projects a change from ${shortNum(w.p2026)} people in 2026 to ${shortNum(w.p2050)} in 2050. That’s about ${Math.abs(count-100)}% ${more?"growth":"decline"}. The UN medium projection depends on future births, deaths and migration.`,
-      [["2026",100,"100 chairs"],["2050",count,"≈ "+count+" chairs"]],6,"Try the same trick with Mei in China");
-  }
-  return "";
+ACT.guideCompare=b=>compareCountries(b.dataset.a,b.dataset.b);
+function guidePoint(k){
+  const f=byKey.get(k);
+  return f?.ll?[f.ll[1],f.ll[0]]:centroid.get(k);
 }
-function stateArgument(k) {
-  const areas=stAreas(), size=areas[k];
-  const peers=Object.keys(areas).filter(s=>s!==k && Math.max(size,areas[s])>1.3*Math.min(size,areas[s]));
-  if (!peers.length) return "";
-  const other=shuffle(peers)[0], bigger=size>areas[other], area=x=>fmt(round2(x))+" km²";
-  return settleThis(`Which covers more land, ${stTitle(k)} or ${stTitle(other)}?`,
-    "Teni is cutting out two shapes for a map of Nigeria. Both use the same scale. Which one needs more paper?",
-    "I’m backing "+stTitle(bigger?k:other)+".", "Easy. "+stTitle(bigger?other:k)+".",
-    `The atlas outlines cover roughly ${area(size)} for ${stTitle(k)} and ${area(areas[other])} for ${stTitle(other)}.`,
-    `${stTitle(bigger?k:other)} covers about ${(Math.max(size,areas[other])/Math.min(size,areas[other])).toFixed(1)} times the area of ${stTitle(bigger?other:k)}. These estimates come from the map outlines. You’d need population figures to compare how crowded they are.`,
-    [[stTitle(k),size,area(size)],[stTitle(other),areas[other],area(areas[other])]],1,"Help label a photo in Kaduna State");
+function guideStops(k){
+  const origin=guidePoint(k), near=relPos(k).map(n=>n.k).filter(x=>byKey.has(x)&&guidePoint(x));
+  // Islands use straight-line proximity, with no claims about borders or ferry service.
+  const pool=near.length?near:UNKEYS().filter(x=>x!==k&&guidePoint(x));
+  return pool.sort((a,b)=>km(origin,guidePoint(a))-km(origin,guidePoint(b))).slice(0,4);
+}
+function guideCity(name){
+  if(name==="Mombasa")return [39.67,-4.05];
+  const city=D.cities.find(c=>c.n===name);
+  return [city.x,city.y];
+}
+function openGuide(code,pick=""){
+  const k=byC3.get(code), f=byKey.get(k);
+  if(!f)return;
+  const trips=familyTrips.filter(t=>t.codes[0]===code || t.id==="coast"&&t.codes.includes(code));
+  const trip=trips.find(t=>t.id===pick);
+  const stops=trips.length?[]:guideStops(k);
+  const dest=stops.find(x=>byKey.get(x).c3===pick);
+  const choices=trips.length?trips.map(t=>[t.id,t.title]):stops.map(x=>[byKey.get(x).c3,nameOf(x)]);
+  const intro=code==="RWA"?"I’ve got coffee in Kigali and a ship to catch. Pick a port. I’ll trace the borders.":trips.length?
+    "Aunty Sade has tomatoes in Lagos and a buyer in Accra. Come along and count the crossings.":
+    f.b.length?"Tap a highlighted neighbour or pick one below. I’ll show you a way to remember it.":"Pick a place nearby. I’ll show you the distance across the map.";
+  const coords=trip?trip.places.map(guideCity):trips.length?[...new Set(trips.flatMap(t=>t.places))].map(guideCity):[k,...(dest?[dest]:stops)].map(guidePoint);
+  const labels=trip?trip.places:trips.length?[...new Set(trips.flatMap(t=>t.places))]:[k,...(dest?[dest]:stops)].map(nameOf);
+  if(S.mode!=="guide" || S.theme)setMode("guide",true);
+  S.back=null;
+  updateNav("explore");
+  setHash("guide/"+code);
+  const fit=()=>flyTo({type:"MultiPoint",coordinates:coords},{pad:.68,maxk:18,duration:0});
+  S.quiz={fit,onClick(x){
+    const c=byKey.get(x)?.c3;
+    const route=trips.find(t=>t.codes.includes(c)&&c!==t.codes[0]);
+    if(route||stops.includes(x))return openGuide(code,route?.id||c);
+    if(x===k)return openGuide(code);
+    if(c)ACT.guideExit({dataset:{code:c}});
+  }};
+  const keys=trip?trip.codes.map(c=>byC3.get(c)):trips.length?trips.flatMap(t=>t.codes.map(c=>byC3.get(c))):[k,...(dest?[dest]:stops)];
+  S.sel=null;S.color=x=>x===keys[0]?"#efa341":keys.includes(x)?"#55baac":null;
+  setRoutes(trip||dest?[{geo:{type:"LineString",coordinates:coords}}]:[]);
+  setPins(coords.map((c,i)=>({c,t:i===0||i===coords.length-1||code==="RWA"&&!trip&&i===1?labels[i]:""})));
+  paint();
+  const path=trip?trip.codes.map(c=>nameOf(byC3.get(c))):dest?[f.n,nameOf(dest)]:[];
+  const insight=trip?trip.note:dest?`${nameOf(dest)} is roughly ${fmt(km(...coords))} km from ${f.n}, measured between the atlas centre points. ${PROFILES[pick]?.memo||guideFact(byKey.get(dest))}`:"";
+  const target = trip?byC3.get(trip.codes.at(-1)):dest;
+  setPanel(`<section class="guide">
+    <button class="back" data-act="guideExit" data-code="${esc(code)}">← Back to ${esc(f.n)}</button>
+    <h2>${esc(guideHook(f))}</h2>
+    ${guideLine("Teni",!target?intro:code==="RWA"?"Try the other port to see what changes.":trip?"You made it. Now try getting those tomatoes through customs.":"Try another stop or open the country below.")}
+    <div class="guide-picks">${choices.map(([id,name])=>`<button data-act="guidePick" data-code="${esc(code)}" data-pick="${esc(id)}" aria-pressed="${id===pick}">${trip||!trips.length?"":"Trace to "}${esc(name)}</button>`).join("")}</div>
+    ${target?`<div class="guide-result" role="status"><b>${esc(path.join(" → "))}</b><p>${esc(insight)}</p>
+    <small>${trip?"Schematic links between cities. Actual roads curve.":"Straight line between approximate centres."}</small>
+    ${trip&&code==="RWA"?'<a href="https://documents1.worldbank.org/curated/en/099100011142239233/pdf/P1750520411a5e0a60b2830dc9ba332db5e.pdf#page=83" target="_blank" rel="noopener">World Bank · Trade corridors ↗</a>':""}
+    ${trip?.id==="coast"?'<button class="btn primary" data-act="startBorder">Negotiate the crossings →</button>':""}
+    <button class="lnk" data-act="guideExit" data-code="${byKey.get(target).c3}">Explore ${esc(nameOf(target))} →</button></div>`:""}
+    ${guideOptions(f)}</section>`);
+  fit();
+}
+ACT.guideStart=el=>openGuide(el.dataset.code);
+ACT.guidePick=el=>openGuide(el.dataset.code,el.dataset.pick);
+ACT.guideExit=el=>{setMode("explore",true);selectCountry(byC3.get(el.dataset.code));};
+function stateGuide(k,peer){
+  if(!peer)return "";
+  return `<button class="guide-start" data-act="stcompare" data-s="${esc(k)}" data-b="${esc(peer)}">${familyIcon("Mei")}<span><small>Compare with Mei</small><b>${esc(stTitle(peer))} has a similar pattern of deprivation. Where do the two differ?</b></span><i>→</i></button>`;
 }
 ACT.filmFigures=()=>{
   const target=panel.querySelector(".tiles");
