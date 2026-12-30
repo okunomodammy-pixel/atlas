@@ -17,10 +17,12 @@ function talkOffer(list, way, has) {
   return [...named, ...free];
 }
 const talkIf = (need, has) => (need || []).every(k => k[0] === "!" ? !has.has(k.slice(1)) : has.has(k));
-const talkEnding = s => s.heat >= 3 ? "left" : s.deep >= 2 ? "receipt" : "cosy";
+const talkEnding = s => s.c.rule.find(([, r]) => s.heat >= (r.heat ?? -9) && s.deep >= (r.deep ?? -9) && (!r.f || s.has.has(r.f)))[0];
 const talkFace = w => fwdFace(w), talkName = w => FWD.people[w].n;
 const talkRec = id => saved.chats?.[id] || {};
-const talkSave = (id, rec) => { saved.chats = {...saved.chats, [id]: rec}; store.set(saved); };
+/* A private chat is never written down: people share phones. */
+const talkSeen = new Set();
+const talkSave = (id, rec) => { if (D.chats[id].private) return; saved.chats = {...saved.chats, [id]: rec}; store.set(saved); };
 
 /* ---------- playing it ----------
    Everything you do is written down with the number of messages before it, so a chat you leave can be played back to where you were. */
@@ -29,10 +31,11 @@ async function talkStart(id) {
   const c = D.chats[id], rec = talkRec(id), old = rec.log?.length && rec.v === c.v ? rec : null, way = old?.way || talkWay();
   boreScreen(["The family chat", "One noisy family, and the chat goes the way you take it. Which ending would you get?", "play/forwarded"]);
   const s = talk = {id, c, way, log: old ? old.log.slice() : [], back: old ? old.log.slice() : [], n: 0, has: new Set(["v-" + way[0]]), heat: 0, deep: 0, tally: {[way[0]]: 1}, text: {}, mins: c.at[0] * 60 + c.at[1], prev: "", last: ""};
-  if (rec.said != null && c.steps.find(x => x.ask === "open").o[rec.said]) { s.has.add("again"); s.text.last = c.steps.find(x => x.ask === "open").o[rec.said].t; }
-  chatOpen({title: c.n, faces: ["festus", "remi", "zainab"].map(talkFace).join(""), cls: "fwd talk", day: c.day});
+  const said = c.steps.find(x => x.ask === "open")?.o[rec.said]; if (said) { s.has.add("again"); s.text.last = said.t; }
+  chatOpen({title: c.n, faces: c.faces.map(talkFace).join(""), cls: "fwd talk" + (c.dm ? " dm" : ""), day: c.day});
+  if (c.private) chatNow.log.insertAdjacentHTML("beforeend", '<p class="chat-tip">Nothing you do in this chat is saved.</p>');
   const b = panel.querySelector(".chat-back"); b.removeAttribute("data-mode-go"); b.dataset.act = "talkBack"; b.setAttribute("aria-label", "Back to the chats");
-  talkSub("Festus, Remi, Zainab, Chidi, Ike, you"); talkIdle();
+  talkSub(c.sub); talkIdle();
   try { await talkPlay(c.steps); } catch (e) { if (!(e instanceof TalkGone)) throw e; }
 }
 const talkLive = s => { if (talk !== s || !chatNow?.el.isConnected) throw new TalkGone(); };
@@ -76,8 +79,14 @@ const talkUnping = () => { talk.ping = null; chatNow.el.querySelector(".talk-pin
 async function talkDM(who, steps) {
   const s = talk, {log, el} = chatNow, crew = el.querySelector(".fwd-crew"), name = el.querySelector(".chat-head > b").firstChild, was = [[...log.childNodes], crew.innerHTML, name.data, chatNow.line, s.cut];
   await talkRest(500); s.cut = null; s.prev = ""; log.replaceChildren(); el.classList.add("dm"); crew.innerHTML = talkFace(who); name.data = talkName(who); talkSub("Only you two can see this"); talkIdle();
-  await talkPlay(steps); await talkRest(2200);
+  await talkPlay(steps); await talkTurnPage();
   log.replaceChildren(...was[0]); el.classList.remove("dm"); crew.innerHTML = was[1]; name.data = was[2]; talkSub(was[3]); s.cut = was[4]; s.prev = ""; talkIdle(); talkDown(); await talkRest(700);
+}
+/* Before a screen changes. With less motion nothing is timed, so it waits for a tap: otherwise the last words would vanish unread. */
+async function talkTurnPage() { const s = talk; if (!chatStill() || talkFast(s)) return talkRest(2400); s.cut = null; await talkAsk('<button class="btn primary talk-on" data-act="talkMore">Carry on</button>'); talkLive(s); }
+async function talkScene(x) {
+  const s = talk, {log, el} = chatNow; await talkTurnPage(); s.cut = null; s.prev = ""; if (x.at) s.mins = x.at[0] * 60 + x.at[1];
+  log.innerHTML = `<p class="chat-day">${esc(x.day)}</p>`; el.classList.toggle("dm", !!x.dm); el.querySelector(".fwd-crew").innerHTML = x.faces.map(talkFace).join(""); el.querySelector(".chat-head > b").firstChild.data = x.n; talkSub(x.sub); talkIdle(); await talkRest(900);
 }
 async function talkPlay(steps) {
   const s = talk;
@@ -91,6 +100,9 @@ async function talkPlay(steps) {
     else if (x.uncut) { s.cut = null; talkIdle(); }
     else if (x.ping) talkPing(x);
     else if (x.dm) await talkDM(x.dm, x.r);
+    else if (x.scene) await talkScene(x.scene);
+    else if (x.unping) { if (s.ping) talkUnping(); }
+    else if (x.gone) { chatAdd(`<div class="fwd-row">${talkFace(x.gone)}<div class="fwd-bubble"><b class="who-${x.gone}">${esc(talkName(x.gone))}</b><p class="talk-gone">This message was deleted.</p>${talkClock(s)}</div></div>`); s.prev = ""; }
     else if (x.left) { chatAdd(`<p class="chat-day">${esc(talkName(x.left))} left</p>`); s.prev = ""; talkSub("Remi, Zainab, Chidi, Ike, you"); s.n++; }
     else if (x.road) s.has.add("r-" + talkRank({...s.tally, [s.way[0]]: (s.tally[s.way[0]] || 0) + .5})[0]);
     else if (x.ask) await talkChoose(x);
@@ -150,10 +162,10 @@ function talkPing(x) {
 async function talkFinish() {
   const s = talk, c = s.c, end = talkEnding(s), e = c.ends[end]; if (s.ping) talkUnping(); s.text.worst ||= "sums don’t lie"; s.cut = null;
   await talkPlay(e.r); await talkRest(1100); s.back = [];
-  const rec = talkRec(s.id), ends = [...new Set([...(rec.ends || []), end])], all = Object.keys(c.ends).length, more = storyBy(c.more);
-  saved.talk = Object.fromEntries(TALK.ways.map(w => [w, Math.min(20, Math.round((saved.talk?.[w] || 0) / 2) + (s.tally[w] || 0))]));
+  const rec = talkRec(s.id), ends = [...new Set([...(rec.ends || []), end])], all = Object.keys(c.ends).length, more = c.more && storyBy(c.more);
+  s.end = end; talkSeen.add(s.id); if (!c.private) saved.talk = Object.fromEntries(TALK.ways.map(w => [w, Math.min(20, Math.round((saved.talk?.[w] || 0) / 2) + (s.tally[w] || 0))]));
   talkSave(s.id, {v: c.v, ends, end, said: s.said ?? 0});
-  chatAdd(`<section class="fwd-after talk-end"><h2>${esc(e.n)}</h2><p>${esc(e.x)}</p><p><b>${esc(e.ask)}</b></p><small>${ends.length === all ? "You’ve seen all three ways this can end." : `This chat can end three ways. You’ve seen ${ends.length === 1 ? "one" : "two"}.`}</small></section>${more ? `<ul class="today-list">${storyRow(more, false)}</ul>` : ""}`);
+  chatAdd(`<section class="fwd-after talk-end"><h2>${esc(e.n)}</h2><p>${esc(e.x)}</p><p><b>${esc(e.ask)}</b></p><small>${c.private ? "This chat can end three ways. If this one is close to you, you don’t have to explain yourself to anybody tonight. Find one person who has kept a secret well before." : ends.length === all ? "You’ve seen all three ways this can end." : `This chat can end three ways. You’ve seen ${ends.length === 1 ? "one" : "two"}.`}</small></section>${more ? `<ul class="today-list">${storyRow(more, false)}</ul>` : ""}`);
   chatTray('<div class="talk-say two"><button data-act="talkOpen" data-id="' + s.id + '">Talk to them again</button><button data-act="talkBack" class="go">Back to the chats</button></div>'); talkDown();
 }
 
@@ -176,5 +188,5 @@ panel.addEventListener("keydown", e => { const p = e.target.closest?.(".talk-pla
 const chatLine = ({act, face, name, line, side, fresh}) => `<li><button class="chat-line ${fresh ? "fresh" : ""}" ${act}>${face}<span><b>${esc(name)}</b><small>${esc(line)}</small></span>${side || (fresh ? '<i class="chat-new" role="img" aria-label="New"></i>' : "")}</button></li>`;
 function talkLines() {
   return Object.entries(D.chats || {}).map(([id, c]) => { const r = talkRec(id), half = r.log?.length && r.v === c.v, [w, t] = half ? [null, "You left halfway through. They’re still talking."] : r.end ? c.ends[r.end].last : c.hook;
-    return chatLine({act: `data-act="talkOpen" data-id="${id}"`, face: `<span class="chat-pair" aria-hidden="true">${talkFace("festus")}${talkFace("remi")}</span>`, name: c.n, line: (w ? talkName(w).split(" ").at(-1) + ": " : "") + t, fresh: !r.end}); }).join("");
+    return chatLine({act: `data-act="talkOpen" data-id="${id}"`, face: c.dm ? talkFace(c.faces[0]) : `<span class="chat-pair" aria-hidden="true">${c.faces.slice(0, 2).map(talkFace).join("")}</span>`, name: c.n, line: (w ? talkName(w).split(" ").at(-1) + ": " : "") + t, fresh: !r.end && !talkSeen.has(id)}); }).join("");
 }

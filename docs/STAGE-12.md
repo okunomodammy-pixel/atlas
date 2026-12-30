@@ -8,4 +8,4 @@ One place for every conversation with the family. Forwarded Many Times sits insi
 - **The facts don't bend.** Every road passes the same facts, and the test plays more than 200 chats to prove it.
 - **What's kept:** the ending, your first line, and a small tally of how you talk. The inbox says so, and has a button to forget it. An unfinished chat keeps its answers so it can carry on where it stopped.
 - Steps: `{w, t, s?, if?}` is a message, `s` names a source. Others are `ask`, `guess`, `state`, `cut`/`uncut`, `ping`, `dm`, `left`, `road`, `finish`. If you change a script, raise its `v`, so half-finished chats start again.
-- A sensitive chat must not save anything, and the words need the owner's yes before they're added here, because this repository is public.
+- A chat marked `private` saves nothing at all, shows that it doesn’t, and never says what is true about the person being talked about. The owner has approved Zainab’s story being public. New sensitive stories need the same yes first.
