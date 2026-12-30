@@ -1,7 +1,7 @@
 // One canonical document, bounded assets, and explicit activation of updates.
-const C = "mma-ae70c0634b";
-const PAGE = "c23e6eaeb156ff484f13aa10f3a4e13effae9598d4558984d18e7e805b932970";
-const DIGESTS = {"manifest.webmanifest":"5d152f0ed95038d95a66e302acdb93c80a58b0dc69e54bb220f31323129c1cd2","icon-192.png":"d9e57805fe147efebcf3c2733511d70affc4c806eaa302e630744f16769a683e","icon-512.png":"b5f2f38f209e3746e487b589fa6ee2b65d22e5607a198ff25da82bf51ea79f77","history.json":"50f05616bf0c12224047f7275f3123ee60be59cb08648fa57bd4f21f286d04cd"};
+const C = "mma-14f88deef5";
+const PAGE = "03e3ba27279851e5a65aa6cccd38bf18e8395d66e1d5e1f12c40314de8cc9492";
+const DIGESTS = {"manifest.webmanifest":"5d152f0ed95038d95a66e302acdb93c80a58b0dc69e54bb220f31323129c1cd2","icon-192.png":"bcfa27b969e72a1eef87d0a4ec975be725c09989288f1fcf918966ee45a3a083","icon-512.png":"ea648aec46cdb05bb2afe31ea0a2f0bf0f3f333fdcc1f0d47e1ed21bf549a1e9","history.json":"50f05616bf0c12224047f7275f3123ee60be59cb08648fa57bd4f21f286d04cd"};
 const PREFIX = "atlas:" + self.registration.scope;
 const CACHE = PREFIX + C;
 const INDEX = new URL("index.html", self.registration.scope).href;
