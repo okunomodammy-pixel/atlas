@@ -40,6 +40,6 @@ The stickers are in `src/stickers`: made by the atlas's owner with an image tool
 The sticker book in the passport is worked out from `saved.threads` (`far` is the furthest card reached). `pack.chat` in `threads.json` holds the two family lines on each last card: opinions, not facts, and they leave the question open.
 
 The discoveries and the stories in 1500, 1945 and 1960 use the same stickers: `art` is `st-` and the file's name, and `STICKER_BG` in `finds.js` has its colour. Each found story joins the sticker book.
-The app icon is made from `src/app-icon.webp` by `build/icons.py`, and `src/logo.webp` is the globe from the same picture for the top bar. Some AI race places and sea gates use stickers too; the rest wait for pictures.
+The app icon is made from `src/app-icon.webp` by `build/icons.py`, and `src/logo.webp` is the globe from the same picture for the top bar. The AI race places and the sea gates use stickers too.
 
 Stickers have no coloured box or circle behind them. The white edge of the cut-out is enough on the map, the dark cards and the lists. On the map a dot in the story's colour marks the place, and turns teal once a thing to find has been found.

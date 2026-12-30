@@ -257,7 +257,7 @@
    "n": "Strait of Malacca",
    "where": "Between Malaysia and Indonesia",
    "c": [101.2, 2.7],
-   "art": "detour",
+   "art": "st-malacca",
    "col": "#3F7467",
    "near": [
     "458",
@@ -473,7 +473,7 @@
    "n": "Panama Canal",
    "where": "Between two oceans",
    "c": [-79.75, 9.1],
-   "art": "lock",
+   "art": "st-lock",
    "col": "#2F7FB5",
    "near": [
     "591"

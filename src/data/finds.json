@@ -797,7 +797,7 @@
      35.91
     ],
     "c3": "USA",
-    "art": "quartz",
+    "art": "st-quartz",
     "t": "A small town with very clean sand",
     "x": "A mountain town of about 2,200 people has some of the purest quartz on Earth. Without quartz like it, most computer chips couldn’t be made.",
     "q": "In September 2024 a hurricane shut the mines. What happened to the world’s chips?",
@@ -843,7 +843,7 @@
      37.35
     ],
     "c3": "USA",
-    "art": "design",
+    "art": "st-card",
     "t": "The company that draws the chip",
     "x": "Nvidia began by making video games look better. The same kind of chip turned out to be just what AI needed.",
     "q": "If Nvidia shut tomorrow, who would be stuck first?",
@@ -889,7 +889,7 @@
      51.42
     ],
     "c3": "NLD",
-    "art": "machine",
+    "art": "st-litho",
     "t": "The machine that makes the chips",
     "x": "Only one company in the world sells the machine that prints the most advanced chips. It’s in a small Dutch town.",
     "q": "If ASML stopped shipping, what would happen to advanced chips?",
@@ -985,7 +985,7 @@
      37.27
     ],
     "c3": "KOR",
-    "art": "memory",
+    "art": "st-memory",
     "t": "The chip that remembers",
     "x": "A fast chip is useless if it has to wait for its data. The memory that keeps AI chips fed comes mostly from two companies in South Korea.",
     "q": "If that memory stopped coming, what would happen to new AI chips?",
@@ -1035,7 +1035,7 @@
      39.04
     ],
     "c3": "USA",
-    "art": "server",
+    "art": "st-cloud",
     "t": "The cloud is a building",
     "x": "When people say something is “in the cloud”, it’s often inside a big building with no windows. More of those buildings are packed around this town than anywhere else.",
     "q": "If the power here failed for days, who would notice?",
@@ -1189,7 +1189,7 @@
      -1.29
     ],
     "c3": "KEN",
-    "art": "people",
+    "art": "st-headset",
     "t": "The people who taught the machine",
     "x": "AI didn’t learn good manners by itself. People had to teach it, and some of them did it in Nairobi for less than $2 an hour.",
     "q": "If this human work stopped, what would happen to AI?",
