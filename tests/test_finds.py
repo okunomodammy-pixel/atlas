@@ -47,7 +47,9 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
     ctx, p, errors = app(b)
     shown = "[...document.querySelectorAll('.find')].filter(e=>e.getAttribute('display')!=='none')"
-    check("the home globe carries stickers and a spin button", p.evaluate(shown + ".length") >= 6 and p.locator("#spinbtn").is_visible() and p.locator(".globe-row button").count() == 4)
+    check("Explore starts clear", p.is_visible("#map-return") and p.evaluate(shown + ".length") == 0)
+    p.click("#map-art")
+    check("pins can be switched on alongside Spin", p.evaluate(shown + ".length") >= 6 and p.locator("#spinbtn").is_visible() and p.locator(".globe-row button").count() == 4)
     check("stickers never cover each other", p.evaluate(f"(()=>{{const r={shown}.map(e=>e.querySelector('.ring').getBoundingClientRect());return r.every((a,i)=>r.every((c,j)=>i===j||Math.hypot(a.x-c.x,a.y-c.y)>=a.width*.95))}})()"))
     p.wait_for_timeout(400)
     # Each picture stands beside its place. The dot is exact, small, and nothing is hidden by the thing that points to it.

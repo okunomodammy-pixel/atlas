@@ -36,6 +36,7 @@ with sync_playwright() as pw:
         empty = []
         for m in MODES:
             p.evaluate(f"setMode('{m}')"); p.wait_for_timeout(300)
+            if m == "explore": p.click("#map-return")
             if len(p.inner_text("#panel").strip()) < 40: empty.append(m)
         check(f"{tag}: all {len(MODES)} modes open with content", not empty, ",".join(empty))
         # country profile
@@ -53,12 +54,16 @@ with sync_playwright() as pw:
             sw = p.evaluate("document.documentElement.scrollWidth")
             check("phone: no sideways scrolling", sw <= 390, f"scrollWidth {sw}")
             moved = []
-            for nav, m in [("learn", "course"), ("quiz", "quiz"), ("tools", "tools"), ("about", "about"), ("explore", "explore")]:
+            for nav, m in [("learn", "course"), ("quiz", "quiz"), ("discover", "discover"), ("passport", "passport"), ("explore", "explore")]:
                 btn = p.query_selector(f'nav.primary [data-nav="{nav}"]')
                 if not btn or not btn.is_visible(): moved.append(nav + "(no visible button)"); continue
                 btn.click(); p.wait_for_timeout(350); p.evaluate("closeOverlay()")
                 if p.evaluate("S.mode") != m: moved.append(f"{nav}->{p.evaluate('S.mode')}")
-            check("phone: bottom navigation reaches each section", not moved, ",".join(moved))
+            for m in ["tools", "about"]:
+                p.click('[data-nav="passport"]')
+                p.click(f'#panel [data-mode-go="{m}"]')
+                if p.evaluate("S.mode") != m: moved.append(m)
+            check("phone: navigation reaches all five sections, tools and sources", not moved, ",".join(moved))
         # themes
         opts = p.evaluate("[...document.querySelectorAll('#themesel option')].map(o=>o.value).filter(Boolean)")
         bad = []
@@ -139,6 +144,7 @@ with sync_playwright() as pw:
     empty = []
     for m in MODES:
         q.evaluate(f"setMode('{m}')"); q.wait_for_timeout(200)
+        if m == "explore": q.click("#map-return")
         if len(q.inner_text("#panel").strip()) < 40: empty.append(m)
     q.evaluate("setMode('explore'); selectCountry('566', false)"); q.wait_for_timeout(300)
     check("offline: standalone opens with no network", q.evaluate("document.querySelectorAll('path.country').length") > 200 and not empty, ",".join(empty))

@@ -38,13 +38,14 @@ const findIcon = (art, colour, cls = "") => { const id = "fc" + (++findClip); re
 /* ---------- the stickers on the map ---------- */
 G.finds = root.append("g").attr("class", "finds");
 svg.append("defs").append("clipPath").attr("id", "findclip").append("circle").attr("r", 20);
+let showStoryPins = false;
 let findShown = "", findActive = null;
 function findList() {
   if (S.mode === "race") return findData().race.places.map(p => ({id: p.id, n: p.n, c: p.c, art: p.art, colour: raceGroup(p.g)[2], open: () => raceShow(p)}));
   if (S.mode === "time") return timeStickers();
   if (S.mode === "thread") return threadStickers();
   const home = S.mode === "explore" && !S.sel && !S.theme && !S.color && !S.tool && !S.quiz && !VIEW.length;
-  return home || S.mode === "find" ? findData().wonders.map(w => ({id: w.id, n: w.n, c: w.c, art: w.art, met: (saved.found || []).includes(w.id), open: () => findShow(w)})) : [];
+  return (home && showStoryPins) || S.mode === "find" ? findData().wonders.map(w => ({id: w.id, n: w.n, c: w.c, art: w.art, met: (saved.found || []).includes(w.id), open: () => findShow(w)})) : [];
 }
 function drawFinds() {
   if (!D.finds || !G.finds) return;
@@ -131,7 +132,7 @@ function globeRow() {
   if (!D.finds) return "";
   const n = foundCount(), all = findData().wonders.length, r = Object.keys(saved.race || {}).length;
   const tile = (act, art, colour, title, text) => `<button data-act="${act}">${findIcon(art, colour)}<b>${title}</b><span>${text}</span></button>`;
-  return `<section class="globe-row" aria-label="Play with the globe">${tile("spin", "globe", "", "Spin the globe", "Land somewhere new")}${D.time ? tile("time", "hourglass", "#7D5BA6", "Travel in time", "Slide back to 1500") : ""}${tile("findAll", "octopus", "", "Things to find", n ? `${n} of ${all} found` : "Tap the little pictures")}${tile("race", "chip", "#2F7FB5", "The AI race", r ? `${r} of ${findData().race.places.length} explored` : "Ten places behind it")}</section>`;
+  return `<section class="globe-row" aria-label="Play with the globe">${tile("spin", "globe", "", "Spin the globe", "Land somewhere new")}${D.time ? tile("time", "hourglass", "#7D5BA6", "Travel in time", "Slide back to 1500") : ""}${tile("findAll", "octopus", "", "Things to find", n ? `${n} of ${all} found` : "Browse the clues")}${tile("race", "chip", "#2F7FB5", "The AI race", r ? `${r} of ${findData().race.places.length} explored` : "Ten places behind it")}</section>`;
 }
 
 /* ---------- things to find ---------- */

@@ -2,171 +2,148 @@
 // atlas. Scene IDs also serve as durable per-explorer edit decisions.
 const filmScenes = [
   {
-    id:"Lagos", place:"Lagos", title:"The yellow dress",
-    hook:"Mummy has three rules for turning sixty. Uncle has found a loophole.",
-    chat:[
-      ["Teni","Mum’s rules for her 60th. No party. No matching outfits. No long speeches."],
-      ["Bayo","A documentary is technically none of those things."],
-      ["Teni","You edit. I’ll send the photos. Lagos Prints is doing the programme. Nobody tell Mum."],
-      ["Bayo","Your mum waves from across the lagoon in her yellow dress. Five minutes later, I drive up."],
-      ["Teni","Uncle. You came after the food finished."]
-    ],
-    prompt:"Which shot tells us why he was late?",
-    answer:1, options:["Cut straight across the water","Pull back until we see the bridge"],
-    replies:[
-      ["Teni","Beautiful shot. At what point does his Corolla become a canoe?"],
-      ["Bayo","Leave the traffic in. I’ve waited thirty years to clear my name."]
-    ],
-    note:"A short line across Lagos Lagoon can be a long trip by road. Where you can cross matters as much as how far apart the two shores look.",
-    caption:"She saved him a plate. He still talks about the traffic.",
-    source:"Lagos field note · water and movement", visual:"lagoon"
+    id: "Lagos",
+    place: "Lagos",
+    title: "Why Uncle missed lunch",
+    hook: "Mum’s birthday film opens with her favourite family argument. Could Uncle really have made it across Lagos Lagoon in five minutes?",
+    chat: [["Teni","Mum said no party for her 60th. So we’re making her a film. You’re our editor."],["Bayo","There she is in yellow, waving from the other shore. Five minutes later, I arrived."],["Teni","Uncle, we had washed the plates. Show our editor how you got across in a Corolla."]],
+    prompt: "Which shot explains the delay?",
+    answer: 1,
+    options: ["Draw a straight line across the lagoon","Follow the road to a bridge"],
+    replies: [["Teni","Beautiful shot. At what point does his Corolla become a canoe?"],["Bayo","Leave the traffic in. I’ve waited thirty years to clear my name."]],
+    note: "A short line across Lagos Lagoon can be a long trip by road. Where you can cross matters as much as how far apart the two shores look.",
+    caption: "She saved him a plate. He still talks about the traffic.",
+    source: "Lagos field note · water and movement",
+    visual: "lagoon",
+    hint: "Trace a route a car can take. Where does the road cross the water?"
   },
   {
-    id:"Kaduna", place:"Kaduna", title:"The alibi",
-    hook:"Uncle Bayo says the photo was taken in Kaduna. The back of the photograph says Zaria.",
-    chat:[
-      ["Bayo","Kaduna. 1989. Your mother borrowed my sunglasses and returned a completely different pair."],
-      ["Teni","Mum wrote ZARIA on the back. Underlined twice."],
-      ["Bayo","My dear, I was there. You were still an idea."],
-      ["Teni","Can both of them be right?"]
-    ],
-    prompt:"What goes under the photograph?",
-    answer:0, options:["Zaria, Kaduna State","Zaria, a district of Kaduna city"],
-    replies:[
-      ["Bayo","Thank you. Now can we investigate the sunglasses?"],
-      ["Teni","I tried putting one pin on both cities. The map has refused to cooperate."]
-    ],
-    note:"Kaduna is the name of a state and its capital. Zaria is a separate city farther north in that same state. The two dots are about 69 km apart in a straight line.",
-    caption:"Zaria, Kaduna State. The sunglasses are still missing.",
-    source:"Natural Earth · populated places and state boundaries", visual:"kaduna"
+    id: "Kaduna",
+    place: "Kaduna",
+    title: "One photo, two names",
+    hook: "Mum’s handwriting and Uncle’s memory disagree about a photograph.",
+    chat: [["Bayo","Kaduna, 1989. The day your mum borrowed my sunglasses."],["Teni","She wrote ZARIA on the back. Twice."],["Bayo","She can write it a third time. I still want my glasses."]],
+    prompt: "Which caption can make both names fit?",
+    answer: 0,
+    options: ["Zaria, Kaduna State","Zaria, a district of Kaduna city"],
+    replies: [["Bayo","Thank you. Now can we investigate the sunglasses?"],["Teni","I tried putting one pin on both cities. The map has refused to cooperate."]],
+    note: "Kaduna is the name of a state and its capital. Zaria is a separate city farther north in that same state. The two dots are about 69 km apart in a straight line.",
+    caption: "Zaria, Kaduna State. The sunglasses are still missing.",
+    source: "Natural Earth · populated places and state boundaries",
+    visual: "kaduna",
+    hint: "Find both dots inside the shaded state. A city and a state can share a name."
   },
   {
-    id:"Kogi", place:"Lokoja · Kogi", title:"The river that ran backwards",
-    hook:"The drone footage is gorgeous. Somebody has played it backwards.",
-    chat:[
-      ["Teni","We’re following Mum’s old trip south from Lokoja. Look at this shot."],
-      ["Bayo","One river becomes two. Then the birds fly backwards. Very artistic."],
-      ["Teni","The editor says he can fix the birds. I’m a little more worried about the river."]
-    ],
-    prompt:"Which way should the camera travel downstream?",
-    answer:1, options:["Up the two arms of the Y","From the join down the stem"],
-    replies:[
-      ["Bayo","We’ve sent the audience in two directions. Who is collecting them?"],
-      ["Teni","Fixed. Even the birds are looking relieved."]
-    ],
-    note:"At Lokoja the Benue meets the Niger. Water arrives from the east and north-west, then flows south towards the Niger Delta. The Y is a handy way to draw the journey from memory.",
-    caption:"Two rivers meet. One very patient editor presses reverse.",
-    source:"Lokoja field note · Niger–Benue confluence", visual:"rivers"
+    id: "Kogi",
+    place: "Lokoja · Kogi",
+    title: "Rewind the river",
+    hook: "The editor reversed Mum’s boat trip south from Lokoja.",
+    chat: [["Teni","This was Mum’s first boat trip. She says they went south."],["Bayo","In my version one river splits in two."],["Teni","In your version a fish jumps out of the boat and back into the river."]],
+    prompt: "How should the film follow the current at Lokoja?",
+    answer: 1,
+    options: ["Up the two arms of the Y","From the join down the stem"],
+    replies: [["Bayo","We’ve sent the audience in two directions. Who is collecting them?"],["Teni","Fixed. Even the birds are looking relieved."]],
+    note: "At Lokoja the Benue meets the Niger. Water arrives from the east and north-west, then flows south towards the Niger Delta. The Y is a handy way to draw the journey from memory.",
+    caption: "Two rivers meet. One very patient editor presses reverse.",
+    source: "Lokoja field note · Niger–Benue confluence",
+    visual: "rivers",
+    hint: "Find the two branches that meet at Lokoja. South is down the page."
   },
   {
-    id:"Edo", place:"Benin City · Edo", title:"A small international incident",
-    hook:"The cake is in Benin. Uncle Bayo has started looking for his passport.",
-    chat:[
-      ["Bayo","I can go for the cake. Who has seen my passport?"],
-      ["Teni","The baker sent an address in Benin City, Edo State."],
-      ["Bayo","So why did you label the folder ‘Mummy Abroad’?" ],
-      ["Teni","Because you named all seventeen folders, Uncle."]
-    ],
-    prompt:"Where should the cake footage go?",
-    answer:0, options:["Nigeria","Republic of Benin"],
-    replies:[
-      ["Bayo","Excellent. I shall travel with a fork."],
-      ["Teni","The baker has sent another message. ‘Edo, please. My buttercream cannot do international relations.’"]
-    ],
-    note:"Benin City is the capital of Edo State in Nigeria. The Republic of Benin is a separate country to Nigeria’s west. A city name alone can send your search across a border.",
-    caption:"Benin City, Nigeria. The passport stays at home.",
-    source:"State capitals · Natural Earth and the Benin profile", visual:"west"
+    id: "Edo",
+    place: "Benin City · Edo",
+    title: "Does the cake need a passport?",
+    hook: "The baker sent a pin for Benin City. Uncle Bayo is heading for the border.",
+    chat: [["Bayo","I’m leaving Lagos for the cake. Passport, cash, cooler. Anything else?"],["Teni","Uncle, read the whole address on the receipt."],["Bayo","Benin City, Edo State. Why is the driver going east? The border is west!"]],
+    prompt: "Which country goes under the baker’s video?",
+    answer: 0,
+    options: ["Nigeria","Republic of Benin"],
+    replies: [["Bayo","I’ve put the passport away. The fork is staying."],["Teni","That’s a different Benin! I’ve called the driver. He’s turning round."]],
+    note: "Benin City is the capital of Edo State in Nigeria. The Republic of Benin is a separate country to Nigeria’s west. A city name alone can send your search across a border.",
+    caption: "Benin City, Edo State, Nigeria. One cake. Zero border crossings.",
+    source: "State capitals · Natural Earth and the Benin profile",
+    visual: "west",
+    hint: "Find Lagos. The Republic of Benin lies west of it. Is the baker’s pin on that side?"
   },
   {
-    id:"BEN", place:"Benin", title:"Two cities, one envelope",
-    hook:"Auntie Jo has written ‘the capital’ on an envelope addressed to Cotonou.",
-    chat:[
-      ["Teni","Auntie Jo found the old letters Mum posted from Benin. One has a Cotonou postmark."],
-      ["Bayo","Put ‘Letters from the capital’. Lovely title. Almost literary."],
-      ["Prints","Check that one before I send 200 copies through the machine."]
-    ],
-    prompt:"Which city gets the official capital credit?",
-    answer:1, options:["Cotonou","Porto-Novo"],
-    replies:[
-      ["Prints","I have stopped the machine. Again."],
-      ["Bayo","Fine. ‘Letters from Cotonou’. I liked my first title."]
-    ],
-    note:"Porto-Novo is the official capital. Cotonou is the seat of government and a major coastal city. A busy city with government offices can be a very convincing decoy.",
-    caption:"Letters from Cotonou. The capital is Porto-Novo.",
-    source:"Benin country profile · people and cities", visual:"west"
+    id: "BEN",
+    place: "Benin",
+    title: "A stamp from Cotonou",
+    hook: "Mum posted a letter in Cotonou. Uncle wants to call it a letter from the capital.",
+    chat: [["Teni","This one really did cross a border. Mum posted it from Cotonou, in the Republic of Benin."],["Bayo","I’ve written ‘Greetings from the capital’. The government works there."],["Prints","I have 200 programmes in the printer. Please settle this before I press the green button."]],
+    prompt: "Which city is the official capital of the Republic of Benin?",
+    answer: 1,
+    options: ["Cotonou","Porto-Novo"],
+    replies: [["Prints","I caught it at copy number one. We’ll call it ‘Letters from Cotonou’ instead."],["Bayo","Fine. ‘Letters from Cotonou’. I liked my first title."]],
+    note: "Porto-Novo is the official capital. Cotonou is the seat of government and a major coastal city. A busy city with government offices can be a very convincing decoy.",
+    caption: "Letters from Cotonou. The capital is Porto-Novo.",
+    source: "Benin country profile · people and cities",
+    visual: "west",
+    hint: "Mum says she’s going to a different city tomorrow. Which of the two names is left?"
   },
   {
-    id:"GHA", place:"Ghana", title:"The missing country",
-    hook:"There’s a country missing from the credits. Its name is on the back of a receipt.",
-    chat:[
-      ["Teni","Mum kept a receipt from Lomé in the Lagos–Accra album. Even the price of lunch is still legible."],
-      ["Bayo","My animation goes Nigeria, Benin, Ghana. It’s already synced to the beat."],
-      ["Teni","You’ve got one beat left. Where do I put Lomé?"]
-    ],
-    prompt:"Which country belongs between Benin and Ghana along the coast?",
-    answer:0, options:["Togo","Côte d’Ivoire"],
-    replies:[
-      ["Bayo","Give Togo the drum solo."],
-      ["Teni","That takes us past Ghana. Uncle, play the beat again."]
-    ],
-    note:"Going west from Nigeria along the Gulf of Guinea, you pass Benin, Togo and then Ghana. Lomé is Togo’s capital. Côte d’Ivoire lies on Ghana’s other side.",
-    caption:"Lomé gets its beat back. Mum would have noticed.",
-    source:"Embedded land borders and capitals · Gulf of Guinea", visual:"west"
+    id: "GHA",
+    place: "Ghana",
+    title: "One beat short",
+    hook: "A lunch receipt from Lomé puts a missing stop back into Mum’s road trip.",
+    chat: [["Teni","Mum kept this receipt from Lomé. She even circled the price of the fish."],["Bayo","My soundtrack has three beats. Nigeria, Benin, Ghana."],["Teni","Then find a fourth beat. We’re travelling west from Lagos to Accra."]],
+    prompt: "Which country do we cross just after Benin?",
+    answer: 0,
+    options: ["Togo","Côte d’Ivoire"],
+    replies: [["Bayo","Give Togo the drum solo."],["Teni","That takes us past Ghana. Uncle, play the beat again."]],
+    note: "Going west from Nigeria along the Gulf of Guinea, you pass Benin, Togo and then Ghana. Lomé is Togo’s capital. Côte d’Ivoire lies on Ghana’s other side.",
+    caption: "Lomé gets its beat back. Mum would have noticed.",
+    source: "Embedded land borders and capitals · Gulf of Guinea",
+    visual: "west",
+    hint: "Read the coast from right to left. Look for the narrow strip containing Lomé."
   },
   {
-    id:"CHN", place:"China", title:"A table for 100",
-    hook:"Mum’s friend Mei has sent a birthday message from China. Uncle has turned it into a census.",
-    chat:[
-      ["Mei","Your mum and I once promised to have lunch together every year until 2050. We’ve managed three. I’m counting today’s video call as four."],
-      ["Bayo","I’ve borrowed 100 chairs to stand for China’s population in 2026. For the film."],
-      ["Teni","The neighbours want their chairs back. How many do we need for the 2050 shot?"]
-    ],
-    prompt:"Using the same scale, which shot fits the UN projection?",
-    answer:1, options:["Add 11 chairs","Take away about 11 chairs"],
-    replies:[
-      ["Mei","You can bring the extra chairs to my lunch. You’ll need a smaller table for the projection."],
-      ["Bayo","The neighbours are delighted. Please tell them about rounding before they count."]
-    ],
-    note:"The UN’s medium projection puts China at about 1.41 billion people in 2026 and 1.26 billion in 2050. That leaves roughly 89 chairs out of 100. The chairs stand for population size, not the fate of individual people.",
-    caption:"Mei and Mum are still planning lunch. Keep two seats for them.",
-    source:"UN World Population Prospects 2024 · medium projection", visual:"chairs"
+    id: "CHN",
+    place: "China",
+    title: "Mei’s lunch in 2050",
+    hook: "Mum’s friend Mei calls from China. Uncle has borrowed the neighbours’ chairs for a chart.",
+    chat: [["Mei","Your mum and I promised to meet for lunch every year until 2050. Does a video call count?"],["Bayo","I’m filming a chart for Mei. These 100 chairs stand for everyone in China in 2026."],["Teni","Each chair must represent the same number of people in both shots. The neighbours are waiting."]],
+    prompt: "What should Uncle do for the 2050 shot?",
+    answer: 1,
+    options: ["Add 11 chairs","Take away about 11 chairs"],
+    replies: [["Mei","You can bring the extra chairs to my lunch. You’ll need a smaller table for the projection."],["Bayo","The neighbours are delighted. Please tell them about rounding before they count."]],
+    note: "The UN’s medium projection puts China at about 1.41 billion people in 2026 and 1.26 billion in 2050. That leaves roughly 89 chairs out of 100. The chairs stand for population size, not the fate of individual people.",
+    caption: "Mei and Mum are still planning lunch. Keep two seats for them.",
+    source: "UN World Population Prospects 2024 · medium projection",
+    visual: "chairs",
+    hint: "The UN projects about 1.41 billion people in 2026 and 1.26 billion in 2050. Divide the second number by the first and multiply by 100."
   },
   {
-    id:"NGA", place:"Nigeria", title:"Who gets the microphone?",
-    hook:"Uncle has decided that the person in the middle of the family photo should give the speech.",
-    chat:[
-      ["Bayo","Line everyone up by age. I want the voice of the middle generation."],
-      ["Teni","The five cousins on camera are 8, 12, 18, 22 and 60. Uncle has just joined the line."],
-      ["Bayo","I’m 60. I qualify as a cousin."],
-      ["Teni","He wants to explain Nigeria’s median age. I want to see if he knows what ‘median’ means."]
-    ],
-    prompt:"Who is in the middle of those five ages?",
-    answer:0, options:["The 18-year-old","The 24-year-old, if we can find one"],
-    replies:[
-      ["Teni","That’s me. My speech will be eight seconds long."],
-      ["Bayo","Twenty-four is the average. We have calculated a cousin who isn’t here."]
-    ],
-    note:"The middle of the ordered list is 18. The arithmetic mean is 24. The UN’s 2026 projection for Nigeria’s median age is about 18, while China’s is about 41. These five fictional cousins illustrate the calculation only.",
-    caption:"Teni gets the microphone. Uncle gets eight seconds.",
-    source:"UN World Population Prospects 2024 · 2026 medium projection", visual:"ages"
+    id: "NGA",
+    place: "Nigeria",
+    title: "Who gets the microphone?",
+    hook: "Five relatives are in the photograph. The one in the middle by age gets to give the speech.",
+    chat: [["Teni","Mum wants the person at the median age to speak. I’ve lined us up from youngest to oldest."],["Bayo","I added our ages and divided by five. Twenty-four. Where’s the 24-year-old?"],["Teni","Uncle, there are five of us in the photo. Please don’t invent a sixth."]],
+    prompt: "Which relative gets the microphone?",
+    answer: 0,
+    options: ["The 18-year-old","The 24-year-old"],
+    replies: [["Teni","That’s me. My speech will be eight seconds long."],["Bayo","I found the average. Teni found the middle. She gets the microphone."]],
+    note: "The middle of the ordered list is 18. The arithmetic mean is 24. The UN’s 2026 projection for Nigeria’s median age is about 18, while China’s is about 41. These five fictional relatives illustrate the calculation only.",
+    caption: "Teni gets the microphone. Uncle gets eight seconds.",
+    source: "UN World Population Prospects 2024 · 2026 medium projection",
+    visual: "ages",
+    hint: "Cross out the youngest and oldest together. Repeat until one person remains."
   },
   {
-    id:"FCT", place:"Abuja · FCT", title:"The year on the tape",
-    hook:"The tape says 1992. The voice-over says Lagos is still the federal capital.",
-    chat:[
-      ["Teni","Mum is standing in Abuja in 1992. Someone behind the camera is calling it the new capital."],
-      ["Bayo","I was living in Lagos. Nobody told me the capital had moved."],
-      ["Prints","You were told. You argued for forty minutes. I was in the car."]
-    ],
-    prompt:"Which caption belongs on the 1992 tape?",
-    answer:1, options:["Lagos is still the federal capital","Abuja is already the federal capital"],
-    replies:[
-      ["Teni","Play it back. You can hear someone in the car correcting him in real time."],
-      ["Teni","Good. One small thing. How does the printer know who was in the car?"]
-    ],
-    note:"Abuja became Nigeria’s capital in 1991. It sits in the Federal Capital Territory, which is separate from the 36 states. Lagos had been the federal capital.",
-    caption:"Abuja, 1992. A familiar voice is just out of shot.",
-    source:"Federal Capital Territory profile · Nigeria atlas", visual:"capital"
+    id: "FCT",
+    place: "Abuja · FCT",
+    title: "Who’s behind the camera?",
+    hook: "One final caption on a family tape dated 1992. The printer remembers a little too much.",
+    chat: [["Teni","Mum is waving in Abuja. Someone off camera says ‘Welcome to the new capital’."],["Bayo","In 1992? I was living in Lagos. Nobody told me the capital had moved."],["Prints","You were told. You argued for forty minutes. I was in the car."]],
+    prompt: "Which caption belongs on the 1992 tape?",
+    answer: 1,
+    options: ["Lagos is still the federal capital","Abuja is already the federal capital"],
+    replies: [["Teni","Play it back. You can hear someone in the car correcting him in real time."],["Teni","Good. One small thing. How does the printer know who was in the car?"]],
+    note: "Abuja became Nigeria’s capital in 1991. It sits in the Federal Capital Territory, which is separate from the 36 states. Lagos had been the federal capital.",
+    caption: "Abuja, 1992. A familiar voice is just out of shot.",
+    source: "Federal Capital Territory profile · Nigeria atlas",
+    visual: "capital",
+    hint: "Nigeria moved its federal capital in 1991. Is the recording before or after that move?"
   }
 ];
 
@@ -194,7 +171,7 @@ function familyIcon(who) {
     </svg>`;
 }
 function filmChat(lines) {
-  return lines.map(([who,line])=>`<div class="film-line">${familyIcon(who)}<div><b>${familyCast[who][0]}</b><p>${esc(line)}</p></div></div>`).join("");
+  return lines.map(([who,line])=>`<div class="film-line" data-speaker="${who}">${familyIcon(who)}<div><b>${familyCast[who][0]}</b><p>${esc(line)}</p></div></div>`).join("");
 }
 function filmVisual(scene, revealed) {
   if (scene.visual==="chairs") {
@@ -204,17 +181,22 @@ function filmVisual(scene, revealed) {
   }
   if (scene.visual==="ages") return `<div class="film-ages">${[8,12,18,22,60].map(age=>`<span class="${revealed&&age===18?"mid":""}">${age}</span>`).join("")}</div>`;
   if (["lagoon","rivers"].includes(scene.visual)) return D.journeys ? journeyScene(D.journeys.stops.find(s=>s.scene===scene.visual)) : "";
+  if(scene.id==="BEN")return `<div class="film-letter"><small>Republic of Benin · Postcard</small>
+    <b>“Posted from Cotonou, where the government sits. I’m going to the capital tomorrow.”</b>
+    <span>With love, Mum</span>${revealed?"<strong>Next stop · Porto-Novo</strong>":""}</div>`;
   const west=scene.visual==="west", kaduna=scene.visual==="kaduna";
   const features=west?["GHA","TGO","BEN","NGA"].map(c=>featByKey.get(byC3.get(c))):ngStates();
   const focus=west?features:features.filter(f=>MPI_NAME(f.properties.name)===(kaduna?"Kaduna":"FCT"));
   const projection=d3.geoMercator().fitExtent([[10,8],[310,148]],{type:"FeatureCollection",features:focus});
   const draw=d3.geoPath(projection);
-  const cities=west?["Accra","Lomé","Lagos","Benin City"]:kaduna?["Zaria","Kaduna"]:["Abuja"];
+  const cities=west?(scene.id==="Edo"?["Lagos","Benin City"]:["Accra","Lomé","Lagos"]):kaduna?["Zaria","Kaduna"]:["Abuja"];
   const pins=cities.map(n=>D.cities.find(c=>norm(c.n)===norm(n) && ["NGA","TGO","GHA"].includes(c.c3))).filter(Boolean);
   return `<svg class="film-map" viewBox="0 0 320 156" role="img" aria-label="${esc(pins.map(c=>c.n).join(", "))} · north is up">
     ${features.map((f,i)=>`<path d="${draw(f)||""}" fill="${west?["#abc3a4","#efb770","#e59b7c","#b2cdc0"][i]:focus.includes(f)?"#f6c269":"#a8c8b5"}" stroke="#566a59" stroke-width=".8"/>`).join("")}
+    ${west?`<text transform="translate(${projection([9,9.5])})" text-anchor="middle">Nigeria</text>`:""}
+    ${scene.id==="Edo"?`<path d="M70 33 L${projection([2.2,9.5])}" stroke="#563448" fill="none"/><text x="8" y="28">Rep. of Benin</text>`:""}
     ${pins.map((c,i)=>{const [x,y]=projection([c.x,c.y]), left=i===0;
-      return `<circle cx="${x}" cy="${y}" r="4" fill="#b93a2c" stroke="#fff"/><text x="${x+(left?-7:7)}" y="${y+(west?[5,21,-10,9][i]:4)}" text-anchor="${left?"end":"start"}">${esc(c.n)}</text>`;}).join("")}
+      return `<circle cx="${x}" cy="${y}" r="4" fill="#b93a2c" stroke="#fff"/><text x="${x+(left?-7:7)}" y="${y+(scene.id==="Edo"?[15,5][i]:west?[5,21,-10][i]:4)}" text-anchor="${left?"end":"start"}">${esc(c.n)}</text>`;}).join("")}
     <text x="292" y="23">↑ N</text></svg>`;
 }
 function filmChoice(index) {
@@ -233,53 +215,80 @@ function filmInvite(place) {
   const i=filmScenes.findIndex(scene=>scene.id===place);
   if(place && i<0) return "";
   const scene=filmScenes[i], count=filmCount();
-  return `<button class="film-invite" ${scene?`data-place="${esc(scene.id)}"`:""} data-dlg="family" data-act="familyFilm" data-scene="${i<0?filmNext():i}">
-    <small>${familyIcon(i===6?"Mei":"Teni")}${scene?"Family film · "+(i+1)+" / "+filmScenes.length:"Interactive story · "+count+" / "+filmScenes.length}</small>
-    <b>${esc(scene?.title || filmTitle)}</b><span>${esc(scene?.hook || (count===filmScenes.length?"The birthday film is ready. Someone has a confession.":"A surprise birthday. Nine clips. One very suspicious printer."))}</span>
-    <strong>${scene?(filmChoice(i)===null?"Join the chat":"Revisit the scene"):count===filmScenes.length?"Read the ending":count?"Continue editing":"Join the family chat"} →</strong></button>${scene?`<button class="lnk film-jump" data-act="filmFigures">Skip to the figures ↓</button>`:""}`;
+  return `<button class="film-invite" ${scene?`data-place="${esc(scene.id)}"`:""} data-dlg="family" data-act="familyFilm" data-scene="${i<0?count?filmNext():-1:i}">
+    <small>${familyIcon(i===6?"Mei":"Teni")}${scene?"Birthday film · "+scene.place:"Interactive story · "+count+" / "+filmScenes.length}</small>
+    <b>${esc(scene?.title || filmTitle)}</b><span>${esc(scene?.hook || (count===filmScenes.length?"The birthday film is ready. Someone has a confession.":"Teni needs an editor for Mum’s 60th. Check nine family memories against the atlas before Lagos Prints spoils the surprise."))}</span>
+    <strong>${scene?(filmChoice(i)===null?"Join the chat":"Revisit the scene"):count===filmScenes.length?"Read the ending":count?"Continue editing":"Start with the family"} →</strong></button>${scene?`<button class="lnk film-jump" data-act="filmFigures">Skip to the figures ↓</button>`:""}`;
 }
 function filmButton(action,label,primary=false) {
   return `<button class="btn${primary?" primary":""}" data-film="${action}">${esc(label)}</button>`;
 }
+function filmProgress(){
+  return `<div class="film-progress" aria-label="${filmCount()} of ${filmScenes.length} edited">${filmScenes.map((s,j)=>
+    `<i class="${filmChoice(j)!==null?"done":""}"></i>`).join("")}</div>`;
+}
 function renderFilm(i,reply=null) {
   const scene=filmScenes[i], count=filmCount(), answered=reply!==null;
-  const heading=scene?scene.title:i===-2?"One last message":filmTitle;
+  const heading=scene? scene.title:i===-2?"One last message":filmTitle;
   let body="";
   if (i===-1) {
-    body=`<p>Help Teni cut a surprise film for her mum’s 60th. Pick any clip. Your replies change what the family says back.</p>
+    body=`<p>Teni is making a surprise film for her mum’s 60th. Uncle Bayo supplies the memories. You check the details before Lagos Prints makes 200 copies of the programme.</p>
+      ${filmChat([["Teni","If Uncle says he’s sure, please check twice."],["Bayo","I can read this group, Teni."]])}
+      <div class="film-cut"><b>You’re the editor</b><p>Look at each clue and pick a caption or a shot. We’ll fix any slips together. Finish nine edits to find out who’s reading the chat.</p>
+      ${count<filmScenes.length?filmButton(filmNext(),(count?"Continue in ":"Start in ")+filmScenes[filmNext()].place+" →",true):""}</div>
+      <h3>Choose a scene</h3>
       ${filmScenes.map((s,n)=>filmButton(n,(filmChoice(n)!==null?"✓ ":"")+(n+1)+". "+s.place+" · "+s.title)).join("")}
       ${count===filmScenes.length?filmButton(-2,"Read the ending",true):""}`;
   } else if (i===-2 && count===filmScenes.length) {
+    const revisit=filmScenes.map((s,j)=>filmChoice(j)!==s.answer?j:null).filter(j=>j!==null);
     const side=filmChoice(1)===0?"Thank you for getting Zaria right.":"I saw the first cut. Since when did Zaria become a district of Kaduna city?";
     body=filmChat([["Prints","Before you press play, please change the group name."],["Teni","Sorry, who is this?"],["Mum","Your mother. The printer is my shop, Teni. You put me in this group on Tuesday."],["Mum",side+" And Bayo, those sunglasses were mine."],["Bayo","I would like to leave this group."],["Mum",filmChoice(0)===0?"Stay. I’ve saved you a plate. Take the bridge this time.":"Stay. I’ve saved you a plate."]])+
-      `<div class="film-cut"><b>The birthday film · final cut</b>${filmScenes.map(s=>`<p><strong>${esc(s.place)}</strong> ${esc(s.caption)}</p>`).join("")}</div>${filmButton(-1,"Revisit the clips")}`;
+      `<div class="film-cut"><b>The birthday film · final cut</b>${filmScenes.map(s=>`<p><strong>${esc(s.place)}</strong> ${esc(s.caption)}</p>`).join("")}</div>${revisit.length?`<h3>One more take?</h3><p>These captions needed a correction. Try them from memory.</p>${revisit.map(j=>filmButton(j,filmScenes[j].place+" · "+filmScenes[j].title)).join("")}`:""}${filmButton("radio","Next adventure · Check Uncle’s radio show →",true)}${filmButton(-1,"Revisit the clips")}`;
   } else if (scene) {
     const next=filmNext(i);
     if (!answered) {
-      body=(!count && i!==0?`<div class="film-context">You’re editing a surprise film for Mum’s 60th. Help Teni check Uncle Bayo’s captions.</div>`:"")+filmChat(scene.chat)+`<div class="film-evidence">${filmVisual(scene,false)}</div>
-        <p><b>${esc(scene.prompt)}</b></p><div class="film-replies">${scene.options.map((s,j)=>filmButton("reply"+j,s)).join("")}</div>`;
+      body=`<div class="film-context"><b>Your job</b> · Help Teni check this scene for her mum’s surprise 60th birthday film.</div>
+        ${filmChat(scene.chat)}
+        <div class="film-evidence">${filmVisual(scene,false)}</div>
+        <p><b>${esc(scene.prompt)}</b></p>
+        <details class="film-hint"><summary>Give me a clue</summary>${esc(scene.hint)}</details>
+        <div class="film-replies">${scene.options.map((s,j)=>filmButton("reply"+j,s)).join("")}</div>`;
     } else {
       body=`<div class="film-mine">You · ${esc(scene.options[reply])}</div>`+filmChat([scene.replies[reply]])+
         `<div class="film-evidence">${filmVisual(scene,true)}</div>
-        <div class="film-cut"><small>${reply===scene.answer?"In the cut":"Revised caption"}</small><b>${esc(scene.caption)}</b><p>${esc(scene.note)}</p><small>${esc(scene.source)}</small></div>
+        <div class="film-cut"><small>${reply===scene.answer?"You got it · Caption saved":"We fixed it · Caption saved"}</small><b>${esc(scene.caption)}</b><p>${esc(scene.note)}</p><small>${esc(scene.source)}</small></div>
         ${filmButton(next,next===-2?"Read the ending":"Next · "+filmScenes[next].place+" →",true)}
-        ${filmButton("place","Explore "+scene.place)}${filmButton(i,"Try the other reply")}`;
+        ${filmButton("place","Find "+scene.place+" on the globe")}
+        ${scene.id==="GHA"?filmButton("border","Play the route · Negotiate three borders"):""}
+        ${filmButton(i,"Try the other reply")}`;
     }
   } else return renderFilm(-1);
   const o=$("#overlay");
   o.innerHTML=`<section class="dialog family-film" role="dialog" aria-modal="true" aria-labelledby="film-heading">
-    <div class="film-top">${filmButton(-1,"Clips · "+count+"/"+filmScenes.length)}${filmButton("close","Close ×")}</div>
-    <div class="film-script"><small>${scene?esc(scene.place)+" · Clip "+(i+1):"A family comedy"} · Fiction</small>
+    <div class="film-top">${filmButton(-1,"Scenes · "+count+" of "+filmScenes.length+" done")}${filmButton("close","Close ×")}</div>
+    <div class="film-script">${filmProgress()}<small>${scene?esc(scene.place):"A family comedy"} · Fiction</small>
     <h2 id="film-heading">${esc(heading)}</h2>${body}</div></section>`;
   const dialog=o.querySelector(".family-film");
   dialog.onclick=e=>{
     const b=e.target.closest("[data-film]");if(!b)return;
     const action=b.dataset.film;
     if(action==="close")return closeOverlay();
+    if(action==="radio" || action==="border"){
+      closeOverlay();
+      return action==="radio"?ACT.field():ACT.startBorder();
+    }
     if(action==="place"){
       closeOverlay();
       if(byC3.has(scene.id)) selectCountry(byC3.get(scene.id));
       else {setMode("nigeria");statePanel(GEO_NAME(scene.id));}
+      panel.insertAdjacentHTML("afterbegin",filmInvite(scene.id));
+      const invite=panel.querySelector(".film-invite");
+      if(invite){
+        invite.dataset.act="resumeFilm";
+        invite.dataset.scene=i;
+        invite.querySelector("strong").textContent="Back to your edit →";
+        invite.scrollIntoView({block:"nearest"});
+      }
       return;
     }
     if(action.startsWith("reply")){
@@ -289,6 +298,7 @@ function renderFilm(i,reply=null) {
         const fresh=document.createElement("template");
         fresh.innerHTML=filmInvite(invite.dataset.place);
         const next=fresh.content.firstElementChild;
+        invite.dataset.act=next.dataset.act;
         invite.dataset.scene=next.dataset.scene;
         invite.innerHTML=next.innerHTML;
       }
@@ -298,52 +308,117 @@ function renderFilm(i,reply=null) {
   };
   openOverlay("#film-heading");
 }
+ACT.resumeFilm=b=>{const i=Number(b.dataset.scene);renderFilm(i,filmChoice(i));};
 ACT.familyFilm=b=>renderFilm(Number(b.dataset.scene));
 
-// Short, optional arguments elsewhere in the atlas. The explanation is derived
-// from the same records as the profile so there is no second set of figures.
-function settleThis(topic,first,second,reason) {
-  const a=shuffle([0,1]);
-  return `<details class="settle"><summary>${familyIcon("Bayo")}<span><b>Settle this for us</b>${esc(topic)}</span></summary>
-    <p>Two messages from the family. Whose answer are you backing?</p>
-    ${a.map((j,i)=>`<button data-act="takeSide" data-right="${j===0}">${familyIcon(i?"Bayo":"Teni")}<span><b>${i?"Uncle Bayo":"Teni"}</b>${esc([first,second][j])}</span></button>`).join("")}
-    <div hidden class="settle-result" role="status"><b></b>${esc(reason)}</div>
-    <button class="lnk" data-dlg="family" data-act="familyFilm" data-scene="-1">Meet the family →</button></details>`;
+MODES.guide=()=>openGuide("RWA");
+// Country companions use the atlas itself. The birthday film stays in Discover.
+const familyTrips=[
+  {id:"central",title:"Dar es Salaam",codes:["RWA","TZA"],places:["Kigali","Dar es Salaam"],
+    note:"One border. Tanzania connects Rwanda to the Indian Ocean. A hold-up at the crossing can delay the coffee before it even reaches the ship."},
+  {id:"north",title:"Mombasa",codes:["RWA","UGA","KEN"],places:["Kigali","Kampala","Mombasa"],
+    note:"Two borders. The coffee travels through Uganda to Kenya. If one port is congested, a second corridor gives exporters another option, even with more border paperwork."},
+  {id:"coast",title:"Accra",codes:["NGA","BEN","TGO","GHA"],places:["Lagos","Cotonou","Lomé","Accra"],
+    note:"Three borders on one stretch of coast. A delay at any one of them eats into the time a trader has to sell fresh tomatoes. Think you could get all four governments to agree?"}
+];
+function guideHook(f){
+  if(f.c3==="RWA")return "How does coffee leave a country with no seaport?";
+  if(f.c3==="NGA")return "How many borders stand between Lagos and Accra?";
+  if(f.c3==="GHA")return "Follow the tomatoes from Lagos to Accra";
+  if(f.c3==="BEN"||f.c3==="TGO")return "Where does the Lagos–Accra road cross "+f.n+"?";
+  return f.b.length?"Where could we go from "+f.n+" by land?":"What’s across the water from "+f.n+"?";
 }
-ACT.takeSide=b=>{
-  const block=b.closest(".settle"), reply=block.querySelector(".settle-result");
-  const correct=block.querySelector('[data-right="true"] b').textContent;
-  reply.querySelector("b").textContent=b.dataset.right==="true" ? correct+" gets the bragging rights. " : "This one goes to "+correct+". ";
-  reply.hidden=false;
-  block.querySelectorAll("[data-right]").forEach(x=>x.setAttribute("aria-pressed",String(b===x)));
-  reply.scrollIntoView({block:"nearest"});
+function guideCover(f){
+  return `<button class="guide-start" data-act="guideStart" data-code="${esc(f.c3)}">${familyIcon("Teni")}
+    <span><small>Teni · ${esc(f.n)}</small><b>${esc(guideHook(f))}</b></span><i aria-hidden="true">→</i></button>`;
+}
+function guideLine(who,line){
+  return `<div class="guide-line">${familyIcon(who)}<div><b>${familyCast[who][0]}</b>${esc(line)}</div></div>`;
+}
+function guideOptions(f){
+  const partner=f.c3==="NGA"?"GHA":"NGA", story=storiesOf(byC3.get(f.c3))[0];
+  return `<div class="guide-options">
+    <button data-act="guideMemory" aria-expanded="false">${familyIcon("Bayo")}<span><b>Uncle Bayo</b>Give me a way to remember ${esc(f.n)}</span></button>
+    <div id="guide-memory" hidden>${esc(PROFILES[f.c3]?.memo || guideFact(f))}${story?`<button data-act="storyOpen" data-ref="${esc(story.ref)}">${esc(story.t)} →</button>`:""}</div>
+    ${vsKey(f.c3)?`<button data-act="guideCompare" data-a="${esc(f.c3)}" data-b="${partner}">${familyIcon("Mei")}<span><b>Mei</b>Compare ${esc(f.n)} with ${esc(nameOf(byC3.get(partner)))} →</span></button>`:""}
+    </div>`;
+}
+function guideFact(f){
+  return [f.n,f.sub||f.reg,f.cap?.join(", ")].filter(Boolean).join(" · ");
+}
+ACT.guideMemory=b=>{
+  const note=$("#guide-memory");note.hidden=!note.hidden;
+  b.setAttribute("aria-expanded",String(!note.hidden));
+  if(!note.hidden)note.scrollIntoView({block:"nearest"});
 };
-function countryArgument(f) {
-  const w=f.w, name=f.n, ref=D.wpp?.NGA;
-  if(!w || !ref || f.c3==="NGA")return "";
-  if(w.ma && Math.abs(w.ma-ref.ma)>2 && name.length%2) {
-    const older=w.ma>ref.ma;
-    return settleThis("Whose middle person is older?",
-      older?name+". I’ll put my last plantain on it.":"Nigeria. Keep the plantain warm.",
-      older?"Nigeria. I’ve done the maths in my head.":name+". I’m quite certain.",
-      `Imagine lining each population up by age. The middle person in ${name} is about ${Math.round(w.ma)}, compared with ${Math.round(ref.ma)} in Nigeria. These are UN median age projections for 2026.`);
-  }
-  if (w.p2050 && w.p2026 && Math.abs(w.p2050/w.p2026-1)>.015) {
-    const count=Math.round(100*w.p2050/w.p2026), more=count>100;
-    const add="Hire more chairs. I know a guy.",remove="Send a few chairs back.";
-    return settleThis("A hundred chairs for "+name+". What about 2050?",more?add:remove,more?remove:add,
-      `If 100 chairs represent ${name}’s population in 2026, the same scale gives about ${count} chairs in 2050. That’s the UN medium projection. The actual guest list can change.`);
-  }
-  return "";
+ACT.guideCompare=b=>compareCountries(b.dataset.a,b.dataset.b);
+function guidePoint(k){
+  const f=byKey.get(k);
+  return f?.ll?[f.ll[1],f.ll[0]]:centroid.get(k);
 }
-function stateArgument(k) {
-  const areas=stAreas(), size=areas[k];
-  const peers=Object.keys(areas).filter(s=>s!==k && Math.max(size,areas[s])>1.3*Math.min(size,areas[s]));
-  if (!peers.length) return "";
-  const other=shuffle(peers)[0], bigger=size>areas[other];
-  return settleThis("Which takes more space on a true-area map?",
-    "I’m backing "+stTitle(bigger?k:other)+".", "Easy. "+stTitle(bigger?other:k)+".",
-    `The map puts ${stTitle(k)} at about ${fmt(round2(size))} km² and ${stTitle(other)} at about ${fmt(round2(areas[other]))} km². Those are areas, so we still don’t know who has more people.`);
+function guideStops(k){
+  const origin=guidePoint(k), near=relPos(k).map(n=>n.k).filter(x=>byKey.has(x)&&guidePoint(x));
+  // Islands use straight-line proximity, with no claims about borders or ferry service.
+  const pool=near.length?near:UNKEYS().filter(x=>x!==k&&guidePoint(x));
+  return pool.sort((a,b)=>km(origin,guidePoint(a))-km(origin,guidePoint(b))).slice(0,4);
+}
+function guideCity(name){
+  if(name==="Mombasa")return [39.67,-4.05];
+  const city=D.cities.find(c=>c.n===name);
+  return [city.x,city.y];
+}
+function openGuide(code,pick=""){
+  const k=byC3.get(code), f=byKey.get(k);
+  if(!f)return;
+  const trips=familyTrips.filter(t=>t.codes[0]===code || t.id==="coast"&&t.codes.includes(code));
+  const trip=trips.find(t=>t.id===pick);
+  const stops=trips.length?[]:guideStops(k);
+  const dest=stops.find(x=>byKey.get(x).c3===pick);
+  const choices=trips.length?trips.map(t=>[t.id,t.title]):stops.map(x=>[byKey.get(x).c3,nameOf(x)]);
+  const intro=code==="RWA"?"I’ve got coffee in Kigali and a ship to catch. Pick a port. I’ll trace the borders.":trips.length?
+    "Aunty Sade has tomatoes in Lagos and a buyer in Accra. Come along and count the crossings.":
+    f.b.length?"Tap a highlighted neighbour or pick one below. I’ll show you a way to remember it.":"Pick a place nearby. I’ll show you the distance across the map.";
+  const coords=trip?trip.places.map(guideCity):trips.length?[...new Set(trips.flatMap(t=>t.places))].map(guideCity):[k,...(dest?[dest]:stops)].map(guidePoint);
+  const labels=trip?trip.places:trips.length?[...new Set(trips.flatMap(t=>t.places))]:[k,...(dest?[dest]:stops)].map(nameOf);
+  if(S.mode!=="guide" || S.theme)setMode("guide",true);
+  S.back=null;
+  updateNav("explore");
+  setHash("guide/"+code);
+  const fit=()=>flyTo({type:"MultiPoint",coordinates:coords},{pad:.68,maxk:18,duration:0});
+  S.quiz={fit,onClick(x){
+    const c=byKey.get(x)?.c3;
+    const route=trips.find(t=>t.codes.includes(c)&&c!==t.codes[0]);
+    if(route||stops.includes(x))return openGuide(code,route?.id||c);
+    if(x===k)return openGuide(code);
+    if(c)ACT.guideExit({dataset:{code:c}});
+  }};
+  const keys=trip?trip.codes.map(c=>byC3.get(c)):trips.length?trips.flatMap(t=>t.codes.map(c=>byC3.get(c))):[k,...(dest?[dest]:stops)];
+  S.sel=null;S.color=x=>x===keys[0]?"#efa341":keys.includes(x)?"#55baac":null;
+  setRoutes(trip||dest?[{geo:{type:"LineString",coordinates:coords}}]:[]);
+  setPins(coords.map((c,i)=>({c,t:i===0||i===coords.length-1||code==="RWA"&&!trip&&i===1?labels[i]:""})));
+  paint();
+  const path=trip?trip.codes.map(c=>nameOf(byC3.get(c))):dest?[f.n,nameOf(dest)]:[];
+  const insight=trip?trip.note:dest?`${nameOf(dest)} is roughly ${fmt(km(...coords))} km from ${f.n}, measured between the atlas centre points. ${PROFILES[pick]?.memo||guideFact(byKey.get(dest))}`:"";
+  const target = trip?byC3.get(trip.codes.at(-1)):dest;
+  setPanel(`<section class="guide">
+    <button class="back" data-act="guideExit" data-code="${esc(code)}">← Back to ${esc(f.n)}</button>
+    <h2>${esc(guideHook(f))}</h2>
+    ${guideLine("Teni",!target?intro:code==="RWA"?"Try the other port to see what changes.":trip?"You made it. Now try getting those tomatoes through customs.":"Try another stop or open the country below.")}
+    <div class="guide-picks">${choices.map(([id,name])=>`<button data-act="guidePick" data-code="${esc(code)}" data-pick="${esc(id)}" aria-pressed="${id===pick}">${trip||!trips.length?"":"Trace to "}${esc(name)}</button>`).join("")}</div>
+    ${target?`<div class="guide-result" role="status"><b>${esc(path.join(" → "))}</b><p>${esc(insight)}</p>
+    <small>${trip?"Schematic links between cities. Actual roads curve.":"Straight line between approximate centres."}</small>
+    ${trip&&code==="RWA"?'<a href="https://documents1.worldbank.org/curated/en/099100011142239233/pdf/P1750520411a5e0a60b2830dc9ba332db5e.pdf#page=83" target="_blank" rel="noopener">World Bank · Trade corridors ↗</a>':""}
+    ${trip?.id==="coast"?'<button class="btn primary" data-act="startBorder">Negotiate the crossings →</button>':""}
+    <button class="lnk" data-act="guideExit" data-code="${byKey.get(target).c3}">Explore ${esc(nameOf(target))} →</button></div>`:""}
+    ${guideOptions(f)}</section>`);
+  fit();
+}
+ACT.guideStart=el=>openGuide(el.dataset.code);
+ACT.guidePick=el=>openGuide(el.dataset.code,el.dataset.pick);
+ACT.guideExit=el=>{setMode("explore",true);selectCountry(byC3.get(el.dataset.code));};
+function stateGuide(k,peer){
+  if(!peer)return "";
+  return `<button class="guide-start" data-act="stcompare" data-s="${esc(k)}" data-b="${esc(peer)}">${familyIcon("Mei")}<span><small>Compare with Mei</small><b>${esc(stTitle(peer))} has a similar pattern of deprivation. Where do the two differ?</b></span><i>→</i></button>`;
 }
 ACT.filmFigures=()=>{
   const target=panel.querySelector(".tiles");

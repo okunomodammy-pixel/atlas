@@ -32,6 +32,7 @@ with sync_playwright() as pw:
     ctx, p, errors = app(b)
     refs = p.evaluate("threadList().flatMap(t=>t.stops.map(s=>{const o=threadStop(s);return [s.ref,!!(o.n&&o.t&&FIND_ART[o.art]&&o.src.length&&o.short)]}))")
     check("every stop finds its story, drawing and sources", all(ok for _, ok in refs), [r for r, ok in refs if not ok])
+    p.click("#map-return")
     home = p.locator("#panel .thread-card"); check("one invitation on the home screen", home.count() == 1 and "Pull a thread" in home.inner_text())
     home.tap(); check("it opens on the question", p.locator("#panel h2").inner_text().endswith("?") and p.locator(".thread-beads li").count() >= 4)
     for t in T:   # with real taps, from the first page to the last
@@ -64,6 +65,7 @@ with sync_playwright() as pw:
     p.evaluate("selectCountry('710')"); check("leaving altogether clears the old borders and the line", p.evaluate("S.mode==='explore'&&!document.querySelectorAll('.hpoly').length&&!document.querySelectorAll('.route').length") and not p.locator("#banner").is_visible())
     p.locator("#panel .back", has_text="your thread").tap(); check("the back link returns to the same stop", p.evaluate("location.hash") == "#thread/ground/2")
     p.reload(); p.wait_for_selector("#loading", state="hidden"); p.evaluate("setMode('explore')")
+    p.tap("#map-return")
     check("after closing the atlas, the home screen kept the place", "waiting · stop 2 of 5" in p.inner_text("#panel .thread-card"))
     p.go_back(); check("the browser’s back button works", p.evaluate("location.hash") == "#thread/ground/2" and "Baghdad" in p.inner_text(".find-hero"))
     p.evaluate("location.hash='thread/banana'"); p.wait_for_timeout(150); check("a broken address lists all threads", p.locator("#panel .thread-card").count() == 4)
