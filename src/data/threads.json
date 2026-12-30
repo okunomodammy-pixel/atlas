@@ -107,6 +107,7 @@
   },
   {
    "id": "taken",
+   "pack": true,
    "t": "Taken, and coming home",
    "q": "Who should look after the past, and who gets to decide?",
    "c": "#C2412D",

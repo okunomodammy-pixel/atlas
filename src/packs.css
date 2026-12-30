@@ -1,0 +1,37 @@
+.pack-stage{position:absolute;inset:0;z-index:4;display:grid;place-items:start center;overflow:hidden;background:radial-gradient(circle at 50% 46%,#0a2833a8,#071c25e8)}
+.mapwrap.packing>:not(svg,.pack-stage,:has(#map)){visibility:hidden}
+.pack{position:relative;padding:0;border:0;background:none;cursor:grab;touch-action:none;height:var(--pack-h,300px);aspect-ratio:220/310;margin-top:44px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.pack:focus-visible{outline:3px solid #ffd081;outline-offset:10px;border-radius:10px}
+.pack-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 18px #0007)}
+.pack-dash{fill:none;stroke:#fff6e2;stroke-width:2;stroke-dasharray:5 5;opacity:.75}
+.torn .pack-dash,.pack-mini .pack-dash{display:none}
+.pack-hint{position:absolute;left:4%;top:4%;width:30px;height:30px;border-radius:50%;background:#fff6e2e6;box-shadow:0 0 0 7px #fff6e244;pointer-events:none}
+.torn .pack-hint{display:none}
+.pack-fly{position:absolute;left:0;top:0;width:74px;height:100px;display:grid;place-items:center;border-radius:10px;background:#fff6e2;box-shadow:0 8px 20px #0007;pointer-events:none}
+.pack-fly .find-icon{width:56px;height:56px}
+.pack-fly b{font:700 50px/1 var(--serif);color:#dc5841}
+.pack-say{margin:12px 0 0;font:600 16px/1.4 var(--sans);color:var(--accent)}
+.pack-mini{display:block;flex:none;width:46px;height:65px}
+.pack-mini .pack-art{filter:none}
+.pack-mini.beside{float:right;width:84px;height:119px;margin:14px 6px 8px 14px;transform:rotate(5deg)}
+.pack-card{position:relative;margin:10px 0 22px;border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:calc(5px*var(--left)) calc(5px*var(--left)) 0 -1px var(--panel),calc(5px*var(--left)) calc(5px*var(--left)) 0 0 var(--line);touch-action:pan-y}
+.pack-pic{position:relative;height:132px;display:grid;place-items:center;border-radius:19px 19px 0 0;overflow:hidden;background:var(--art);background-image:radial-gradient(circle at 50% 50%,#fff3 0 72px,#0000 73px),repeating-radial-gradient(circle at 50% 50%,#fff2 0 2px,#0000 2px 15px)}
+.pack-pic .find-icon{width:112px;height:112px}
+.pack-pic small{position:absolute;left:12px;top:10px;padding:4px 11px;border-radius:99px;background:#143c4c;color:#ffd081;font:600 13px/1.4 var(--sans)}
+.pack-text{padding:14px 16px 6px}
+.pack-text>small{font:600 14px/1.4 var(--sans);color:var(--accent)}
+.panel .pack-text h2{margin:2px 0 8px;font-size:25px;line-height:1.18}
+.pack-last{margin:10px 0 20px!important}
+@media (max-height:700px) and (max-width:860px){.pack-pic{height:96px}.pack-pic .find-icon{width:84px;height:84px}}
+@media (prefers-reduced-motion:no-preference){
+ .pack{animation:pack-in .6s cubic-bezier(.2,1.3,.4,1),pack-sway 5s 1s ease-in-out infinite}
+ .pack.torn{animation:none}
+ .pack-hint{animation:pack-hint 2.6s 1s ease-in-out infinite both}
+ .pack.empty{transition:transform .8s .5s ease-in,opacity .5s .8s;transform:translateY(130%) rotate(7deg);opacity:0}
+ .pack-strip.gone{transition:opacity .35s;opacity:0}
+ .pack-card{animation:pack-deal .38s ease-out}
+ @keyframes pack-in{from{transform:translateY(40%) rotate(-9deg);opacity:0}}
+ @keyframes pack-sway{50%{transform:rotate(-1.6deg) translateY(-4px)}}
+ @keyframes pack-hint{0%{left:4%;opacity:0}15%{opacity:1}75%{left:82%;opacity:1}95%,to{left:82%;opacity:0}}
+ @keyframes pack-deal{from{transform:translateX(34px) rotate(2.5deg);opacity:.2}}
+}

@@ -31,7 +31,7 @@ function threadGo(ref) {
 
 /* ---------- the globe: a string of light from stop to stop, with the borders of the right year ---------- */
 let threadView = null; // {t, i}: i is -1 at the start and one past the last stop at the end
-const threadStickers = () => threadView ? threadView.t.stops.map((s, i) => ({...threadStop(s), id: threadView.t.id + "-" + i, met: i <= threadView.i, open: () => threadShow(threadView.t, i)})).filter(s => s.c) : [];
+const threadStickers = () => threadView && !(threadView.i < 0 && packSealed(threadView.t)) ? threadView.t.stops.map((s, i) => ({...threadStop(s), id: threadView.t.id + "-" + i, met: i <= threadView.i, open: () => threadShow(threadView.t, i)})).filter(s => s.c) : [];
 function threadBorders(y) {
   const plain = () => { G.hist.selectAll("*").remove(); G.histlabels.selectAll("*").remove(); for (const g of ["countrylabels", "seas", "phys"]) G[g].attr("display", null); };
   banner(y ? `The borders of ${y}` : null, true);
@@ -46,7 +46,7 @@ function threadMap() {
   const pts = at.map((s, n) => ({c: s.c, n})).filter(s => s.c), walked = pts.filter(s => s.n <= i || i < 0), lines = [];
   const line = (a, b, cls) => lines.push({geo: {type: "LineString", coordinates: [a.c, b.c]}, thin: cls === "ahead", cls});
   pts.slice(1).forEach((b, n) => { const a = pts[n]; if (walked.includes(b)) { line(a, b, "glow"); line(a, b, b.n === i ? "string new" : "string"); } else line(a, b, "ahead"); });
-  setRoutes(lines); G.routes.selectAll("path").attr("class", d => "route thread-" + d.cls.replace(" ", " thread-")).style("--thread", t.c);
+  setRoutes(threadStickers().length ? lines : []); G.routes.selectAll("path").attr("class", d => "route thread-" + d.cls.replace(" ", " thread-")).style("--thread", t.c);
   threadBorders(now?.y);
   S.quiz = {fit: () => now?.c ? flyToPoint(now.c, 1.5) : threadWide(pts)};
   S.quiz.fit(); drawFinds();
@@ -100,7 +100,7 @@ function threadAll() {
 /* One quiet card, used on the home screen and at the foot of any story a thread runs through. */
 function threadCard(t, label) {
   const r = threadSaved(t), on = threadActive() === t && !r.done;
-  return `<button class="thread-card" style="--thread:${t.c}" data-act="${on ? "threadOpen" : "threadIntro"}" data-t="${t.id}" data-i="${Math.max(0, r.i)}">${findIcon(t.art, t.c)}<span><small>${label}</small><b>${esc(t.q)}</b><span>${esc(t.t)}</span></span></button>`;
+  return `<button class="thread-card" style="--thread:${t.c}" data-act="${on ? "threadOpen" : "threadIntro"}" data-t="${t.id}" data-i="${Math.max(0, r.i)}">${packIs(t) ? packMini(t) : findIcon(t.art, t.c)}<span><small>${packSealed(t) && r.i < 0 ? "A sealed sachet · tear it open" : label}</small><b>${esc(t.q)}</b><span>${esc(t.t)}</span></span></button>`;
 }
 function threadHome() {
   const list = threadList(); if (!list.length) return "";

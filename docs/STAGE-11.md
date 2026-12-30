@@ -26,3 +26,9 @@ One tap answers on the globe, then points to another country. Everything is work
 Trade buyers are left out for very small countries and The Gambia, where the archive's figures are unreliable. Countries at war get no jokes about leaving.
 Teni's errands (coffee from Kigali, tomatoes to Accra) moved to `#trip/RWA`; `#guide/SDN/Bayo` opens one answer. `tests/test_kin.py` reads every answer for all 195 countries.
 Dark phones: the edition colours now follow the phone's own setting as well as the in-app button.
+
+## Tear-open packs
+
+`src/packs.js`. A thread with `"pack": true` in `src/data/threads.json` arrives as a sealed sachet on the globe. Drag along the top (either way) and it tears where your finger is,
+stays torn if you stop, and then deals its cards onto their real places. The stops are the thread's own; the pack only changes how you meet them. The last card is the thread's question.
+`saved.packs` remembers what has been opened. Pressing the sachet, the keyboard and the plain button all open it, and people who prefer less movement go straight to the first card. The first is "Taken, and coming home".

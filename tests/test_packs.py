@@ -1,0 +1,70 @@
+"""Tear-open packs: a thread that arrives as a sealed sachet."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+url = (Path(__file__).resolve().parents[1] / "out/standalone/Mental-Map-Atlas.html").as_uri()
+results = []
+def check(name, ok, detail=""):
+    results.append(bool(ok)); print("PASS" if ok else "FAIL", name, detail if not ok else "")
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    def app(w=390, h=844, scheme="light", motion="reduce"):
+        c = b.new_context(viewport=dict(width=w, height=h), offline=True, color_scheme=scheme, reduced_motion=motion, has_touch=w < 600)
+        p = c.new_page(); p.set_default_timeout(9000); p.errors = []; p.on("pageerror", lambda e: p.errors.append(str(e)))
+        p.goto(url); p.wait_for_selector("#loading", state="hidden"); p.evaluate("closeOverlay()"); return p
+    def drag(p, a, z, y=.06):
+        r = p.locator(".pack").bounding_box(); y = r["y"] + r["height"] * y
+        p.mouse.move(r["x"] + r["width"] * a, y); p.mouse.down(); p.mouse.move(r["x"] + r["width"] * z, y, steps=6); p.mouse.up(); p.wait_for_timeout(60)
+    pack = "threadIntro(threadBy('taken'))"
+    p = app(motion="no-preference")
+    p.evaluate("threadAll()")
+    check("the list shows the sachet and says it is sealed", p.locator(".thread-card .pack-mini").count() == 1 and "sealed sachet" in p.inner_text("#panel").lower())
+    p.click(".thread-card[data-t=taken]"); p.wait_for_selector(".pack"); p.wait_for_timeout(900)
+    check("a sealed pack hides its places", p.evaluate("threadStickers().length===0 && !document.querySelector('.thread-beads') && !G.routes.selectAll('path').size()"))
+    check("it counts its cards truthfully", "5 cards inside" in p.inner_text("#panel") and p.evaluate("threadBy('taken').stops.length") == 4)
+    p.evaluate("document.querySelector('.pack').style.animation='none'")
+    drag(p, .05, .1); check("a tiny pull does not open it", p.locator(".pack").count() == 1 and p.evaluate("packLive.p()") < .2)
+    drag(p, .1, .5); half = p.evaluate("packLive.p()")
+    check("half torn stays half torn", .3 < half < .8 and p.evaluate("!saved.packs?.length"), half)
+    p.evaluate("threadAll()"); check("leaving takes the sachet off the map", p.locator(".pack-stage").count() == 0 and p.is_visible(".mapwrap .zoom"))
+    p.evaluate(pack); check("and it is still torn when you come back", abs(p.evaluate("packLive.p()") - half) < .01)
+    p.evaluate("document.querySelector('.pack').style.animation='none'")
+    drag(p, .1, .98); p.wait_for_selector(".pack-fly"); check("five cards fly out", p.locator(".pack-fly").count() == 5)
+    p.wait_for_selector(".pack-card"); check("then the first card is dealt", "Card 1 of 5" in p.inner_text(".pack-card") and p.locator(".pack-stage").count() == 0)
+    check("opening it is remembered", p.evaluate("saved.packs.includes('taken') && location.hash==='#thread/taken/1'"))
+    for n in range(2, 5):
+        p.click(".thread-page > .btnrow .primary"); check(f"card {n} follows", f"Card {n} of 5" in p.inner_text(".pack-card"))
+    p.click(".thread-page > .btnrow .primary"); check("the last card is a question to argue about", "Card 5 of 5" in p.inner_text(".pack-last") and p.inner_text(".pack-last p").endswith("?"))
+    p.evaluate("threadShow(threadBy('taken'),1)")
+    swipe = """d=>{const c=document.querySelector('.pack-card'),t=(x)=>new Touch({identifier:1,target:c,clientX:x,clientY:500});c.dispatchEvent(new TouchEvent('touchstart',{touches:[t(200)],changedTouches:[t(200)]}));c.dispatchEvent(new TouchEvent('touchend',{changedTouches:[t(200+d)]}))}"""
+    p.evaluate(swipe, -120); check("a swipe deals the next card", "Card 3" in p.inner_text(".pack-card"))
+    p.evaluate(swipe, 120); check("and back again", "Card 2" in p.inner_text(".pack-card"))
+    p.evaluate(pack); check("an opened pack stays open", p.locator(".pack-stage").count() == 0 and p.locator(".thread-beads").count() == 1)
+    p.click("[data-act=packSeal]"); p.wait_for_selector(".pack"); check("it can be sealed and torn again", p.evaluate("packLive.p()") == 0)
+    p.evaluate("document.querySelector('.pack').style.animation='none'")
+    drag(p, .95, .4); check("it tears from the other side too", p.evaluate("packLive.flip && packLive.p() > .3"))
+    p.evaluate("setMode('explore')"); check("changing tab clears it", p.locator(".pack-stage").count() == 0 and p.is_visible(".mapwrap .zoom"))
+    check("no errors", not p.errors, p.errors)
+
+    p = app(); p.evaluate(pack); p.locator(".pack").focus(); p.keyboard.press("Enter")
+    check("the keyboard opens it, without the show if you prefer less movement", "Card 1 of 5" in p.inner_text(".pack-card") and p.locator(".pack-fly").count() == 0)
+    p = app(); p.evaluate(pack); p.click("[data-act=packOpen]"); check("so does the plain button", p.locator(".pack-card").count() == 1)
+    p = app(); p.evaluate("threadShow(threadBy('taken'),2)"); check("a link straight to a card still works", "Card 3 of 5" in p.inner_text(".pack-card"))
+    turned = "x=>{try{cleanExplorerData({...structuredClone(saved),packs:x});return 'kept'}catch(e){return e.message}}"
+    check("a bad saved list is turned away and a good one kept", p.evaluate(turned, [5]) == "Invalid pack record." and p.evaluate(turned, ["taken"]) == "kept", p.evaluate(turned, ["taken"]))
+    p.evaluate("threadIntro(threadBy('know'))") if p.evaluate("!!threadBy('know')") else p.evaluate("threadIntro(threadList().find(t=>!t.pack))")
+    check("other threads are as they were", p.locator(".thread-beads").count() == 1 and p.locator(".pack-stage").count() == 0)
+
+    bad = []
+    for w, h, scheme in [(320, 640, "dark"), (360, 740, "light"), (390, 844, "dark"), (1280, 800, "light")]:
+        p = app(w, h, scheme); p.evaluate(pack); p.wait_for_timeout(300)
+        fit = p.evaluate("""()=>{const r=document.querySelector('.pack').getBoundingClientRect(),hit=y=>document.elementFromPoint(r.x+r.width/2,y)?.closest('.pack');return [r.top>=80, r.height>=150, !!hit(r.top+8), !!hit(r.bottom-6), panel.scrollWidth<=panel.clientWidth+1]}""")
+        if not all(fit): bad.append((w, fit))
+        for i in range(5):
+            p.evaluate("i=>threadShow(threadBy('taken'),i)", i)
+            if not p.evaluate("panel.scrollWidth<=panel.clientWidth+1 && [...panel.querySelectorAll('.btn')].every(b=>b.getBoundingClientRect().height>=43.5)"): bad.append((w, i))
+        if p.errors: bad.append((w, p.errors))
+    check("the whole sachet shows, and every card fits, on every screen", not bad, bad)
+    b.close()
+print(f"{sum(results)}/{len(results)} passed"); raise SystemExit(sum(results) != len(results))
