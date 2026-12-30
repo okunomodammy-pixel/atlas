@@ -19,7 +19,25 @@ function paintOfflineStatus() {
   profiles.setAttribute("aria-label",offlineState.update?"Explorers and backups · Update ready":"Explorers and backups");
   const inline=$("#offline-inline");if(inline)inline.textContent=location.protocol==="file:" ? "Standalone · available offline" : offlineState.update ? "Update ready" : offlineState.ready ? "Ready offline" : "Offline copy: open Explorers to check";
   const apply=$("#offline-apply");if(apply)apply.hidden=!offlineState.update;
+  let bar=$("#update-bar");
+  if(offlineState.update && !offlineState.later && !bar) {
+    document.body.insertAdjacentHTML("beforeend",'<div id="update-bar" role="status"><b>A new version is ready</b><button type="button" id="update-later">Later</button><button type="button" id="update-now">Update</button></div>');
+    $("#update-now").onclick=applyAtlasUpdate;$("#update-later").onclick=()=>{offlineState.later=true;$("#update-bar").remove();};
+  } else if(bar && !offlineState.update)bar.remove();
 }
+/* The new version is already downloaded and progress is already saved, so switching is one reload. */
+function applyAtlasUpdate() {
+  const worker=offlineState.registration?.waiting;if(!worker || offlineState.applying)return false;
+  if(!store.set(saved)){offlineState.error="Save or download your progress before applying the update.";paintOfflineStatus();return false;}
+  offlineState.applying=true;worker.postMessage({type:"ATLAS_APPLY_UPDATE"});return true;
+}
+let atlasTouched=false,atlasLooked=Date.now();
+for(const type of ["pointerdown","keydown"])window.addEventListener(type,()=>{atlasTouched=true;},{capture:true,once:true});
+// An atlas on the home screen can stay open for days, so it looks again when somebody comes back to it.
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState!=="visible" || Date.now()-atlasLooked<600000)return;
+  atlasLooked=Date.now();offlineState.registration?.update().catch(()=>{});checkOfflineState();
+});
 function workerStatus(worker) {
   return new Promise(resolve=>{
     if(!worker){resolve(false);return;}
@@ -44,6 +62,7 @@ async function startOfflineSupport() {
     });};
     watch(reg.installing);reg.addEventListener("updatefound",()=>watch(reg.installing));
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(offlineState.applying)location.reload();else checkOfflineState();});
+    if(reg.waiting && !atlasTouched && applyAtlasUpdate())return; // downloaded last time: switch before anybody starts
     await checkOfflineState();reg.update().catch(()=>{});
   } catch(e) {offlineState.error="The offline copy could not be confirmed. Try again while connected; the atlas still works in this page.";paintOfflineStatus();}
 }
@@ -60,11 +79,7 @@ function wireOfflinePanel() {
     } catch(e){offlineState.error=e.message;}
     finally {save.disabled=false;paintOfflineStatus();}
   };
-  if(apply)apply.onclick=()=>{
-    const worker=offlineState.registration?.waiting;if(!worker)return;
-    if(!store.set(saved)){offlineState.error="Save or download your progress before applying the update.";paintOfflineStatus();return;}
-    offlineState.applying=true;apply.disabled=true;worker.postMessage({type:"ATLAS_APPLY_UPDATE"});
-  };
+  if(apply)apply.onclick=()=>{if(applyAtlasUpdate())apply.disabled=true;};
 }
 window.addEventListener("online",()=>{paintOfflineStatus();checkOfflineState();});
 window.addEventListener("offline",paintOfflineStatus);
