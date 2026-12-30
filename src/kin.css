@@ -48,3 +48,7 @@
 .guide-result b{display:block;font:600 19px/1.3 var(--serif);margin-bottom:6px}
 .guide-result small,.guide-result a,.guide-result button{display:block;margin-top:8px}
 .guide-result .lnk{min-height:44px;text-align:left}
+
+/* On the dark cards the family stand on their own white edge. */
+:is(.kin-card,.guide-start) .face-bg{display:none}
+:is(.kin-card,.guide-start) .family-icon{border-radius:0;overflow:visible;width:66px;height:66px;margin:-4px 0 -4px -4px}

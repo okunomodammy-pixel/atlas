@@ -158,7 +158,7 @@ const familyCast={
   Mum:["Mummy","#3f7f8c","#8b4c32"]
 };
 function familyIcon(who) {
-  return `<svg class="family-icon" aria-hidden="true" viewBox="0 0 48 48"><rect width="48" height="48" fill="${familyCast[who][1]}"/><image href="${PORTRAITS[who.toLowerCase()]}" x="1" y="4" width="46" height="46" preserveAspectRatio="xMidYMax"/></svg>`;
+  return `<svg class="family-icon" aria-hidden="true" viewBox="0 0 48 48"><rect class="face-bg" width="48" height="48" fill="${familyCast[who][1]}"/><image href="${PORTRAITS[who.toLowerCase()]}" x="1" y="4" width="46" height="46" preserveAspectRatio="xMidYMax"/></svg>`;
 }
 function filmChat(lines) {
   return lines.map(([who,line])=>`<div class="film-line" data-speaker="${who}">${familyIcon(who)}<div><b>${familyCast[who][0]}</b><p>${esc(line)}</p></div></div>`).join("");

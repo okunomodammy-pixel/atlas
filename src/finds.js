@@ -37,7 +37,7 @@ const FIND_ART = {
 for (const n in STICKERS) FIND_ART["st-" + n] = [STICKER_BG[n] || "#143c4c", `<image class="m" href="${STICKERS[n]}" x="-16" y="-16" width="32" height="32"/>`];
 const findDraw = (art, colour) => { const a = FIND_ART[art]; return `<circle r="20" fill="${colour || a[0]}"/>${a[1]}`; };
 let findClip = 0;
-const findIcon = (art, colour, cls = "") => { if (cls === "big" && art.startsWith("st-")) return `<span class="find-stick" style="--g:${colour || FIND_ART[art][0]}" aria-hidden="true"><img src="${STICKERS[art.slice(3)]}" alt="" draggable="false"></span>`; const id = "fc" + (++findClip); return `<svg class="find-icon ${cls}" viewBox="-22 -22 44 44" aria-hidden="true"><clipPath id="${id}"><circle r="20"/></clipPath><circle r="22" fill="#fff6e2"/><g clip-path="url(#${id})">${findDraw(art, colour)}</g></svg>`; };
+const findIcon = (art, colour, cls = "") => { if (art.startsWith("st-")) return `<span class="${cls === "big" ? "find-stick" : "find-icon stick"}" aria-hidden="true"><img src="${STICKERS[art.slice(3)]}" alt="" draggable="false"></span>`; const id = "fc" + (++findClip); return `<svg class="find-icon ${cls}" viewBox="-22 -22 44 44" aria-hidden="true"><clipPath id="${id}"><circle r="20"/></clipPath><circle r="22" fill="#fff6e2"/><g clip-path="url(#${id})">${findDraw(art, colour)}</g></svg>`; };
 
 /* ---------- the stickers on the map ---------- */
 G.finds = root.append("g").attr("class", "finds");
@@ -63,9 +63,11 @@ function drawFinds() {
     const pic = n.append("g").attr("class", "pic");
     pic.append("circle").attr("class", "touch").attr("fill", "transparent");
     pic.append("circle").attr("class", "ring").attr("r", 23);
-    pic.append("g").attr("clip-path", "url(#findclip)").html(d => findDraw(d.art, d.colour));
+    // A cut-out sticker has its own white edge, so it stands on the map with nothing behind it.
+    pic.append("g").attr("clip-path", d => d.art.startsWith("st-") ? null : "url(#findclip)").html(d => d.art.startsWith("st-") ? `<image class="m" href="${STICKERS[d.art.slice(3)]}" x="-25" y="-25" width="50" height="50"/>` : findDraw(d.art, d.colour));
+    n.select(".spot").style("fill", d => d.art.startsWith("st-") && d.colour || null);
     return n;
-  }).attr("class", d => `find${d.met ? " met" : ""}${d.id === findActive ? " on" : ""}`)
+  }).attr("class", d => `find${d.art.startsWith("st-") ? " free" : ""}${d.met ? " met" : ""}${d.id === findActive ? " on" : ""}`)
     .attr("aria-label", d => `${S.mode === "race" ? "AI race" : S.mode === "time" ? "In " + timeYear : S.mode === "thread" ? "On this thread" : S.mode === "sea" ? "Sea gate" : d.met ? "Found" : "Something to find"}: ${d.n}`)
     .on("click", (e, d) => { e.stopPropagation(); d.open(); })
     .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); d.open(); } });
