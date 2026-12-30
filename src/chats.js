@@ -1,0 +1,180 @@
+/* The family chat: conversations you're part of. The words are in data/chats.json; this file is how they're played.
+   Each explorer talks to people in their own way (care: the person first, count: the sums first, link: how things connect).
+   It starts from the animal they picked and follows what they say. It decides what they're offered to say and who comes to
+   them in private. It never decides what is true: every road through a chat passes the same facts. */
+const TALK = {seed: {octopus: {link: 3}, giraffe: {link: 2, count: 1}, leopard: {count: 3}, penguin: {count: 2, care: 1}, pangolin: {care: 3}, parrot: {care: 2, link: 1}}, ways: ["care", "count", "link"],
+  guess: [1, 2, 3, 5, 10, 20, 50, 100, 200, 400, 1000], oil: ["Abia", "Akwa Ibom", "Bayelsa", "Cross River", "Delta", "Edo", "Imo", "Ondo", "Rivers"]};
+let talk = null;
+const talkRank = tally => TALK.ways.slice().sort((a, b) => (tally[b] || 0) - (tally[a] || 0));
+function talkWay() { // strongest first
+  const animal = EXPLORER_FACES[Math.max(0, EXPLORER_ICONS.indexOf(activeExplorer()?.icon))][0], t = {...saved.talk};
+  for (const [k, n] of Object.entries(TALK.seed[animal] || {})) t[k] = (t[k] || 0) + n; return talkRank(t);
+}
+/* Two replies that come naturally, and one that doesn't. Short lists only change their order. */
+function talkOffer(list, way, has) {
+  const all = list.map((o, i) => ({...o, i})).filter(o => talkIf(o.if, has)), free = all.filter(o => !o.v), by = w => all.filter(o => o.v === w);
+  const named = all.length - free.length > 3 ? [...by(way[0]).slice(0, 2), by(way[2]).at(-1)] : way.flatMap(by);
+  return [...named, ...free];
+}
+const talkIf = (need, has) => (need || []).every(k => k[0] === "!" ? !has.has(k.slice(1)) : has.has(k));
+const talkEnding = s => s.heat >= 3 ? "left" : s.deep >= 2 ? "receipt" : "cosy";
+const talkFace = w => fwdFace(w), talkName = w => FWD.people[w].n;
+const talkRec = id => saved.chats?.[id] || {};
+const talkSave = (id, rec) => { saved.chats = {...saved.chats, [id]: rec}; store.set(saved); };
+
+/* ---------- playing it ----------
+   Everything you do is written down with the number of messages before it, so a chat you leave can be played back to where you were. */
+class TalkGone extends Error {}
+async function talkStart(id) {
+  const c = D.chats[id], rec = talkRec(id), old = rec.log?.length && rec.v === c.v ? rec : null, way = old?.way || talkWay();
+  boreScreen(["The family chat", "One noisy family, and the chat goes the way you take it. Which ending would you get?", "play/forwarded"]);
+  const s = talk = {id, c, way, log: old ? old.log.slice() : [], back: old ? old.log.slice() : [], n: 0, has: new Set(["v-" + way[0]]), heat: 0, deep: 0, tally: {[way[0]]: 1}, text: {}, mins: c.at[0] * 60 + c.at[1], prev: "", last: ""};
+  if (rec.said != null && c.steps.find(x => x.ask === "open").o[rec.said]) { s.has.add("again"); s.text.last = c.steps.find(x => x.ask === "open").o[rec.said].t; }
+  chatOpen({title: c.n, faces: ["festus", "remi", "zainab"].map(talkFace).join(""), cls: "fwd talk", day: c.day});
+  const b = panel.querySelector(".chat-back"); b.removeAttribute("data-mode-go"); b.dataset.act = "talkBack"; b.setAttribute("aria-label", "Back to the chats");
+  talkSub("Festus, Remi, Zainab, Chidi, Ike, you"); talkIdle();
+  try { await talkPlay(c.steps); } catch (e) { if (!(e instanceof TalkGone)) throw e; }
+}
+const talkLive = s => { if (talk !== s || !chatNow?.el.isConnected) throw new TalkGone(); };
+const talkSub = line => chatSub(line);
+const talkFast = s => s.back.length > 0;
+const talkRest = async ms => { const s = talk; if (!talkFast(s) && !chatStill()) await new Promise(r => { const now = chatNow, go = () => { clearTimeout(t); now.hurry = null; r(); }, t = setTimeout(go, ms); now.hurry = go; }); talkLive(s); };
+const talkDown = () => { const l = chatNow.log; l.scrollTo({top: l.scrollHeight, behavior: chatStill() || talkFast(talk) ? "auto" : "smooth"}); };
+const talkIdle = () => { const {cut} = talk; chatTray(cut ? `<button class="talk-cut" data-act="talkCut"><span>${esc(cut.cut)}</span>${talkSend}</button>${chatStill() ? '<button class="talk-more" data-act="talkMore">Keep reading</button>' : ""}` : '<p class="talk-idle" aria-hidden="true">Message</p>'); };
+const talkSend = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>';
+const talkClock = s => { s.mins++; return `<time>${Math.floor(s.mins / 60)}:${String(s.mins % 60).padStart(2, "0")}</time>`; };
+const talkFill = t => t.replace(/\{(\w+)\}/g, (_, k) => talk.text[k] ?? "");
+function talkDo(s, d, line) { if (!d) return; s.heat = Math.max(-2, s.heat + (d.heat || 0)); s.deep += d.deep || 0; if (d.heat > 0) s.text.worst = line; if (d.f) s.has.add(d.f); }
+
+/* Played back from the record if there is one, otherwise it waits for you. */
+async function talkInput(kind, wait) {
+  const s = talk, b = s.back[0]; let v;
+  if (b && b[0] === s.n && b[1] === kind) v = s.back.shift()[2];
+  else {
+    s.back = []; v = await wait(); talkLive(s); s.log = s.log.slice(0, s.at || 0);
+    s.log.push([s.n, kind, v]); talkSave(s.id, {...talkRec(s.id), v: s.c.v, way: s.way, log: s.log});
+  }
+  s.at = (s.at || 0) + 1; return v;
+}
+const talkAsk = (html, wake) => new Promise(r => { chatTray(html); talk.wake = v => { talk.wake = null; r(v); }; talkDown(); wake?.(); });
+async function talkMine(line, extra = "") {
+  const s = talk; talkIdle(); const el = chatAdd(`<div class="fwd-row me"><div class="fwd-bubble">${extra}<p>${esc(line)}</p>${talkClock(s)}${chatTicks}</div></div>`); talkDown(); s.prev = ""; await talkRest(650); el.classList.add("read"); await talkRest(350);
+}
+/* What you do out of turn: butt in, or answer a private message. */
+async function talkAside() {
+  const s = talk, b = s.back[0]; let hit = s.hit; s.hit = null;
+  if (b && b[0] === s.n && (b[1] === "c" && s.cut || b[1] === "p" && s.ping)) hit = b[1];
+  if (hit === "c" && s.cut) {
+    const cut = s.cut; await talkInput("c", async () => 1); s.cut = null; talkDo(s, cut.do, cut.cut);
+    await talkMine(cut.cut, `<blockquote><b>${esc(talkName(s.on.w))}</b>${esc(s.on.t)}</blockquote>`); await talkPlay(cut.r);
+  } else if (hit === "p" && s.ping) {
+    const p = s.ping; await talkInput("p", async () => 1); talkUnping(); s.has.add("opened"); await talkDM(p.ping, p.r);
+  } else return false;
+  return true;
+}
+const talkUnping = () => { talk.ping = null; chatNow.el.querySelector(".talk-ping")?.remove(); };
+async function talkDM(who, steps) {
+  const s = talk, {log, el} = chatNow, crew = el.querySelector(".fwd-crew"), name = el.querySelector(".chat-head > b").firstChild, was = [[...log.childNodes], crew.innerHTML, name.data, chatNow.line, s.cut];
+  await talkRest(500); s.cut = null; s.prev = ""; log.replaceChildren(); el.classList.add("dm"); crew.innerHTML = talkFace(who); name.data = talkName(who); talkSub("Only you two can see this"); talkIdle();
+  await talkPlay(steps); await talkRest(2200);
+  log.replaceChildren(...was[0]); el.classList.remove("dm"); crew.innerHTML = was[1]; name.data = was[2]; talkSub(was[3]); s.cut = was[4]; s.prev = ""; talkIdle(); talkDown(); await talkRest(700);
+}
+async function talkPlay(steps) {
+  const s = talk;
+  for (const x of steps) {
+    talkLive(s); while (await talkAside());
+    if (!talkIf(x.if, s.has)) continue;
+    if (x.wait) await talkRest(x.wait);
+    else if (x.w) await talkSay(x);
+    else if (x.mine) await talkMine(x.mine);
+    else if (x.cut) { s.cut = x; s.on = {w: s.last, t: s.lastText}; talkIdle(); if (chatStill() && !talkFast(s)) { talkDown(); const v = await new Promise(r => { s.wake = v => { s.wake = null; r(v); }; }); talkLive(s); if (v === "c") s.hit = "c"; else s.cut = null, talkIdle(); } }
+    else if (x.uncut) { s.cut = null; talkIdle(); }
+    else if (x.ping) talkPing(x);
+    else if (x.dm) await talkDM(x.dm, x.r);
+    else if (x.left) { chatAdd(`<p class="chat-day">${esc(talkName(x.left))} left</p>`); s.prev = ""; talkSub("Remi, Zainab, Chidi, Ike, you"); s.n++; }
+    else if (x.road) s.has.add("r-" + talkRank({...s.tally, [s.way[0]]: (s.tally[s.way[0]] || 0) + .5})[0]);
+    else if (x.ask) await talkChoose(x);
+    else if (x.guess) await talkGuess();
+    else if (x.state) await talkState();
+    else if (x.finish) return talkFinish();
+  }
+}
+async function talkSay(x) {
+  const s = talk, on = s.prev === x.w, text = talkFill(x.t);
+  if (!talkFast(s) && !chatStill()) {
+    await talkRest(on ? 200 : 420); const was = chatNow.line; await new Promise(r => chatWait(talkFace(x.w), `${talkName(x.w)} is typing…`, Math.min(2600, 600 + text.length * 16), r)); talkLive(s); chatSub(was);
+  }
+  chatAdd(`<div class="fwd-row ${on ? "on" : ""}">${talkFace(x.w)}<div class="fwd-bubble">${on ? "" : `<b class="who-${x.w}">${esc(talkName(x.w))}</b>`}${x.chart ? talkChart() : x.map ? talkMap(s.state, true) : ""}<p>${esc(text)}</p>${talkClock(s)}${x.s ? `<button class="talk-src" data-act="talkSrc" data-s="${x.s}" aria-expanded="false">Where’s that from?</button>` : ""}</div></div>`);
+  s.prev = s.last = x.w; s.lastText = text; s.n++; await talkRest(Math.min(3000, 450 + text.length * 21));
+}
+async function talkChoose(x) {
+  const s = talk, list = talkOffer(x.o, s.way, s.has); s.cut = null; let i;
+  for (;;) {
+    const b = s.back[0]; if (b && b[1] === "p" && b[0] === s.n) { await talkAside(); continue; }
+    i = await talkInputOr("a", () => talkAsk(`<div class="talk-say">${list.map(o => `<button data-act="talkPick" data-i="${o.i}" class="${o.quiet ? "quiet" : ""}">${esc(o.t)}</button>`).join("")}</div>`));
+    if (i !== "p") break; s.hit = "p"; await talkAside();
+  }
+  const o = x.o[i]; if (!o) { talkSave(s.id, {...talkRec(s.id), log: []}); return fwdHome(); }
+  if (x.ask === "open") s.said = i; if (o.v) s.tally[o.v] = (s.tally[o.v] || 0) + 1; talkDo(s, o.do, o.t);
+  s.prev = ""; talkIdle(); if (o.quiet || o.t.startsWith("Message him")) await talkRest(1200); else await talkMine(o.t);
+  await talkPlay(o.r);
+}
+/* An answer is written down. Opening a private message instead is not an answer: talkAside writes that down itself. */
+async function talkInputOr(kind, ask) {
+  const s = talk, b = s.back[0]; if (b && b[0] === s.n && b[1] === kind) return talkInput(kind);
+  s.back = []; const v = await ask(); talkLive(s); return v === "p" ? v : talkInput(kind, async () => v);
+}
+async function talkTurn(kind, html, wake) { for (;;) { const s = talk, b = s.back[0]; if (b && b[1] === "p" && b[0] === s.n) { await talkAside(); continue; } const v = await talkInputOr(kind, () => talkAsk(html, wake)); if (v !== "p") return v; s.hit = "p"; await talkAside(); } }
+async function talkGuess() {
+  const s = talk, G = TALK.guess, v = await talkTurn("g", `<div class="talk-guess"><label for="talk-g">Barrels each, in a year</label><output for="talk-g">50</output><input id="talk-g" type="range" min="0" max="${G.length - 1}" value="6" aria-valuetext="50 barrels"><button class="btn primary" data-act="talkGuessed">Send my guess</button></div>`,
+    () => { const r = chatNow.tray.querySelector("input"); r.oninput = () => { const g = G[r.value].toLocaleString("en"); chatNow.tray.querySelector("output").textContent = g; r.setAttribute("aria-valuetext", `${g} barrels`); }; });
+  s.guess = G[v] || 50; s.text.guess = s.guess.toLocaleString("en"); s.has.add(s.guess <= 5 ? "g-lo" : s.guess < 100 ? "g-mid" : "g-hi"); await talkMine(`${s.text.guess} ${s.guess === 1 ? "barrel" : "barrels"}`);
+}
+function talkMap(pick, answer) {
+  const f = ngStates(), path = d3.geoPath(d3.geoMercator().fitSize([300, 236], {type: "FeatureCollection", features: f})), live = pick === undefined && !answer, at = pick && f.find(x => x.properties.name === pick);
+  const pin = answer ? path.centroid({type: "FeatureCollection", features: f.filter(x => TALK.oil.includes(x.properties.name))}) : at ? path.centroid(at) : null;
+  return `<svg class="talk-map" viewBox="-4 -4 308 244" ${live ? 'role="group" aria-label="Map of Nigeria’s states"' : `role="img" aria-label="${answer ? "The oil states along the coast of the Niger Delta" : esc(pick)}"`}>${f.map(x => { const n = x.properties.name; return `<path d="${path(x)}" class="${answer && TALK.oil.includes(n) ? "oil" : n === pick ? "pick" : ""}" ${live ? `data-act="talkState" data-n="${esc(n)}" tabindex="0" role="button" aria-label="${esc(n)}"` : ""}/>`; }).join("")}${pin ? `<g transform="translate(${pin.map(v => v.toFixed(1))})"><path class="pin" d="M0 0C-3-8-9-11-9-18a9 9 0 0 1 18 0C9-11 3-8 0 0Z"/><circle cy="-18" r="3.4" fill="#fff"/></g>` : ""}</svg>`;
+}
+async function talkState() {
+  const s = talk, v = await talkTurn("m", `<div class="talk-place">${talkMap()}<p role="status">Tap the state where you think most of it comes from</p><button class="btn primary" data-act="talkPlaced" disabled>Drop the pin</button></div>`), ok = TALK.oil.includes(v);
+  s.state = v; s.has.add(ok ? "m-yes" : "m-no"); if (ok) s.deep++; await talkMine(v, talkMap(v));
+}
+function talkChart() {
+  const g = talk.guess, top = Math.max(190, g), rows = [["You said", g, String(g.toLocaleString("en")), "#ffd081"], ["Nigeria", 2.5, "about 2½", "#dc5841"], ["Kuwait", 190, "about 190", "#2a8a97"]];
+  return `<svg class="talk-chart" viewBox="0 0 250 146" role="img" aria-label="Barrels of oil per person in a year. You said ${g}. Nigeria: about two and a half. Kuwait: about 190."><text y="13" class="h">Barrels each, in a year</text>${rows.map(([n, v, t, c], i) => { const w = Math.max(3, v / top * 160), y = 26 + i * 41; return `<text y="${y + 11}">${n}</text><rect y="${y + 16}" width="${w}" height="17" rx="3" fill="${c}"/><text x="${w + 7}" y="${y + 30}" class="h">${t}</text>`; }).join("")}</svg>`;
+}
+function talkPing(x) {
+  const s = talk; s.ping = x; chatNow.el.querySelector(".talk-ping")?.remove();
+  chatNow.log.insertAdjacentHTML("beforebegin", `<button class="talk-ping" data-act="talkPing">${talkFace(x.ping)}<span><b>${esc(talkName(x.ping))}</b><small>${esc(x.r[0].t)}</small></span><i>Open</i></button>`);
+}
+async function talkFinish() {
+  const s = talk, c = s.c, end = talkEnding(s), e = c.ends[end]; if (s.ping) talkUnping(); s.text.worst ||= "sums don’t lie"; s.cut = null;
+  await talkPlay(e.r); await talkRest(1100); s.back = [];
+  const rec = talkRec(s.id), ends = [...new Set([...(rec.ends || []), end])], all = Object.keys(c.ends).length, more = storyBy(c.more);
+  saved.talk = Object.fromEntries(TALK.ways.map(w => [w, Math.min(20, Math.round((saved.talk?.[w] || 0) / 2) + (s.tally[w] || 0))]));
+  talkSave(s.id, {v: c.v, ends, end, said: s.said ?? 0});
+  chatAdd(`<section class="fwd-after talk-end"><h2>${esc(e.n)}</h2><p>${esc(e.x)}</p><p><b>${esc(e.ask)}</b></p><small>${ends.length === all ? "You’ve seen all three ways this can end." : `This chat can end three ways. You’ve seen ${ends.length === 1 ? "one" : "two"}.`}</small></section>${more ? `<ul class="today-list">${storyRow(more, false)}</ul>` : ""}`);
+  chatTray('<div class="talk-say two"><button data-act="talkOpen" data-id="' + s.id + '">Talk to them again</button><button data-act="talkBack" class="go">Back to the chats</button></div>'); talkDown();
+}
+
+/* ---------- what you tap ---------- */
+const talkWake = v => talk?.wake?.(v);
+ACT.talkOpen = el => talkStart(el.dataset.id);
+ACT.talkBack = () => { talk = null; fwdHome(); };
+ACT.talkPick = el => talkWake(Number(el.dataset.i));
+ACT.talkGuessed = () => talkWake(Number(chatNow.tray.querySelector("input").value));
+ACT.talkState = el => { const t = chatNow.tray; t.querySelector(".pick")?.classList.remove("pick"); el.classList.add("pick"); t.querySelector("p").textContent = el.dataset.n; const b = t.querySelector(".btn"); b.disabled = false; b.dataset.n = el.dataset.n; };
+ACT.talkPlaced = el => talkWake(el.dataset.n);
+ACT.talkMore = () => talkWake("k");
+ACT.talkCut = () => { if (!talk?.cut) return; if (talk.wake) return talkWake("c"); talk.hit = "c"; chatNow.tray.inert = true; chatNow.hurry?.(); };
+ACT.talkPing = () => { if (!talk?.ping) return; if (talk.wake) return talkWake("p"); talk.hit = "p"; chatNow.el.querySelector(".talk-ping").disabled = true; chatNow.hurry?.(); };
+ACT.talkSrc = el => { const open = el.getAttribute("aria-expanded") !== "true"; el.setAttribute("aria-expanded", open); el.textContent = open ? "Hide the source" : "Where’s that from?"; if (open) el.insertAdjacentHTML("afterend", `<p class="talk-fact">${esc(talk.c.src[el.dataset.s])}</p>`); else el.nextElementSibling?.remove(); };
+ACT.talkForget = () => { delete saved.talk; store.set(saved); toast("Done. The family will meet you fresh."); };
+panel.addEventListener("keydown", e => { const p = e.target.closest?.(".talk-place path[data-n]"); if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ACT.talkState(p); } });
+
+/* ---------- the list of chats ---------- */
+const chatLine = ({act, face, name, line, side, fresh}) => `<li><button class="chat-line ${fresh ? "fresh" : ""}" ${act}>${face}<span><b>${esc(name)}</b><small>${esc(line)}</small></span>${side || (fresh ? '<i class="chat-new" role="img" aria-label="New"></i>' : "")}</button></li>`;
+function talkLines() {
+  return Object.entries(D.chats || {}).map(([id, c]) => { const r = talkRec(id), half = r.log?.length && r.v === c.v, [w, t] = half ? [null, "You left halfway through. They’re still talking."] : r.end ? c.ends[r.end].last : c.hook;
+    return chatLine({act: `data-act="talkOpen" data-id="${id}"`, face: `<span class="chat-pair" aria-hidden="true">${talkFace("festus")}${talkFace("remi")}</span>`, name: c.n, line: (w ? talkName(w).split(" ").at(-1) + ": " : "") + t, fresh: !r.end}); }).join("");
+}

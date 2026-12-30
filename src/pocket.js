@@ -37,6 +37,7 @@ function quickMenu(){
     ["The borehole",()=>playStart("borehole")],
     ["Mystery country",()=>playStart("mystery")],
     ["More or less?",()=>playStart("more")],
+    ["The family chat",()=>playStart("forwarded")],
     ["Forwarded many times",()=>playStart("forwarded")],
     ["Map tools",()=>setMode("tools")],
     ["About & sources",()=>setMode("about")]

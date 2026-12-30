@@ -51,22 +51,22 @@ const fwdPic = (m, tap) => { if (!m.p) return ""; if (m.p === "voice") return `<
   return `<div class="fwd-pic"><svg viewBox="0 0 240 ${FWD_PHOTOS[m.p] ? 186 : 150}" role="img" aria-label="${esc(FWD_SAY[m.p])}">${typeof art === "function" ? art() : art}</svg>${tap && z ? `<button class="fwd-spot" data-act="fwdSpot" data-j="${j}" aria-label="Look closer at this part of the picture" style="left:${z[0] - z[2] / 2}%;top:${z[1] - z[3] / 2}%;width:${z[2]}%;height:${z[3]}%"></button>` : ""}</div>`; };
 
 /* ---------- the group chat ---------- */
-PLAYS.forwarded = {n: "Forwarded many times", art: "forward", line: "The family group is on fire. What’s true, and how do you say so?", feel: "Three evenings · 11 tricks to spot"};
+PLAYS.forwarded = {n: "The family chat", art: "forward", line: "Uncle Festus is typing. What will you say?", feel: "Every explorer gets a different chat"};
 let fwd = null;
 const fwdMsg = () => D.play.fwd.nights[fwd.night].m[fwd.i];
 const fwdFace = who => `<svg class="bore-face" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="${FWD.people[who].bg}"/><image href="${PORTRAITS[who]}" x="-5" y="2" width="58" height="58" preserveAspectRatio="xMidYMin"/></svg>`;
 const fwdTricks = () => { const all = D.play.fwd.tricks; return (saved.tricks || []).filter(t => all[t]); };
 function fwdHome() {
-  stopQuiz(); fwd = null; boreScreen(["Forwarded many times", "Would you have forwarded it? Three evenings in one very noisy family group.", "play/forwarded"]); resetView();
+  stopQuiz(); fwd = talk = null; boreScreen(["The family chat", "Would you have forwarded it? Three evenings in one very noisy family group.", "play/forwarded"]); resetView();
   const got = fwdTricks(), all = Object.entries(D.play.fwd.tricks);
   setPanel(`<div class="play-page fwd-home">${playTop("forwarded")}
-    <div class="fwd-cover" aria-hidden="true"><div>${Object.keys(FWD.people).map(w => `<img src="${PORTRAITS[w]}" alt="" draggable="false">`).join("")}</div><p>${fwdLabel}<span>You people should READ this!!!</span></p></div>
-    <h2>Forwarded many times</h2>
-    <p>Your family believes you more than it believes the news. So when something arrives in the group, everybody waits to see what you’ll do.</p>
-    <p>Some of it is false. <b>Some of it is true, and people need it.</b> Your battery won’t last long enough to check everything.</p>
-    <h4>Choose an evening</h4><ul class="today-list">${D.play.fwd.nights.map((n, i) => `<li><button class="today-row bore-street" data-act="fwdNight" data-n="${i}"><span><b>${esc(n.n)}</b><small>${esc(n.x)}</small></span><i class="bore-stars" aria-label="${saved.best["play:fwd" + i] || 0} of 3 stars">${"★".repeat(saved.best["play:fwd" + i] || 0)}${"☆".repeat(3 - (saved.best["play:fwd" + i] || 0))}</i></button></li>`).join("")}</ul>
+    <h2>The family chat</h2>
+    <ul class="chat-lines">${talkLines()}</ul>
+    <h4>Forwarded many times</h4><p>Some of it’s false, and some of it people really need. You can’t check everything.</p>
+    <ul class="chat-lines">${D.play.fwd.nights.map((n, i) => { const b = saved.best["play:fwd" + i]; return chatLine({act: `data-act="fwdNight" data-n="${i}"`, face: fwdFace(n.m[0].who), name: n.n, line: n.m[0].t, side: `<i class="bore-stars" aria-label="${b || 0} of 3 stars">${"★".repeat(b || 0)}${"☆".repeat(3 - (b || 0))}</i>`}); }).join("")}</ul>
     <details class="fwd-book" ${got.length ? "open" : ""}><summary><b>Your trick book</b><small>${got.length} of ${all.length} found</small></summary><ul>${all.map(([k, [n, x]]) => got.includes(k) ? `<li><b>${esc(n)}</b>${esc(x)}</li>` : `<li class="none"><b>?</b>Not met yet</li>`).join("")}</ul></details>
-    <p class="src">The family, the town, the messages and the photos are made up. The tricks are real.</p></div>`);
+    <p class="src">The family, the town, the messages and the photos are made up. The tricks and the figures are real.</p>
+    ${saved.talk ? `<details class="chat-about"><summary>Why the family talks to you differently</summary><p>They notice how you talk to them, so a chat won’t go the same way for every explorer. The facts don’t change. This stays on your phone.</p><button data-act="talkForget">Forget how I talk</button></details>` : ""}</div>`);
 }
 const fwdLabel = `<small class="fwd-label"><svg viewBox="0 0 20 14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3 2l5 5-5 5M11 2l5 5-5 5"/></svg>Forwarded many times</small>`;
 ACT.fwdNight = el => { fwd = fwdNew(Number(el.dataset.n)); fwdDraw(true); };

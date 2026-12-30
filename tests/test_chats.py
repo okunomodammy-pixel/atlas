@@ -1,0 +1,92 @@
+"""The family chat: every explorer's road through it, what it remembers, and how it feels on a phone."""
+import os
+import time
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "harness.py")).read())
+results, began = [], time.time()
+
+
+def check(name, ok, detail=""):
+    results.append((name, bool(ok))); print(f"{time.time() - began:4.0f}s {'PASS' if ok else 'FAIL'} {name}  {detail if not ok else ''}", flush=True)
+
+
+def app(browser, width=390, height=844, dark=False, still=True):
+    ctx = browser.new_context(viewport={"width": width, "height": height}, has_touch=True, is_mobile=width < 700, reduced_motion="reduce" if still else "no-preference", color_scheme="dark" if dark else "light", service_workers="block")
+    ctx.add_init_script("if(!localStorage.getItem('mma.v1'))localStorage.setItem('mma.v1',JSON.stringify({welcomed:1}))")
+    p = ctx.new_page(); p.set_default_timeout(8000); errors = []; p.on("pageerror", lambda e: errors.append(str(e))); p.route("**/*", route)
+    p.goto("http://127.0.0.1:8765/_t.html"); p.wait_for_selector("#loading", state="hidden", timeout=60000); p.evaluate("closeOverlay()"); return ctx, p, errors
+
+
+# Plays a whole chat inside the page. `pick` chooses from what is on offer; `eager` opens private messages and butts in.
+PLAY = """async ({icon, eager, mode, seed}) => { let a = seed; const rnd = n => (a = (a * 48271) % 2147483647) % n, wait = () => new Promise(r => setTimeout(r)); activeExplorer().icon = icon; delete saved.talk; saved.chats = {}; talkStart('oil'); const seen = [], offers = [], wide = []; let dm = false;
+  for (let i = 0; i < 300; i++) { await wait(); const t = panel.querySelector('.chat-tray'); if (!t) break; for (const e of panel.querySelectorAll('.fwd-bubble p')) if (!seen.includes(e.textContent)) seen.push(e.textContent); if (panel.querySelector('.dm')) dm = true;
+    if (panel.querySelector('.chat-log').scrollWidth > panel.querySelector('.chat-log').clientWidth) wide.push(i);
+    if (panel.querySelector('.talk-end')) return {end: saved.chats.oil.end, seen, offers, dm, talk: saved.talk, rec: saved.chats.oil, html: panel.innerText, wide};
+    const g = s => panel.querySelector(s); if (eager && g('.talk-ping')) { ACT.talkPing(); continue; } if (g('.talk-cut')) { eager ? ACT.talkCut() : ACT.talkMore(); continue; }
+    const o = [...panel.querySelectorAll('.talk-say button')]; if (o.length) { offers.push(o.map(b => b.textContent)); (mode === 'random' ? o[rnd(o.length)] : mode === 'last' ? o[o.length - 1] : o[0]).click(); continue; }
+    if (g('.talk-guess')) { g('.talk-guess input').value = rnd(11); ACT.talkGuessed(); continue; }
+    if (g('.talk-place')) { const s = [...panel.querySelectorAll('.talk-place path')]; s[rnd(s.length)].dispatchEvent(new MouseEvent('click', {bubbles: true})); g('.talk-place .btn').click(); } } return {stuck: panel.innerText.slice(-300), seen, offers, dm, wide}; }"""
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); ctx, p, errors = app(b); icons = p.evaluate("EXPLORER_ICONS")
+    text = p.evaluate("JSON.stringify(D.chats)"); src = p.evaluate("D.chats.oil.src")
+    used = p.evaluate("[...new Set(JSON.stringify(D.chats.oil).match(/\"s\":\"\\w+\"/g).map(x => x.slice(5, -1)))]"); check("every source is used, and every one used exists", set(used) == set(src), set(used) ^ set(src))
+    check("nothing that hasn't been approved is in the app", not any(w in text.lower() for w in ("lgbt", "gay", "homosex", "same sex", "lugard")))
+    check("the nine oil states are on the map", p.evaluate("TALK.oil.every(n=>ngStates().some(f=>f.properties.name===n))"))
+    runs = {}
+    for i, icon in enumerate(icons):
+        runs[icon] = [p.evaluate(PLAY, {"icon": icon, "eager": q % 3 > 0, "mode": "random", "seed": 1 + q * 977 + i * 31}) for q in range(36)]
+    every = [r for rs in runs.values() for r in rs]
+    check("a chat always reaches an ending", all("end" in r for r in every), next((r for r in every if "end" not in r), ""))
+    count = {ic: {e: sum(r.get("end") == e for r in rs) for e in ("receipt", "left", "cosy")} for ic, rs in runs.items()}
+    print("      ", list(count.values()))
+    check("every explorer can reach all three endings", all(min(c.values()) > 0 for c in count.values()), count)
+    facts = ["it’s about 2½", "a year", "now look at Kuwait", "1956. near a town"]
+    check("the facts are the same whoever you are", all(all(any(t.startswith(f) for t in r["seen"]) for f in facts) and any("less tax than the African average" in t for t in r["seen"]) and any("recording" in t for t in r["seen"]) for r in every))
+    check("no message has a gap in it", not any("undefined" in t or "{" in t or "“”" in t for r in every for t in r["seen"]))
+    check("nothing runs off the side", not any(r["wide"] for r in every))
+    opened = lambda icon: tuple(runs[icon][0]["offers"][0]); check("explorers are offered different things to say", len({opened(i) for i in icons}) >= 3, {opened(i) for i in icons})
+    who = {ic: next((t for r in rs if r["dm"] for t in r["seen"] if t in ("Am I foolish?", "be honest. am I being annoying", "he’s not really talking about oil you know")), "") for ic, rs in runs.items()}
+    check("different people come to different explorers in private", len(set(who.values())) == 3 and all(who.values()), who)
+    check("three replies at most, plus staying quiet or a secret", all(len(o) <= 5 for r in every for o in r["offers"]))
+    longest = max(len(r["seen"]) for r in every); mute = p.evaluate("""()=>{let run=0,top=0;for(const x of D.chats.oil.steps){if(x.w&&!(x.if||[]).some(k=>k[1]==='-'||k==='soothed'||k==='again'||k==='opened'))run++;else if(x.ask||x.guess||x.state||x.cut||x.ping){top=Math.max(top,run);run=0}}return top}""")
+    check("you're never just watching for long", mute <= 14, mute)
+    shy = p.evaluate(PLAY, {"icon": icons[0], "eager": False, "mode": "first", "seed": 5}); check("ignoring a private message is noticed", any("never opened my message" in t for t in shy["seen"]))
+    r = shy["rec"]; check("only the ending and your first line are kept, not the whole chat", set(r) == {"v", "ends", "end", "said"} and set(shy["talk"]) == {"care", "count", "link"}, r)
+    p.evaluate("ACT.talkBack()"); check("the list shows how it was left", p.locator(".chat-line.fresh").count() == 0 and "Why the family talks to you" in p.inner_text(".fwd-home"))
+    p.evaluate("void talkStart('oil')"); p.wait_for_selector(".talk-say"); check("next time they remember what you said", "last time you told him" in p.inner_text(".chat-log"))
+    p.evaluate("ACT.talkBack()"); p.locator(".chat-about summary").tap(); p.locator("[data-act=talkForget]").tap(); check("you can make them forget how you talk", p.evaluate("saved.talk===undefined"))
+    check("the record survives export and nonsense is refused", p.evaluate("(()=>{const ok=JSON.parse(JSON.stringify(saved));ok.talk={care:2,count:0,link:1};ok.chats={oil:{v:1,way:['care','link','count'],log:[[3,'a',1]]}};cleanExplorerData(ok);for(const bad of [{talk:{rude:1}},{talk:{care:99}},{chats:{oil:{log:'x'}}},{chats:{oil:{way:['a']}}},{chats:[]}])try{cleanExplorerData({...ok,...bad});return false}catch(e){}return true})()"))
+
+    # leaving in the middle
+    p.evaluate("activeExplorer().icon=EXPLORER_ICONS[4];saved.chats={};delete saved.talk;setMode('quiz')"); p.locator(".play-card.forwarded").tap(); p.locator("[data-act=talkOpen]").tap(); p.locator(".talk-say button").first.tap(); p.locator(".talk-guess input").fill("9"); check("the slider says the number", p.inner_text(".talk-guess output") == "400"); p.locator("[data-act=talkGuessed]").tap(); p.wait_for_selector(".talk-say"); before = p.inner_text(".chat-log")
+    check("your guess is drawn beside the real figures", "400" in p.text_content(".talk-chart") and "I’ll need a bigger compound" in before)
+    p.locator(".talk-src").first.tap(); check("a claim shows where it's from", "237.5 million" in p.inner_text(".talk-fact")); p.locator(".talk-src").first.tap()
+    p.reload(); p.wait_for_selector("#loading", state="hidden"); check("a chat you left is marked in the list", "left halfway" in p.inner_text(".chat-lines"))
+    p.locator("[data-act=talkOpen]").tap(); p.wait_for_selector(".talk-say"); check("and opens exactly where you were", p.inner_text(".chat-log") == before)
+    p.locator(".talk-say button").first.tap(); p.wait_for_selector(".talk-cut"); p.locator(".talk-cut").tap(); p.wait_for_selector(".talk-place"); check("butting in quotes the message you're answering", "I heard him" in p.inner_text(".talk blockquote") and "how old men are made" in p.inner_text(".chat-log"))
+    check("a private message waits at the top", "Am I foolish" in p.inner_text(".talk-ping")); p.locator(".talk-ping").tap(); p.wait_for_selector(".dm .talk-say"); check("it opens on its own, away from the group", "Only you two" in p.inner_text(".chat-head") and "QUEUE" not in p.inner_text(".chat-log").upper())
+    p.locator(".talk-say button").first.tap(); p.wait_for_selector(".talk-place"); check("then you're back in the group where you were", "The Big Table" in p.inner_text(".chat-head") and "I heard him" in p.inner_text(".chat-log"))
+    check("no pin until you choose", p.locator("[data-act=talkPlaced]").is_disabled()); p.locator(".talk-place path[data-n=Bayelsa]").focus(); p.keyboard.press("Enter"); check("the map works from a keyboard", p.inner_text(".talk-place p") == "Bayelsa"); p.locator("[data-act=talkPlaced]").tap(); p.wait_for_selector(".talk-say"); check("your pin is in the chat", p.locator(".me .talk-map .pin").count() == 1 and "That small corner" in p.inner_text(".chat-log"))
+    p.locator(".chat-back").tap(); check("back goes to the chats, then to the games", p.locator(".chat-lines").count() == 2); p.locator(".play-top .back").tap(); check("and the atlas is back", p.locator(".play-cards").count() == 1 and p.locator("nav.primary").is_visible())
+    check("no script errors", not errors, errors); ctx.close()
+
+    ctx, p, errors = app(b, still=False); p.evaluate("playStart('forwarded');void talkStart('oil')"); p.wait_for_selector(".chat-typing"); check("somebody types before each message", "Uncle Festus is typing" in p.inner_text(".chat-head") and p.locator(".talk-idle").count() == 1)
+    hurry = lambda sel: p.evaluate("""async sel=>{for(let i=0;i<900&&!panel.querySelector(sel);i++){chatNow?.hurry?.();await new Promise(r=>setTimeout(r,5))}return !!panel.querySelector(sel)}""", sel)
+    ok = hurry(".talk-say"); p.locator(".talk-say button").first.tap(); ok &= hurry(".talk-guess"); p.locator("[data-act=talkGuessed]").tap(); ok &= hurry(".talk-say"); p.locator(".talk-say button").first.tap(); check("tapping the chat hurries them along", ok)
+    hurry(".talk-cut"); p.locator(".talk-cut").tap(); hurry("blockquote"); check("you can butt in while somebody is typing", p.locator("blockquote").count() == 1)
+    hurry(".talk-ping"); p.locator(".talk-ping").tap(); hurry(".dm .talk-say"); check("a private message can be opened while the group carries on", p.locator(".dm .talk-say").count() == 1)
+    p.locator(".chat-back").tap(); p.wait_for_timeout(1500); check("leaving in the middle is safe", p.locator(".chat-lines").count() == 2 and not errors, errors); ctx.close()
+
+    for width, height, dark in ((320, 568, False), (390, 844, True), (1280, 800, False)):
+        ctx, p, errors = app(b, width, height, dark=dark); bad = []
+        for i, icon in enumerate(icons[:3]):
+            r = p.evaluate(PLAY, {"icon": icon, "eager": True, "mode": "random", "seed": 77 + i}); bad += r["wide"] + (["stuck"] if "end" not in r else [])
+        p.evaluate("saved.chats={};void talkStart('oil')"); p.locator(".talk-say button").first.tap(); p.wait_for_selector(".talk-guess"); fits = lambda: p.evaluate("(()=>{const s=panel.querySelector('.chat-screen').getBoundingClientRect(),t=panel.querySelector('.chat-tray').getBoundingClientRect(),l=panel.querySelector('.chat-log').getBoundingClientRect();return t.bottom<=innerHeight+1&&l.height>=140&&s.width<=innerWidth&&[...panel.querySelectorAll('.chat-tray button,.chat-tray input,.chat-back,.talk-src')].every(e=>e.getBoundingClientRect().height>=43.5)})()")
+        a = fits(); p.locator("[data-act=talkGuessed]").tap(); p.locator(".talk-say button").first.tap(); p.wait_for_selector(".talk-cut"); c = fits(); p.locator(".talk-more").tap(); p.wait_for_selector(".talk-place"); d = fits()
+        check(f"{width}px{' dark' if dark else ''}: it fits, and everything is big enough to tap", a and c and d and not bad and not errors, (a, c, d, bad, errors)); ctx.close()
+    b.close()
+
+bad = [n for n, ok in results if not ok]
+print(f"\n{len(results) - len(bad)}/{len(results)} passed")
+raise SystemExit(1 if bad else 0)

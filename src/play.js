@@ -356,7 +356,7 @@ MODES.quiz = () => quizHome();
 
 /* ---------- ways in ---------- */
 const playIndex = searchIndex;
-searchIndex = function () { const out = playIndex(); if (D.play) for (const [id, g] of Object.entries(PLAYS)) out.push({t: g.n, sub: "Game", keys: `${g.n} ${g.line} game play`, go: () => playStart(id)}); return out; };
+searchIndex = function () { const out = playIndex(); if (D.play) for (const [id, g] of Object.entries(PLAYS)) out.push({t: g.n, sub: "Game", keys: `${g.n} ${g.line} game play`, go: () => playStart(id)}); if (D.play) out.push({t: "Forwarded many times", sub: "Game", keys: "forwarded many times rumours family chat game play", go: () => playStart("forwarded")}); return out; };
 /* The game that fits a story, if there is one. */
 function playFor(ref) { return !D.play ? "" : ["today/commons", "today/nile"].includes(ref) ? "borehole" : ["today/rumour", "today/ai-source", "today/voice-note"].includes(ref) ? "forwarded" : ref.startsWith("time/") ? "first" : ref.startsWith("find/") ? "pin" : ""; }
 const playSetPanel = setPanel;

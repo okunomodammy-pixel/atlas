@@ -4692,7 +4692,7 @@ async function boot() {
     D.partners = await get("partners");
     try { D.pl = await get("pipeline"); } catch (e) { D.pl = null; }
     try { D.journeys = await get("journeys"); } catch (e) { D.journeys = null; }
-    for (const n of ["phone","today","finds","time","threads","sea","play"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
+    for (const n of ["phone","today","finds","time","threads","sea","play","chats"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
   } catch (e) { $("#loading").textContent = "The map data did not load. Reload the page to try again."; return; }
   Object.entries(D.facts).forEach(([k, f]) => { byKey.set(k, f); byC3.set(f.c3, k); }); applyWPP(); plApply();
   buildMap(); render(); $("#loading").hidden = true; IDX = searchIndex();
