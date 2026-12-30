@@ -1,6 +1,7 @@
 /* Printed field notes. The paper texture stays outside the reading column. */
 :root{--paper:#faf8f0;--print:#142d3b;--rust:#ad431f;--rule:#dbd8cb;--wash:#f7e6d9;--dot:#c9bda64d}
 :root[data-theme=dark]{--paper:#102530;--print:#fff4de;--rust:#ffad79;--rule:#375160;--wash:#283b41;--dot:#83a0ae33}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#102530;--print:#fff4de;--rust:#ffad79;--rule:#375160;--wash:#283b41;--dot:#83a0ae33}}
 @media screen{
 .brand,.actions,nav.primary,.main .side{background:var(--paper);color:var(--print)}
 button.brand{letter-spacing:-.025em}

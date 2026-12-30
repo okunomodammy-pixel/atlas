@@ -79,7 +79,7 @@ function drawFinds() {
   g.select(".touch").attr("r", d => Math.max(24, 22 / (size * (d.id === findActive ? 1.2 : 1))));
   findStand(g); clearTimeout(findTimer); findTimer = setTimeout(findSettle, 170);
 }
-const FIND_ARM = 36, FIND_SIDES = [-90, -45, -135, 0, 180, 45, 135, 90], findSide = new Map(); let findTimer = 0;
+const FIND_ARM = 36, FIND_SIDES = [-90, -45, -135, 0, 180, 45, 135, 90, -68, -112, -22, -158, 22, 158, 68, 112], findSide = new Map(); let findTimer = 0;
 const findSize = () => W < 600 ? .58 : .72;
 const findAt = (id, less = 0) => { const a = (findSide.get(id)?.a ?? -90) * Math.PI / 180, arm = (findSide.get(id)?.arm || FIND_ARM) - less; return [Math.cos(a) * arm, Math.sin(a) * arm]; };
 function findStand(g) { g.select(".pic").attr("transform", d => `translate(${findAt(d.id)})`); g.select(".stalk").attr("d", d => `M0 0L${findAt(d.id, 22)}`); }
@@ -101,7 +101,7 @@ function findSettle() {
   for (const d of data) {
     const at = spots.get(d.id), s = size * (d.id === findActive ? 1.2 : 1), r = 23 * s, was = findSide.get(d.id)?.a;
     let best = null;
-    for (const arm of [FIND_ARM, 54, 74]) FIND_SIDES.forEach((a, i) => {
+    for (const arm of [FIND_ARM, 54, 74, 92]) FIND_SIDES.forEach((a, i) => {
       const x = at[0] + Math.cos(a * Math.PI / 180) * arm * s, y = at[1] + Math.sin(a * Math.PI / 180) * arm * s, near = (q, m) => Math.hypot(q[0] - x, q[1] - y) < m;
       const crowd = used.some(q => near(q, r + q[2] + 1));
       let cost = i * .05 + (arm - FIND_ARM) * .05 - (a === was ? .3 : 0) + (crowd ? 20 : 0);
@@ -109,7 +109,7 @@ function findSettle() {
       for (const o of data) if (o !== d && near(spots.get(o.id), r + 4)) cost += 3;
       if (line.some(q => near(q, r))) cost += 1.5;
       if (x < r || x > W - r || y < top + r || y > H - r) cost += 6;
-      if (document.elementsFromPoint(x + rect.left, y + rect.top).some(e => e.parentNode === G.countries.node())) cost += .6;
+      if ((!best || cost < best.cost) && document.elementsFromPoint(x + rect.left, y + rect.top).some(e => e.parentNode === G.countries.node())) cost += .6;
       if (!best || cost < best.cost) best = {a, arm, cost, x, y, crowd};
     });
     const wait = best.crowd && d.id !== findActive;

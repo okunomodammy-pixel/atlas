@@ -48,7 +48,7 @@ with sync_playwright() as pw:
             assert page.inner_text(".score")=="1 / 1"
             assert page.evaluate("saved.best['capitals:Africa']===2")
         page.click(".round-exit")
-        assert page.is_visible('#q') and page.is_visible('#map')
+        assert page.evaluate("S.mode==='quiz'") and 'game room' in page.inner_text('#panel').lower()
         page.evaluate("restore()")
         for name in page.evaluate("Object.keys(GAMES)"):
             page.evaluate("id=>mcGame(id,GAMES[id].single?'World':'Africa')",name)

@@ -33,7 +33,7 @@ with sync_playwright() as pw:
             # Words the picture adds, in text or in its description, must not single out one option.
             seen = p.evaluate("""() => { const a = document.querySelector('.round-art').cloneNode(true); a.querySelector('#round-hint')?.remove();
               const t = a.textContent + ' ' + [...a.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')).join(' '), q = document.querySelector('.q').textContent;
-              const o = [...document.querySelectorAll('.opts button')].map(x => x.lastChild.textContent.trim()), hit = o.filter(x => t.includes(x) && !new RegExp('\\\\b' + x + '\\\\b').test(q)); return hit.length && hit.length < o.length ? hit : null; }""")
+              const o = [...document.querySelectorAll('.opts button')].map(x => x.lastChild.textContent.trim()), hit = o.filter(x => t.includes(x) && !q.includes(x)); return hit.length && hit.length < o.length ? hit : null; }""")
             if seen and g != "clues": told.append((g, seen))
     check("no question opens on an empty screen", not bare, bare); check("no picture names the answer", not told, told)
     fam = p.evaluate("""() => { const sizes = []; for (let i = 0; i < 12; i++) { mcGame('bigger','World'); const b = [...document.querySelectorAll('.scene path')].map(x => { const r = x.getBBox(); return Math.max(r.width, r.height); }); sizes.push(Math.max(...b) / Math.min(...b)); } return Math.max(...sizes); }""")

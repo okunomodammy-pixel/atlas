@@ -922,7 +922,7 @@ function countryPanel(k) {
   const vsNg = f.c3 === "NGA" ? "the reference size" : ratio >= 1 ? (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + "× Nigeria" : (1 / ratio >= 100 ? fmt(1 / ratio) : (1 / ratio).toFixed(1)) + "× smaller than Nigeria";
   return `${backLink()}<div class="eyebrow">${esc(f.sub || cont || "")}</div>
   <h2>${esc(f.flag)} ${esc(f.n)}</h2><div class="sub">${esc(f.o)}</div>${status}${statusNote}
-  ${guideCover(f)}
+  ${kinCard(f)}
   <div class="tiles">
     <div class="tile"><small>Capital</small><b>${esc((f.cap || []).join(", ") || "—")}</b></div>
     <div class="tile"><small>Population</small><b>${f.pop ? shortNum(f.pop) : "—"}</b>${f.pop ? `<em>${f.w ? "UN, mid-2026" : f.popY + " estimate"}</em>` : ""}</div>
@@ -4515,7 +4515,7 @@ function routeHash(initial) {
   let h = ""; try { h = decodeURIComponent((location.hash || "").slice(1)); } catch (e) {}
   routing = true;
   try {
-    if (h.startsWith("guide/") && byC3.has(h.slice(6))) { openGuide(h.slice(6)); return; }
+    if (/^(guide|trip)\//.test(h)) { const [kind, c, who] = h.split("/"); if (byC3.has(c)) { kind === "trip" ? openGuide(c) : kinShow(c, who); return; } }
     if (h==="summit") { ACT.summit(); return; }
     if (h==="field") { ACT.field(); return; }
     if (h.startsWith("c/")) { const id = h.slice(2), k = byC3.has(id) ? byC3.get(id) : featByKey.has(id) || byKey.has(id) ? id : null;

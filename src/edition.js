@@ -86,8 +86,8 @@ MODES.discover=()=>{
     <small id="save-info" role="status">Use the bookmark to save a story to Passport.</small>
     <div class="subjects">${readingLists.map(([title],i)=>`<button class="chip" data-act="shelfPage" data-cat="${i}" data-page="0" aria-pressed="${!i}">${title}</button>`).join("")}</div>
     <div id="shelf">${shelfPage(0,0)}</div>
-    <h3>Explore with the family</h3><p>Pick a trip with Teni. Uncle Bayo helps you remember the starting point, and Mei can put two countries side by side.</p>
-    ${guideCover(byKey.get(byC3.get("RWA")))}${guideCover(byKey.get(byC3.get("NGA")))}
+    <h3>Explore with the family</h3><p>Aunty Sade follows the money, Teni follows the people, Uncle Bayo guesses the size and Mei looks ahead to 2050. They have questions about every country.</p>
+    ${kinCard(byKey.get(countryOfDay()))}${guideCover(byKey.get(byC3.get("RWA")))}${guideCover(byKey.get(byC3.get("NGA")))}
     <h3>Family stories</h3>${filmInvite()}${labCover()}
   </div>`);
 };

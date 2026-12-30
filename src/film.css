@@ -72,23 +72,5 @@
 .film-letter span{text-align:right}
 @media(max-width:370px){.film-script .film-replies{grid-template-columns:1fr}.film-top{padding-inline:6px}}
 
-.guide-start,.guide-options button,.guide-picks button{cursor:pointer;font:500 15px/1.38 var(--sans);min-height:44px;border-radius:14px;text-align:left}
-.guide-start,.guide-options>button,.guide-line{display:flex;gap:12px;align-items:center;width:100%;box-sizing:border-box}
-.guide-start{margin:13px 0;padding:14px;background:#10384a;color:#fff8e9;border:0}
-.guide-start small{display:block;text-transform:uppercase;font:600 11px/1.4 var(--sans);letter-spacing:.10em;color:#ffcf7a;margin-bottom:4px}
-.guide-start b{font:600 18px/1.15 var(--serif)}
-.guide-start i{font:22px var(--sans);margin-left:auto;color:#ffcf7a}
-.guide .back{min-height:44px}
-.guide-line{margin:12px 0;font-size:15px;align-items:flex-start}
-.guide-line b,.guide-options b{display:block;color:var(--accent);font-size:14px}
-.guide-picks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.guide-picks button,.guide-options button{padding:11px 13px;background:var(--panel);color:var(--print);border:1px solid var(--rule)}
-.guide-picks button{flex:1 1 42%;text-align:center;color:var(--accent);font-weight:600}
-.guide-picks [aria-pressed=true]{background:#10384a;color:#ffdb96}
-.guide-result,#guide-memory{background:var(--wash);padding:14px;border-radius:14px;color:var(--print);margin-bottom:12px}
-.guide-result b{display:block;font:600 19px/1.3 var(--serif);margin-bottom:6px}
-.guide-result small,.guide-result a,.guide-result button,#guide-memory button{display:block;margin-top:8px}
-.guide-result .lnk{min-height:44px}
-.guide-options>button{margin:8px 0}
 #explorersbtn.atlas-update{position:relative}
 #explorersbtn.atlas-update:after{content:"";position:absolute;right:3px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--rust);border:2px solid var(--paper)}

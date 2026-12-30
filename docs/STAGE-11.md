@@ -17,3 +17,12 @@ Files: `src/gameart.js`, `src/gameart.css`, with small changes in `src/rounds.js
 A story's picture used to sit on top of its place and hide it. Now a small dot marks the place and a smaller picture stands beside it.
 When the map stops moving, each picture picks the side that hides least: names first, then other pictures and lines, then land.
 A name with a dot on it moves just above or below. The code is `drawFinds` and `findSettle` in `src/finds.js`; `tests/test_finds.py` checks it in every view.
+
+## The family, as people who know things
+
+`src/kin.js`. The country page used to offer the family's neighbour distances. Now each relative knows one side of every country and asks about it:
+Aunty Sade follows the money, Teni follows the people, Uncle Bayo guesses the size (always wrongly), Mei looks ahead to 2050.
+One tap answers on the globe, then points to another country. Everything is worked out from records the atlas already has; nothing is typed twice.
+Trade buyers are left out for very small countries and The Gambia, where the archive's figures are unreliable. Countries at war get no jokes about leaving.
+Teni's errands (coffee from Kigali, tomatoes to Accra) moved to `#trip/RWA`; `#guide/SDN/Bayo` opens one answer. `tests/test_kin.py` reads every answer for all 195 countries.
+Dark phones: the edition colours now follow the phone's own setting as well as the in-app button.

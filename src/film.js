@@ -153,18 +153,19 @@ const familyCast={
   Teni:["Teni","#f5b752","#7c4027"],
   Bayo:["Uncle Bayo","#83c6b8","#603426"],
   Prints:["Lagos Prints","#f29576","#8b4c32"],
+  Sade:["Aunty Sade","#f7a08a","#6f3a26"],
   Mei:["Mei","#a8b7ea","#e0a477"],
   Mum:["Mummy","#f29576","#8b4c32"]
 };
 function familyIcon(who) {
-  const [,bg,skin]=familyCast[who], uncle=who==="Bayo", mum=who==="Mum";
+  const [,bg,skin]=familyCast[who], uncle=who==="Bayo", mum=who==="Mum", sade=who==="Sade";
   return `<svg class="family-icon" aria-hidden="true" viewBox="0 0 48 48">
     <rect width="48" height="48" fill="${bg}"/>
     ${who==="Prints" ? '<path fill="#382842" d="M14 7h20v9H14zM7 17h34v17H7z"/><path fill="#fff1d1" d="M14 26h20v15H14z"/><path stroke="#392146" stroke-width="2" d="M17 31h14m-14 5h10"/><circle cx="35" cy="21" r="2" fill="#75e6ca"/>' :
     `<path fill="#282039" d="M3 50Q5 34 24 34T45 50"/><path fill="${skin}" d="M19 30h10v10l-5 5-5-5z"/>
     ${who==="Teni"?'<g fill="#282039"><circle cx="12" cy="12" r="10"/><circle cx="36" cy="12" r="10"/><circle cx="24" cy="17" r="15"/></g>':who==="Mei"?'<rect x="8" y="5" width="32" height="32" rx="13" fill="#282039"/>':""}
     <ellipse cx="24" cy="23" rx="13" ry="15" fill="${skin}"/>
-    ${uncle?'<path d="M10 18l2-12 18-4 9 10-3 4z" fill="#953e2f"/><path stroke="#ffc979" stroke-width="2" d="M11 13l25-3"/><path fill="#302330" d="M17 31q7-10 14 0l-7-1z"/>':mum?'<path fill="#623167" d="M10 22L1 5l18 2L36 0l10 9-9 13-13-8z"/>':'<path fill="#282039" d="M10 23Q6 5 25 5Q42 6 38 22L29 12Q25 17 10 23"/>'}
+    ${uncle?'<path d="M10 18l2-12 18-4 9 10-3 4z" fill="#953e2f"/><path stroke="#ffc979" stroke-width="2" d="M11 13l25-3"/><path fill="#302330" d="M17 31q7-10 14 0l-7-1z"/>':mum||sade?`<path fill="${sade?"#0d6070":"#623167"}" d="M10 22L1 5l18 2L36 0l10 9-9 13-13-8z"/>${sade?'<path d="M9 15l28-5M14 8l24 0" stroke="#ffd081" stroke-width="2"/><circle cx="11" cy="29" r="2" fill="#ffd081"/><circle cx="37" cy="29" r="2" fill="#ffd081"/>':""}`:'<path fill="#282039" d="M10 23Q6 5 25 5Q42 6 38 22L29 12Q25 17 10 23"/>'}
     <g fill="#211926"><ellipse cx="19" cy="24" rx="1.5" ry="2"/><ellipse cx="29" cy="24" rx="1.5" ry="2"/></g>
     ${uncle||mum?'<g stroke="#ffd995" stroke-width="1.4" fill="none"><circle cx="18" cy="23" r="5"/><circle cx="30" cy="23" r="5"/><path d="M23 23h2"/></g>':""}
     <path d="M20 32q4 3 8-1" stroke="#fff3d7" stroke-width="1.6" fill="none" stroke-linecap="round"/>`}
@@ -311,115 +312,6 @@ function renderFilm(i,reply=null) {
 ACT.resumeFilm=b=>{const i=Number(b.dataset.scene);renderFilm(i,filmChoice(i));};
 ACT.familyFilm=b=>renderFilm(Number(b.dataset.scene));
 
-MODES.guide=()=>openGuide("RWA");
-// Country companions use the atlas itself. The birthday film stays in Discover.
-const familyTrips=[
-  {id:"central",title:"Dar es Salaam",codes:["RWA","TZA"],places:["Kigali","Dar es Salaam"],
-    note:"One border. Tanzania connects Rwanda to the Indian Ocean. A hold-up at the crossing can delay the coffee before it even reaches the ship."},
-  {id:"north",title:"Mombasa",codes:["RWA","UGA","KEN"],places:["Kigali","Kampala","Mombasa"],
-    note:"Two borders. The coffee travels through Uganda to Kenya. If one port is congested, a second corridor gives exporters another option, even with more border paperwork."},
-  {id:"coast",title:"Accra",codes:["NGA","BEN","TGO","GHA"],places:["Lagos","Cotonou","Lomé","Accra"],
-    note:"Three borders on one stretch of coast. A delay at any one of them eats into the time a trader has to sell fresh tomatoes. Think you could get all four governments to agree?"}
-];
-function guideHook(f){
-  if(f.c3==="RWA")return "How does coffee leave a country with no seaport?";
-  if(f.c3==="NGA")return "How many borders stand between Lagos and Accra?";
-  if(f.c3==="GHA")return "Follow the tomatoes from Lagos to Accra";
-  if(f.c3==="BEN"||f.c3==="TGO")return "Where does the Lagos–Accra road cross "+f.n+"?";
-  return f.b.length?"Where could we go from "+f.n+" by land?":"What’s across the water from "+f.n+"?";
-}
-function guideCover(f){
-  return `<button class="guide-start" data-act="guideStart" data-code="${esc(f.c3)}">${familyIcon("Teni")}
-    <span><small>Teni · ${esc(f.n)}</small><b>${esc(guideHook(f))}</b></span><i aria-hidden="true">→</i></button>`;
-}
-function guideLine(who,line){
-  return `<div class="guide-line">${familyIcon(who)}<div><b>${familyCast[who][0]}</b>${esc(line)}</div></div>`;
-}
-function guideOptions(f){
-  const partner=f.c3==="NGA"?"GHA":"NGA", story=storiesOf(byC3.get(f.c3))[0];
-  return `<div class="guide-options">
-    <button data-act="guideMemory" aria-expanded="false">${familyIcon("Bayo")}<span><b>Uncle Bayo</b>Give me a way to remember ${esc(f.n)}</span></button>
-    <div id="guide-memory" hidden>${esc(PROFILES[f.c3]?.memo || guideFact(f))}${story?`<button data-act="storyOpen" data-ref="${esc(story.ref)}">${esc(story.t)} →</button>`:""}</div>
-    ${vsKey(f.c3)?`<button data-act="guideCompare" data-a="${esc(f.c3)}" data-b="${partner}">${familyIcon("Mei")}<span><b>Mei</b>Compare ${esc(f.n)} with ${esc(nameOf(byC3.get(partner)))} →</span></button>`:""}
-    </div>`;
-}
-function guideFact(f){
-  return [f.n,f.sub||f.reg,f.cap?.join(", ")].filter(Boolean).join(" · ");
-}
-ACT.guideMemory=b=>{
-  const note=$("#guide-memory");note.hidden=!note.hidden;
-  b.setAttribute("aria-expanded",String(!note.hidden));
-  if(!note.hidden)note.scrollIntoView({block:"nearest"});
-};
-ACT.guideCompare=b=>compareCountries(b.dataset.a,b.dataset.b);
-function guidePoint(k){
-  const f=byKey.get(k);
-  return f?.ll?[f.ll[1],f.ll[0]]:centroid.get(k);
-}
-function guideStops(k){
-  const origin=guidePoint(k), near=relPos(k).map(n=>n.k).filter(x=>byKey.has(x)&&guidePoint(x));
-  // Islands use straight-line proximity, with no claims about borders or ferry service.
-  const pool=near.length?near:UNKEYS().filter(x=>x!==k&&guidePoint(x));
-  return pool.sort((a,b)=>km(origin,guidePoint(a))-km(origin,guidePoint(b))).slice(0,4);
-}
-function guideCity(name){
-  if(name==="Mombasa")return [39.67,-4.05];
-  const city=D.cities.find(c=>c.n===name);
-  return [city.x,city.y];
-}
-function openGuide(code,pick=""){
-  const k=byC3.get(code), f=byKey.get(k);
-  if(!f)return;
-  const trips=familyTrips.filter(t=>t.codes[0]===code || t.id==="coast"&&t.codes.includes(code));
-  const trip=trips.find(t=>t.id===pick);
-  const stops=trips.length?[]:guideStops(k);
-  const dest=stops.find(x=>byKey.get(x).c3===pick);
-  const choices=trips.length?trips.map(t=>[t.id,t.title]):stops.map(x=>[byKey.get(x).c3,nameOf(x)]);
-  const intro=code==="RWA"?"I’ve got coffee in Kigali and a ship to catch. Pick a port. I’ll trace the borders.":trips.length?
-    "Aunty Sade has tomatoes in Lagos and a buyer in Accra. Come along and count the crossings.":
-    f.b.length?"Tap a highlighted neighbour or pick one below. I’ll show you a way to remember it.":"Pick a place nearby. I’ll show you the distance across the map.";
-  const coords=trip?trip.places.map(guideCity):trips.length?[...new Set(trips.flatMap(t=>t.places))].map(guideCity):[k,...(dest?[dest]:stops)].map(guidePoint);
-  const labels=trip?trip.places:trips.length?[...new Set(trips.flatMap(t=>t.places))]:[k,...(dest?[dest]:stops)].map(nameOf);
-  if(S.mode!=="guide" || S.theme)setMode("guide",true);
-  S.back=null;
-  updateNav("explore");
-  setHash("guide/"+code);
-  const fit=()=>flyTo({type:"MultiPoint",coordinates:coords},{pad:.68,maxk:18,duration:0});
-  S.quiz={fit,onClick(x){
-    const c=byKey.get(x)?.c3;
-    const route=trips.find(t=>t.codes.includes(c)&&c!==t.codes[0]);
-    if(route||stops.includes(x))return openGuide(code,route?.id||c);
-    if(x===k)return openGuide(code);
-    if(c)ACT.guideExit({dataset:{code:c}});
-  }};
-  const keys=trip?trip.codes.map(c=>byC3.get(c)):trips.length?trips.flatMap(t=>t.codes.map(c=>byC3.get(c))):[k,...(dest?[dest]:stops)];
-  S.sel=null;S.color=x=>x===keys[0]?"#efa341":keys.includes(x)?"#55baac":null;
-  setRoutes(trip||dest?[{geo:{type:"LineString",coordinates:coords}}]:[]);
-  setPins(coords.map((c,i)=>({c,t:i===0||i===coords.length-1||code==="RWA"&&!trip&&i===1?labels[i]:""})));
-  paint();
-  const path=trip?trip.codes.map(c=>nameOf(byC3.get(c))):dest?[f.n,nameOf(dest)]:[];
-  const insight=trip?trip.note:dest?`${nameOf(dest)} is roughly ${fmt(km(...coords))} km from ${f.n}, measured between the atlas centre points. ${PROFILES[pick]?.memo||guideFact(byKey.get(dest))}`:"";
-  const target = trip?byC3.get(trip.codes.at(-1)):dest;
-  setPanel(`<section class="guide">
-    <button class="back" data-act="guideExit" data-code="${esc(code)}">← Back to ${esc(f.n)}</button>
-    <h2>${esc(guideHook(f))}</h2>
-    ${guideLine("Teni",!target?intro:code==="RWA"?"Try the other port to see what changes.":trip?"You made it. Now try getting those tomatoes through customs.":"Try another stop or open the country below.")}
-    <div class="guide-picks">${choices.map(([id,name])=>`<button data-act="guidePick" data-code="${esc(code)}" data-pick="${esc(id)}" aria-pressed="${id===pick}">${trip||!trips.length?"":"Trace to "}${esc(name)}</button>`).join("")}</div>
-    ${target?`<div class="guide-result" role="status"><b>${esc(path.join(" → "))}</b><p>${esc(insight)}</p>
-    <small>${trip?"Schematic links between cities. Actual roads curve.":"Straight line between approximate centres."}</small>
-    ${trip&&code==="RWA"?'<a href="https://documents1.worldbank.org/curated/en/099100011142239233/pdf/P1750520411a5e0a60b2830dc9ba332db5e.pdf#page=83" target="_blank" rel="noopener">World Bank · Trade corridors ↗</a>':""}
-    ${trip?.id==="coast"?'<button class="btn primary" data-act="startBorder">Negotiate the crossings →</button>':""}
-    <button class="lnk" data-act="guideExit" data-code="${byKey.get(target).c3}">Explore ${esc(nameOf(target))} →</button></div>`:""}
-    ${guideOptions(f)}</section>`);
-  fit();
-}
-ACT.guideStart=el=>openGuide(el.dataset.code);
-ACT.guidePick=el=>openGuide(el.dataset.code,el.dataset.pick);
-ACT.guideExit=el=>{setMode("explore",true);selectCountry(byC3.get(el.dataset.code));};
-function stateGuide(k,peer){
-  if(!peer)return "";
-  return `<button class="guide-start" data-act="stcompare" data-s="${esc(k)}" data-b="${esc(peer)}">${familyIcon("Mei")}<span><small>Compare with Mei</small><b>${esc(stTitle(peer))} has a similar pattern of deprivation. Where do the two differ?</b></span><i>→</i></button>`;
-}
 ACT.filmFigures=()=>{
   const target=panel.querySelector(".tiles");
   if(target) {target.tabIndex=-1; target.focus({preventScroll:true}); target.scrollIntoView({block:"start"});}
