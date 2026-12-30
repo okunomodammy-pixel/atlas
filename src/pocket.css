@@ -63,9 +63,3 @@ button.brand{border:0;border-bottom:1px solid var(--line);cursor:pointer;text-al
  .journey-hero .field-scene{margin:-12px -14px 10px}
  .journey-hero .field-scene svg{height:auto}
 }
-
-/* A new version, said where it can be seen. */
-#update-bar{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:40;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;padding:8px 8px 8px 18px;border-radius:18px;background:#143c4c;color:#fff6e2;box-shadow:0 8px 24px #0005;font:15px/1.3 var(--sans)}
-#update-bar button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:#cfe0e2;font:600 15px var(--sans);cursor:pointer}#update-bar #update-now{background:#ffd081;color:#143c4c}
-body:has(.app.playing) #update-bar{display:none}
-@media(min-width:861px){#update-bar{bottom:24px}}

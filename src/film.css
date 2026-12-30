@@ -72,5 +72,3 @@
 .film-letter span{text-align:right}
 @media(max-width:370px){.film-script .film-replies{grid-template-columns:1fr}.film-top{padding-inline:6px}}
 
-#explorersbtn.atlas-update{position:relative}
-#explorersbtn.atlas-update:after{content:"";position:absolute;right:3px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--rust);border:2px solid var(--paper)}
