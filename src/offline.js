@@ -14,7 +14,10 @@ function offlinePanelHTML() {
 }
 function paintOfflineStatus() {
   const detail=$("#offline-detail");if(detail)detail.textContent=offlineText();
-  const inline=$("#offline-inline");if(inline)inline.textContent=location.protocol==="file:" ? "Standalone · available offline" : offlineState.ready ? "Ready offline" : offlineState.update ? "Update ready" : "Offline copy: open Explorers to check";
+  const profiles=$("#explorersbtn");
+  profiles.classList.toggle("atlas-update",offlineState.update);
+  profiles.setAttribute("aria-label",offlineState.update?"Explorers and backups · Update ready":"Explorers and backups");
+  const inline=$("#offline-inline");if(inline)inline.textContent=location.protocol==="file:" ? "Standalone · available offline" : offlineState.update ? "Update ready" : offlineState.ready ? "Ready offline" : "Offline copy: open Explorers to check";
   const apply=$("#offline-apply");if(apply)apply.hidden=!offlineState.update;
 }
 function workerStatus(worker) {

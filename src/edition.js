@@ -86,7 +86,9 @@ MODES.discover=()=>{
     <small id="save-info" role="status">Use the bookmark to save a story to Passport.</small>
     <div class="subjects">${readingLists.map(([title],i)=>`<button class="chip" data-act="shelfPage" data-cat="${i}" data-page="0" aria-pressed="${!i}">${title}</button>`).join("")}</div>
     <div id="shelf">${shelfPage(0,0)}</div>
-    <h3>Join the family</h3><p>Help Teni edit a birthday film or check Uncle Bayo’s claims before he goes on air. Each story stands on its own.</p>${filmInvite()}${labCover()}
+    <h3>Explore with the family</h3><p>Pick a trip with Teni. Uncle Bayo helps you remember the starting point, and Mei can put two countries side by side.</p>
+    ${guideCover(byKey.get(byC3.get("RWA")))}${guideCover(byKey.get(byC3.get("NGA")))}
+    <h3>Family stories</h3>${filmInvite()}${labCover()}
   </div>`);
 };
 ACT.startBorder=()=>{ACT.summit();ACT.deal({dataset:{id:0}});};
@@ -162,7 +164,7 @@ setPanel=function(html){
   focusArticle(false);
   editionPanel(html);
   const canRead=COURSE_IDS.includes(S.mode)||S.mode==="about"||S.mode==="explore"||
-    ["today","find","race","time","thread","sea"].includes(S.mode);
+    ["today","find","race","time","thread","sea","guide"].includes(S.mode);
   focusRead.hidden=!canRead;
 };
 const editionRoom=quizHome;
