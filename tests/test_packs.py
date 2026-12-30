@@ -32,10 +32,14 @@ with sync_playwright() as pw:
     p.evaluate("document.querySelector('.pack').style.animation='none'")
     drag(p, .1, .98); p.wait_for_selector(".pack-fly"); check("five cards fly out", p.locator(".pack-fly").count() == 5)
     p.wait_for_selector(".pack-card"); check("then the first card is dealt", "Card 1 of 5" in p.inner_text(".pack-card") and p.locator(".pack-stage").count() == 0)
+    check("every card has its own picture, how it left and whether it is home", p.evaluate("threadList().filter(t=>t.pack).every(t=>t.stops.every(s=>PACK_SCENES[s.ref]&&s.left&&PACK_HOMES[s.home[0]]&&s.home[1]))&&!!PACK_SCENES.last") and p.locator(".pack-card .pack-scene > *").count() > 10 and p.locator(".pack-fate dd").count() == 2)
+    check("cards you haven't met stay face down", p.evaluate("[...document.querySelectorAll('.pack-hand button svg')].map(e=>e.getAttribute('viewBox')).join()") == "0 0 340 200,0 0 60 80,0 0 60 80,0 0 60 80")
     check("opening it is remembered", p.evaluate("saved.packs.includes('taken') && location.hash==='#thread/taken/1'"))
     for n in range(2, 5):
         p.click(".thread-page > .btnrow .primary"); check(f"card {n} follows", f"Card {n} of 5" in p.inner_text(".pack-card"))
     p.click(".thread-page > .btnrow .primary"); check("the last card is a question to argue about", "Card 5 of 5" in p.inner_text(".pack-last") and p.inner_text(".pack-last p").endswith("?"))
+    check("the four stand side by side at the end, flush with the page", p.locator(".pack-rows button").count() == 4 and p.evaluate("Math.abs(document.querySelector('.pack-rows button').getBoundingClientRect().left-document.querySelector('.pack-last').getBoundingClientRect().left)<2"))
+    p.locator(".pack-rows button").nth(2).click(); check("and each opens its card", "Card 3 of 5" in p.inner_text(".pack-card"))
     p.evaluate("threadShow(threadBy('taken'),1)")
     swipe = """d=>{const c=document.querySelector('.pack-card'),t=(x)=>new Touch({identifier:1,target:c,clientX:x,clientY:500});c.dispatchEvent(new TouchEvent('touchstart',{touches:[t(200)],changedTouches:[t(200)]}));c.dispatchEvent(new TouchEvent('touchend',{changedTouches:[t(200+d)]}))}"""
     p.evaluate(swipe, -120); check("a swipe deals the next card", "Card 3" in p.inner_text(".pack-card"))

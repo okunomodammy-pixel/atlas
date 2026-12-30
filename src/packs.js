@@ -84,17 +84,27 @@ async function packTear() {
   await new Promise(done => { const step = now => { if (!here()) return done(); const q = Math.min(1, (now - began) / last); live.set(from + (1 - from) * q); q < 1 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); });
   if (!here()) return; packSay("Watch where they land.");
   live.svg.querySelector(".pack-strip").classList.add("gone");
+  packBits(live, t);
   const box = live.box.getBoundingClientRect(), pack = live.svg.getBoundingClientRect(), home = [pack.x + pack.width / 2 - box.x, pack.y + pack.height * .22 - box.y];
   const cards = [...t.stops.map(threadStop), {art: "", last: true}].map((o, i) => {
     const at = o.c && visibleOnGlobe(o.c) ? projection(o.c) : [box.width / 2, box.height + 60], el = document.createElement("span");
-    el.className = "pack-fly"; el.innerHTML = o.last ? "<b>?</b>" : findIcon(o.art, o.colour); live.box.append(el);
+    el.className = "pack-fly"; el.innerHTML = packScene(o.last ? "last" : t.stops[i].ref); live.box.append(el);
     const spot = (x, y, r, s) => `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`, lean = (i - 2) * 9;
     el.animate([{transform: spot(...home, 0, .7), opacity: 0}, {opacity: 1, offset: .12}, {transform: spot(home[0] + (i - 2) * 44, home[1] - 40, lean, 1.05), offset: .42, easing: "ease-in-out"}, {transform: spot(home[0] + (i - 2) * 44, home[1] - 40, lean, 1.05), offset: .55, easing: "cubic-bezier(.5,0,.3,1)"}, {transform: spot(...at, 0, o.last ? .9 : .42)}], {duration: 1500, delay: i * 90, fill: "both"});
+    // A ring spreads where each card lands.
+    if (!o.last) { const ring = document.createElement("i"); ring.className = "pack-ring"; ring.style.left = at[0] + "px"; ring.style.top = at[1] + "px"; live.box.append(ring); ring.animate([{transform: "translate(-50%,-50%) scale(.2)", opacity: 0}, {opacity: 1, offset: .15}, {transform: "translate(-50%,-50%) scale(1.5)", opacity: 0}], {duration: 700, delay: 1400 + i * 90, fill: "both"}); }
     return el;
   });
   live.box.firstElementChild.classList.add("empty");
   await packWait(1500 + cards.length * 90 + 160);
   if (here()) finish();
+}
+/* Scraps of foil, thrown up by the last of the tear. */
+function packBits(live, t) {
+  const r = live.svg.getBoundingClientRect(), b = live.box.getBoundingClientRect(), tint = [t.c, "#ffd081", "#7cc3c9", "#fff6e2"];
+  for (let i = 0; i < 22; i++) { const e = document.createElement("i"), x = r.x - b.x + r.width * (i + .5) / 22, y = r.y - b.y + r.height * .1, dx = (i - 10.5) * 9 + (i % 3 - 1) * 16, up = 40 + (i * 37 % 60);
+    e.className = "pack-bit"; e.style.background = tint[i % 4]; live.box.append(e);
+    e.animate([{transform: `translate(${x}px,${y}px) rotate(0)`, opacity: 1}, {transform: `translate(${x + dx * .6}px,${y - up}px) rotate(${i * 50}deg)`, opacity: 1, offset: .35, easing: "ease-in"}, {transform: `translate(${x + dx}px,${y + 190}px) rotate(${i * 130}deg)`, opacity: 0}], {duration: 1200 + i % 5 * 130, easing: "ease-out", fill: "both"}); }
 }
 ACT.packOpen = () => packTear();
 ACT.packSeal = el => { const t = threadBy(el.dataset.t); saved.packs = (saved.packs || []).filter(x => x !== t.id); delete packTorn[t.id]; store.set(saved); threadIntro(t); };
@@ -102,7 +112,7 @@ ACT.packSeal = el => { const t = threadBy(el.dataset.t); saved.packs = (saved.pa
 /* The thread's own pages, dressed as cards. */
 const packIntro = threadIntro;
 threadIntro = function (t) {
-  packIntro(t); packClear(); if (!packIs(t)) return;
+  packIntro(t); packClear(); if (!packIs(t)) return; if (packOpened(t)) packThumbs(t, threadSaved(t).done ? t.stops.length : threadSaved(t).i);
   if (packOpened(t)) { panel.querySelector(".eyebrow").insertAdjacentHTML("beforebegin", packMini(t, "beside")); panel.querySelector(".btnrow").insertAdjacentHTML("beforeend", `<button class="btn" data-act="packSeal" data-t="${t.id}">Seal it and tear it again</button>`); return; }
   panel.querySelector(".thread-beads").remove(); panel.querySelector(".eyebrow").textContent = `Sealed · ${t.stops.length + 1} cards inside`;
   panel.querySelector(".btnrow").innerHTML = `<button class="btn primary" data-act="packOpen">Open it for me</button>`;
@@ -117,14 +127,18 @@ threadShow = function (t, i) {
 };
 const packEnd = threadEnd;
 threadEnd = function (t) { packClear(); packEnd(t); if (!packIs(t)) return;
-  const think = panel.querySelector(".thread-think"); think.classList.add("pack-last"); think.querySelector("small").textContent = `Card ${t.stops.length + 1} of ${t.stops.length + 1} · Something to argue about`;
-  panel.querySelector(".eyebrow").before(think); };
+  const think = panel.querySelector(".thread-think"); think.classList.add("pack-last"); think.insertAdjacentHTML("afterbegin", `<div class="pack-pic">${packScene("last")}</div>`); packThumbs(t, t.stops.length); think.querySelector("small").textContent = `Card ${t.stops.length + 1} of ${t.stops.length + 1} · Something to argue about`;
+  panel.querySelector(".eyebrow").before(think);
+  panel.querySelector(".lede").insertAdjacentHTML("afterend", `<h3>The four, side by side</h3><ul class="pack-rows">${t.stops.map((s, i) => { const o = threadStop(s); return `<li><button data-act="threadOpen" data-t="${t.id}" data-i="${i}"><span class="pack-thumb">${packScene(s.ref)}</span><span><b>${esc(o.short)}</b><span>${esc(s.left)}</span><span class="pack-is">${packHome(s)}${esc(s.home[1])}</span></span></button></li>`; }).join("")}</ul>`); };
+/* The row of stops becomes the hand you hold: pictures for the cards you have met, backs for the rest. */
+function packThumbs(t, i) { panel.querySelector(".thread-beads").classList.add("pack-hand"); panel.querySelectorAll(".thread-beads button").forEach((b, n) => { b.innerHTML = n <= i ? packScene(t.stops[n].ref) : packBack(t.c); }); }
 function packCard(t, i) {
   const page = panel.querySelector(".thread-page"), hero = page.querySelector(".find-hero"), o = threadStop(t.stops[i]), n = t.stops.length + 1, card = document.createElement("article");
   page.querySelector(".thread-q").remove(); card.className = "pack-card"; card.style.setProperty("--left", Math.min(2, n - i - 1));
   hero.before(card); const lede = page.querySelector(".lede"), full = lede.nextElementSibling;
-  card.innerHTML = `<div class="pack-pic" style="--art:${FIND_ART[o.art][0] || o.colour}">${findIcon(o.art, o.colour, "big")}<small>Card ${i + 1} of ${n}</small></div><div class="pack-text"><small>${esc(o.n)}</small><h2>${esc(o.t)}</h2></div>`;
-  hero.remove(); card.querySelector(".pack-text").append(lede, full);
+  card.innerHTML = `<div class="pack-pic">${packScene(t.stops[i].ref, "live")}<small>Card ${i + 1} of ${n}</small></div><div class="pack-text"><small>${esc(o.n)}</small><h2>${esc(o.t)}</h2></div>`;
+  hero.remove(); card.querySelector(".pack-text").append(lede, full); packThumbs(t, i);
+  const s = t.stops[i]; lede.insertAdjacentHTML("afterend", `<dl class="pack-fate"><div>${packBag}<dt>How it left</dt><dd>${esc(s.left)}</dd></div><div>${packHome(s)}<dt>Is it home?</dt><dd>${esc(s.home[1])}</dd></div></dl>`);
   let x = null, y = 0; card.addEventListener("touchstart", e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, {passive: true});
   card.addEventListener("touchend", e => { if (x === null) return; const d = e.changedTouches[0].clientX - x, v = e.changedTouches[0].clientY - y; x = null; if (Math.abs(d) < 60 || Math.abs(d) < 2 * Math.abs(v)) return; d < 0 ? threadShow(t, i + 1) : i && threadShow(t, i - 1); });
 }

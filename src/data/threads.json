@@ -115,25 +115,25 @@
    "x": "A palace, a stolen monument, a midnight rescue and a snack. Four ways that something precious can leave home.",
    "stops": [
     {
-     "ref": "time/1500/benin",
+     "ref": "time/1500/benin", "left": "Looted by British troops in 1897", "home": ["part", "Partly. 119 objects came back in 2025"],
      "say": "The Oba was the king of Benin, in today’s Edo State, and his casters made brass heads and plaques for his palace. British troops attacked the city and looted it in 1897. In June 2025 the Netherlands handed 119 objects back to Nigeria. The British Museum still holds a large collection.",
      "next": "Benin’s treasures ended up in museums. Another African treasure ended up beside a road in Rome.",
      "diff": "Many of Benin’s works were small enough to carry off and scatter. The next one is a stone tower."
     },
     {
-     "ref": "time/1960/rome",
+     "ref": "time/1960/rome", "left": "Taken by Italian troops in 1937", "home": ["yes", "Yes. It went back in 2005"],
      "say": "This obelisk is a carved stone tower from Aksum, in Ethiopia. Italy invaded Ethiopia in 1935, and its troops took the tower to Rome in 1937. In 1960 Abebe Bikila of Ethiopia ran past it, barefoot, to win the Olympic marathon. Italy sent it home in 2005.",
      "next": "Some treasures are carried off by an army. Others are carried off by the people who love them.",
      "diff": "The next story isn’t about theft, or about giving something back. It’s about neighbours hiding their own books so that they would survive."
     },
     {
-     "ref": "find/timbuktu",
+     "ref": "find/timbuktu", "left": "Hidden and carried out by its own people", "home": ["part", "The books began to go back in 2025"],
      "say": "Armed groups linked to al-Qaeda took this city in 2012 and began to smash its holy places. Families feared for their old handwritten books, which show how much West Africans had studied and written. In secret they packed them into about 2,400 metal chests and slipped them out by road and river.",
      "next": "A book fits in a chest. What can you keep when you’re allowed to take nothing?",
      "diff": "Timbuktu’s families chose to send their books away. The people in the next story had no choice."
     },
     {
-     "ref": "find/akara",
+     "ref": "find/akara", "left": "In the memory of enslaved people", "home": ["new", "It made a second home in Brazil"],
      "say": "Enslaved West Africans carried this recipe across the Atlantic in their heads. Akara became acarajé, and Brazil now protects the sellers’ craft as national heritage."
     }
    ],
