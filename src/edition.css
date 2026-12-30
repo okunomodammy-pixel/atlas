@@ -46,13 +46,13 @@ nav.primary button[aria-current=page]{color:var(--rust)}
 .bookmark{display:grid;place-items:center;background:transparent;color:var(--rust);width:46px;height:48px;flex:none;border:0;cursor:pointer}
 .bookmark svg{height:25px;width:25px;fill:none;stroke:currentColor;stroke-width:1.7}
 .bookmark[aria-pressed=true] svg{fill:currentColor}
-.passport-cover{position:relative;isolation:isolate;overflow:hidden;border-radius:6px 22px 22px 6px;background:linear-gradient(110deg,#092d3a,#145663);padding:23px;color:#fff8dd;border-left:7px double #092c38;box-shadow:0 6px 16px #162c391f}
+.passport-cover{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:linear-gradient(110deg,#092d3a,#145663);padding:23px;color:#fff8dd;box-shadow:0 6px 16px #162c391f}
 .passport-cover:after{content:"";position:absolute;z-index:-1;right:-36px;top:20px;width:176px;height:176px;transform:rotate(-25deg);border:3px double #ffd28a73;border-radius:50%;background:repeating-radial-gradient(ellipse 22% 55%,transparent 0 16px,#e7cc8a4d 17px 18px),repeating-linear-gradient(0deg,transparent 0 26px,#e7cc8a4d 27px 28px)}
 .passport-cover small{color:#ffd390}
 .passport-cover b{display:block;font:600 50px/1 var(--serif);letter-spacing:-.05em;margin:15px 0 2px}
 .passport-cover i{font-size:23px;font-weight:400;letter-spacing:0}
 .passport-cover .btn{background:#ffda98;color:#112d3e;border:0}
-.edition-hub blockquote,.day-place{background:var(--wash);border-left:3px solid var(--rust);margin:12px 0;padding:16px;overflow-wrap:anywhere}
+.edition-hub blockquote,.day-place{background:var(--wash);border-radius:16px;margin:12px 0;padding:16px;overflow-wrap:anywhere}
 .edition-hub cite{display:block;font-size:13px;margin-top:10px}
 .subjects .stamp-link{border:3px double var(--rust);color:var(--rust);border-radius:5px;letter-spacing:.06em;text-transform:uppercase}
 .edition-hub .bar{background:var(--paper)}
@@ -128,3 +128,8 @@ nav.primary button[aria-current=page]{color:var(--rust)}
  .main.paper-open .viewcontrols #mapbtn{display:block;min-height:44px;padding:6px 16px;border-radius:12px;background:var(--panel);color:var(--print);border:1px solid var(--rule);cursor:pointer;font:600 14px var(--sans)}
  .main.paper-open .viewcontrols{gap:8px}
 }
+
+/* What saving did, said over the page so nothing underneath moves. */
+#save-info:empty{display:none}
+#save-info:not(:empty){position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:30;width:max-content;max-width:calc(100% - 40px);box-sizing:border-box;margin:0;padding:12px 18px;border-radius:14px;background:#143c4c;color:#fff6e2;font:600 15px/1.35 var(--sans);box-shadow:0 6px 18px #0004;pointer-events:none;animation:save-info 4s forwards}
+@keyframes save-info{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}

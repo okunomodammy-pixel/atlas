@@ -21,7 +21,7 @@
 .fwd-pic { position: relative; margin: 6px 0; max-width: 250px; } .fwd-pic svg { display: block; width: 100%; border-radius: 10px; font-family: var(--sans); }
 .fwd-spot { position: absolute; border: 0; background: none; padding: 0; min-width: 44px; min-height: 44px; cursor: zoom-in; border-radius: 12px; }
 .fwd-voice { display: flex; align-items: center; gap: 10px; margin: 6px 0; } .fwd-voice svg { width: 28px; color: var(--accent); flex: none; } .fwd-voice span { display: flex; align-items: center; gap: 3px; flex: 1; height: 30px; } .fwd-voice i { width: 3px; border-radius: 2px; background: var(--muted); }
-.fwd-note { margin: 0 0 8px 44px; padding: 9px 12px; border-left: 4px solid #d98a12; border-radius: 0 12px 12px 0; background: var(--panel); font-size: 15.5px; line-height: 1.42; } .fwd-note small { display: block; color: var(--muted); font: 600 13px/1.4 var(--sans); }
+.fwd-note { margin: 0 0 8px 44px; padding: 9px 12px; border-radius: 12px; background: var(--panel); font-size: 15.5px; line-height: 1.42; } .fwd-note small { display: block; color: var(--muted); font: 600 13px/1.4 var(--sans); }
 .fwd-note.new { animation: fwd-in .28s ease-out; } .fwd-row.me, .fwd-row.me + .fwd-row { animation: fwd-in .28s ease-out both; } .fwd-row.me + .fwd-row { animation-delay: .3s; }
 @keyframes fwd-in { from { opacity: 0; transform: translateY(10px); } }
 .fwd .bore-ask { margin: 14px 0 8px; } .fwd .bore-ask small { color: var(--muted); font: 600 14px/1.4 var(--sans); }

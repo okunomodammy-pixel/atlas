@@ -14,7 +14,7 @@
 .thread-beads li:not(.met) .find-icon { filter: grayscale(1); opacity: .55; }
 .thread-beads [aria-current] { border-color: var(--thread); }
 .thread-q { margin: 0 0 8px; font: 600 15px/1.4 var(--sans); color: var(--muted); }
-.thread-link { margin: 18px 0; padding: 4px 0 4px 16px; border-left: 4px dotted var(--thread); }
+.thread-link { margin: 18px 0; padding: 0; }
 .thread-link h3 { margin: 0 0 6px; }
 .thread-link p { margin: 0; font-size: 17px; line-height: 1.5; }
 .thread-link .thread-diff { margin-top: 10px; font-size: 15px; }

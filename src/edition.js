@@ -83,10 +83,10 @@ MODES.discover=()=>{
     <button class="btn primary" data-act="startBorder">Take the chair →</button>
     <button class="lnk" data-mode-go="politics">Study the politics</button></div></article>
     <h3 id="shelf-title" tabindex="-1">Browse the stories</h3>
-    <small id="save-info" role="status">Use the bookmark to save a story to Passport.</small>
+    <small id="save-info" role="status"></small>
     <div class="subjects">${readingLists.map(([title],i)=>`<button class="chip" data-act="shelfPage" data-cat="${i}" data-page="0" aria-pressed="${!i}">${title}</button>`).join("")}</div>
     <div id="shelf">${shelfPage(0,0)}</div>
-    <h3>Explore with the family</h3><p>Aunty Sade follows the money, Teni follows the people, Uncle Bayo guesses the size and Mei looks ahead to 2050. They have questions about every country.</p>
+    <h3>Explore with the family</h3>
     ${kinCard(byKey.get(countryOfDay()))}${guideCover(byKey.get(byC3.get("RWA")))}${guideCover(byKey.get(byC3.get("NGA")))}
     <h3>Family stories</h3>${filmInvite()}${labCover()}
   </div>`);
@@ -107,17 +107,14 @@ MODES.passport=()=>{
     <p>${passed} lesson checks passed · ${stamps.length} stamps</p>
     <button class="btn" data-act="profileDesk">Profiles & backups</button></section>
     ${stickerBook()}${reviewCard()}
-    <h3>Saved stories</h3>${list.length?libraryList(list):"<p>Bookmark a story in Discover to keep it here.</p>"}
-    <button class="btn" data-mode-go="discover">Browse Discover →</button>
+    ${list.length?`<h3>Saved stories</h3>${libraryList(list)}`:""}
     ${filmCount()?`<h3>My family film</h3>${filmInvite()}`:""}
-    <h3>My field notes</h3>${notes.join("")||"<p>Write a note at a journey stop and it will appear here.</p>"}
-    ${journeyList().map(journeyRow).join("")}
-    <h3>Postcard collection</h3>
-    <div class="subjects">${stamps.map(k=>`<button class="stamp-link" data-act="postcard" data-place="${esc(k)}">${esc(k)}</button>`).join("")}</div>
-    <button class="btn" data-act="postcards">All Nigerian postcards</button>
-    <h3>Where I’ve been</h3>${progressBars()}
+    ${notes.length?`<h3>My field notes</h3>${notes.join("")}${journeyList().map(journeyRow).join("")}`:""}
+    ${stamps.length?`<h3>Postcard collection</h3>
+    <div class="subjects">${stamps.map(k=>`<button class="stamp-link" data-act="postcard" data-place="${esc(k)}">${esc(k)}</button>`).join("")}</div>`:""}
+    ${countries.length?`<h3>Where I’ve been</h3>${progressBars()}`:""}
     <p class="src">Progress stays with this explorer in this browser. Use Profiles & backups to take a copy with you.</p>
-    <div class="btnrow"><button class="btn" data-mode-go="tools">Map tools</button><button class="btn" data-mode-go="about">About & sources</button></div>
+    <div class="btnrow"><button class="btn" data-act="postcards">All Nigerian postcards</button><button class="btn" data-mode-go="tools">Map tools</button><button class="btn" data-mode-go="about">About & sources</button></div>
   </div>`);
 };
 ACT.profileDesk=()=>$("#explorersbtn").click();

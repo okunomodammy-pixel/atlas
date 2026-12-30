@@ -29,7 +29,7 @@
 .play-head .find-icon { width: 56px; height: 56px; }
 .play-head h2 { margin: 0; }
 .play-clue { font: 600 22px/1.35 var(--serif); margin: 10px 0 14px; text-wrap: pretty; }
-.play-clue.two { font-size: 18px; padding-left: 14px; border-left: 4px solid #d98a12; }
+.play-clue.two { font-size: 18px; }
 .play-alt { margin: 14px 0; }
 .play-alt summary { min-height: 44px; display: flex; align-items: center; color: var(--accent); font: 600 15px/1.4 var(--sans); cursor: pointer; }
 .play-alt select { width: 100%; min-height: 48px; font: 16px var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; }

@@ -10,7 +10,7 @@
 .cardbtn:hover, .explorer-choice:hover { box-shadow: 0 3px 12px rgb(16 30 36 / .08); }
 .journey-hero { border: 1px solid var(--line); border-radius: 22px 22px 22px 6px; background: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--sel) 17%, transparent), transparent 65%), linear-gradient(135deg, var(--tag), var(--panel)); box-shadow: 0 5px 20px rgb(16 30 36 / .06); }
 .journey-hero .eyebrow { display: inline-block; border: 1px dashed var(--accent); border-radius: 7px; padding: 3px 7px; }
-.story-connection { border-left: 3px solid var(--accent); }
+.story-connection { background: var(--wash); border-radius: 16px; padding: 14px 16px; }
 .journal-entry { border-radius: 18px 18px 18px 5px; }
 .journal-stamp { border-style: dashed; }
 .journey-stops button { border-radius: 50%; }

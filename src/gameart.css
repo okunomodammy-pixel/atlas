@@ -8,7 +8,7 @@
 .playing .round-art .scene { width: min(100%, 52dvh); height: auto; max-height: 46dvh; font-family: var(--sans); filter: drop-shadow(0 10px 16px rgb(0 0 0 / .28)); }
 .playing .round-art .scene-flag { font: 54px/1 var(--sans); margin-top: -40px; margin-left: 150px; }
 .playing .round-art .shape path { fill: #ffe2a8; stroke: #fff6e2; } .playing .round-art > span { color: #fff6e2; }
-.playing .round-art .clues { list-style: none; counter-reset: c; background: repeating-linear-gradient(#fff6e2 0 27px, #ecdcb9 27px 28px); color: #2c1d12; padding: 16px 20px 14px 22px; border-radius: 6px 16px 16px 6px; border-left: 12px solid #174c60; box-shadow: 0 10px 20px rgb(0 0 0 / .3); margin: 0 18px; align-self: center; box-sizing: border-box; flex: none; rotate: -.6deg; }
+.playing .round-art .clues { list-style: none; counter-reset: c; background: repeating-linear-gradient(#fff6e2 0 27px, #ecdcb9 27px 28px); color: #2c1d12; padding: 16px 20px 14px 22px; border-radius: 16px; box-shadow: 0 10px 20px rgb(0 0 0 / .3); margin: 0 18px; align-self: center; box-sizing: border-box; flex: none; rotate: -.6deg; }
 .playing .round-art .clues li, .playing .round-art .clues li b { color: #2c1d12; } .playing .round-art .clues li { counter-increment: c; margin: 6px 0; padding-left: 26px; position: relative; } .playing .round-art .clues li::before { content: counter(c); position: absolute; left: 0; top: 1px; font: 700 18px/1.2 var(--serif); color: #c2412d; }
 .playing .round-tool { background: rgb(0 0 0 / .32); border-color: rgb(255 255 255 / .4); color: #fff6e2; } .playing .round-tool:hover { background: rgb(0 0 0 / .5); }
 .playing .round-sheet { position: relative; z-index: 2; }
