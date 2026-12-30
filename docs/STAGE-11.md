@@ -32,5 +32,6 @@ Dark phones: the edition colours now follow the phone's own setting as well as t
 `src/packs.js`. A thread with `"pack": true` in `src/data/threads.json` arrives as a sealed sachet on the globe. Drag along the top (either way) and it tears where your finger is,
 stays torn if you stop, and then deals its cards onto their real places. The stops are the thread's own; the pack only changes how you meet them. The last card is the thread's question.
 `saved.packs` remembers what has been opened. Pressing the sachet, the keyboard and the plain button all open it, and people who prefer less movement go straight to the first card. The first is "Taken, and coming home".
-`src/packscenes.js` holds the pictures: one scene for each stop and one for the last card, with the subject in the middle so it can be cropped to a small upright card.
-In `threads.json` each stop of a pack also has `left` (how it left) and `home` (part, yes or new, and a few words). These repeat facts from the stop's own story and sources.
+All four threads are packs. In `threads.json` a thread's `pack` has its sachet (`foil`, `face`), its last card (`last`) and the two things it asks of every card (`ask`);
+each stop has a `sticker` (name, card colour, and sometimes a second sticker that joins it on the big card) and a `tell`, two short answers taken from the stop's own story.
+The stickers are in `src/stickers`: made by the atlas's owner with an image tool, cut out from a green sheet, one object each with a white edge. `build/dist.py` puts the ones in use into the page.

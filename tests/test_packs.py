@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     pack = "threadIntro(threadBy('taken'))"
     p = app(motion="no-preference")
     p.evaluate("threadAll()")
-    check("the list shows the sachet and says it is sealed", p.locator(".thread-card .pack-mini").count() == 1 and "sealed sachet" in p.inner_text("#panel").lower())
+    check("the list shows the sachet and says it is sealed", p.locator(".thread-card .pack-mini").count() == 4 and "sealed sachet" in p.inner_text("#panel").lower())
     p.click(".thread-card[data-t=taken]"); p.wait_for_selector(".pack"); p.wait_for_timeout(900)
     check("a sealed pack hides its places", p.evaluate("threadStickers().length===0 && !document.querySelector('.thread-beads') && !G.routes.selectAll('path').size()"))
     check("it counts its cards truthfully", "5 cards inside" in p.inner_text("#panel") and p.evaluate("threadBy('taken').stops.length") == 4)
@@ -32,8 +32,8 @@ with sync_playwright() as pw:
     p.evaluate("document.querySelector('.pack').style.animation='none'")
     drag(p, .1, .98); p.wait_for_selector(".pack-fly"); check("five cards fly out", p.locator(".pack-fly").count() == 5)
     p.wait_for_selector(".pack-card"); check("then the first card is dealt", "Card 1 of 5" in p.inner_text(".pack-card") and p.locator(".pack-stage").count() == 0)
-    check("every card has its own picture, how it left and whether it is home", p.evaluate("threadList().filter(t=>t.pack).every(t=>t.stops.every(s=>PACK_SCENES[s.ref]&&s.left&&PACK_HOMES[s.home[0]]&&s.home[1]))&&!!PACK_SCENES.last") and p.locator(".pack-card .pack-scene > *").count() > 10 and p.locator(".pack-fate dd").count() == 2)
-    check("cards you haven't met stay face down", p.evaluate("[...document.querySelectorAll('.pack-hand button svg')].map(e=>e.getAttribute('viewBox')).join()") == "0 0 340 200,0 0 60 80,0 0 60 80,0 0 60 80")
+    check("every card has its own picture, how it left and whether it is home", p.evaluate("threadList().filter(t=>t.pack).every(t=>t.stops.every(s=>STICKERS[s.sticker[0]]&&s.tell[0]&&s.tell[1]&&(!s.mark||PACK_HOMES[s.mark]))&&STICKERS[t.pack.last[0]]&&STICKERS[t.pack.face[0]]&&t.pack.ask.length===2)") and p.evaluate("document.querySelector('.pack-card img').naturalWidth > 150") and p.locator(".pack-fate dd").count() == 2)
+    check("cards you haven't met stay face down", p.evaluate("[...document.querySelectorAll('.pack-hand button svg')].length") == 3 and p.locator('.pack-hand img').count() == 1)
     check("opening it is remembered", p.evaluate("saved.packs.includes('taken') && location.hash==='#thread/taken/1'"))
     for n in range(2, 5):
         p.click(".thread-page > .btnrow .primary"); check(f"card {n} follows", f"Card {n} of 5" in p.inner_text(".pack-card"))
@@ -57,17 +57,19 @@ with sync_playwright() as pw:
     p = app(); p.evaluate("threadShow(threadBy('taken'),2)"); check("a link straight to a card still works", "Card 3 of 5" in p.inner_text(".pack-card"))
     turned = "x=>{try{cleanExplorerData({...structuredClone(saved),packs:x});return 'kept'}catch(e){return e.message}}"
     check("a bad saved list is turned away and a good one kept", p.evaluate(turned, [5]) == "Invalid pack record." and p.evaluate(turned, ["taken"]) == "kept", p.evaluate(turned, ["taken"]))
-    p.evaluate("threadIntro(threadBy('know'))") if p.evaluate("!!threadBy('know')") else p.evaluate("threadIntro(threadList().find(t=>!t.pack))")
-    check("other threads are as they were", p.locator(".thread-beads").count() == 1 and p.locator(".pack-stage").count() == 0)
+    p.evaluate("threadKeep(threadBy('narrow'),2);threadIntro(threadBy('narrow'))")
+    check("a thread half followed before it was a pack can carry on", "Carry on from" in p.inner_text("#panel")); p.click("#panel [data-act=threadOpen]"); check("from the right card", "Card 3 of 5" in p.inner_text(".pack-card"))
+    used = p.evaluate("[...new Set(threadList().flatMap(t=>[t.pack.face,t.pack.last,...t.stops.map(s=>s.sticker)]).flat().filter(x=>x[0]!=='#'))]")
+    check("every sticker made is used, and every picture opens", len(used) == len(list((Path(__file__).resolve().parents[1] / "src/stickers").glob("*.webp"))) and p.evaluate("async()=>(await Promise.all(Object.values(STICKERS).map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>150||i.naturalHeight>150);i.onerror=()=>r(false);i.src=u})))).every(Boolean)"), used)
 
     bad = []
     for w, h, scheme in [(320, 640, "dark"), (360, 740, "light"), (390, 844, "dark"), (1280, 800, "light")]:
         p = app(w, h, scheme); p.evaluate(pack); p.wait_for_timeout(300)
         fit = p.evaluate("""()=>{const r=document.querySelector('.pack').getBoundingClientRect(),hit=y=>document.elementFromPoint(r.x+r.width/2,y)?.closest('.pack');return [r.top>=80, r.height>=150, !!hit(r.top+8), !!hit(r.bottom-6), panel.scrollWidth<=panel.clientWidth+1]}""")
         if not all(fit): bad.append((w, fit))
-        for i in range(5):
-            p.evaluate("i=>threadShow(threadBy('taken'),i)", i)
-            if not p.evaluate("panel.scrollWidth<=panel.clientWidth+1 && [...panel.querySelectorAll('.btn')].every(b=>b.getBoundingClientRect().height>=43.5)"): bad.append((w, i))
+        for t, i in p.evaluate("threadList().flatMap(t=>[...t.stops.keys(),t.stops.length].map(i=>[t.id,i]))"):
+            p.evaluate("([t,i])=>threadShow(threadBy(t),i)", [t, i])
+            if not p.evaluate("panel.scrollWidth<=panel.clientWidth+1 && [...panel.querySelectorAll('.btn')].every(b=>b.getBoundingClientRect().height>=43.5)"): bad.append((w, t, i))
         if p.errors: bad.append((w, p.errors))
     check("the whole sachet shows, and every card fits, on every screen", not bad, bad)
     b.close()

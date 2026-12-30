@@ -17,7 +17,7 @@ function threadStop(s) {
   if (kind === "journey") { const j = journeyList().find(j => j.id === a), p = j.stops.find(p => p.id === b); o = {n: `${p.name}, ${nameOf(byC3.get(p.country))}`, t: p.title, c: p.coordinate, art: "rock", colour: "#2B55A5", src: p.sources.map(k => [j.sources[k].name, j.sources[k].url])}; }
   if (s.also) o.src = [...o.src, ...threadStop({ref: s.also}).src];
   o = {...o, ...Object.fromEntries(["n", "t", "c", "art"].filter(k => s[k]).map(k => [k, s[k]]))};
-  return {...o, short: o.short || (o.n || "").split(",")[0], colour: o.colour || (FIND_ART[o.art]?.[0] ? "" : "#7D5BA6")};
+  return {...o, short: o.short || (o.n || "").split(",")[0], colour: s.sticker?.[1] || o.colour || (FIND_ART[o.art]?.[0] ? "" : "#7D5BA6")};
 }
 function threadGo(ref) {
   const [kind, a, b] = ref.split("/");

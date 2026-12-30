@@ -33,8 +33,8 @@ with sync_playwright() as pw:
     refs = p.evaluate("threadList().flatMap(t=>t.stops.map(s=>{const o=threadStop(s);return [s.ref,!!(o.n&&o.t&&FIND_ART[o.art]&&o.src.length&&o.short)]}))")
     check("every stop finds its story, drawing and sources", all(ok for _, ok in refs), [r for r, ok in refs if not ok])
     p.click("#map-return")
-    home = p.locator("#panel .thread-card"); check("one invitation on the home screen", home.count() == 1 and "Pull a thread" in home.inner_text())
-    home.tap(); check("it opens on the question", p.locator("#panel h2").inner_text().endswith("?") and p.locator(".thread-beads li").count() >= 4)
+    home = p.locator("#panel .thread-card"); check("one invitation on the home screen", home.count() == 1 and "sealed sachet" in home.inner_text())
+    home.tap(); check("it opens on the question", p.locator("#panel h2").inner_text().endswith("?") and p.locator(".pack-stage .pack").count() == 1)
     for t in T:   # with real taps, from the first page to the last
         p.evaluate(f"threadIntro(threadBy('{t['id']}'))"); p.locator("#panel .btn.primary").tap(); ok = []
         for i, s in enumerate(t["stops"]):
@@ -54,20 +54,20 @@ with sync_playwright() as pw:
 
     # leaving a thread and coming back
     ctx, p, _ = app(b, hash="#thread/ground/3"); errors += _
-    check("a shared address opens that stop", "Kolwezi" in p.inner_text(".find-hero"))
+    check("a shared address opens that stop", "Kolwezi" in p.inner_text(".pack-card"))
     p.locator("[data-act=threadStory]").tap()
     check("the full story opens, with a way back", p.evaluate("S.mode") == "journeys" and "Back to your thread" in p.inner_text(".thread-foot"))
     p.locator(".thread-foot .thread-card").tap(); check("and the way back works", p.evaluate("location.hash") == "#thread/ground/3" and p.evaluate("!G.journey.selectAll('g').size()"))
-    p.locator(".thread-beads button").nth(1).tap(); check("beads go backwards", "Baghdad" in p.inner_text(".find-hero") and p.evaluate("document.querySelectorAll('.hpoly').length>100"))
+    p.locator(".thread-beads button").nth(1).tap(); check("beads go backwards", "Baghdad" in p.inner_text(".pack-card") and p.evaluate("document.querySelectorAll('.hpoly').length>100"))
     p.evaluate("onCountryClick('710')"); check("tapping a country keeps the thread open behind a small card", p.evaluate("S.mode") == "thread" and "South Africa" in p.inner_text("#peek"))
     p.evaluate("openProfile('710')"); check("its full page opens", "South Africa" in p.inner_text("#panel h2")); p.locator("[data-act=popview]").first.tap()
-    check("and going back restores the stop, its line and its borders", "Baghdad" in p.inner_text(".find-hero") and p.evaluate("document.querySelectorAll('.hpoly').length>100&&document.querySelectorAll('.thread-string').length>0"))
+    check("and going back restores the stop, its line and its borders", "Baghdad" in p.inner_text(".pack-card") and p.evaluate("document.querySelectorAll('.hpoly').length>100&&document.querySelectorAll('.thread-string').length>0"))
     p.evaluate("selectCountry('710')"); check("leaving altogether clears the old borders and the line", p.evaluate("S.mode==='explore'&&!document.querySelectorAll('.hpoly').length&&!document.querySelectorAll('.route').length") and not p.locator("#banner").is_visible())
     p.locator("#panel .back", has_text="your thread").tap(); check("the back link returns to the same stop", p.evaluate("location.hash") == "#thread/ground/2")
     p.reload(); p.wait_for_selector("#loading", state="hidden"); p.evaluate("setMode('explore')")
     p.tap("#map-return")
     check("after closing the atlas, the home screen kept the place", "waiting · stop 2 of 5" in p.inner_text("#panel .thread-card"))
-    p.go_back(); check("the browser’s back button works", p.evaluate("location.hash") == "#thread/ground/2" and "Baghdad" in p.inner_text(".find-hero"))
+    p.go_back(); check("the browser’s back button works", p.evaluate("location.hash") == "#thread/ground/2" and "Baghdad" in p.inner_text(".pack-card"))
     p.evaluate("location.hash='thread/banana'"); p.wait_for_timeout(150); check("a broken address lists all threads", p.locator("#panel .thread-card").count() == 4)
 
     # ways in

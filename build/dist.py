@@ -17,13 +17,19 @@ s=open(f"{R}/src/index.html").read()
 s=s.replace("/* __JOURNEYS_CSS__ */", open(f"{R}/src/journeys.css").read())
 s=s.replace("/* __JOURNEYS_JS__ */", open(f"{R}/src/journeys.js").read())
 s=s.replace("/* __TODAY_CSS__ */", open(f"{R}/src/today.css").read())
+def stickers():
+    """Only the stickers a pack uses travel with the page."""
+    import base64, json
+    packs=[t for t in json.load(open(f"{R}/src/data/threads.json"))["threads"] if t.get("pack")]
+    names=sorted({n for t in packs for st in [t["pack"]["face"], t["pack"]["last"], *(x["sticker"] for x in t["stops"])] for n in st if n[0]!="#"})
+    return ", ".join(f'"{n}": "data:image/webp;base64,{base64.b64encode(open(f"{R}/src/stickers/{n}.webp","rb").read()).decode()}"' for n in names)
 s=s.replace("/* __TODAY_JS__ */", open(f"{R}/src/today.js").read())
 s=s.replace("/* __FINDS_CSS__ */", open(f"{R}/src/finds.css").read())
 s=s.replace("/* __FINDS_JS__ */", open(f"{R}/src/finds.js").read())
 s=s.replace("/* __TIME_CSS__ */", open(f"{R}/src/time.css").read())
 s=s.replace("/* __TIME_JS__ */", open(f"{R}/src/time.js").read())
 s=s.replace("/* __THREADS_CSS__ */", open(f"{R}/src/threads.css").read()+open(f"{R}/src/packs.css").read())
-s=s.replace("/* __THREADS_JS__ */", open(f"{R}/src/threads.js").read()+open(f"{R}/src/packscenes.js").read()+open(f"{R}/src/packs.js").read())
+s=s.replace("/* __THREADS_JS__ */", open(f"{R}/src/threads.js").read()+open(f"{R}/src/packscenes.js").read().replace("/* __STICKERS__ */", stickers())+open(f"{R}/src/packs.js").read())
 s=s.replace("/* __SEA_CSS__ */", open(f"{R}/src/sea.css").read())
 s=s.replace("/* __SEA_JS__ */", open(f"{R}/src/sea.js").read())
 s=s.replace("/* __LINKS_CSS__ */", open(f"{R}/src/links.css").read())
