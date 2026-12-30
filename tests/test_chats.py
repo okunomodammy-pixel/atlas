@@ -30,7 +30,7 @@ PLAY = """async ({icon, eager, mode, seed, id = 'oil'}) => { let a = seed; const
 with sync_playwright() as pw:
     b = pw.chromium.launch(); ctx, p, errors = app(b); icons = p.evaluate("EXPLORER_ICONS")
     text = p.evaluate("JSON.stringify(D.chats)"); src = [k for c in p.evaluate("Object.values(D.chats)") for k in c["src"]]
-    used = p.evaluate("[...new Set(JSON.stringify(D.chats).match(/\"s\":\"\\w+\"/g).map(x => x.slice(5, -1)))]"); check("every source is used, and every one used exists", set(used) == set(src), set(used) ^ set(src))
+    used = p.evaluate("[...new Set(JSON.stringify(D.chats).match(/\"s\":\"\\w+\"/g).map(x => x.slice(5, -1)).concat(Object.values(D.chats).flatMap(c => c.facts.map(f => f[1]).filter(Boolean))))]"); check("every source is used, and every one used exists", set(used) == set(src), set(used) ^ set(src))
     check("the private chat never says what is true about him", not any(w in text for w in ("he’s gay", "he is gay", "came out", "it’s true, he")))
     check("the nine oil states are on the map", p.evaluate("TALK.oil.every(n=>ngStates().some(f=>f.properties.name===n))"))
     runs = {}
