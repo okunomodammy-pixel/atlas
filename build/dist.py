@@ -27,8 +27,11 @@ def stickers():
     packs=[t for t in json.load(open(f"{R}/src/data/threads.json"))["threads"] if t.get("pack")]
     names=sorted({n for t in packs for st in [t["pack"]["face"], t["pack"]["last"], *(x["sticker"] for x in t["stops"])] for n in st if n[0]!="#"})
     stories=json.load(open(f"{R}/src/data/finds.json"))["wonders"]+[p for y in json.load(open(f"{R}/src/data/time.json"))["years"].values() for p in y["places"]]
+    stories+=json.load(open(f"{R}/src/data/finds.json"))["race"]["places"]+json.load(open(f"{R}/src/data/sea.json"))["gates"]
     names=sorted({*names, *(p["art"][3:] for p in stories if p["art"].startswith("st-"))})
     return ", ".join(f'"{n}": "data:image/webp;base64,{base64.b64encode(open(f"{R}/src/stickers/{n}.webp","rb").read()).decode()}"' for n in names)
+import base64
+s=s.replace("__LOGO__", "data:image/webp;base64,"+base64.b64encode(open(f"{R}/src/logo.webp","rb").read()).decode())
 s=s.replace("/* __TODAY_JS__ */", open(f"{R}/src/today.js").read())
 s=s.replace("/* __FINDS_CSS__ */", open(f"{R}/src/finds.css").read())
 s=s.replace("/* __FINDS_JS__ */", open(f"{R}/src/finds.js").read().replace("/* __STICKERS__ */", stickers()))

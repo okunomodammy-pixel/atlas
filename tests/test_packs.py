@@ -71,7 +71,7 @@ with sync_playwright() as pw:
     check("the family and the explorers all have pictures", p.evaluate("Object.keys(familyCast).every(k=>PORTRAITS[k.toLowerCase()])&&EXPLORER_FACES.every(f=>PORTRAITS[f[0]])&&Object.keys(PORTRAITS).length===12"))
     p.evaluate("threadKeep(threadBy('narrow'),2);threadIntro(threadBy('narrow'))")
     check("a thread half followed before it was a pack can carry on", "Carry on from" in p.inner_text("#panel")); p.click("#panel [data-act=threadOpen]"); check("from the right card", "Card 3 of 5" in p.inner_text(".pack-card"))
-    used = p.evaluate("[...new Set(threadList().flatMap(t=>[t.pack.face,t.pack.last,...t.stops.map(s=>s.sticker)]).flat().filter(x=>x[0]!=='#').concat([...findData().wonders,...Object.values(D.time.years).flatMap(y=>y.places)].map(p=>p.art).filter(a=>a.startsWith('st-')).map(a=>a.slice(3))))]")
+    used = p.evaluate("[...new Set(threadList().flatMap(t=>[t.pack.face,t.pack.last,...t.stops.map(s=>s.sticker)]).flat().filter(x=>x[0]!=='#').concat([...findData().wonders,...findData().race.places,...seaGates(),...Object.values(D.time.years).flatMap(y=>y.places)].map(p=>p.art).filter(a=>a.startsWith('st-')).map(a=>a.slice(3))))]")
     check("every sticker made is used, and every picture opens", len(used) == len(list((Path(__file__).resolve().parents[1] / "src/stickers").glob("*.webp"))) and p.evaluate("async()=>(await Promise.all(Object.values(STICKERS).map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>150||i.naturalHeight>150);i.onerror=()=>r(false);i.src=u})))).every(Boolean)"), used)
 
     bad = []

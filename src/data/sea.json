@@ -35,7 +35,7 @@
    "n": "Strait of Hormuz",
    "where": "Between Iran and Oman",
    "c": [56.5, 26.5],
-   "art": "barrel",
+   "art": "st-oil",
    "col": "#C2412D",
    "near": [
     "364",
@@ -154,7 +154,7 @@
    "n": "Suez Canal and Red Sea",
    "where": "Between Africa and Arabia",
    "c": [32.55, 30.3],
-   "art": "ship",
+   "art": "st-ship",
    "col": "#0D6070",
    "near": [
     "818",
@@ -359,7 +359,7 @@
    "n": "The Turkish Straits",
    "where": "Through the middle of Istanbul",
    "c": [29.05, 41.1],
-   "art": "wheat",
+   "art": "st-istanbul",
    "col": "#A8640A",
    "near": [
     "792",

@@ -751,7 +751,7 @@
      40.66
     ],
     "c3": "CHN",
-    "art": "rock",
+    "art": "st-magnet",
     "t": "The rocks everyone needs refined",
     "x": "Strong magnets need metals called rare earths. Most of the world’s are cleaned and separated in China, and Baotou is the city that grew up around them.",
     "q": "If China stopped selling them, what would hurt first?",
@@ -939,7 +939,7 @@
      24.8
     ],
     "c3": "TWN",
-    "art": "chip",
+    "art": "st-chip",
     "t": "The island that prints the future",
     "x": "Nvidia, Apple and many others design chips, then send the drawings to Taiwan to be made. So much depends on this one island that presidents worry about it.",
     "q": "If ships couldn’t reach Taiwan for three months, what would you expect?",
@@ -1089,7 +1089,7 @@
      6.43
     ],
     "c3": "NGA",
-    "art": "cable",
+    "art": "st-cable",
     "t": "Where the answer comes ashore",
     "x": "Ask an AI something in Lagos, and your question may cross an ocean and come back before you’ve blinked. This is where the cable comes out of the sea.",
     "q": "In March 2024 several cables off West Africa failed together. What do more cables change?",
@@ -1139,7 +1139,7 @@
      9.06
     ],
     "c3": "NGA",
-    "art": "speech",
+    "art": "st-drum",
     "t": "Teaching a machine Yoruba, Hausa and Igbo",
     "x": "Most AI learned from English. Nigeria is trying to teach one to understand Yoruba, Hausa, Igbo and the way Nigerians speak English.",
     "q": "If the foreign cloud were switched off, what would Nigeria still have?",

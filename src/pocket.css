@@ -1,6 +1,6 @@
 button.brand{border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left}
 .brand:hover,.brand:focus-visible{color:var(--accent)}
-.brand .mark{background:#113b4b;border-radius:50%;color:#ffda8d;padding:3px}
+.brand .mark{width:36px;height:36px;border-radius:50%}
 #map{background:radial-gradient(ellipse at 48% 44%,#28626b 0%,#10394c 55%,#081e34 100%);--land:#f5dfae;--edge:#8d795c;--river:#3297ab;--lake:#42a7b7;--label:#173246;--sealabel:#caf0ec;--grid:#c0e3dd}
 #map.orb .sphere{fill:url(#seaGlow);stroke:#83d5d7;stroke-width:1.5}
 #map .grat{opacity:.42}
