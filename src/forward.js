@@ -4,7 +4,7 @@ Object.assign(FIND_ART, {
   forward: ["#2f6b4a", '<g class="m"><path fill="#fff6e2" d="M-15-11Q-15-14-12-14H12Q15-14 15-11V5Q15 8 12 8H-3L-10 14V8H-12Q-15 8-15 5Z"/><path fill="none" stroke="#dc5841" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M-8-8L-2-3-8 2M1-8L7-3 1 2"/></g>']});
 const FWD = {battery: 7, start: 3,
   people: {remi: {n: "Auntie Remi", bg: "#f29576", hair: "wrap", proud: true}, festus: {n: "Uncle Festus", bg: "#83c6b8", hair: "cap", proud: true}, zainab: {n: "Cousin Zainab", bg: "#d9a6d3", hair: "puffs"}, chidi: {n: "Chidi", bg: "#a8b7ea", hair: "short"}, ike: {n: "Grandpa Ike", bg: "#f5b752", hair: "none", old: true}},
-  replies: [["pass", "Pass it on", "to your other groups"], ["group", "Say it’s wrong", "in front of everybody"], ["alone", "Message them alone", "kinder, but slower"], ["wait", "Ask everyone to wait", "until somebody knows"]]};
+  replies: [["pass", "Pass it on", "to your other groups"], ["group", "Say it’s wrong", "in front of everybody"], ["alone", "Message them alone", "kinder, but slower"], ["wait", "Ask them to wait", "until somebody knows"]]};
 
 /* ---------- the rules, apart from the drawing ---------- */
 const fwdNew = night => ({night, i: 0, battery: FWD.battery, trust: FWD.start, seen: {}, log: []});
@@ -54,7 +54,7 @@ const fwdPic = (m, tap) => { if (!m.p) return ""; if (m.p === "voice") return `<
 PLAYS.forwarded = {n: "Forwarded many times", art: "forward", line: "The family group is on fire. What’s true, and how do you say so?", feel: "Three evenings · 11 tricks to spot"};
 let fwd = null;
 const fwdMsg = () => D.play.fwd.nights[fwd.night].m[fwd.i];
-const fwdFace = who => { const p = FWD.people[who], face = boreFace(p); return p.old ? face.replace("</svg>", '<path fill="#eef0ee" d="M12 23Q10 12 18 11 14 17 14 24ZM36 23Q38 12 30 11 34 17 34 24ZM15 29Q15 40 24 40T33 29Q30 35 24 34T15 29Z"/><g fill="none" stroke="#211926" stroke-width="1.4"><circle cx="19.5" cy="25" r="4"/><circle cx="28.5" cy="25" r="4"/></g></svg>') : face; };
+const fwdFace = who => { const p = FWD.people[who]; if (PORTRAITS[who]) return `<img class="bore-face" src="${PORTRAITS[who]}" alt="" style="background:${p.bg}">`; const face = boreFace(p); return p.old ? face.replace("</svg>", '<path fill="#eef0ee" d="M12 23Q10 12 18 11 14 17 14 24ZM36 23Q38 12 30 11 34 17 34 24ZM15 29Q15 40 24 40T33 29Q30 35 24 34T15 29Z"/><g fill="none" stroke="#211926" stroke-width="1.4"><circle cx="19.5" cy="25" r="4"/><circle cx="28.5" cy="25" r="4"/></g></svg>') : face; };
 const fwdTricks = () => { const all = D.play.fwd.tricks; return (saved.tricks || []).filter(t => all[t]); };
 function fwdHome() {
   stopQuiz(); fwd = null; boreScreen(["Forwarded many times", "Would you have forwarded it? Three evenings in one very noisy family group.", "play/forwarded"]); resetView();
@@ -72,23 +72,57 @@ const fwdLabel = `<small class="fwd-label"><svg viewBox="0 0 20 14" aria-hidden=
 ACT.fwdNight = el => { fwd = fwdNew(Number(el.dataset.n)); fwdDraw(true); };
 const fwdBattery = n => `<span class="fwd-batt" role="img" aria-label="Battery: ${n} of ${FWD.battery} checks left"><span aria-hidden="true">${Array.from({length: FWD.battery}, (_, i) => `<i class="${i < n ? n < 3 ? "low" : "on" : ""}"></i>`).join("")}</span></span>`;
 const fwdEar = n => `<span class="fwd-ear" role="img" aria-label="The family listens to you: ${n} of 5"><span aria-hidden="true">${"♥".repeat(n)}<em>${"♥".repeat(5 - n)}</em></span></span>`;
-const fwdShell = (body, tray) => { const n = D.play.fwd.nights[fwd.night];
-  setPanel(`<div class="play-page fwd">${playTop("forwarded", `${esc(n.n)} · ${Math.min(fwd.i + 1, n.m.length)} of ${n.m.length}`)}
-    <div class="fwd-phone"><div class="fwd-head"><div class="fwd-crew" aria-hidden="true">${Object.keys(FWD.people).slice(0, 3).map(fwdFace).join("")}</div><b>The Big Table<small>5 people and you</small></b><div class="fwd-meters">${fwdBattery(fwd.battery)}${fwdEar(fwd.trust)}</div></div>
-    <div class="fwd-chat">${body}</div></div>${tray}</div>`); };
-const fwdBubble = (m, tap) => `<div class="fwd-row">${fwdFace(m.who)}<div class="fwd-bubble"><b>${esc(FWD.people[m.who].n)}</b>${m.few ? "" : fwdLabel}${fwdPic(m, tap)}<p>${esc(m.t)}</p></div></div>`;
-const fwdFound = m => m.c.map((c, j) => fwd.seen[j] ? `<div class="fwd-note ${fwd.last === j ? "new" : ""}"><small>${fwd.seen[j] === 2 ? "You spotted it yourself. No battery used." : esc(c[0])}</small>${esc(c[1])}</div>` : "").join("");
-function fwdDraw(first) {
-  const m = fwdMsg(), left = playMix([0, 1, 2], fwd.night * 7 + fwd.i + 3).filter(j => !fwd.seen[j]); // the useful check mustn't always come first
-  fwdShell(`${fwdBubble(m, true)}<div role="status">${fwdFound(m)}</div>`, `
-    ${left.length ? `<p class="bore-ask">${fwd.battery ? "Check something" : "Your battery is too low to check"} <small>${fwd.battery ? "1 bar each" : ""}</small></p><div class="fwd-checks">${left.map(j => `<button data-act="fwdCheck" data-j="${j}" ${fwd.battery ? "" : "disabled"}>${esc(m.c[j][0])}</button>`).join("")}</div>` : ""}
-    <p class="bore-ask">What will you do?</p><div class="fwd-replies">${FWD.replies.map(([k, t, x]) => `<button data-act="fwdSend" data-h="${k}"><b>${t}</b><small>${x}</small></button>`).join("")}</div>
-    ${fwd.i === 0 && !fwd.log.length ? `<p class="src">Green bars are your battery. Hearts show how much the family listens to you. The more they listen, the better you can stop a rumour. Look hard at pictures too: some clues are free.</p>` : ""}`);
-  if (first) panel.scrollTop = 0; else panel.querySelector(".fwd-note.new")?.scrollIntoView({block: "nearest"});
+/* ---------- the phone: one chat screen that games can share ----------
+   A header, a log that scrolls by itself, and a tray where the keyboard would be. Nothing already on the screen moves. */
+const chatStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const chatDots = '<span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+const chatTicks = '<svg class="chat-ticks" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6.5l3.6 3.6L12 2M8 9l1.2 1.1L17.5 2"/></svg>';
+let chatNow = null;
+function chatOpen({title, faces, cls = "", day}) {
+  setPanel(`<div class="chat-screen ${cls}"><header class="chat-head"><button class="chat-back" data-mode-go="quiz" aria-label="Back to games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="fwd-crew" aria-hidden="true">${faces}</div><b>${esc(title)}<small></small></b><div class="fwd-meters"></div></header>
+    <div class="fwd-chat chat-log" role="log" tabindex="-1">${day ? `<p class="chat-day">${esc(day)}</p>` : ""}</div><div class="chat-tray" tabindex="-1"></div></div>`);
+  const $q = s => panel.querySelector(s); chatNow = {el: $q(".chat-screen"), log: $q(".chat-log"), tray: $q(".chat-tray"), sub: $q(".chat-head small"), meters: $q(".fwd-meters"), line: "", hurry: null};
+  chatNow.log.addEventListener("click", () => chatNow?.hurry?.());
 }
-const fwdSee = (j, how) => { fwd.seen[j] = how; fwd.last = j; const at = panel.scrollTop; fwdDraw(); if (!panel.querySelector(".fwd-note.new")) panel.scrollTop = at; };
-ACT.fwdCheck = el => { const j = Number(el.dataset.j); if (!fwd || !fwd.battery || fwd.seen[j]) return; fwd.battery--; fwdSee(j, 1); };
-ACT.fwdSpot = el => { const j = Number(el.dataset.j); if (fwd && !fwd.seen[j]) fwdSee(j, 2); };
+const chatSub = line => { chatNow.line = chatNow.sub.textContent = line; };
+const chatTray = (html, quiet) => { const t = chatNow.tray, had = t.contains(document.activeElement); t.innerHTML = html; t.inert = !!quiet; if (had && !quiet) t.focus({preventScroll: true}); };
+/* Adds to the end and follows it down, but never so far that the top of `from` leaves the screen. */
+function chatAdd(html, from) {
+  const {log} = chatNow; log.insertAdjacentHTML("beforeend", html); const el = log.lastElementChild; if (!chatStill()) el.classList.add("pop");
+  const start = from || el, top = Math.min(log.scrollHeight - log.clientHeight, start.offsetTop - 12); log.scrollTo({top, behavior: chatStill() ? "auto" : "smooth"}); return el;
+}
+/* Somebody is typing. Tapping the chat hurries them up, and people who have asked for less motion never wait. */
+function chatWait(face, line, ms, then) {
+  if (chatStill()) return then();
+  const now = chatNow, dots = chatAdd(`<div class="fwd-row chat-typing">${face}<div class="fwd-bubble">${chatDots}</div></div>`); now.sub.textContent = line;
+  const go = () => { clearTimeout(timer); if (now.hurry !== go) return; now.hurry = null; if (now !== chatNow || !now.el.isConnected) return; dots.remove(); now.sub.textContent = now.line; then(); }, timer = setTimeout(go, ms); now.hurry = go;
+}
+
+const fwdClock = (more = 0) => { const t = 18 * 60 + 5 + fwd.night * 17 + fwd.i * 23 + more; return `<time>${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}</time>`; };
+const fwdBubble = (m, tap) => `<div class="fwd-row">${fwdFace(m.who)}<div class="fwd-bubble"><b>${esc(FWD.people[m.who].n)}</b>${m.few ? "" : fwdLabel}${fwdPic(m, tap)}<p>${esc(m.t)}</p>${fwdClock()}</div></div>`;
+const fwdNote = (m, j) => `<div class="fwd-note"><small>${fwd.seen[j] === 2 ? "You spotted it yourself. No battery used." : esc(m.c[j][0])}</small>${esc(m.c[j][1])}</div>`;
+const fwdMeters = () => { chatNow.meters.innerHTML = fwdBattery(fwd.battery) + fwdEar(fwd.trust); };
+const fwdLeft = m => playMix([0, 1, 2], fwd.night * 7 + fwd.i + 3).filter(j => !fwd.seen[j]); // the useful check mustn't always come first
+function fwdTray(checks, quiet) {
+  const m = fwdMsg(), left = fwdLeft(m), n = fwd.battery;
+  chatTray(checks ? `<div class="fwd-checks">${left.map(j => `<button data-act="fwdCheck" data-j="${j}" ${n ? "" : "disabled"}>${esc(m.c[j][0])}</button>`).join("")}</div><button class="fwd-look" data-act="fwdBack">Back to replies</button>`
+    : `<button class="fwd-look" data-act="fwdLook" ${n && left.length ? "" : "disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>${!left.length ? "You’ve checked everything" : n ? "Check it first" : "Battery too low to check"}</button>
+      <div class="fwd-replies">${FWD.replies.map(([k, t, x]) => `<button data-act="fwdSend" data-h="${k}"><b>${t}</b><small>${x}</small></button>`).join("")}</div>`, quiet);
+}
+function fwdDraw(first) {
+  const n = D.play.fwd.nights[fwd.night], m = fwdMsg();
+  if (chatNow?.game !== fwd || !chatNow.el.isConnected) {
+    chatOpen({title: "The Big Table", faces: Object.keys(FWD.people).slice(0, 3).map(fwdFace).join(""), cls: "fwd", day: n.n}); chatNow.game = fwd;
+    if (!Object.keys(saved.best).some(k => k.startsWith("play:fwd"))) chatNow.log.insertAdjacentHTML("beforeend", '<p class="chat-tip">Each check uses a bar of your battery. The hearts show how much the family listens to you.</p>');
+  }
+  chatSub(`Message ${fwd.i + 1} of ${n.m.length}`); fwdMeters(); if (!first) return fwdTray();
+  fwdTray(false, true); chatWait(fwdFace(m.who), `${FWD.people[m.who].n} is typing…`, 1100, () => { chatAdd(fwdBubble(m, true)); fwdTray(); });
+}
+ACT.fwdLook = () => { if (fwd && !fwd.done) fwdTray(true); };
+ACT.fwdBack = () => { if (fwd && !fwd.done) fwdTray(); };
+const fwdSee = (j, how) => { const m = fwdMsg(); fwd.seen[j] = how; if (m.c[j][3]) chatNow.log.querySelector(".fwd-spot")?.remove(); fwdMeters(); chatAdd(fwdNote(m, j)); fwdTray(); };
+ACT.fwdCheck = el => { const j = Number(el.dataset.j); if (!fwd || fwd.done || !fwd.battery || fwd.seen[j]) return; fwd.battery--; fwdSee(j, 1); };
+ACT.fwdSpot = el => { const j = Number(el.dataset.j); if (fwd && !fwd.done && !fwd.seen[j]) fwdSee(j, 2); };
 /* What the group says back. It depends on who sent it, what was true, and whether you had anything to show. */
 function fwdAnswer(m, o) {
   const p = FWD.people[m.who], bad = fwdBad(m.k);
@@ -104,15 +138,19 @@ ACT.fwdSend = el => {
   if (!fwd || fwd.done) return; const m = fwdMsg(), how = el.dataset.h, o = fwdReply(fwd, m, how), n = D.play.fwd.nights[fwd.night].m.length; fwd.done = true;
   const fresh = !(saved.tricks || []).includes(m.trick); if (fresh) { saved.tricks = [...(saved.tricks || []), m.trick]; store.set(saved); }
   const [name, x] = D.play.fwd.tricks[m.trick], mine = FWD_MINE[how], what = {true: "It was true", false: "It was false", old: "It was an old picture", open: "Nobody knew yet"}[m.k];
-  fwdShell(`${fwdBubble(m)}<div class="fwd-row me"><div class="fwd-bubble">${how === "alone" ? "<small>Only to " + esc(FWD.people[m.who].n) + "</small>" : ""}<p>${mine[how === "pass" ? m.k === "true" && o.proof ? "true" : "" : o.proof ? 1 : ""]}</p></div></div>
-      <div class="fwd-row">${fwdFace(m.who)}<div class="fwd-bubble" role="status"><b>${esc(FWD.people[m.who].n)}</b><p>${fwdAnswer(m, o)}</p></div></div>`,
-    `<div class="fwd-after"><h2>${what}</h2><p>${esc(m.end.replace(/^It was (true|false)\. /, ""))}</p>${fwdCrowd(o)}
+  const said = mine[how === "pass" ? m.k === "true" && o.proof ? "true" : "" : o.proof ? 1 : ""];
+  chatNow.log.querySelector(".fwd-spot")?.remove(); chatNow.tray.inert = true;
+  const sent = chatAdd(`<div class="fwd-row me"><div class="fwd-bubble">${how === "alone" ? "<small>Only to " + esc(FWD.people[m.who].n) + "</small>" : ""}<p>${said}</p>${fwdClock(1)}${chatTicks}</div></div>`);
+  const last = `<button class="btn primary" data-act="fwdNext">${fwd.i < n - 1 ? "Next message" : "Say good night"}</button>`, game = fwd;
+  const reply = () => { sent.classList.add("read"); chatWait(fwdFace(m.who), `${FWD.people[m.who].n} is typing…`, 1500, () => {
+    const back = chatAdd(`<div class="fwd-row">${fwdFace(m.who)}<div class="fwd-bubble"><b>${esc(FWD.people[m.who].n)}</b><p>${fwdAnswer(m, o)}</p>${fwdClock(3)}</div></div>`); fwdMeters();
+    const show = () => { if (fwd !== game || !back.isConnected) return; chatAdd(`<div class="fwd-after"><h2>${what}</h2><p>${esc(m.end.replace(/^It was (true|false)\. /, ""))}</p>${fwdCrowd(o)}
       <p class="fwd-count">${o.wrong ? `<b class="bad">About ${o.wrong} people</b> believed something that wasn’t so.` : ""}${o.right ? `<b class="good">About ${o.right} people</b> got news they could use.` : ""}${!o.wrong && !o.right ? "<b class='bad'>Nobody</b> got news they needed." : ""} ${o.trust > 0 ? "The family listens to you a little more." : o.trust < 0 ? "The family listens to you a little less." : ""}</p>
-      <div class="fwd-trick"><small>${fresh ? "New in your trick book" : "You’ve met this before"}</small><b>${esc(name)}</b>${esc(x)}</div></div>
-      <div class="btnrow pin-do"><button class="btn primary" data-act="fwdNext">${fwd.i < n - 1 ? "Next message" : "Say good night"}</button></div>`);
-  requestAnimationFrame(() => { const b = panel.querySelector(".fwd-row.me"); if (b) panel.scrollTop += b.getBoundingClientRect().top - panel.getBoundingClientRect().top - 12; });
+      <div class="fwd-trick"><small>${fresh ? "New in your trick book" : "You’ve met this before"}</small><b>${esc(name)}</b>${esc(x)}</div></div>`, back); chatTray(last); };
+    chatStill() ? show() : setTimeout(show, 900); }); };
+  chatStill() ? reply() : setTimeout(() => { if (fwd === game && sent.isConnected) reply(); }, 600);
 };
-ACT.fwdNext = () => { if (!fwd?.done) return; fwd.i++; fwd.done = false; fwd.seen = {}; fwd.last = null; fwd.i < D.play.fwd.nights[fwd.night].m.length ? fwdDraw(true) : fwdEnd(); };
+ACT.fwdNext = () => { if (!fwd?.done) return; fwd.i++; fwd.done = false; fwd.seen = {}; fwd.i < D.play.fwd.nights[fwd.night].m.length ? fwdDraw(true) : fwdEnd(); };
 function fwdEnd() {
   const s = fwd, night = D.play.fwd.nights[s.night], t = fwdTotals(s), won = fwdStars(s), stars = won.filter(Boolean).length, next = s.night + 1;
   playBest("play:fwd" + s.night, stars); playBest("play:forwarded", Math.max(...[0, 1, 2].map(i => saved.best["play:fwd" + i] || 0)));

@@ -44,6 +44,8 @@ with sync_playwright() as pw:
         assert p.locator(".find").count()>0
         p.click("#map-art")
         assert not p.locator(".find").count()
+        for hub in ("discover","quiz","passport"):
+            p.evaluate("m=>setMode(m)",hub); assert p.evaluate("(()=>{const m=document.querySelector('.brand .mark'),r=m.getBoundingClientRect();return !r.width||document.elementFromPoint(r.left+r.width/2,r.bottom-1)===m})()"),"the page covers the logo on "+hub
         p.evaluate("selectCountry('566',false)")
         pos=p.evaluate("panel.scrollTop=380; panel.scrollTop")
         p.click("#mapbtn")

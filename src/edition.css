@@ -8,7 +8,7 @@ button.brand{letter-spacing:-.025em}
 nav.primary button[aria-current=page]{color:var(--rust)}
 .main:has(.edition-head),.main.paper-open{position:relative}
 .main:is(:has(.edition-head),.paper-open)>.mapwrap{visibility:hidden}
-.main:is(:has(.edition-head),.paper-open)>.side{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none}
+.main:is(:has(.edition-head),.paper-open)>.side{position:absolute;inset:0;margin:0;border:0;border-radius:0;box-shadow:none}
 .main:has(.edition-head) :is(.grip,.viewcontrols,.toc,.crumb),.paper-open :is(.grip,.viewcontrols button:not(#focus-read)){display:none}
 .main.paper-open .viewcontrols{display:flex;justify-content:flex-end;padding:6px 16px;border-bottom:1px solid var(--rule)}
 .main.paper-open #focus-read{display:block;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:8px 16px;min-height:40px}

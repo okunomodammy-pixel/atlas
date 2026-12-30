@@ -26,3 +26,5 @@ One family group, three evenings of five messages. Checking costs battery, and t
 - Clues in pictures can be tapped for free, and the same clue is always available as an ordinary check.
 - Everything is invented: no real party, person, place or platform inside the messages.
 - To add a message: `{who, k, r, trick, t, c, end}`; `k` is `true`, `false`, `old` or `open`, `r` is how many people it could reach, and each check is `[label, finding, settles it, spot?]`.
+
+**The phone.** Forwarded Many Times is played on one full-screen chat (`chatOpen`, `chatAdd`, `chatWait`, `chatTray` in `src/forward.js`), so other chat games can use it. The header stays put, the log scrolls by itself, and the choices sit in a tray where the keyboard would be. People type before they answer. Tapping the chat hurries them up, and with reduced motion nobody waits. The score is worked out when you tap, never when the animation ends.
