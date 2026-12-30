@@ -17,7 +17,8 @@ HISTORY=(ROOT/'out/site/history.json').read_bytes()
 WORKER=(ROOT/'sw.js').read_text()
 versions={1:BASE,2:BASE.replace(b'"title":"Meet Nigeria again"',b'"title":"Meet Nigeria again - edition two"',1),3:BASE.replace(b'"title":"Meet Nigeria again"',b'"title":"Meet Nigeria again - edition three"',1)}
 versions[4]=versions[3]
-versions[0]=BASE.replace(b'atlasFresh',b'atlasOlder')
+versions[0]=BASE.replace(b'offlineState.applying=true;location.reload();',b'') # as before: it could not reload itself
+assert versions[0]!=BASE
 assert len({versions[1],versions[2],versions[3]})==3,'the test editions must differ from the real bundle'
 results=[]
 def check(name,ok,detail=''):
