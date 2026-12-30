@@ -98,7 +98,7 @@ with sync_playwright() as pw:
     shutil.copytree(os.path.join(A, "out", "site"), os.path.join(A, "out", "dist", "_site"), dirs_exist_ok=True)
     ctx, p, errors = app(b, url="http://127.0.0.1:8765/_site/index.html", hash="#thread/taken/1", extra=lambda r: r.abort())
     p.wait_for_function("document.querySelector('#banner').textContent.includes('need a connection')")
-    check("with no connection the thread still reads, and says what is missing", "Benin City" in p.inner_text(".find-hero")); ctx.close()
+    check("with no connection the thread still reads, and says what is missing", "Benin City" in p.inner_text(".pack-card")); ctx.close()
 
     for width, height, dark in ((360, 640, False), (390, 844, True), (820, 1100, False), (1280, 800, False)):
         ctx, p, errors = app(b, width, height, dark=dark)
