@@ -35,3 +35,6 @@ stays torn if you stop, and then deals its cards onto their real places. The sto
 All four threads are packs. In `threads.json` a thread's `pack` has its sachet (`foil`, `face`), its last card (`last`) and the two things it asks of every card (`ask`);
 each stop has a `sticker` (name, card colour, and sometimes a second sticker that joins it on the big card) and a `tell`, two short answers taken from the stop's own story.
 The stickers are in `src/stickers`: made by the atlas's owner with an image tool, cut out from a green sheet, one object each with a white edge. `build/dist.py` puts the ones in use into the page.
+
+`src/portraits` has the family and the six explorer pictures, made the same way. An explorer's saved record still holds one of the six old symbols, and `EXPLORER_FACES` turns it into a picture, so old backups open.
+The sticker book in the passport is worked out from `saved.threads` (`far` is the furthest card reached). `pack.chat` in `threads.json` holds the two family lines on each last card: opinions, not facts, and they leave the question open.

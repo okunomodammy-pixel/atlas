@@ -94,6 +94,16 @@
     "ask": [
      "The channel",
      "Who holds the microphone?"
+    ],
+    "chat": [
+     [
+      "Bayo",
+      "Nobody decides what I hear. I choose every video myself."
+     ],
+     [
+      "Teni",
+      "Uncle, the app chose ten and you picked one. But who would you trust to choose instead?"
+     ]
     ]
    }
   },
@@ -210,6 +220,16 @@
     "ask": [
      "The treasure",
      "The catch"
+    ],
+    "chat": [
+     [
+      "Bayo",
+      "Easy. Find oil, sell oil, sit down and relax."
+     ],
+     [
+      "Sade",
+      "And who sells you the petrol, Uncle? I’d build the power station before the party. But somebody has to pay for it first."
+     ]
     ]
    }
   },
@@ -309,6 +329,16 @@
     "ask": [
      "How it left",
      "Is it home?"
+    ],
+    "chat": [
+     [
+      "Bayo",
+      "Of course they keep it. I’ve had my neighbour’s ladder since 1998. It’s mine now."
+     ],
+     [
+      "Sade",
+      "Your neighbour asks for it every Christmas! But if somebody kept it safe all that time, do we owe them a thank you?"
+     ]
     ]
    }
   },
@@ -415,6 +445,16 @@
     "ask": [
      "What squeezes through",
      "The other way"
+    ],
+    "chat": [
+     [
+      "Bayo",
+      "There’s one road to my house and I’ve never needed another."
+     ],
+     [
+      "Mei",
+      "Until the day it floods. A spare route looks like a waste right up to that day. So who should pay for it?"
+     ]
     ]
    }
   }

@@ -5,7 +5,7 @@ FIND_ART.head = ["#7D5BA6", '<path fill="#fff6e2" d="M-8 15V7Q-14 1-11-7-7-15 2-
 const threadList = () => D.threads?.threads || [];
 const threadBy = id => threadList().find(t => t.id === id);
 const threadSaved = t => saved.threads?.[t.id] || {i: -1, done: false};
-const threadKeep = (t, i, done = false) => { saved.threads = {...saved.threads, [t.id]: {i, done: done || threadSaved(t).done}}; saved.threadNow = done ? "" : t.id; store.set(saved); };
+const threadKeep = (t, i, done = false) => { saved.threads = {...saved.threads, [t.id]: {i, far: Math.max(i, threadSaved(t).far ?? threadSaved(t).i), done: done || threadSaved(t).done}}; saved.threadNow = done ? "" : t.id; store.set(saved); };
 const threadActive = () => threadBy(saved.threadNow);
 /* A stop points at a story by its address. This finds the story and what the stop needs from it. */
 function threadStop(s) {

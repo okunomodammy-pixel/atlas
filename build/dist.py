@@ -17,6 +17,10 @@ s=open(f"{R}/src/index.html").read()
 s=s.replace("/* __JOURNEYS_CSS__ */", open(f"{R}/src/journeys.css").read())
 s=s.replace("/* __JOURNEYS_JS__ */", open(f"{R}/src/journeys.js").read())
 s=s.replace("/* __TODAY_CSS__ */", open(f"{R}/src/today.css").read())
+def portraits():
+    """The family and the explorers' pictures."""
+    import base64, glob, os
+    return ", ".join(f'"{os.path.basename(f)[:-5]}": "data:image/webp;base64,{base64.b64encode(open(f,"rb").read()).decode()}"' for f in sorted(glob.glob(f"{R}/src/portraits/*.webp")))
 def stickers():
     """Only the stickers a pack uses travel with the page."""
     import base64, json
@@ -37,7 +41,7 @@ s=s.replace("/* __LINKS_JS__ */", open(f"{R}/src/links.js").read())
 s=s.replace("/* __PLAY_CSS__ */", open(f"{R}/src/play.css").read()+open(f"{R}/src/forward.css").read()+open(f"{R}/src/gameart.css").read())
 s=s.replace("/* __PLAY_JS__ */", open(f"{R}/src/play.js").read()+open(f"{R}/src/forward.js").read()+open(f"{R}/src/gameart.js").read())
 s=s.replace("/* __FAMILY_CSS__ */", open(f"{R}/src/family.css").read())
-s=s.replace("/* __EXPLORERS_JS__ */", open(f"{R}/src/explorers.js").read())
+s=s.replace("/* __EXPLORERS_JS__ */", open(f"{R}/src/explorers.js").read().replace("/* __PORTRAITS__ */", portraits()))
 s=s.replace("/* __OFFLINE_JS__ */", open(f"{R}/src/offline.js").read())
 s=s.replace("/* __CONTENT_JS__ */", open(f"{R}/src/content.js").read())
 s=s.replace("/* __TRAILS_JS__ */", open(f"{R}/src/trails.js").read())

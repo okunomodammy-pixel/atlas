@@ -150,26 +150,15 @@ const filmScenes = [
 const filmTitle="Mummy Is Not in This Group";
 
 const familyCast={
-  Teni:["Teni","#f5b752","#7c4027"],
-  Bayo:["Uncle Bayo","#83c6b8","#603426"],
-  Prints:["Lagos Prints","#f29576","#8b4c32"],
-  Sade:["Aunty Sade","#f7a08a","#6f3a26"],
-  Mei:["Mei","#a8b7ea","#e0a477"],
-  Mum:["Mummy","#f29576","#8b4c32"]
+  Teni:["Teni","#7fc4b8","#7c4027"],
+  Bayo:["Uncle Bayo","#5b8fae","#603426"],
+  Prints:["Lagos Prints","#f3c56b","#8b4c32"],
+  Sade:["Aunty Sade","#f5b752","#6f3a26"],
+  Mei:["Mei","#f6c9a8","#e0a477"],
+  Mum:["Mummy","#3f7f8c","#8b4c32"]
 };
 function familyIcon(who) {
-  const [,bg,skin]=familyCast[who], uncle=who==="Bayo", mum=who==="Mum", sade=who==="Sade";
-  return `<svg class="family-icon" aria-hidden="true" viewBox="0 0 48 48">
-    <rect width="48" height="48" fill="${bg}"/>
-    ${who==="Prints" ? '<path fill="#382842" d="M14 7h20v9H14zM7 17h34v17H7z"/><path fill="#fff1d1" d="M14 26h20v15H14z"/><path stroke="#392146" stroke-width="2" d="M17 31h14m-14 5h10"/><circle cx="35" cy="21" r="2" fill="#75e6ca"/>' :
-    `<path fill="#282039" d="M3 50Q5 34 24 34T45 50"/><path fill="${skin}" d="M19 30h10v10l-5 5-5-5z"/>
-    ${who==="Teni"?'<g fill="#282039"><circle cx="12" cy="12" r="10"/><circle cx="36" cy="12" r="10"/><circle cx="24" cy="17" r="15"/></g>':who==="Mei"?'<rect x="8" y="5" width="32" height="32" rx="13" fill="#282039"/>':""}
-    <ellipse cx="24" cy="23" rx="13" ry="15" fill="${skin}"/>
-    ${uncle?'<path d="M10 18l2-12 18-4 9 10-3 4z" fill="#953e2f"/><path stroke="#ffc979" stroke-width="2" d="M11 13l25-3"/><path fill="#302330" d="M17 31q7-10 14 0l-7-1z"/>':mum||sade?`<path fill="${sade?"#0d6070":"#623167"}" d="M10 22L1 5l18 2L36 0l10 9-9 13-13-8z"/>${sade?'<path d="M9 15l28-5M14 8l24 0" stroke="#ffd081" stroke-width="2"/><circle cx="11" cy="29" r="2" fill="#ffd081"/><circle cx="37" cy="29" r="2" fill="#ffd081"/>':""}`:'<path fill="#282039" d="M10 23Q6 5 25 5Q42 6 38 22L29 12Q25 17 10 23"/>'}
-    <g fill="#211926"><ellipse cx="19" cy="24" rx="1.5" ry="2"/><ellipse cx="29" cy="24" rx="1.5" ry="2"/></g>
-    ${uncle||mum?'<g stroke="#ffd995" stroke-width="1.4" fill="none"><circle cx="18" cy="23" r="5"/><circle cx="30" cy="23" r="5"/><path d="M23 23h2"/></g>':""}
-    <path d="M20 32q4 3 8-1" stroke="#fff3d7" stroke-width="1.6" fill="none" stroke-linecap="round"/>`}
-    </svg>`;
+  return `<svg class="family-icon" aria-hidden="true" viewBox="0 0 48 48"><rect width="48" height="48" fill="${familyCast[who][1]}"/><image href="${PORTRAITS[who.toLowerCase()]}" x="1" y="4" width="46" height="46" preserveAspectRatio="xMidYMax"/></svg>`;
 }
 function filmChat(lines) {
   return lines.map(([who,line])=>`<div class="film-line" data-speaker="${who}">${familyIcon(who)}<div><b>${familyCast[who][0]}</b><p>${esc(line)}</p></div></div>`).join("");

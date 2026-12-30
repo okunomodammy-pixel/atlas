@@ -1,7 +1,12 @@
 /* One atomic local save contains all explorers and a compatibility view of the active one. */
 let explorerBook = null;
 let pendingExplorerImport = null;
+/* Saves keep the symbol, so old backups still open. The picture is what people see. */
 const EXPLORER_ICONS = ["🧭", "🌍", "🌊", "⛰️", "🌿", "☀️"];
+const PORTRAITS = {/* __PORTRAITS__ */};
+const EXPLORER_FACES = [["octopus", "Octopus", "#1c7d8c"], ["parrot", "Grey parrot", "#f0bf4c"], ["penguin", "African penguin", "#5f9fc4"], ["leopard", "Snow leopard", "#5b4a86"], ["pangolin", "Pangolin", "#e0a05a"], ["giraffe", "Giraffe", "#34477f"]];
+const explorerFace = icon => { const [n, , g] = EXPLORER_FACES[Math.max(0, EXPLORER_ICONS.indexOf(icon))]; return `<span class="explorer-face" style="--g:${g}" aria-hidden="true"><img src="${PORTRAITS[n]}" alt="" draggable="false"></span>`; };
+const explorerFaces = (name, now) => EXPLORER_ICONS.map((icon, i) => `<label><input type="radio" name="${name}" value="${icon}" ${icon === now ? "checked" : ""}>${explorerFace(icon)}<span class="sr-only">${EXPLORER_FACES[i][1]}</span></label>`).join("");
 function plainObject(value) { return !!value && typeof value === "object" && !Array.isArray(value); }
 function checkSafeJSON(value, depth=0, count={n:0}) {
   if (++count.n > 80000 || depth > 24) throw new Error("This backup is too complex.");
@@ -30,7 +35,7 @@ function cleanExplorerData(value) {
   for (const key of ["found","landed","times","sea"]) if (data[key] != null && (!Array.isArray(data[key]) || data[key].length>400 || data[key].some(x=>typeof x!=="string"))) throw new Error("Invalid globe record.");
   if (data.kin != null && (!Array.isArray(data.kin) || data.kin.length>900 || data.kin.some(x=>typeof x!=="string" || x.length>20))) throw new Error("Invalid family record.");
   if (data.packs != null && (!Array.isArray(data.packs) || data.packs.length > 50 || data.packs.some(x=>typeof x!=="string" || x.length > 40))) throw new Error("Invalid pack record.");
-  if (data.threads != null && (!plainObject(data.threads) || Object.values(data.threads).some(v=>!plainObject(v) || !Number.isInteger(v.i) || v.i<-1 || v.i>20 || typeof v.done!=="boolean"))) throw new Error("Invalid thread record.");
+  if (data.threads != null && (!plainObject(data.threads) || Object.values(data.threads).some(v=>!plainObject(v) || !Number.isInteger(v.i) || v.i<-1 || v.i>20 || (v.far!=null && !(Number.isInteger(v.far) && v.far>=-1 && v.far<=20)) || typeof v.done!=="boolean"))) throw new Error("Invalid thread record.");
   if (data.threadNow != null && typeof data.threadNow!=="string") throw new Error("Invalid thread record.");
   if (data.timeq != null && (!plainObject(data.timeq) || Object.values(data.timeq).some(v=>![0,1,2,3].includes(v)))) throw new Error("Invalid time record.");
   if (data.race != null && (!plainObject(data.race) || Object.values(data.race).some(v=>![0,1,2].includes(v)))) throw new Error("Invalid AI race record.");
@@ -120,9 +125,10 @@ function explorerSheet(message="") {
   o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="explorer-title"><h2 id="explorer-title">Your explorers</h2>
     <p>Separate journeys, notes and reviews on one device. These are local profiles, not private accounts; anyone using this browser can switch.</p>
     ${message ? `<p class="note" role="status">${esc(message)}</p>` : ""}
-    <div class="explorer-list">${(explorerBook?.profiles || []).map(p=>`<button class="explorer-choice" data-explorer-switch="${p.id}" ${p.id===explorerBook.active?'aria-current="true"':""}><span class="explorer-icon" aria-hidden="true">${p.icon}</span><span><b>${esc(p.name)}${p.id===explorerBook.active?" · current":""}</b><small>${esc(explorerSummary(p.id===explorerBook.active?saved:p.data))}</small></span></button>`).join("")}</div>
+    <div class="explorer-list">${(explorerBook?.profiles || []).map(p=>`<button class="explorer-choice" data-explorer-switch="${p.id}" ${p.id===explorerBook.active?'aria-current="true"':""}>${explorerFace(p.icon)}<span><b>${esc(p.name)}${p.id===explorerBook.active?" · current":""}</b><small>${esc(explorerSummary(p.id===explorerBook.active?saved:p.data))}</small></span></button>`).join("")}</div>
     ${current ? `<form id="explorer-rename"><label for="explorer-name">Current explorer's name</label><div class="explorer-form"><input id="explorer-name" name="name" value="${esc(current.name)}" maxlength="40" required><button class="btn" type="submit">Rename</button></div></form>` : ""}
-    <details class="journey-detail"><summary>Add an explorer</summary><form id="explorer-create"><label for="new-explorer-name">Name or nickname</label><input id="new-explorer-name" name="name" maxlength="40" required placeholder="A name just for this device"><label for="new-explorer-icon">Choose a symbol</label><select id="new-explorer-icon" name="icon">${EXPLORER_ICONS.map(icon=>`<option>${icon}</option>`).join("")}</select><button class="btn primary" type="submit">Create explorer</button></form></details>
+    ${current ? `<form id="explorer-face"><fieldset class="explorer-pick"><legend>Your picture</legend>${explorerFaces("face", current.icon)}</fieldset></form>` : ""}
+    <details class="journey-detail"><summary>Add an explorer</summary><form id="explorer-create"><label for="new-explorer-name">Name or nickname</label><input id="new-explorer-name" name="name" maxlength="40" required placeholder="A name just for this device"><fieldset class="explorer-pick"><legend>Choose a picture</legend>${explorerFaces("icon", EXPLORER_ICONS[1])}</fieldset><button class="btn primary" type="submit">Create explorer</button></form></details>
     <h3>Keep a copy</h3><p>Backups contain progress and personal notes. Download a file you can restore here or on another device.</p>
     <div class="btnrow"><button class="btn" data-backup="current">Download my backup</button><button class="btn" data-backup="all">Back up all explorers</button></div>
     <label for="explorer-import">Restore a backup</label><input id="explorer-import" type="file" accept="application/json,.json"><p class="src">Restore adds new explorers and keeps your existing ones. Maximum file size: 2 MB.</p>
@@ -133,6 +139,10 @@ function explorerSheet(message="") {
     e.preventDefault();const name=rename.elements.name.value.trim();if(!name)return;
     const book=JSON.parse(JSON.stringify(explorerBook));book.profiles.find(p=>p.id===book.active).name=name;
     if(writeExplorerBook(book,saved))explorerSheet("Name saved.");
+  };
+  const face=o.querySelector("#explorer-face"); if(face)face.onchange=e=>{
+    const book=JSON.parse(JSON.stringify(explorerBook));book.profiles.find(p=>p.id===book.active).icon=e.target.value;
+    if(writeExplorerBook(book,saved)){o.querySelector(".explorer-choice[aria-current] .explorer-face").outerHTML=explorerFace(e.target.value);if(S.mode==="passport")MODES.passport();}
   };
   o.querySelector("#explorer-create").onsubmit=e=>{
     e.preventDefault();const form=e.currentTarget,name=form.elements.name.value.trim();if(!name)return;

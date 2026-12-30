@@ -102,11 +102,11 @@ MODES.passport=()=>{
   const list=savedRefs().map(storyBy),passed=COURSE_IDS.filter(k=>saved.checks[k]!=null).length;
   setPanel(`<div class="edition-hub">
     ${editionTitle("Explorer · "+esc(activeExplorer()?.name||"My explorer"),"My","passport.")}
-    <section class="passport-cover"><small>Mental Map Atlas</small>
+    <section class="passport-cover"><button class="passport-me" data-act="profileDesk" aria-label="Change your picture">${explorerFace(activeExplorer()?.icon)}</button><small>Mental Map Atlas</small>
     <b>${countries.length} <i>of ${UNKEYS().length}</i></b>countries opened
     <p>${passed} lesson checks passed · ${stamps.length} stamps</p>
     <button class="btn" data-act="profileDesk">Profiles & backups</button></section>
-    ${reviewCard()}
+    ${stickerBook()}${reviewCard()}
     <h3>Saved stories</h3>${list.length?libraryList(list):"<p>Bookmark a story in Discover to keep it here.</p>"}
     <button class="btn" data-mode-go="discover">Browse Discover →</button>
     ${filmCount()?`<h3>My family film</h3>${filmInvite()}`:""}

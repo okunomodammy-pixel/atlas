@@ -128,6 +128,7 @@ threadShow = function (t, i) {
 const packEnd = threadEnd;
 threadEnd = function (t) { packClear(); packEnd(t); if (!packIs(t)) return;
   const think = panel.querySelector(".thread-think"); think.classList.add("pack-last"); think.insertAdjacentHTML("afterbegin", `<div class="pack-pic">${packStick(t.pack.last)}</div>`); packThumbs(t, t.stops.length); think.querySelector("small").textContent = `Card ${t.stops.length + 1} of ${t.stops.length + 1} · Something to argue about`;
+  think.querySelector("p").insertAdjacentHTML("afterend", `<div class="pack-chat">${filmChat(t.pack.chat)}</div>`);
   panel.querySelector(".eyebrow").before(think);
   panel.querySelector(".lede").insertAdjacentHTML("afterend", `<h3>${["", "", "", "All three", "All four", "All five", "All six"][t.stops.length]}, side by side</h3><p class="pack-key">${esc(t.pack.ask[0])}, and then: ${esc(t.pack.ask[1][0].toLowerCase() + t.pack.ask[1].slice(1))}</p><ul class="pack-rows">${t.stops.map((s, i) => { const o = threadStop(s); return `<li><button data-act="threadOpen" data-t="${t.id}" data-i="${i}"><span class="pack-thumb">${packStick(s.sticker)}</span><span><b>${esc(o.short)}</b><span>${esc(s.tell[0])}</span><span class="pack-is">${s.mark ? packHome(s) : ""}${esc(s.tell[1])}</span></span></button></li>`; }).join("")}</ul>`); };
 /* The row of stops becomes the hand you hold: pictures for the cards you have met, backs for the rest. */
@@ -144,3 +145,12 @@ function packCard(t, i) {
 }
 const packAll = threadAll; threadAll = function () { packClear(); packAll(); }; ACT.threadAll = threadAll;
 const packMode = setMode; setMode = function (m, silent) { packClear(); return packMode(m, silent); };
+
+/* The sticker book in the passport: a card you have met leaves its sticker, and the shapes that are left are ways in. */
+const packGot = (t, i) => { const r = threadSaved(t); return r.done || i <= (r.far ?? r.i) && i < t.stops.length; };
+function stickerBook() {
+  const packs = threadList().filter(packIs), all = packs.reduce((n, t) => n + t.stops.length + 1, 0), got = packs.reduce((n, t) => n + [...t.stops, 0].filter((_, i) => packGot(t, i)).length, 0);
+  return `<h3>My stickers</h3><p>${got === all ? `All ${all} found.` : `${got} of ${all} found. Tap a shape to go looking for it.`}</p><div class="sticker-book">${packs.map(t => `<section style="--g:${t.pack.foil || t.c}"><h4>${esc(t.t)}</h4><div>${[...t.stops.map(s => s.sticker), t.pack.last].map(([n], i) => {
+    const on = packGot(t, i), name = i < t.stops.length ? threadStop(t.stops[i]).short : "the last card";
+    return `<button class="${on ? "got" : ""}" data-act="${on ? "threadOpen" : "threadIntro"}" data-t="${t.id}" data-i="${i}" aria-label="${on ? esc(name) : "Not found yet"}"><img src="${STICKERS[n]}" alt="" draggable="false"></button>`; }).join("")}</div></section>`).join("")}</div>`;
+}
