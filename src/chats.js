@@ -45,7 +45,7 @@ const talkRest = async ms => { const s = talk; if (!talkFast(s) && !chatStill())
 const talkDown = () => { const l = chatNow.log; l.scrollTo({top: l.scrollHeight, behavior: chatStill() || talkFast(talk) ? "auto" : "smooth"}); };
 const talkIdle = () => { const {cut} = talk; chatTray(cut ? `<button class="talk-cut" data-act="talkCut"><span>${esc(cut.cut)}</span>${talkSend}</button>${chatStill() ? '<button class="talk-more" data-act="talkMore">Keep reading</button>' : ""}` : '<p class="talk-idle" aria-hidden="true">Message</p>'); };
 const talkSend = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>';
-const talkClock = s => { s.mins++; return `<time>${Math.floor(s.mins / 60)}:${String(s.mins % 60).padStart(2, "0")}</time>`; };
+const talkClock = (s, on) => { if (!on) s.mins++; return `<time>${Math.floor(s.mins / 60)}:${String(s.mins % 60).padStart(2, "0")}</time>`; };
 const talkFill = t => t.replace(/\{(\w+)\}/g, (_, k) => talk.text[k] ?? "");
 function talkDo(s, d, line) { if (!d) return; s.heat = Math.max(-2, s.heat + (d.heat || 0)); s.deep += d.deep || 0; if (d.heat > 0) s.text.worst = line; if (d.f) s.has.add(d.f); }
 
@@ -60,8 +60,9 @@ async function talkInput(kind, wait) {
   s.at = (s.at || 0) + 1; return v;
 }
 const talkAsk = (html, wake) => new Promise(r => { chatTray(html); talk.wake = v => { talk.wake = null; r(v); }; talkDown(); wake?.(); });
-async function talkMine(line, extra = "") {
+async function talkMine(line, extra = "", mark) {
   const s = talk; talkIdle(); const el = chatAdd(`<div class="fwd-row me"><div class="fwd-bubble">${extra}<p>${esc(line)}</p>${talkClock(s)}${chatTicks}</div></div>`); talkDown(); s.prev = ""; await talkRest(650); el.classList.add("read"); await talkRest(350);
+  if (mark) { el.querySelector(".fwd-bubble").insertAdjacentHTML("beforeend", `<span class="talk-mark" role="img" aria-label="They reacted: ${mark}">${mark}</span>`); await talkRest(400); }
 }
 /* What you do out of turn: butt in, or answer a private message. */
 async function talkAside() {
@@ -106,18 +107,35 @@ async function talkPlay(steps) {
     else if (x.left) { chatAdd(`<p class="chat-day">${esc(talkName(x.left))} left</p>`); s.prev = ""; talkSub("Remi, Zainab, Chidi, Ike, you"); s.n++; }
     else if (x.road) s.has.add("r-" + talkRank({...s.tally, [s.way[0]]: (s.tally[s.way[0]] || 0) + .5})[0]);
     else if (x.ask) await talkChoose(x);
+    else if (x.land) await talkLand(x);
+    else if (x.mood) s.low = x.mood === "low";
+    else if (x.hes) await talkHes(x.hes);
     else if (x.guess) await talkGuess();
     else if (x.state) await talkState();
     else if (x.finish) return talkFinish();
   }
 }
+/* Somebody starts to type, and stops. */
+async function talkHes(w) {
+  const s = talk; if (talkFast(s) || chatStill()) return; const was = chatNow.line;
+  await talkRest(500); await new Promise(r => chatWait(talkFace(w), `${talkName(w)} is typing…`, 1500, r)); talkLive(s); chatSub(was); await talkRest(s.low ? 1500 : 800);
+}
+/* The same idea as a picture, a sum or a story, for as long as somebody wants another one. */
+async function talkLand(x) {
+  const s = talk, left = s.way.flatMap(w => x.o.map((o, i) => ({...o, i})).filter(o => o.v === w)); s.cut = null;
+  for (let first = true;; first = false) {
+    const i = await talkTurn("l", `<div class="talk-say">${left.map(o => `<button data-act="talkPick" data-i="${o.i}">${esc(o.t)}</button>`).join("")}<button data-act="talkPick" data-i="-1" class="go">${esc(x.done)}</button></div>`);
+    const o = x.o[i]; await talkMine(o ? o.t : x.done); if (!o) return talkPlay(x.after);
+    left.splice(left.findIndex(q => q.i === i), 1); s.tally[o.v] = (s.tally[o.v] || 0) + 1; await talkPlay(o.r); if (!left.length) return talkPlay(x.after);
+  }
+}
 async function talkSay(x) {
   const s = talk, on = s.prev === x.w, text = talkFill(x.t);
   if (!talkFast(s) && !chatStill()) {
-    await talkRest(on ? 200 : 420); const was = chatNow.line; await new Promise(r => chatWait(talkFace(x.w), `${talkName(x.w)} is typing…`, Math.min(2600, 600 + text.length * 16), r)); talkLive(s); chatSub(was);
+    await talkRest(on ? 200 : 420); const was = chatNow.line; await new Promise(r => chatWait(talkFace(x.w), `${talkName(x.w)} is typing…`, (s.low ? 1.35 : 1) * Math.min(2400, (on ? 380 : 620) + text.length * 15), r)); talkLive(s); chatSub(was);
   }
-  chatAdd(`<div class="fwd-row ${on ? "on" : ""}">${talkFace(x.w)}<div class="fwd-bubble">${on ? "" : `<b class="who-${x.w}">${esc(talkName(x.w))}</b>`}${x.chart ? talkChart() : x.map ? talkMap(s.state, true) : ""}<p>${esc(text)}</p>${talkClock(s)}${x.s ? `<button class="talk-src" data-act="talkSrc" data-s="${x.s}" aria-expanded="false">Where’s that from?</button>` : ""}</div></div>`);
-  s.prev = s.last = x.w; s.lastText = text; s.n++; await talkRest(Math.min(3000, 450 + text.length * 21));
+  chatAdd(`<div class="fwd-row ${on ? "on" : ""}">${talkFace(x.w)}<div class="fwd-bubble">${on ? "" : `<b class="who-${x.w}">${esc(talkName(x.w))}</b>`}${x.chart ? talkChart() : x.map ? talkMap(s.state, true) : ""}<p>${esc(text)}</p>${talkClock(s, on)}${x.s ? `<button class="talk-src" data-act="talkSrc" data-s="${x.s}" aria-expanded="false">Where’s that from?</button>` : ""}</div></div>`);
+  s.prev = s.last = x.w; s.lastText = text; s.n++; await talkRest((s.low ? 1.35 : 1) * Math.min(3000, 380 + text.length * 21));
 }
 async function talkChoose(x) {
   const s = talk, list = talkOffer(x.o, s.way, s.has); s.cut = null; let i;
@@ -128,7 +146,7 @@ async function talkChoose(x) {
   }
   const o = x.o[i]; if (!o) { talkSave(s.id, {...talkRec(s.id), log: []}); return fwdHome(); }
   if (x.ask === "open") s.said = i; if (o.v) s.tally[o.v] = (s.tally[o.v] || 0) + 1; talkDo(s, o.do, o.t);
-  s.prev = ""; talkIdle(); if (o.quiet || o.t.startsWith("Message him")) await talkRest(1200); else await talkMine(o.t);
+  s.prev = ""; talkIdle(); if (o.quiet || o.t.startsWith("Message him")) await talkRest(1200); else await talkMine(o.t, "", o.e);
   await talkPlay(o.r);
 }
 /* An answer is written down. Opening a private message instead is not an answer: talkAside writes that down itself. */
@@ -165,8 +183,8 @@ async function talkFinish() {
   const rec = talkRec(s.id), ends = [...new Set([...(rec.ends || []), end])], all = Object.keys(c.ends).length, more = c.more && storyBy(c.more);
   s.end = end; talkSeen.add(s.id); if (!c.private) saved.talk = Object.fromEntries(TALK.ways.map(w => [w, Math.min(20, Math.round((saved.talk?.[w] || 0) / 2) + (s.tally[w] || 0))]));
   talkSave(s.id, {v: c.v, ends, end, said: s.said ?? 0});
-  chatAdd(`<section class="fwd-after talk-end"><h2>${esc(e.n)}</h2><p>${esc(e.x)}</p><p><b>${esc(e.ask)}</b></p><small>${c.private ? "This chat can end three ways. If this one is close to you, you don’t have to explain yourself to anybody tonight. Find one person who has kept a secret well before." : ends.length === all ? "You’ve seen all three ways this can end." : `This chat can end three ways. You’ve seen ${ends.length === 1 ? "one" : "two"}.`}</small></section>${more ? `<ul class="today-list">${storyRow(more, false)}</ul>` : ""}`);
-  chatTray('<div class="talk-say two"><button data-act="talkOpen" data-id="' + s.id + '">Talk to them again</button><button data-act="talkBack" class="go">Back to the chats</button></div>'); talkDown();
+  chatAdd(`<section class="fwd-after talk-end"><h2>${esc(e.n)}</h2><p>${esc(e.x)}</p><h3>True, whoever you agree with</h3><ul>${c.facts.map(([t, k]) => `<li>${esc(t)}${k ? ` <button class="talk-src" data-act="talkSrc" data-s="${k}" aria-expanded="false">Where’s that from?</button>` : ""}</li>`).join("")}</ul><h3>Still up for argument</h3><p>${esc(c.still)}</p><p class="talk-q">${esc(e.ask)}</p><small>${c.private ? "This chat can end three ways. If this one is close to you, you don’t have to explain yourself to anybody tonight. Find one person who has kept a secret well before." : ends.length === all ? "You’ve seen all three ways this can end." : `This chat can end three ways. You’ve seen ${ends.length === 1 ? "one" : "two"}.`}</small></section>${more ? `<ul class="today-list">${storyRow(more, false)}</ul>` : ""}`);
+  chatTray('<div class="talk-say two"><button data-act="talkOpen" data-id="' + s.id + '">Talk to them again</button><button data-act="talkBack" class="go">Back to the chats</button></div>'); const card = chatNow.log.querySelector(".talk-end"); chatNow.log.scrollTo({top: card.offsetTop - 12});
 }
 
 /* ---------- what you tap ---------- */
