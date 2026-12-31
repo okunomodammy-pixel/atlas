@@ -86,6 +86,8 @@ async function talkDM(who, steps) {
 }
 /* Before a screen changes. With less motion nothing is timed, so it waits for a tap: otherwise the last words would vanish unread. */
 async function talkTurnPage() { const s = talk; if (!chatStill() || talkFast(s)) return talkRest(2400); s.cut = null; await talkAsk('<button class="btn primary talk-on" data-act="talkMore">Carry on</button>'); talkLive(s); }
+/* After something painful, nobody talks over it: the family waits until you're ready. */
+async function talkPause() { const s = talk; if (talkFast(s)) return; s.cut = null; await talkAsk('<button class="btn primary talk-on" data-act="talkMore">Carry on</button>'); talkLive(s); }
 async function talkScene(x) {
   const s = talk, {log, el} = chatNow; await talkTurnPage(); s.cut = null; s.prev = ""; if (x.at) s.mins = x.at[0] * 60 + x.at[1];
   chatFree(); log.innerHTML = `<p class="chat-day">${esc(x.day)}</p>`; el.classList.toggle("dm", !!x.dm); el.querySelector(".fwd-crew").innerHTML = x.faces.map(talkFace).join(""); el.querySelector(".chat-head > b").firstChild.data = x.n; talkSub(x.sub); talkIdle(); await talkRest(900);
@@ -112,20 +114,38 @@ async function talkPlay(steps) {
     else if (x.say) await talkWrite(x);
     else if (x.mood) s.low = x.mood === "low";
     else if (x.hes) await talkHes(x.hes);
+    else if (x.rest) await talkPause();
     else if (x.guess) await talkGuess();
     else if (x.state) await talkState();
     else if (x.finish) return talkFinish();
   }
 }
-/* A real question, with no right answer and nothing riding on it. Your words stay on this phone, and the family can't pretend to have understood them. */
+/* A real question, with no right answer and nothing riding on it. Your words stay on this phone. */
 const talkTold = key => saved.told?.[key] || "";
 const talkQuestion = key => { const [id, k] = key.split("."), c = D.chats[id]; return c?.steps.find(x => x.say === k)?.q || c?.ends[k]?.ask; };
+/* They answer what you wrote about, if it's something they know; if not, they say what they always said. Anything that sounds painful comes first, and is never joked about. A word in another sense (light rain, light-skinned) or a kind word about a place is not a complaint. */
+const TALK_ASIDE = /\b(?:(?:in|bring|brought|came|comes?) (?:the |to )?light (?:of|to)|light[- ]?(?:skinned|skin|blue|green|brown|weight|hearted)|light(?: of my life| sleeper)|traffic lights? (?:colou?rs?|jokes?)|work (?:friends?|mates?|colleagues?)|rent boy|glo up|(?:drank|drink|drinking|drunk) water|(?:eat|eating|something|pack|travel|keep it) light|light (?:rain|sleep|food|meal|dinner|lunch|breakfast|jacket|traffic|everything)|wifi password|water (?:my|the|his|her|our) (?:plants?|garden|flowers|lawn)|(?:doesn.?t|don.?t|dont|not|never|does|to|only|nothing) works?(?: like that)?|(?:is|are|was|it) work(?:ing|s)?)\b/g;
+const TALK_FIGURE = /\b(?:(?:traffic|light|heat|network|fuel|queue|noise|situation|prices?|stress|rent|it|joke|that) (?:\w+ )?(?:is |was |has )?(?:killing|killed|kills) (?:me|us)|(?:phone|battery|network|laptop|car|signal|line|data)(?: and \w+)? (?:just |always |has |is |was )?(?:died|dies|dead)|dying (?:to|of laughter|of boredom|for a)|killing it|kill for|(?:i.?d|would) (?:die|kill) for|dead tired|war of words|beats? me|missing (?:drain|cover|road)s?|dead (?:end|sea|fish|bulbs?|batter(?:y|ies)|rats?|line)s?|missing (?:teachers?|books?|chairs?|signs?|street ?lights?|money)|(?:transformer|cable|fuse|bulb|wire|generator|gen)(?: \w+)? (?:got |was |has |is )?burnt|(?:app|site|website|bank app|portal|server)s? (?:always |keeps? |just )?crash(?:es|ing|ed)?|(?:scared|afraid) of (?:heights|spiders|what|the price|prices)|i.?m (?:dying|dead)(?= *(?:$|lol|😂|🤣))|crying (?:laughing|with laughter)|heart attack)\b/g;
+const TALK_KIND = /\b(?:lovely|beautiful|amazing|nice|love|great|good|fine|perfect|happy|wonderful|excellent|enjoy|brilliant|the best)\b/, TALK_BUT = /\b(?:no|not|never|nobody|none|nothing|but|need|want|wish|should|would|could|if|used|lack|gone?|goes|off|bad|only|too|why|when|until|except|without|costs?|expensive|\w+n[’']?t)\b/, TALK_NOWT = /^(?:idk|dunno|nothing(?: really| much)?|none|no idea|not sure.*|i (?:don[’']?t|do not) (?:really )?know(?: tbh| really)?|(?:i )?can[’']?t think of (?:anything|one)|no|nah|n\/?a|pass|skip)[.! ]*$/;
+/* The family only plays when it's plainly an everyday complaint. If it's about a person, or about you, it may be a hurt in ordinary words ("I sleep at the bus stop"), and no list of words will ever catch them all: so they stay gentle. */
+const TALK_SAFE = /\b(?:my (?:rent|network|data|phone|internet|wi-?fi|signal|battery|salary|pay|area|street|road|estate|city|town|village|state|country|side|place|house|flat|compound|hostel|school|class|office|neighbou?r(?:'s)?|landlord(?:'s)?|whole life|people)|my (?:\w+ )?\w+ (?:says?|said|thinks|complains|told me|keeps saying)|(?:since|when|before) i was (?:born|small|little|a (?:child|kid))|i (?:love|like|hate|think|guess|swear|mean|pay|buy|spend|can.?t (?:find|afford|get)|don.?t (?:know|understand|get) (?:why|how|who|what|where))|(?:tell|ask|show|charge|give|stop|bill)s? me|people)\b/g;
+const TALK_CLOSE = /\b(?:i|i'?m|i'?ve|i'?d|me|my|mine|myself|he|she|him|her|his|hers|he'?s|she'?s|mum|mom|mama|mummy|dad|papa|daddy|father|mother|brother|sister|cousin|uncle|aunt|aunty|auntie|wife|husband|son|daughter|baby|babies|child|children|kid|kids|girls?|boys?|friend|friends|grandma|grandpa|widow|gone now|never came back|never (?:returned|came home)|with people|people (?:on|in|inside)|soldiers?|famil(?:y|ies)|classmates?|neighbou?rs? (?:is|was|were|are) (?:gone|taken))\b/;
+function talkHear(x, t) {
+  const said = norm(t).replace(/’/g, "'").replace(TALK_FIGURE, m => m.replace(/\b(?:kill\w*|die[sd]?|dying|dead|war|beats?|missing|scared|afraid|burnt|crash\w*|crying|attack)\b/g, "")), plain = said.replace(TALK_ASIDE, " "), hear = x.hear || [];
+  const find = (h, w) => { const m = h.m && w.match(new RegExp(`(?<![a-z0-9])(?:${h.m})(?![a-z0-9])`)); return m ? m.index : -1; };
+  const grave = hear.find(h => (h.k === "self" || h.k === "heavy") && find(h, said) >= 0); if (grave) return grave.r;
+  if (hear.length && TALK_NOWT.test(said.trim())) return x.no;
+  const all = hear.map((h, i) => ({h, i, at: h.k === "self" || h.k === "heavy" ? -1 : find(h, plain)})).filter(q => q.at >= 0).sort((a, b) => a.at - b.at || a.i - b.i);
+  if (all.length && TALK_KIND.test(said) && !TALK_BUT.test(said)) return hear.find(h => h.k === "good").r;
+  if (TALK_CLOSE.test(plain.replace(TALK_SAFE, " "))) return x.r;
+  return all.length ? all[0].h.r : x.r;
+}
 const talkBox = (key, ph, label) => `<div class="talk-box"><textarea aria-label="${esc(label)}" rows="2" maxlength="280" placeholder="${esc(ph)}">${esc(talkTold(key))}</textarea></div>`;
 function talkTell(key, box) { const t = box.value.replace(/\s+/g, " ").trim(); if (!t) { box.focus(); return ""; } saved.told = {...saved.told, [key]: t}; store.set(saved); return t; }
 async function talkWrite(x) {
   const s = talk, key = `${s.id}.${x.say}`; s.cut = null;
   const v = await talkTurn("w", `<div class="talk-write">${talkBox(key, x.ph, x.q)}<div class="talk-say two"><button data-act="talkPick" data-i="0">Not now</button><button class="go" data-act="talkSend" data-k="${key}">Send</button></div><small>This stays on your phone unless you share it.</small></div>`), t = v && talkTold(key);
-  if (t) { await talkMine(t); await talkPlay(x.r); } else { talkIdle(); await talkPlay(x.no); }
+  if (t) { await talkMine(t); const r = talkHear(x, t); if (r.some(m => m.rest)) s.has.add("grave"); await talkPlay(r); } else { talkIdle(); await talkPlay(x.no); }
 }
 ACT.talkSend = el => { if (talkTell(el.dataset.k, chatNow.tray.querySelector("textarea"))) talkWake(1); };
 /* The question at the end can be answered too, and answered differently next year. */
