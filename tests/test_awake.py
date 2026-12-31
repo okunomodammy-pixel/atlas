@@ -147,6 +147,13 @@ with sync_playwright() as pw:
             m = p.evaluate("""()=>{const r=e=>e.getBoundingClientRect(),v=document.querySelector('.sky-view'),small=[...v.querySelectorAll('button,a')].filter(e=>r(e).width&&!e.closest('.sky-pins')&&(r(e).height<43.5||r(e).width<43.5)).map(e=>e.innerText),W=innerWidth,wide=[...v.querySelectorAll('.sky-words *,.sky-card *,.sky-marks b,.sky-key *,.sky-shift *')].filter(e=>r(e).width&&(r(e).right>W+1||r(e).left<-1)).map(e=>e.innerText),b=[...v.querySelectorAll('.sky-words p,.sky-card,.sky-day,.sky-shift')].map(r),hit=b.some((a,i)=>b.some((c,j)=>j>i&&a.bottom>c.top+1&&c.bottom>a.top+1&&a.right>c.left+1&&c.right>a.left+1)),over=document.documentElement.scrollWidth>W,tags=[...v.querySelectorAll('.sky-marks b')].map(r),clash=tags.some((a,i)=>tags.some((c,j)=>j>i&&a.right>c.left&&c.right>a.left));return{small,wide,hit,over,clash,globe:sky.size,reach:v.scrollHeight<=v.closest('#panel').scrollHeight+1&&(v.scrollHeight<=innerHeight+1||getComputedStyle(v.closest('#panel')).overflowY!=='hidden')}}""")
             check(f"fits {w}x{h} at {at[:10]}", not (m["small"] or m["wide"] or m["hit"] or m["over"] or m["clash"]) and m["globe"] >= 180 and m["reach"] and not errors, [m, errors]); ctx.close()
 
+    # Phones draw letters at different widths; the names under the day must never touch.
+    for font in ("DejaVu Sans", "Liberation Sans", "monospace"):
+        for w in (320, 390):
+            ctx, p, errors = app(browser, "2027-02-13T18:05:00Z", w, 760, people=[HOU, TYO]); p.evaluate("f=>{document.documentElement.style.setProperty('--sans',f);skyRibbon()}", f"'{font}', sans-serif" if font != "monospace" else font)
+            m = p.evaluate("(()=>{const t=[...document.querySelectorAll('.sky-marks b')].map(e=>e.getBoundingClientRect());return [t.length, t.some((a,i)=>t.some((c,j)=>j>i&&a.right>c.left&&c.right>a.left)), t.some(a=>a.left<-1||a.right>innerWidth+1)]})()")
+            check(f"names keep apart in {font} at {w}", m[0] >= 2 and not m[1] and not m[2] and not errors, [m, errors]); ctx.close()
+
     # Smooth on a slow phone: four times slower than this machine.
     ctx, p, errors = app(browser, "2027-02-13T18:05:00Z", people=[HOU, TYO]); cdp = ctx.new_cdp_session(p); cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
     # The page's own clock is held still here, so the time is taken outside it.

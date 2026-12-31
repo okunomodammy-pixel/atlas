@@ -272,10 +272,16 @@ function skyFly(to) {
 }
 
 /* ---------- the day ---------- */
+/* How wide a name really is, in this phone's own letters. */
+function skyWide(words) {
+  const x = skyWide.x ||= document.createElement("canvas").getContext("2d"); x.font = `600 13px ${getComputedStyle(document.documentElement).getPropertyValue("--sans").trim() || "sans-serif"}`;
+  return x.measureText(words).width;
+}
+document.fonts?.addEventListener?.("loadingdone", () => { if (sky) skyRibbon(); });
 function skyRibbon() {
   const home = homePlace(), marks = sky.el.querySelector(".sky-marks"), all = [{html: myFace(), p: home, n: home.n, me: 1}, ...people().map(q => ({html: awakeFace(q.w), p: personPlace(q), n: q.n}))].map(m => ({...m, h: localHour(m.p, sky.t)})).sort((a, b) => a.h - b.h);
   let edge = -99, face = -99; const w = sky.el.querySelector(".sky-day").clientWidth || 350;
-  marks.innerHTML = all.map(m => { let x = Math.max(6, Math.min(94, m.h / 24 * 100)); if (x / 100 * w - face < 26) x = Math.min(94, (face + 26) / w * 100); face = x / 100 * w; const words = `${m.n.length > 11 ? m.n.slice(0, 10) + "…" : m.n} ${clockText(localDate(m.p, sky.t)).replace(" ", "")}`, half = words.length * 3.8 + 4, mid = Math.max(half, edge + half, Math.min(w - half, face)), tag = mid + half <= w + 2; if (tag) edge = mid + half; return `<span class="sky-mark" style="left:${x.toFixed(2)}%">${m.html}</span>${tag ? `<b style="left:${mid.toFixed(1)}px">${esc(words)}</b>` : ""}`; }).join("");
+  marks.innerHTML = all.map(m => { let x = Math.max(6, Math.min(94, m.h / 24 * 100)); if (x / 100 * w - face < 26) x = Math.min(94, (face + 26) / w * 100); face = x / 100 * w; const words = `${m.n.length > 11 ? m.n.slice(0, 10) + "…" : m.n} ${clockText(localDate(m.p, sky.t)).replace(" ", "")}`, half = skyWide(words) / 2 + 4, mid = Math.max(half, edge + half, Math.min(w - half, face)), tag = mid + half <= w + 2; if (tag) edge = mid + half; return `<span class="sky-mark" style="left:${x.toFixed(2)}%">${m.html}</span>${tag ? `<b style="left:${mid.toFixed(1)}px">${esc(words)}</b>` : ""}`; }).join("");
   const day = sky.el.querySelector(".sky-day"), hrs = sky.shift / HOUR, now = !sky.shift, words = now ? "Now" : `${countdown(Math.abs(sky.shift))} ${hrs > 0 ? "from now" : "ago"}`;
   day.setAttribute("aria-valuenow", hrs.toFixed(2)); day.setAttribute("aria-valuetext", `${words}. ${clockText(localDate(home, sky.t))} in ${home.n}`);
   const s = sky.el.querySelector(".sky-shift"); s.firstElementChild.textContent = now ? "Slide to another time of day" : words; s.lastElementChild.hidden = now;
