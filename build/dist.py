@@ -39,6 +39,8 @@ s=s.replace("/* __TIME_CSS__ */", open(f"{R}/src/time.css").read())
 s=s.replace("/* __TIME_JS__ */", open(f"{R}/src/time.js").read())
 s=s.replace("/* __THREADS_CSS__ */", open(f"{R}/src/threads.css").read()+open(f"{R}/src/packs.css").read())
 s=s.replace("/* __THREADS_JS__ */", open(f"{R}/src/threads.js").read()+open(f"{R}/src/packscenes.js").read()+open(f"{R}/src/packs.js").read())
+s=s.replace("/* __AWAKE_CSS__ */", open(f"{R}/src/awake.css").read())
+s=s.replace("/* __AWAKE_JS__ */", open(f"{R}/src/awake.js").read())
 s=s.replace("/* __SEA_CSS__ */", open(f"{R}/src/sea.css").read())
 s=s.replace("/* __SEA_JS__ */", open(f"{R}/src/sea.js").read())
 s=s.replace("/* __LINKS_CSS__ */", open(f"{R}/src/links.css").read())
@@ -79,7 +81,7 @@ def load(p):
     if p.endswith("/hist.json"): [coarser(t) for t in d.values()]
     return d
 pack=lambda p: json.dumps(load(p),ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
-blocks="".join(f'<script type="application/json" id="d-{n}">'+pack(f"{R}/src/data/{n}.json")+'</script>\n' for n in ["world","facts","physical","cities","nigeria","hist","wpp","econ","now","journeys","phone","today","finds","time","threads","sea","play","chats","partners"])
+blocks="".join(f'<script type="application/json" id="d-{n}">'+pack(f"{R}/src/data/{n}.json")+'</script>\n' for n in ["world","facts","physical","cities","nigeria","hist","wpp","econ","now","journeys","phone","today","finds","time","threads","sea","play","chats","awake","partners"])
 # figures from the automatic pipeline (pipeline/run.py); optional: the app falls back without it
 PL=os.path.join(R,"data","atlas","pipeline.json")
 if os.path.exists(PL) and "--no-pipeline" not in __import__("sys").argv:

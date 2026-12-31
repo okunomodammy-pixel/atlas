@@ -20,7 +20,7 @@ SITE_FILES = ["index.html", "history.json", "sw.js", "manifest.webmanifest", "ic
 
 # Slowest first, so that no long one is left running alone at the end.
 TESTS = ["tests/smoke.py", "tests/test_journeys.py", "tests/test_chats.py", "tests/test_threads.py",
-         "tests/test_sea.py", "tests/test_links.py", "tests/test_today.py", "tests/test_kin.py",
+         "tests/test_sea.py", "tests/test_awake.py", "tests/test_links.py", "tests/test_today.py", "tests/test_kin.py",
          "tests/test_packs.py", "tests/test_finds.py", "tests/test_play.py", "tests/test_edition.py",
          "tests/test_site_version.py", "tests/test_learning_foundations.py", "tests/test_time.py", "tests/test_forward.py",
          "tests/test_gameart.py", "tests/test_explorers.py", "tests/test_offline_updates.py", "tests/test_atlas_pipeline.py",

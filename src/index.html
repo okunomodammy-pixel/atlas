@@ -446,6 +446,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
 /* __TIME_CSS__ */
 /* __THREADS_CSS__ */
 /* __SEA_CSS__ */
+/* __AWAKE_CSS__ */
 /* __LINKS_CSS__ */
 /* __PLAY_CSS__ */
 /* __EDITION_CSS__ */
@@ -543,6 +544,7 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
       </div>
       <button class="spinbtn" id="spinbtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.500h-4.500"/></svg>Spin</button>
       <div class="zoom" role="group" aria-label="Zoom">
+        <button id="awakebtn" aria-label="Who’s awake right now?" title="Who’s awake right now?" hidden></button>
         <button id="zin" aria-label="Zoom in">+</button>
         <button id="zout" aria-label="Zoom out">−</button>
         <button id="zreset" aria-label="Show whole world" title="Whole world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 3.5 5 3.5 8s-1 5.5-3.5 8M12 4c-2.5 2.5-3.5 5-3.5 8s1 5.5 3.5 8"/></svg></button>
@@ -1091,7 +1093,7 @@ function lessonPanel() {
   <p><b>Directions.</b> North, east, south and west are the cardinal directions; north-east, south-east, south-west and north-west sit between them. On many projections north is not straight up everywhere, which is why the globe is the best check.</p>
   <p><b>Scale.</b> On a zoomed-out world map, one centimetre covers thousands of kilometres; zoom in and it covers far less. On Mercator the scale also changes with latitude, so the same ruler length means different distances in Lagos and in Oslo.</p>
   <p><b>Time zones.</b> The Earth turns 360° in about 24 hours, so each hour is about 15° of longitude. Real time zones follow national borders more than these lines: Nigeria uses one zone, West Africa Time (UTC+1), across its whole width. The International Date Line runs roughly along 180° and bends around island countries.</p>
-  <div class="btnrow"><button class="btn primary" data-act="tzshow">Show the real time zones</button></div>
+  <div class="btnrow"><button class="btn primary" data-act="tzshow">Show the real time zones</button><button class="btn" data-mode-go="awake">See who’s awake now</button></div>
   <h3>7. Under the sea</h3>
   <p>Close to most coasts the sea floor stays shallow, usually under about 200 m, for some distance: this is the <b>continental shelf</b>, where most fishing and offshore oil happen, including Nigeria's. Beyond it the floor drops to the deep ocean plains, 3,000–6,000 m down, and in a few places into <b>trenches</b> deeper than 7,000 m. The Mariana Trench in the Pacific reaches about 11,000 m, deeper than Everest is tall.</p>
   <div class="btnrow"><button class="btn primary" data-act="depths">Show ocean depths</button></div>
@@ -4484,7 +4486,7 @@ const COURSE_IDS = COURSE.map(c => c[0]);
 const NAV_LABEL = {discover:"Discover",passport:"Passport",explore: "Explore", journeys: "Journeys", today: "today’s question", find: "things to find", spin: "the spin", race: "the AI race", time: "travel in time", thread: "your thread", course: "the course", quiz: "Play", tools: "Tools", about: "About"};
 COURSE.forEach(([id, n]) => NAV_LABEL[id] = n);
 saved.lessons = saved.lessons || {};
-const groupOf = m => COURSE_IDS.includes(m) || m === "course" ? "learn" : ["journeys", "today", "find", "spin", "race", "time", "thread", "sea"].includes(m) ? "explore" : m;
+const groupOf = m => COURSE_IDS.includes(m) || m === "course" ? "learn" : ["journeys", "today", "find", "spin", "race", "time", "thread", "sea", "awake"].includes(m) ? "explore" : m;
 const shortNum = n => n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 2) + " billion" : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + " million" : fmt(n);
 const UNKEYS = () => Object.keys(D.facts).filter(k => D.facts[k].un || D.facts[k].obs);
 
@@ -4548,7 +4550,7 @@ function progressBars() {
 MODES.explore = () => { resetView();
   const cd = countryOfDay(), cf = cd && byKey.get(cd), cp = cf && PROFILES[cf.c3];
   const li = saved.lastLesson ? COURSE_IDS.indexOf(saved.lastLesson) : -1;
-  setPanel(`${todayCard()}${globeRow()}
+  setPanel(`${todayCard()}${awakeCard()}${globeRow()}
   <div class="atlas-shortcuts">
     <button data-mode-go="tools">Map tools</button><button data-act="vs" data-c3="${esc(byKey.get(saved.seen.at(-1))?.c3||'NGA')}">Compare</button>
     <button data-act="ngstateshome">Nigeria by state</button>
@@ -4692,7 +4694,7 @@ async function boot() {
     D.partners = await get("partners");
     try { D.pl = await get("pipeline"); } catch (e) { D.pl = null; }
     try { D.journeys = await get("journeys"); } catch (e) { D.journeys = null; }
-    for (const n of ["phone","today","finds","time","threads","sea","play","chats"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
+    for (const n of ["phone","today","finds","time","threads","sea","play","chats","awake"]) try { D[n] = await get(n); } catch (e) { D[n] = null; }
   } catch (e) { $("#loading").textContent = "The map data did not load. Reload the page to try again."; return; }
   Object.entries(D.facts).forEach(([k, f]) => { byKey.set(k, f); byC3.set(f.c3, k); }); applyWPP(); plApply();
   buildMap(); render(); $("#loading").hidden = true; IDX = searchIndex();
@@ -4758,5 +4760,6 @@ var refit = function (force, preserveCamera = false) { if (force) lastSize = [0,
 /* __LINKS_JS__ */
 /* __PLAY_JS__ */
 /* __EDITION_JS__ */
+/* __AWAKE_JS__ */
 boot();
 </script>
