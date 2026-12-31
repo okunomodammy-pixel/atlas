@@ -139,6 +139,12 @@ with sync_playwright() as pw:
     for w, h in ((320, 640), (375, 667), (390, 844), (844, 390), (1280, 800)):
         p.set_viewport_size({"width": w, "height": h}); p.clock.run_for(500)
         check(f"Spin, Who’s up and zoom don’t touch at {w}", p.evaluate("(()=>{const r=['#spinbtn','#awakebtn','.zoom'].map(s=>document.querySelector(s).getBoundingClientRect()),hit=(a,b)=>a.left<b.right+4&&b.left<a.right+4&&a.top<b.bottom&&b.top<a.bottom;return r.every(x=>x.width>=42)&&!hit(r[0],r[1])&&!hit(r[1],r[2])&&!hit(r[0],r[2])})()"))
+    for face in ("Verdana, 'DejaVu Sans'", "Arial, 'Liberation Sans'"):
+        p.add_style_tag(content=f".mapkeys button, .zoom button {{ font-family: {face}, sans-serif !important; }}")
+        for w, h in ((320, 640), (360, 740), (375, 667), (390, 844)):
+            p.set_viewport_size({"width": w, "height": h}); p.clock.run_for(300)
+            gap = p.evaluate("document.querySelector('.zoom').getBoundingClientRect().left-document.querySelector('#awakebtn').getBoundingClientRect().right")
+            check(f"room for wider letters at {w}, {face.split(',')[0]}", gap >= 4, gap)
     p.set_viewport_size({"width": 390, "height": 844})
     p.evaluate("setMode('learn')"); p.click("#panel [data-mode-go=awake]"); check("the time zones lesson leads here", p.locator(".sky-view").count() == 1)
     p.evaluate("setMode('explore')"); p.fill("#q", "awake"); p.clock.run_for(300); check("search finds it", "Who’s awake right now?" in p.inner_text("#results"))

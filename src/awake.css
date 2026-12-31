@@ -8,6 +8,7 @@
 #awakebtn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .mapwrap:has(.legend:not([hidden]), .peek:not([hidden]), .timebar:not([hidden])) #awakebtn { display: none; }
 @media (max-width: 860px) { .mapkeys { left: 10px; bottom: 24px; } }
+@media (max-width: 420px) { .mapkeys { gap: 6px; } .mapkeys .spinbtn { gap: 6px; padding: 0 12px 0 9px; } #awakebtn { gap: 5px; padding: 0 10px 0 8px; } }
 @media (max-width: 374px) { #awakebtn { width: 44px; padding: 0; justify-content: center; } #awakebtn span { display: none; } }
 
 .sky-face { display: block; flex: none; width: 46px; height: 46px; box-sizing: border-box; border: 2.5px solid #fff6e2; border-radius: 50%; overflow: hidden; background: var(--g); }
