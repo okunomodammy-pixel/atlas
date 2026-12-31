@@ -43,7 +43,10 @@ jobs:
     outputs:
       publish: ${{ steps.release.outputs.publish }}
     steps:
+      # A release can wait its turn behind another one. Start from the newest files, including what that one saved.
       - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - run: echo "SOURCE_SHA=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
@@ -97,8 +100,14 @@ jobs:
           [ "${{ steps.release.outcome }}" = success ] && git add index.html history.json sw.js
           if git diff --cached --quiet; then echo "::notice::nothing to commit"; exit 0; fi
           git commit -q -m "atlas-bot: ${{ github.event_name }} $(date -u +%FT%TZ)"
-          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
-          echo "::notice::committed $(git rev-parse --short HEAD) to ${GITHUB_REF_NAME}"
+          saved=no
+          for i in 1 2 3; do
+            if git pull -q --rebase origin "${GITHUB_REF_NAME}"; then git push -q origin "HEAD:${GITHUB_REF_NAME}" && saved=yes && break
+            else git rebase --abort || true; fi   # never leave half-merged files behind
+            sleep 5
+          done
+          if [ "$saved" = yes ]; then echo "::notice::committed $(git rev-parse --short HEAD) to ${GITHUB_REF_NAME}"
+          else echo "::warning::could not save the data and site files to ${GITHUB_REF_NAME}; the next run will"; fi
       - name: Tell the owner if anything needs review
         if: always() && github.ref == 'refs/heads/main' && (github.event_name != 'issue_comment' || steps.approve.outputs.ok == 'true')
         env: { GITHUB_TOKEN: "${{ github.token }}" }
@@ -116,6 +125,6 @@ jobs:
           cd "$PUB"; git rm -rqf --ignore-unmatch . ; cp "$GITHUB_WORKSPACE"/_site/* . ; touch .nojekyll
           git add -A
           if git diff --cached --quiet; then echo "::notice::the live site already has this version"; exit 0; fi
-          git commit -q -m "publish: site $(jq -r .cache "$GITHUB_WORKSPACE/out/release.json") from ${GITHUB_SHA:0:7}"
+          git commit -q -m "publish: site $(jq -r .cache "$GITHUB_WORKSPACE/out/release.json") from $SOURCE_SHA"
           git push -q origin "HEAD:refs/heads/$target"
           echo "::notice::published $(jq -r .cache "$GITHUB_WORKSPACE/out/release.json") to $target"
