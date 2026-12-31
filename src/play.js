@@ -345,10 +345,10 @@ function playRows() {
 const playOldHome = quizHome;
 quizHome = function () {
   playOldHome(); if (!D.play) return;
-  const banner = panel.querySelector(".atlas-banner"), review = [...panel.children].slice([...panel.children].indexOf(banner) + 1).filter(e => /^Daily review/.test(e.textContent.trim())), [top, rest] = playRows();
+  const banner = panel.querySelector(".atlas-banner"), [top, rest] = playRows();
   while (banner.nextSibling) banner.nextSibling.remove();
-  banner.querySelector("h2").textContent = "Come and play"; banner.after(...review);
-  panel.insertAdjacentHTML("beforeend", `<div class="play-favs">${top.map(playRow).join("")}</div>
+  banner.querySelector("h2").textContent = "Come and play";
+  panel.insertAdjacentHTML("beforeend", `${reviewCard()}<div class="play-favs">${top.map(playRow).join("")}</div>
     <h3>Stories, puzzles &amp; decisions</h3><div class="play-cards tiles">${["forwarded", ...Object.keys(PLAYS).filter(id => id !== "forwarded")].map(playCard).join("")}<button class="play-card summit" data-act="summit">${findIcon("speech", "#7d5ba6")}<span><b>The negotiating table</b>Three choices to make. Both sides must sign.<small>${summits.filter((_, i) => saved.summits?.[i]).length} of 3 deals done</small></span></button></div>
     <details class="play-old"><summary><b>More map games</b><small>${rest.slice(0, 3).map(r => r[0]).join(", ")} and more</small></summary><div class="play-favs">${rest.map(playRow).join("")}</div></details>`);
 };
