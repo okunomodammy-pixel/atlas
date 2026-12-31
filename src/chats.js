@@ -34,8 +34,9 @@ async function talkStart(id) {
   const said = c.steps.find(x => x.ask === "open")?.o[rec.said]; if (said) { s.has.add("again"); s.text.last = said.t; }
   chatOpen({title: c.n, faces: c.faces.map(talkFace).join(""), cls: "fwd talk" + (c.dm ? " dm" : ""), day: c.day});
   if (c.private) chatNow.log.insertAdjacentHTML("beforeend", '<p class="chat-tip">Nothing you do in this chat is saved.</p>');
+  else if (!Object.values(saved.chats || {}).some(r => r.end)) chatNow.log.insertAdjacentHTML("beforeend", '<p class="chat-tip">Hold a message to react to it.</p>');
   const b = panel.querySelector(".chat-back"); b.removeAttribute("data-mode-go"); b.dataset.act = "talkBack"; b.setAttribute("aria-label", "Back to the chats");
-  talkSub(c.sub); talkIdle(); talkHearts(chatNow);
+  talkSub(c.sub); talkIdle(); talkReacts(chatNow);
   try { await talkPlay(c.steps); } catch (e) { if (!(e instanceof TalkGone)) throw e; }
 }
 const talkLive = s => { if (talk !== s || !chatNow?.el.isConnected) throw new TalkGone(); };
@@ -108,6 +109,7 @@ async function talkPlay(steps) {
     else if (x.road) s.has.add("r-" + talkRank({...s.tally, [s.way[0]]: (s.tally[s.way[0]] || 0) + .5})[0]);
     else if (x.ask) await talkChoose(x);
     else if (x.land) await talkLand(x);
+    else if (x.say) await talkWrite(x);
     else if (x.mood) s.low = x.mood === "low";
     else if (x.hes) await talkHes(x.hes);
     else if (x.guess) await talkGuess();
@@ -115,6 +117,28 @@ async function talkPlay(steps) {
     else if (x.finish) return talkFinish();
   }
 }
+/* A real question, with no right answer and nothing riding on it. Your words stay on this phone, and the family can't pretend to have understood them. */
+const talkTold = key => saved.told?.[key] || "";
+const talkQuestion = key => { const [id, k] = key.split("."), c = D.chats[id]; return c?.steps.find(x => x.say === k)?.q || c?.ends[k]?.ask; };
+const talkBox = (key, ph, label) => `<div class="talk-box"><textarea aria-label="${esc(label)}" rows="2" maxlength="280" placeholder="${esc(ph)}">${esc(talkTold(key))}</textarea></div>`;
+function talkTell(key, box) { const t = box.value.replace(/\s+/g, " ").trim(); if (!t) { box.focus(); return ""; } saved.told = {...saved.told, [key]: t}; store.set(saved); return t; }
+async function talkWrite(x) {
+  const s = talk, key = `${s.id}.${x.say}`; s.cut = null;
+  const v = await talkTurn("w", `<div class="talk-write">${talkBox(key, x.ph, x.q)}<div class="talk-say two"><button data-act="talkPick" data-i="0">Not now</button><button class="go" data-act="talkSend" data-k="${key}">Send</button></div><small>This stays on your phone unless you share it.</small></div>`), t = v && talkTold(key);
+  if (t) { await talkMine(t); await talkPlay(x.r); } else { talkIdle(); await talkPlay(x.no); }
+}
+ACT.talkSend = el => { if (talkTell(el.dataset.k, chatNow.tray.querySelector("textarea"))) talkWake(1); };
+/* The question at the end can be answered too, and answered differently next year. */
+const talkAnswer = (key, edit) => { const t = talkTold(key); return `<div class="talk-answer">${t && !edit ? `<blockquote><b>You wrote</b>${esc(t)}</blockquote><button class="talk-src" data-act="talkRewrite" data-k="${key}">Change it</button>` : `${talkBox(key, "What would you say?", talkQuestion(key))}<button class="btn" data-act="talkKeep" data-k="${key}">Keep my answer</button><small>This stays on your phone unless you share it.</small>`}</div>`; };
+ACT.talkKeep = el => { const box = el.closest(".talk-answer"); if (talkTell(el.dataset.k, box.querySelector("textarea"))) { box.outerHTML = talkAnswer(el.dataset.k); chatNow.log.querySelector(".talk-answer button")?.focus({preventScroll: true}); } };
+ACT.talkRewrite = el => { const box = el.closest(".talk-answer"); box.outerHTML = talkAnswer(el.dataset.k, true); chatNow.log.querySelector(".talk-answer textarea").focus(); };
+const talkToldList = () => Object.keys(saved.told || {}).filter(k => talkQuestion(k));
+const talkToldBook = () => { const all = talkToldList(); return all.length ? `<details class="fwd-book talk-told"><summary><b>What you’ve told the family</b><small>${all.length} ${all.length === 1 ? "answer" : "answers"}</small></summary><ul>${all.map(k => `<li><b>${esc(talkQuestion(k))}</b>${esc(talkTold(k))}<button data-act="talkUntell" data-k="${k}">Delete</button></li>`).join("")}</ul><p class="src">These are only on this phone. If you share them with whoever gave you the atlas, they could shape the next story.</p><button class="btn" data-act="talkShare">Share my answers</button></details>` : ""; };
+ACT.talkUntell = el => { delete saved.told[el.dataset.k]; store.set(saved); fwdHome(); const d = panel.querySelector(".talk-told"); if (d) d.open = true; };
+ACT.talkShare = () => playSend("What I told the family", talkToldList().map(k => `${talkQuestion(k)}\n${talkTold(k)}`).join("\n\n"), "play/forwarded");
+/* The keyboard covers half the phone: keep the box and the last messages above it. */
+window.visualViewport?.addEventListener("resize", () => { const el = chatNow?.el, box = document.activeElement; if (!el?.isConnected) return; const open = box?.matches(".talk-box textarea") && el.contains(box) && innerHeight - visualViewport.height > 120;
+  el.style.height = open ? `${Math.round(visualViewport.height - Math.max(0, el.getBoundingClientRect().top))}px` : ""; if (open) { scrollTo(0, 0); chatNow.tray.contains(box) ? talkDown() : box.scrollIntoView({block: "nearest"}); } });
 /* Somebody starts to type, and stops. */
 async function talkHes(w) {
   const s = talk; if (talkFast(s) || chatStill()) return; const was = chatNow.line;
@@ -184,20 +208,24 @@ async function talkFinish() {
   s.end = end; talkSeen.add(s.id); if (!c.private) saved.talk = Object.fromEntries(TALK.ways.map(w => [w, Math.min(20, Math.round((saved.talk?.[w] || 0) / 2) + (s.tally[w] || 0))]));
   talkSave(s.id, {v: c.v, ends, end, said: s.said ?? 0});
   await talkAsk('<button class="btn primary talk-on" data-act="talkMore">How it ended</button>'); talkLive(s);
-  chatAdd(`<section class="fwd-after talk-end"><h2>${esc(e.n)}</h2><p>${esc(e.x)}</p><h3>True, whoever you agree with</h3><ul>${c.facts.map(([t, k]) => `<li>${esc(t)}${k ? ` <button class="talk-src" data-act="talkSrc" data-s="${k}" aria-expanded="false">Where’s that from?</button>` : ""}</li>`).join("")}</ul><h3>Still up for argument</h3><p>${esc(c.still)}</p><p class="talk-q">${esc(e.ask)}</p><small>${c.private ? "This chat can end three ways. If this one is close to you, you don’t have to explain yourself to anybody tonight. Find one person who has kept a secret well before." : ends.length === all ? "You’ve seen all three ways this can end." : `This chat can end three ways. You’ve seen ${ends.length === 1 ? "one" : "two"}.`}</small></section>${more ? `<ul class="today-list">${storyRow(more, false)}</ul>` : ""}`);
+  chatAdd(`<section class="fwd-after talk-end"><h2>${esc(e.n)}</h2><p>${esc(e.x)}</p><h3>True, whoever you agree with</h3><ul>${c.facts.map(([t, k]) => `<li>${esc(t)}${k ? ` <button class="talk-src" data-act="talkSrc" data-s="${k}" aria-expanded="false">Where’s that from?</button>` : ""}</li>`).join("")}</ul><h3>Still up for argument</h3><p>${esc(c.still)}</p><p class="talk-q">${esc(e.ask)}</p>${c.private ? "" : talkAnswer(`${s.id}.${end}`)}<small>${c.private ? "This chat can end three ways. If this one is close to you, you don’t have to explain yourself to anybody tonight. Find one person who has kept a secret well before." : ends.length === all ? "You’ve seen all three ways this can end." : `This chat can end three ways. You’ve seen ${ends.length === 1 ? "one" : "two"}.`}</small></section>${more ? `<ul class="today-list">${storyRow(more, false)}</ul>` : ""}`);
   chatTray('<div class="talk-say two"><button data-act="talkOpen" data-id="' + s.id + '">Talk to them again</button><button data-act="talkBack" class="go">Back to the chats</button></div>'); const card = chatNow.log.querySelector(".talk-end"); chatNow.log.scrollTo({top: card.offsetTop - 12});
 }
 
 /* ---------- what you tap ---------- */
-/* Hold a message to leave a heart on it, or take it back. */
-function talkHearts(now) {
-  let timer, at; const {log} = now, stop = () => clearTimeout(timer);
-  log.addEventListener("pointerdown", e => { now.held = false; const el = e.target.closest(".fwd-row:not(.me, .chat-typing) .fwd-bubble"); if (!el || e.pointerType === "mouse" || e.target.closest("button")) return; at = [e.clientX, e.clientY]; stop();
-    timer = setTimeout(() => { now.held = true; const mine = el.querySelector(".talk-mark"); if (mine) mine.remove(); else el.insertAdjacentHTML("beforeend", '<span class="talk-mark" role="img" aria-label="You reacted: ❤️">❤️</span>'); }, 420); });
+/* Hold a message (or right-click it) to react. The chat waits where it is while you choose. */
+function talkReacts(now) {
+  let timer, at; const {log} = now, stop = () => clearTimeout(timer), bubble = e => e.target.closest("button") ? null : e.target.closest(".fwd-row:not(.me, .chat-typing) .fwd-bubble");
+  const open = el => { talkUnpick(); const row = el.getBoundingClientRect(), box = log.getBoundingClientRect(), up = row.top - box.top > 62, mine = el.querySelector(".talk-mark")?.textContent;
+    now.pick = {el, up: now.up}; now.up = true;
+    log.insertAdjacentHTML("beforeend", `<div class="talk-picker" role="group" aria-label="React" style="top:${Math.round((up ? row.top - 56 : Math.min(row.bottom + 6, box.bottom - 58)) - box.top + log.scrollTop)}px;left:${Math.round(Math.max(8, Math.min(row.left - box.left, box.width - 244)))}px">${["❤️", "👏🏾", "😮", "😢", ...(talk?.low ? [] : ["😂"])].map(e => `<button data-act="talkReact" data-e="${e}" aria-pressed="${e === mine}">${e}</button>`).join("")}</div>`); };
+  log.addEventListener("pointerdown", e => { now.held = false; if (now.pick && !e.target.closest(".talk-picker")) talkUnpick(); const el = bubble(e); if (!el || e.pointerType === "mouse") return; at = [e.clientX, e.clientY]; stop(); timer = setTimeout(() => { now.held = true; open(el); }, 420); });
   log.addEventListener("pointermove", e => { if (at && Math.hypot(e.clientX - at[0], e.clientY - at[1]) > 9) stop(); });
   for (const e of ["pointerup", "pointercancel", "pointerleave"]) log.addEventListener(e, stop);
-  log.addEventListener("contextmenu", e => { if (now.held) e.preventDefault(); });
+  log.addEventListener("contextmenu", e => { const el = bubble(e); if (!el) return; e.preventDefault(); if (!now.held) { stop(); open(el); } });
 }
+function talkUnpick() { const now = chatNow, was = now?.pick; if (!was) return; now.pick = null; now.el.querySelector(".talk-picker")?.remove(); if (!was.up) { chatFree(); talkDown(); } }
+ACT.talkReact = b => { const {el} = chatNow.pick, had = el.querySelector(".talk-mark"), same = had?.textContent === b.dataset.e; had?.remove(); if (!same) el.insertAdjacentHTML("beforeend", `<span class="talk-mark" role="img" aria-label="You reacted: ${b.dataset.e}">${b.dataset.e}</span>`); talkUnpick(); };
 const talkWake = v => talk?.wake?.(v);
 ACT.talkOpen = el => talkStart(el.dataset.id);
 ACT.talkBack = () => { talk = null; fwdHome(); };

@@ -15,3 +15,5 @@ One place for every conversation with the family. Forwarded Many Times sits insi
 **Rereading.** The chat never moves somebody who has scrolled up; a "New messages" button brings them back. Holding a message leaves a heart. The ending waits behind "How it ended", so it can't cover the last thing somebody said.
 
 **The game room.** Every game is on the page once (`PLAY_ROWS` in `src/play.js`). The two that are played most, beyond the first three, move up beside them.
+
+**Your own words.** Tapping stays the main way to talk. Now and then somebody asks a real question with no right answer (`say` in `chats.json`), and the last page's question can be answered too. Nothing in the story depends on it, and the replies never pretend to have understood. Answers are kept in `saved.told` on the phone, listed under the chats, and go nowhere unless the reader shares them. Zainab's chat never asks. Holding a message offers reactions; nobody is offered 😂 while the mood is low.

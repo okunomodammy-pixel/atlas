@@ -65,6 +65,7 @@ function fwdHome() {
     <h4>Forwarded many times</h4><p>Some of it’s false, and some of it people really need. You can’t check everything.</p>
     <ul class="chat-lines">${D.play.fwd.nights.map((n, i) => { const b = saved.best["play:fwd" + i]; return chatLine({act: `data-act="fwdNight" data-n="${i}"`, face: fwdFace(n.m[0].who), name: n.n, line: n.m[0].t, side: `<i class="bore-stars" aria-label="${b || 0} of 3 stars">${"★".repeat(b || 0)}${"☆".repeat(3 - (b || 0))}</i>`}); }).join("")}</ul>
     <details class="fwd-book" ${got.length ? "open" : ""}><summary><b>Your trick book</b><small>${got.length} of ${all.length} found</small></summary><ul>${all.map(([k, [n, x]]) => got.includes(k) ? `<li><b>${esc(n)}</b>${esc(x)}</li>` : `<li class="none"><b>?</b>Not met yet</li>`).join("")}</ul></details>
+    ${talkToldBook()}
     <p class="src">The family, the town, the messages and the photos are made up. The tricks and the figures are real.</p>
     ${saved.talk ? `<details class="chat-about"><summary>Why the family talks to you differently</summary><p>They notice how you talk to them, so a chat won’t go the same way for every explorer. The facts don’t change. This stays on your phone.</p><button data-act="talkForget">Forget how I talk</button></details>` : ""}</div>`);
 }
