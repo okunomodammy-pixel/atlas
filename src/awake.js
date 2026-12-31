@@ -100,31 +100,32 @@ function awakeWords(t) {
   const small = `${home.n}, ${clockText(d).replace(/ .m$/, "")} ${dayPart(h)}`, off = p => zoneOffset(p.z, t, p.x) * MINUTE;
   if (turn) {
     const mine = turn.at - off(home), left = mine - t, groups = new Map();
-    for (const p of places()) { const o = off(p); if (!groups.has(o)) groups.set(o, p); }
+    for (const p of places()) { const o = off(p); const had = groups.get(o); if (!had || had.n.length > 13 && p.n.length <= 13) groups.set(o, p); }
     const by = [...groups].sort((a, b) => b[0] - a[0]), there = by.filter(([o]) => turn.at - o <= t), next = by.find(([o]) => turn.at - o > t);
     const last = there.at(-1)?.[1];
-    if (left > 0) return {small, h: left < HOUR ? `${home.n} is nearly in ${turn.y}.` : last ? `${last.n} is already in ${turn.y}.` : `${turn.y} is about to begin.`, sub: `${home.n} gets there in ${countdown(left)}.`};
+    if (left > 0) return {small, h: left < HOUR ? `${home.n} is nearly in ${turn.y}.` : last ? `It’s ${turn.y} in ${last.n}.` : `${turn.y} is about to begin.`, sub: `${home.n} gets there in ${countdown(left)}.`, p: last};
     return {small, h: -left < 3 * HOUR ? `Happy New Year, ${home.n}.` : `Welcome to ${turn.y}.`, sub: next ? `Next is ${next[1].n}, in ${countdown(turn.at - next[0] - t)}.` : "Everywhere is there now."};
   }
   const a = sunHeight(sunAt(t), home.x, home.y), rising = sunHeight(sunAt(t + 10 * MINUTE), home.x, home.y) > a, today = dayNumber(d);
-  const evening = bigPlaces(p => { const x = localHour(p, t); return x >= 17 && x < 22; }), ahead = bigPlaces(p => dayNumber(localDate(p, t)) > today, 1)[0], behind = bigPlaces(p => dayNumber(localDate(p, t)) < today, 1)[0];
-  const night = bigPlaces(p => { const x = localHour(p, t); return x < 5; }, 2);
+  const evening = bigPlaces(p => { const x = localHour(p, t); return x >= 17 && x < 22; }, 1), ahead = bigPlaces(p => dayNumber(localDate(p, t)) > today, 1)[0], behind = bigPlaces(p => dayNumber(localDate(p, t)) < today, 1)[0];
+  const night = bigPlaces(p => { const x = localHour(p, t); return x < 5; }, 1);
   const other = ahead ? `In ${ahead.n} it’s already ${DAYS[localDate(ahead, t).getUTCDay()]}.` : behind ? `In ${behind.n} it’s still ${DAYS[localDate(behind, t).getUTCDay()]}.` : night.length ? `It’s the middle of the night in ${listOf(night.map(p => p.n))}.` : "";
   if (h >= 23 || h < 5) return {small, h: "You’re not the only one up.", sub: evening.length ? `It’s evening in ${listOf(evening.map(p => p.n))}.` : other};
-  const head = a > SUNRISE && a < 8 ? rising ? `The sun has just reached ${home.n}.` : `The sun is leaving ${home.n}.` : a <= SUNRISE && a > -7 ? rising ? `The sun is on its way to ${home.n}.` : `The sun has just left ${home.n}.` : a > 0 ? `It’s daytime in ${home.n}.` : `It’s dark in ${home.n}.`;
+  const head = a > SUNRISE && a < 8 ? rising ? `The sun is up in ${home.n}.` : `The sun is leaving ${home.n}.` : a <= SUNRISE && a > -7 ? rising ? `Almost sunrise in ${home.n}.` : `The sun has set in ${home.n}.` : a > 0 ? `It’s daytime in ${home.n}.` : `It’s dark in ${home.n}.`;
   return {small, h: head, sub: other};
 }
 
 /* ---------- the colours of the sky ---------- */
 const SKY_AT = [-90, -22, -12, -5, 0, 6, 16, 40, 90];
 const skyScale = c => d3.scaleLinear(SKY_AT, c).interpolate(d3.interpolateRgb);
-const skySea = skyScale(["#101b3d", "#14224a", "#33306f", "#8a4a86", "#e0736a", "#f3b06c", "#7cc3c9", "#4fa9b8", "#4fa9b8"]);
-const skyLand = skyScale(["#1c2b58", "#22316a", "#4c3f86", "#b4587f", "#f08a5d", "#ffc266", "#ffe2a0", "#f6e7b4", "#f6e7b4"]);
-const skyAir = d3.scaleLinear([-90, -22, -12, -5, 0, 2.2, 3, 6, 13, 24, 90], ["#0d1735", "#101c40", "#2b2a62", "#5a3670", "#97415f", "#a94c56", "#e2905f", "#eba873", "#f3d9ae", "#a5d8da", "#b4e1e1"]).interpolate(d3.interpolateRgb);
+const skySea = skyScale(["#101b3d", "#14224a", "#33306f", "#8a4a86", "#e0736a", "#f3b06c", "#7cc3c9", "#3f9fa9", "#3f9fa9"]);
+const skyLand = skyScale(["#1c2b58", "#22316a", "#4c3f86", "#b4587f", "#f08a5d", "#ffc266", "#fde0a4", "#f4dfac", "#f4dfac"]);
+/* The sky stays the atlas's own deep teal. Only the horizon warms at dusk and dawn. */
+const skyBand = c => d3.scaleLinear([-90, -16, -6, 0, 6, 15, 90], c).interpolate(d3.interpolateRgb);
+const skyTop = skyBand(["#081d2d", "#081d2d", "#0a2738", "#0d3142", "#0f3a4b", "#114354", "#124657"]), skyMid = skyBand(["#0b2b41", "#0b2b41", "#153650", "#23445a", "#1d5263", "#175867", "#175a69"]), skyLow = skyBand(["#0d2e45", "#10314a", "#4b3b61", "#8c4a55", "#865446", "#1f6673", "#1f6a78"]);
 const luma = c => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, {r, g, b} = d3.rgb(c); return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
-/* Top and bottom of the sky, and whether words on it should be dark. */
-function skyLook(a) { const mid = d3.rgb(skyAir(a)), l = luma(mid) + .05, ink = l / (luma("#16232a") + .05) > (luma("#fff6e2") + .05) / l; return {ink, top: ink ? mid.brighter(.12) : mid.darker(.5), mid, low: ink ? mid.brighter(.25) : mid.darker(.2)}; }
-const skyCss = a => { const s = skyLook(a); return `linear-gradient(${s.top}, ${s.mid} 60%, ${s.low})`; };
+const skyLook = a => ({top: skyTop(a), mid: skyMid(a), low: skyLow(a)});
+const skyCss = a => { const s = skyLook(a); return `linear-gradient(${s.top}, ${s.mid} 58%, ${s.low})`; };
 const skyDay = () => { const out = []; for (let i = 0; i <= 48; i++) { const h = i / 2; out.push(`${skyLand(h < 12 ? Math.max(-40, Math.min(40, (h - 6.3) * 13)) : Math.max(-40, Math.min(40, (18.7 - h) * 13)))} ${(i / 48 * 100).toFixed(1)}%`); } return `linear-gradient(90deg,${out})`; };
 
 /* ---------- the globe, drawn dot by dot ---------- */
@@ -141,7 +142,8 @@ function skyReady() {
   const lut = f => { const a = new Uint8Array(721 * 3); for (let i = 0; i <= 720; i++) { const q = d3.rgb(f(i / 4 - 90)); a.set([q.r, q.g, q.b], i * 3); } return a; };
   skyLut = {sea: lut(skySea), land: lut(skyLand)};
   const dot = (r, stops) => { const e = document.createElement("canvas"); e.width = e.height = 64; const y = e.getContext("2d"), g = y.createRadialGradient(32, 32, 0, 32, 32, 32); stops.forEach(([o, k]) => g.addColorStop(o, k)); y.fillStyle = g; y.fillRect(0, 0, 64, 64); return e; };
-  skyDots = {up: dot(32, [[0, "rgba(255,214,130,1)"], [.17, "rgba(255,190,84,.85)"], [.28, "rgba(255,176,60,.34)"], [1, "rgba(255,150,40,0)"]]), down: dot(32, [[0, "rgba(140,168,240,.75)"], [.2, "rgba(120,150,225,.5)"], [.3, "rgba(120,150,225,0)"]])};
+  const star = dot(32, [[0, "rgba(255,246,226,1)"], [.12, "rgba(255,226,150,.8)"], [.34, "rgba(255,200,100,.16)"], [1, "rgba(255,190,80,0)"]]), y = star.getContext("2d"); y.fillStyle = "#fff6e2"; y.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? 4 : 27; y.lineTo(32 + r * Math.sin(a), 32 - r * Math.cos(a)); } y.fill();
+  skyDots = {star, up: dot(32, [[0, "rgba(255,214,130,1)"], [.17, "rgba(255,190,84,.85)"], [.28, "rgba(255,176,60,.34)"], [1, "rgba(255,150,40,0)"]]), down: dot(32, [[0, "rgba(140,168,240,.75)"], [.2, "rgba(120,150,225,.5)"], [.3, "rgba(120,150,225,0)"]])};
 }
 function skyGlobe(v, quick) {
   const cv = v.canvas, box = v.size, k = Math.min(devicePixelRatio || 1, 2), N0 = Math.round(box * k); if (!box) return;
@@ -158,21 +160,22 @@ function skyGlobe(v, quick) {
     if (quick) { const p = Math.min(H - 1, Math.max(0, Math.round(fy))) * W + (Math.round(fx) + W) % W; g = land[p]; e = edge[p]; }
     else { const x0 = Math.floor(fx), y0 = Math.max(0, Math.min(H - 2, Math.floor(fy))), ax = fx - x0, ay = Math.max(0, Math.min(1, fy - y0)), a0 = y0 * W + (x0 + W) % W, a1 = y0 * W + (x0 + 1) % W;
       g = (land[a0] * (1 - ax) + land[a1] * ax) * (1 - ay) + (land[a0 + W] * (1 - ax) + land[a1 + W] * ax) * ay; e = (edge[a0] * (1 - ax) + edge[a1] * ax) * (1 - ay) + (edge[a0 + W] * (1 - ax) + edge[a1 + W] * ax) * ay; }
-    const f = g / 255, n = (j * N + i) * 4, dim = .8 + .2 * Z, b = e / 255 * .22;
-    for (let c = 0; c < 3; c++) { const base = (skyLut.sea[a + c] * (1 - f) + skyLut.land[a + c] * f) * dim; out[n + c] = base + (255 - base) * b; }
+    const f = g / 255, n = (j * N + i) * 4, dim = .7 + .3 * Z, b = e / 255 * (a > 1110 ? -.3 : .22);
+    for (let c = 0; c < 3; c++) { const base = (skyLut.sea[a + c] * (1 - f) + skyLut.land[a + c] * f) * dim; out[n + c] = b < 0 ? base * (1 + b) : base + (255 - base) * b; }
     out[n + 3] = 255 * Math.min(1, (1 - Math.sqrt(q)) * rr);
   }
   mx.putImageData(I, 0, 0); x.clearRect(0, 0, N0, N0); const c = N0 / 2;
-  const glow = x.createRadialGradient(c, c, r * .97, c, c, r * 1.1); glow.addColorStop(0, "rgba(255,236,190,.55)"); glow.addColorStop(1, "rgba(255,236,190,0)"); x.fillStyle = glow; x.beginPath(); x.arc(c, c, r * 1.1, 0, 7); x.fill();
+  const glow = x.createRadialGradient(c, c, r * .97, c, c, r * 1.1); glow.addColorStop(0, "rgba(131,213,215,.5)"); glow.addColorStop(1, "rgba(131,213,215,0)"); x.fillStyle = glow; x.beginPath(); x.arc(c, c, r * 1.1, 0, 7); x.fill();
   x.drawImage(m, c - r, c - r, r * 2, r * 2);
-  // Every dot is a city: gold where people are probably up, blue where they are probably asleep.
-  const turn = v.year && yearTurn(t), zones = new Map(); x.globalCompositeOperation = "lighter";
+  // Every dot is a city: gold where people are probably up, blue where they are probably asleep. A star is a city where the new year began within the hour.
+  const stars = [], turn = yearTurn(t), zones = new Map(); x.globalCompositeOperation = "lighter";
   for (const p of places()) {
     const la = p.y * RAD, lo = (p.x - l0) * RAD, cl = Math.cos(la), Z = Math.sin(la) * sp + cl * Math.cos(lo) * co; if (Z < .06) continue;
-    let on = zones.get(p.z); if (on === undefined) { const d = localDate(p, t); zones.set(p.z, on = turn ? d.getUTCFullYear() === turn.y : isUp(d.getUTCHours())); }
-    if (!turn && cs * cl * Math.cos((p.x - s[0]) * RAD) + sz * Math.sin(la) > -.017) continue;
+    let on = zones.get(p.z); if (on === undefined) { const d = localDate(p, t); zones.set(p.z, on = turn && d - turn.at >= 0 && d - turn.at < HOUR ? 2 : isUp(d.getUTCHours()) ? 1 : 0); }
+    if (on < 2 && cs * cl * Math.cos((p.x - s[0]) * RAD) + sz * Math.sin(la) > -.017) continue;
     const X = c + r * cl * Math.sin(lo), Y = c - r * (Math.sin(la) * co - cl * Math.cos(lo) * sp), z = (.5 + Math.sqrt(p.p / 1000) * 2) * k * box / 390 * 7;
-    x.drawImage(on ? skyDots.up : skyDots.down, X - z / 2, Y - z / 2, z, z);
+    if (on === 2 && p.p > 90 && !stars.some(([q, w]) => Math.hypot(q - X, w - Y) < 13 * k)) { stars.push([X, Y]); const q = Math.min(24 * k, z * 1.6 + 9 * k); x.drawImage(skyDots.star, X - q / 2, Y - q / 2, q, q); }
+    else x.drawImage(on ? skyDots.up : skyDots.down, X - z / 2, Y - z / 2, z, z);
   }
   x.globalCompositeOperation = "source-over";
 }
@@ -183,45 +186,64 @@ let sky = null;
 MODES.awake = () => {
   if (!D.awake) return MODES.explore();
   boreScreen(["Who’s awake right now?", "The globe at this minute: who is up, who is asleep, and where the sun is.", "awake"]); resetView(); skyReady();
-  const stop = S.quiz.stop, home = homePlace();
+  const stop = S.quiz.stop, home = homePlace(); let from = skyFrom; 
   setPanel(`<div class="sky-view"><canvas class="sky-stars" aria-hidden="true"></canvas>
-    <header><button class="sky-back" data-mode-go="explore" aria-label="Back to the globe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sky-add" data-act="skyPeople">${people().length ? "Your people" : "Add your people"}</button></header>
+    <button class="sky-back" data-mode-go="explore" aria-label="Back to the globe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="sky-words"><small></small><h2></h2><p></p></div>
     <div class="sky-globe"><canvas aria-hidden="true"></canvas><div class="sky-pins"></div></div>
     <div class="sky-foot"><div class="sky-key"></div><section class="sky-card" aria-live="polite"></section>
-      <div class="sky-day" role="slider" tabindex="0" aria-label="Move through the day" aria-valuemin="-24" aria-valuemax="24"><div class="sky-track" style="background:${skyDay()}"></div><div class="sky-marks"></div></div>
-      <div class="sky-shift"><span>Slide to another time of day</span><button data-act="skyNow" hidden>Back to now</button></div></div>
+      <div class="sky-day" role="slider" tabindex="0" aria-label="Move through the day" aria-valuemin="-24" aria-valuemax="24"><div class="sky-track" style="background:${skyDay()}"><i aria-hidden="true"></i></div><div class="sky-marks"></div></div>
+      <div class="sky-shift"><span>Slide to another time of day</span><button data-act="skyNow" hidden>Back to now</button><button data-act="skyPeople">${people().length ? "Your people" : "Add your people"}</button></div></div>
     <canvas class="sky-party" aria-hidden="true"></canvas></div>`);
   const q = s => panel.querySelector(s), el = q(".sky-view");
-  const v = sky = {el, canvas: q(".sky-globe canvas"), box: q(".sky-globe"), pins: q(".sky-pins"), at: [home.x + 8, Math.max(-25, Math.min(25, home.y + 4))], shift: 0, t: Date.now(), size: 0, year: !!yearTurn(Date.now()), pick: null, held: false};
+  const v = sky = {el, canvas: q(".sky-globe canvas"), box: q(".sky-globe"), pins: q(".sky-pins"), at: skyFrom?.at || [home.x + 8, Math.max(-25, Math.min(25, home.y + 4))], shift: 0, t: Date.now(), size: 0, pick: null, held: false};
   S.quiz.stop = () => { clearInterval(v.timer); cancelAnimationFrame(v.frame); cancelAnimationFrame(v.party); v.watch.disconnect(); if (sky === v) sky = null; stop(); };
-  v.watch = new ResizeObserver(() => { const b = v.box.getBoundingClientRect(), n = Math.floor(Math.min(b.width, b.height)); if (n !== v.size) { v.size = n; v.canvas.style.width = v.canvas.style.height = v.pins.style.width = v.pins.style.height = n + "px"; skyStars(v); skyDraw(); } }); v.watch.observe(v.box);
+  let wide = 0;
+  v.watch = new ResizeObserver(() => { if (el.clientWidth !== wide) { wide = el.clientWidth; skyRoom(); } const b = v.box.getBoundingClientRect(), n = Math.floor(Math.min(b.width, b.height)); if (n !== v.size) { v.size = n; v.canvas.style.width = v.canvas.style.height = v.pins.style.width = v.pins.style.height = n + "px"; skyStars(v); skyDraw(); if (from) { skyArrive(v, from); from = null; } } }); v.watch.observe(v.box);
   v.last = Math.floor(v.t / MINUTE); v.was = yearTurn(v.t) && localDate(home, v.t).getUTCFullYear();
   v.timer = setInterval(() => {
     v.t = Date.now() + v.shift; const minute = Math.floor(v.t / MINUTE);
     if (minute !== v.last) { v.last = minute; skyAll(); } else if (yearTurn(v.t)) skyWords();
     const y = localDate(home, Date.now()).getUTCFullYear(); if (v.was && y > v.was) skyParty(v); v.was = y;
   }, 1000);
-  skyTouch(v); v.pick = skyNext(v); skyAll();
+  skyFrom = null; skyTouch(v); v.pick = skyNext(v); skyAll();
   const turn = yearTurn(v.t); if (turn) { const since = v.t - (turn.at - zoneOffset(home.z, v.t, home.x) * MINUTE); if (since >= 0 && since < HOUR) skyParty(v); }
 };
+/* The globe on the front screen becomes this one: it slides from where it was, and turns to you. */
+let skyFrom = null;
+function skyLeave() {
+  const b = $("#map .sphere")?.getBoundingClientRect(), r = projection.rotate?.(); skyFrom = S.mode === "explore" && S.proj === "globe" && r && b?.width > 60 && b.width < innerWidth * 1.1 ? {x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width, at: [-r[0], -r[1]]} : null;
+}
+function skyArrive(v, from) {
+  const home = homePlace(), to = [home.x + 8, Math.max(-25, Math.min(25, home.y + 4))]; if (awakeStill() || !v.box.animate) { v.at = to; return skyDraw(); }
+  const b = v.canvas.getBoundingClientRect(), k = from.w / (b.width * .91), ease = "cubic-bezier(.3,.1,.2,1)";
+  v.canvas.animate([{transform: `translate(${from.x - b.x - b.width / 2}px,${from.y - b.y - b.height / 2}px) scale(${k})`}, {transform: "none"}], {duration: 700, easing: ease});
+  for (const s of [".sky-words", ".sky-foot", ".sky-pins", ".sky-stars", ".sky-back"]) v.el.querySelector(s).animate([{opacity: 0}, {opacity: 0, offset: .35}, {opacity: s === ".sky-stars" ? getComputedStyle(v.el.querySelector(s)).opacity : 1}], {duration: 800});
+  skyFly(to);
+}
+/* Room for the longest thing the words will say, so that nothing moves while you slide. */
+function skyRoom() {
+  const box = sky.el.querySelector(".sky-words"), n = homePlace().n, all = [[`The sun is leaving ${n}.`, "It’s the middle of the night in Los Angeles."], ["You’re not the only one up.", "It’s evening in Los Angeles."]]; if (yearTurn(sky.t)) all.push(["It’s 2027 in Los Angeles.", `${n} gets there in 12 h 59 min.`], [`Happy New Year, ${n}.`, "Next is Los Angeles, in 59 min 59 s."]);
+  const test = box.cloneNode(true); test.style.cssText = `position:absolute;visibility:hidden;min-height:0;box-sizing:border-box;width:${box.offsetWidth}px`; test.setAttribute("aria-hidden", "true"); sky.el.append(test); let most = 0;
+  for (const [h, p] of all) { test.querySelector("small").textContent = "Lagos"; test.querySelector("h2").textContent = h; test.querySelector("p").textContent = p; most = Math.max(most, test.offsetHeight); }
+  test.remove(); box.style.minHeight = most + "px";
+}
 function skyStars(v) {
   const c = v.el.querySelector(".sky-stars"), b = v.el.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), rnd = d3.randomLcg(7); c.width = b.width * k; c.height = b.height * k; const x = c.getContext("2d"); x.scale(k, k); x.fillStyle = "#fff6e2";
   for (let i = 0; i < b.width * b.height / 2200; i++) { x.globalAlpha = .25 + .7 * rnd(); x.beginPath(); x.arc(b.width * rnd(), b.height * rnd(), .5 + rnd() * .9, 0, 7); x.fill(); }
 }
 function skyAll() { if (!sky) return; skyWords(); skyLight(); skyCard(); skyRibbon(); skyDraw(); }
 function skyWords() {
-  const w = awakeWords(sky.t), box = sky.el.querySelector(".sky-words"), set = (s, x) => { const e = box.querySelector(s); if (e.textContent !== x) e.textContent = x; };
+  const w = awakeWords(sky.t); sky.first = w.p; const box = sky.el.querySelector(".sky-words"), set = (s, x) => { const e = box.querySelector(s); if (e.textContent !== x) e.textContent = x; };
   set("small", w.small); set("h2", w.h); set("p", w.sub);
 }
 function skyLight() {
-  const home = homePlace(), a = sunHeight(sunAt(sky.t), home.x, home.y), look = skyLook(a), turn = yearTurn(sky.t);
-  sky.el.style.background = skyCss(a); sky.el.classList.toggle("ink", look.ink); sky.el.querySelector(".sky-stars").style.opacity = Math.max(0, Math.min(1, (2 - a) / 12));
-  const key = sky.el.querySelector(".sky-key"), state = turn ? `${turn.y}${sky.year}` : ""; if (key.dataset.s === state && key.innerHTML) return; key.dataset.s = state;
-  key.innerHTML = turn ? `<div class="sky-switch"><button data-act="skyYear" data-y="1" aria-pressed="${sky.year}">Who’s in ${turn.y}</button><button data-act="skyYear" data-y="" aria-pressed="${!sky.year}">Who’s awake</button></div>` : "";
-  key.insertAdjacentHTML("beforeend", `<p><i class="up"></i>${turn && sky.year ? `Already ${turn.y}` : "Probably up"}<i class="down"></i>${turn && sky.year ? `Still ${turn.y - 1}` : "Probably asleep"}</p>`);
+  const home = homePlace(), a = sunHeight(sunAt(sky.t), home.x, home.y), turn = yearTurn(sky.t), eve = turn && localDate(home, sky.t).getUTCFullYear() < turn.y;
+  sky.el.style.background = skyCss(a); sky.el.querySelector(".sky-stars").style.opacity = Math.max(0, Math.min(1, (2 - a) / 12));
+  const key = sky.el.querySelector(".sky-key"), html = `<p>Probably <i class="up"></i>up <i class="down"></i>asleep${turn ? `<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>Just reached ${turn.y}</span>` : ""}</p>`; if (key.dataset.h !== html) { key.dataset.h = html; key.innerHTML = html; }
+  // The end of the strip is midnight, and tonight that is the edge of a new year.
+  const edge = sky.el.querySelector(".sky-track i"), near = turn && Math.abs(turn.at - localDate(home, sky.t)) <= 24 * HOUR, clear = [home, ...people().map(personPlace)].every(p => { const h = localHour(p, sky.t); return eve ? h < 18.8 : h > 5.2; }); edge.textContent = near && clear ? turn.y : ""; edge.className = eve ? "end" : "";
 }
-ACT.skyYear = el => { sky.year = !!el.dataset.y; skyLight(); skyDraw(); sky.el.querySelector(`[data-act=skyYear][aria-pressed=true]`)?.focus({preventScroll: true}); };
 
 /* Pins are your own face at home, and the people you added. Places with something going on carry their name. */
 const personPlace = p => ({n: p.c, x: p.x, y: p.y, z: p.z});
@@ -230,9 +252,10 @@ function skyDraw(quick) {
   const home = homePlace(), all = [{html: myFace(), p: home, act: "skyHome", label: `You, in ${home.n}`, me: 1}, ...people().map((q, i) => ({html: awakeFace(q.w), p: personPlace(q), act: "skyPerson", i, label: `${q.n}, in ${q.c}`}))];
   const used = [], names = D.awake.lines.map(l => placeOf(l.n, l.c)).filter(p => lineFor(p, sky.t));
   if (sky.pick?.p && !names.includes(sky.pick.p)) names.unshift(sky.pick.p);
+  const turn = yearTurn(sky.t); if (sky.first && !names.includes(sky.first)) names.unshift(sky.first);
   let out = "";
   for (const m of all.reverse()) { let [x, y, z] = skyPoint(sky, m.p); if (z < .12) continue; let turn = 0; while (used.some(u => Math.hypot(u[0] - x, u[1] - y) < 38) && turn++ < 8) x += 40; used.push([x, y, 26]); out += `<button class="sky-pin${m.me ? " me" : ""}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-act="${m.act}" ${m.i === undefined ? "" : `data-i="${m.i}"`} aria-label="${esc(m.label)}">${m.html}</button>`; }
-  for (const p of names) { const [x, y, z] = skyPoint(sky, p), on = sky.pick?.p === p; if (z < .4 || y < 30 || used.some(u => Math.abs(u[0] - x) < u[2] + 26 && Math.abs(u[1] - y) < u[2] + 6)) continue; used.push([x, y, 22]); out += `<button class="sky-name${on ? " on" : ""}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-act="skyPlace" data-n="${esc(p.n)}" data-c="${p.c}"><span>${esc(p.n)}</span></button>`; }
+  for (const p of names) { const [x, y, z] = skyPoint(sky, p), on = sky.pick?.p === p; if (z < .4 || y < 30 || used.some(u => Math.abs(u[0] - x) < u[2] + 26 && Math.abs(u[1] - y) < u[2] + 6)) continue; used.push([x, y, 22]); out += `<button class="sky-name${on ? " on" : ""}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-act="skyPlace" data-n="${esc(p.n)}" data-c="${p.c}"><span>${esc(p.n)}${p === sky.first && turn ? ` <b>${turn.y}</b>` : ""}</span></button>`; }
   sky.pins.innerHTML = out;
 }
 
@@ -244,8 +267,8 @@ function skyCard() {
     const wait = call !== null && call - sky.t > 16 * MINUTE, a = wait && localDate(home, call), same = wait && dayNumber(a) === dayNumber(localDate(home, sky.t));
     html = `<h3>${esc(q.n)} is probably ${s}.</h3><p>It’s ${clockText(d)} in ${esc(q.c)}. ${wait ? `Try from ${clockText(a)} ${same ? "today" : "tomorrow"}. It’ll be ${clockText(localDate(p, call))} there.` : call === null ? "" : "A good time to say hello."}</p>`;
   } else {
-    const p = k.p, d = localDate(p, sky.t), h = localHour(p, sky.t), l = lineFor(p, sky.t), here = localDate(homePlace(), sky.t), far = dayNumber(d) !== dayNumber(here);
-    html = `<h3>${esc(p.n)}, ${clockText(d)}${far ? ` <small>${DAYS[d.getUTCDay()]}</small>` : ""}</h3><p>${l ? esc(l.x) : esc([peopleThere(h), sunLine(p, sky.t)].filter(Boolean).join(" "))}</p>`;
+    const p = k.p, d = localDate(p, sky.t), h = localHour(p, sky.t), l = lineFor(p, sky.t), here = localDate(homePlace(), sky.t), far = dayNumber(d) !== dayNumber(here), turn = yearTurn(sky.t), year = d.getUTCFullYear();
+    html = `<h3>${esc(p.n)}, ${clockText(d)}${turn ? ` <small>${year < turn.y ? "still" : "already"} ${year}</small>` : far ? ` <small>${DAYS[d.getUTCDay()]}</small>` : ""}</h3><p>${l ? esc(l.x) : esc([peopleThere(h), sunLine(p, sky.t)].filter(Boolean).join(" "))}</p>`;
     links = `${l?.ref ? `<button data-act="storyOpen" data-ref="${l.ref}">Read the story</button>` : p.k ? `<button data-act="skyCountry" data-c="${p.c}">See ${esc(p.k)}</button>` : ""}${l ? `<a href="${esc(l.src[1])}" target="_blank" rel="noopener" aria-label="Source: ${esc(l.src[0])}">Source ↗</a>` : ""}`;
   }
   html += `<div class="sky-links">${links}<button class="sky-next" data-act="skyNext">Next place</button></div>`;
@@ -284,7 +307,7 @@ function skyRibbon() {
   marks.innerHTML = all.map(m => { let x = Math.max(6, Math.min(94, m.h / 24 * 100)); if (x / 100 * w - face < 26) x = Math.min(94, (face + 26) / w * 100); face = x / 100 * w; const words = `${m.n.length > 11 ? m.n.slice(0, 10) + "…" : m.n} ${clockText(localDate(m.p, sky.t)).replace(" ", "")}`, half = skyWide(words) / 2 + 4, mid = Math.max(half, edge + half, Math.min(w - half, face)), tag = mid + half <= w + 2; if (tag) edge = mid + half; return `<span class="sky-mark" style="left:${x.toFixed(2)}%">${m.html}</span>${tag ? `<b style="left:${mid.toFixed(1)}px">${esc(words)}</b>` : ""}`; }).join("");
   const day = sky.el.querySelector(".sky-day"), hrs = sky.shift / HOUR, now = !sky.shift, words = now ? "Now" : `${countdown(Math.abs(sky.shift))} ${hrs > 0 ? "from now" : "ago"}`;
   day.setAttribute("aria-valuenow", hrs.toFixed(2)); day.setAttribute("aria-valuetext", `${words}. ${clockText(localDate(home, sky.t))} in ${home.n}`);
-  const s = sky.el.querySelector(".sky-shift"); s.firstElementChild.textContent = now ? "Slide to another time of day" : words; s.lastElementChild.hidden = now;
+  const s = sky.el.querySelector(".sky-shift"); s.firstElementChild.textContent = now ? "Slide through the day" : words; s.querySelector("[data-act=skyNow]").hidden = now; s.querySelector("[data-act=skyPeople]").hidden = !now;
 }
 function skyShift(ms, quick) { sky.shift = Math.max(-24 * HOUR, Math.min(24 * HOUR, Math.round(ms / (5 * MINUTE)) * 5 * MINUTE)); sky.t = Date.now() + sky.shift; skyWords(); skyLight(); skyRibbon(); skyCard(); skyDraw(quick); }
 ACT.skyNow = () => { skyShift(0); sky.el.querySelector(".sky-day").focus({preventScroll: true}); };
@@ -360,29 +383,10 @@ ACT.personGone = el => { const i = +el.dataset.i; personLost = [i, people()[i]];
 ACT.personBack = () => { if (!personLost) return; const a = [...people()]; a.splice(personLost[0], 0, personLost[1]); saved.people = a; personLost = null; store.set(saved); peopleScreen(); };
 
 /* ---------- the way in ---------- */
-/* On the front screen the globe itself shows where it is night, with small lights where people are probably up. */
-/* Many faint rings, one inside the other, so that day fades into night. */
-const DUSK = d3.range(98, 71.9, -1.5);
-let nightLayer = null, nightKey = "";
-const nightOn = () => !!D.awake && S.mode === "explore" && !S.sel && !S.theme && !S.tool && !S.color && S.proj === "globe" && !$("#awakebtn").hidden;
-function nightPaint() {
-  const btn = $("#awakebtn"); if (!D.awake) return;
-  btn.hidden = !(S.mode === "explore" && !S.sel);
-  if (!nightLayer) { nightLayer = root.insert("g", ".seas").attr("class", "nightfall").attr("aria-hidden", "true"); nightLayer.selectAll("path").data(DUSK).join("path"); nightLayer.append("path").attr("class", "lit"); }
-  const on = nightOn(); nightLayer.attr("display", on ? null : "none"); if (!on) return;
-  const minute = String(Math.floor(Date.now() / MINUTE)), t = Date.now(), s = sunAt(t);
-  if (nightKey !== minute) {
-    nightKey = minute; const dark = [s[0] > 0 ? s[0] - 180 : s[0] + 180, -s[1]], round = d3.geoCircle().center(dark).precision(4);
-    nightLayer.selectAll("path:not(.lit)").datum((d, i) => round.radius(DUSK[i])());
-    const lit = places().slice(0, 420).filter(p => sunHeight(s, p.x, p.y) < -5 && isUp(localHour(p, t)));
-    nightLayer.select(".lit").datum({type: "MultiPoint", coordinates: lit.map(p => [p.x, p.y])});
-    const home = homePlace(), day = sunHeight(s, home.x, home.y) > SUNRISE; if (btn.dataset.day !== String(day)) { btn.dataset.day = day; btn.innerHTML = day ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A8 8 0 1 1 9.8 4.5a6.4 6.4 0 0 0 9.7 9.7Z"/></svg>'; }
-  }
-  const draw = d3.geoPath(projection).pointRadius(1.5); nightLayer.selectAll("path").attr("d", draw);
-}
-const awakeRender = render; render = function () { awakeRender(); nightPaint(); };
-const awakeMode = setMode; setMode = function (m, silent) { awakeMode(m, silent); nightPaint(); };
-const awakeSelect = selectCountry; selectCountry = function (k, fly, keep) { awakeSelect(k, fly, keep); nightPaint(); };
+/* The main map stays a map: night is only drawn where a key explains it. One labelled button leads there, and it is always in the same place. */
+function awakeKey() { $("#awakebtn").hidden = !D.awake || S.mode !== "explore"; }
+const awakeRender = render; render = function () { awakeRender(); awakeKey(); };
+const awakeMode = setMode; setMode = function (m, silent) { if (m === "awake") skyLeave(); awakeMode(m, silent); awakeKey(); };
 $("#awakebtn").addEventListener("click", () => setMode("awake"));
 
 /* The same thing in the notes: a plain row, with the globe as it is this minute for a picture. */
@@ -396,7 +400,7 @@ function awakeThumb() {
   requestAnimationFrame(() => { if (!c.isConnected) return; skyReady(); const home = homePlace(), x = c.getContext("2d"), v = {canvas: document.createElement("canvas"), size: 112 / Math.min(devicePixelRatio || 1, 2), t: Date.now(), at: [home.x + 8, home.y], year: false}; skyGlobe(v); x.drawImage(v.canvas, (112 - v.canvas.width) / 2, (112 - v.canvas.height) / 2); });
 }
 const awakePanel = setPanel; setPanel = function (html) { awakePanel(html); awakeThumb(); };
-setInterval(() => { if (document.hidden || !D.awake) return; const c = panel.querySelector(".awake-card"); if (c && document.activeElement !== c) { c.outerHTML = awakeCard(); awakeThumb(); } nightPaint(); }, MINUTE);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && D.awake) { nightPaint(); if (sky) skyShift(sky.shift); } });
+setInterval(() => { if (document.hidden || !D.awake) return; const c = panel.querySelector(".awake-card"); if (c && document.activeElement !== c) { c.outerHTML = awakeCard(); awakeThumb(); } }, MINUTE);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && sky) skyShift(sky.shift); });
 const awakeIndex = searchIndex;
 searchIndex = function () { const out = awakeIndex(); out.push({t: "Who’s awake right now?", sub: "On the globe", keys: "who's whos awake asleep time night day sun clock time zones new year people", go: () => setMode("awake")}); return out; };

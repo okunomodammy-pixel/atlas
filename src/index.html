@@ -542,9 +542,11 @@ button.tile.tb:hover, button.tile.tb:focus-visible { border-color: var(--accent)
         <div class="timehead"><b id="timeyear"></b><span id="timetitle"></span></div>
         <input type="range" id="timeslider" min="0" step="1" aria-label="Travel in time"><div class="timeticks" id="timeticks" aria-hidden="true"></div>
       </div>
-      <button class="spinbtn" id="spinbtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.500h-4.500"/></svg>Spin</button>
+      <div class="mapkeys">
+        <button class="spinbtn" id="spinbtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.500h-4.500"/></svg>Spin</button>
+        <button id="awakebtn" aria-label="Who’s up right now?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A8 8 0 1 1 9.8 4.5a6.4 6.4 0 0 0 9.7 9.7Z"/></svg><span>Who’s up?</span></button>
+      </div>
       <div class="zoom" role="group" aria-label="Zoom">
-        <button id="awakebtn" aria-label="Who’s awake right now?" title="Who’s awake right now?" hidden></button>
         <button id="zin" aria-label="Zoom in">+</button>
         <button id="zout" aria-label="Zoom out">−</button>
         <button id="zreset" aria-label="Show whole world" title="Whole world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 3.5 5 3.5 8s-1 5.5-3.5 8M12 4c-2.5 2.5-3.5 5-3.5 8s1 5.5 3.5 8"/></svg></button>

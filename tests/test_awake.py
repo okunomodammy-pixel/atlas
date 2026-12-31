@@ -49,10 +49,10 @@ with sync_playwright() as pw:
     # Published sunset for Lagos on 13 February is 18:55; London sunrise on 21 June is 04:43 BST.
     gone = p.evaluate("sunCross(+new Date('2027-02-13T12:00:00Z'), 3.39, 6.45)"); up = p.evaluate("sunCross(+new Date('2027-06-21T00:00:00Z'), -.12, 51.5)")
     check("sunset in Lagos and sunrise in London land within five minutes of the published times", abs(gone - 355) <= 6 and abs(up - 223) <= 6, [gone, up])
-    check("the headline knows the sun has just gone", "The sun has just left Lagos." in p.inner_text(".sky-words") and "Lagos, 7:05 in the evening" in p.inner_text(".sky-words"))
+    check("the headline knows the sun has just gone", "The sun has set in Lagos." in p.inner_text(".sky-words") and "Lagos, 7:05 in the evening" in p.inner_text(".sky-words"))
     check("tomorrow is named where it is already tomorrow", "In Tokyo it’s already Sunday." in p.inner_text(".sky-words p"))
     check("everybody is on the day ribbon with their own time", all(x in p.inner_text(".sky-marks") for x in ["Lagos 7:05pm", "Zainab 12:05pm", "Chidi 3:05am"]), p.inner_text(".sky-marks"))
-    check("dots are explained in words, not only colour", "Probably up" in p.inner_text(".sky-key") and "Probably asleep" in p.inner_text(".sky-key"))
+    check("dots are explained in words, not only colour", re.sub(r"\s+", " ", p.inner_text(".sky-key")).strip() == "Probably up asleep")
     p.evaluate("skyShow({i: 1})")
     check("a sleeping friend gets a better time to call, in both clocks", "Chidi is probably asleep." in p.inner_text(".sky-card") and "Try from 7:00 am tomorrow. It’ll be 3:00 pm there." in p.inner_text(".sky-card"), p.inner_text(".sky-card"))
     p.evaluate("skyShow({i: 0})")
@@ -87,8 +87,8 @@ with sync_playwright() as pw:
     check("bells, churches and white clothes keep to their own midnight too", "bells" in says("Tokyo", "JPN", "2026-12-31T14:45:00Z") and not says("Tokyo", "JPN", "2027-01-01T14:45:00Z") and "crossover" in says("Lagos", "NGA", "2026-12-31T22:00:00Z") and not says("Lagos", "NGA", "2027-01-01T22:00:00Z"))
     odd = p.evaluate("""()=>{const bad=[];for(let i=0;i<120;i++){const t=+new Date('2026-12-28T00:00:00Z')+i*7.3*36e5,w=awakeWords(t);if([w.small,w.h,w.sub].some(x=>/undefined|NaN|null/.test(x))||!w.h||!w.sub)bad.push([t,w]);for(const p of [placeOf('Longyearbyen','SJM'),placeOf('Lagos','NGA'),placeOf('Suva','FJI')]){const l=sunLine(p,t);if(!l||/undefined|NaN/.test(l))bad.push([t,l]);}}return bad}""")
     check("a year of odd moments always has something to say", not odd, odd[:2])
-    look = p.evaluate("""()=>{let low=99,weak=0,n=0;for(let a=-60;a<=60;a+=.5){const s=skyLook(a),t=luma(s.ink?'#16232a':'#fff6e2')+.05;for(const c of [s.top,s.mid]){const l=luma(c)+.05;const q=Math.max(t,l)/Math.min(t,l);low=Math.min(low,q);n++;weak+=q<4.5;}}return[low,weak/n]}""")
-    check("words can be read on every colour of sky", look[0] >= 3.9 and look[1] < .03, [round(v, 3) for v in look])
+    look = p.evaluate("""()=>{let low=99,weak=0,n=0;for(let a=-60;a<=60;a+=.5){const s=skyLook(a),t=luma('#fff6e2')+.05;for(const c of [s.top,s.mid,s.low]){const l=luma(c)+.05;const q=Math.max(t,l)/Math.min(t,l);low=Math.min(low,q);n++;weak+=q<4.5;}}return[low,weak/n]}""")
+    check("words can be read on every colour of sky", look[0] >= 4.5, [round(v, 3) for v in look])
     check("a phone that doesn't know a zone still gets a sensible hour", p.evaluate("zoneOffset('Moon/Base', Date.now(), 45)") == 180)
     check("still nothing broke", not errors, errors); ctx.close()
 
@@ -116,8 +116,8 @@ with sync_playwright() as pw:
     # The last night of the year, up to and over midnight, with the page open.
     ctx, p, errors = app(browser, "2026-12-31T22:59:40Z", motion="no-preference")
     check("the countdown is running", "Lagos is nearly in 2027." in p.inner_text(".sky-words") and "seconds" in p.inner_text(".sky-words p"), p.inner_text(".sky-words p"))
-    check("the globe can show the year or who's awake", p.locator("[data-act=skyYear]").count() == 2 and "Already 2027" in p.inner_text(".sky-key"))
-    p.click("[data-act=skyYear][data-y='']"); check("switching changes what the colours mean", "Probably up" in p.inner_text(".sky-key")); p.click("[data-act=skyYear][data-y='1']")
+    check("one globe says both: who's up, and where the year has just turned", p.locator(".sky-switch, [data-act=skyYear]").count() == 0 and "Just reached 2027" in p.inner_text(".sky-key") and "up" in p.inner_text(".sky-key"))
+    check("the card says which year it is there", "still 2026" in p.inner_text(".sky-card h3"), p.inner_text(".sky-card h3"))
     check("no fireworks yet", not p.evaluate("document.querySelector('.sky-party').dataset.on||''"))
     p.clock.run_for(24000)
     check("midnight arrives by itself, with fireworks", "Happy New Year, Lagos." in p.inner_text(".sky-words") and "Next is London" in p.inner_text(".sky-words p") and p.evaluate("document.querySelector('.sky-party').dataset.on||''") == "1", p.inner_text(".sky-words"))
@@ -129,13 +129,17 @@ with sync_playwright() as pw:
 
     # The way in, and out.
     ctx, p, errors = app(browser, "2027-02-14T00:30:00Z", hash="")
-    check("the front globe shows the night, with lights where people are up", p.locator(".nightfall path").count() == p.evaluate("DUSK.length") + 1 and p.locator(".nightfall").evaluate("e=>getComputedStyle(e).display") != "none" and len(p.locator(".nightfall .lit").get_attribute("d") or "") > 200)
-    check("nothing is laid over the globe", p.evaluate("document.querySelectorAll('#mapwrap .awake-line').length") == 0)
-    check("the way in is one small icon beside the map's own", p.get_attribute("#awakebtn", "aria-label") == "Who’s awake right now?" and p.locator("#awakebtn").bounding_box()["height"] >= 42)
-    p.click("#awakebtn"); p.clock.run_for(300); check("one tap opens the sky", p.locator(".sky-view").count() == 1 and p.evaluate("location.hash") == "#awake" and "It’s evening in New York, Mexico City and São Paulo." in p.inner_text(".sky-words"), p.inner_text(".sky-words"))
+    check("the main map stays the map, by night too", p.locator(".nightfall").count() == 0 and p.locator("#map .lit").count() == 0)
+    check("the way in says what it is", p.inner_text("#awakebtn").strip() == "Who’s up?" and p.locator("#awakebtn").bounding_box()["height"] >= 44)
+    p.click("#awakebtn"); p.clock.run_for(300); check("one tap opens the sky", p.locator(".sky-view").count() == 1 and p.evaluate("location.hash") == "#awake" and "It’s evening in New York." in p.inner_text(".sky-words"), p.inner_text(".sky-words"))
     p.click(".sky-back"); p.clock.run_for(300); check("and one tap goes home", p.evaluate("S.mode") == "explore" and p.is_visible("#awakebtn") and not p.evaluate("!!sky"))
     p.click("#map-return"); p.clock.run_for(200); check("the notes have a row for it, with a picture of this minute", "It’s 1:30 am in Lagos." in p.inner_text(".awake-card") and p.evaluate("(()=>{const c=panel.querySelector('.awake-card canvas');return c.getContext('2d').getImageData(56,56,1,1).data[3]})()") == 255)
-    p.evaluate("selectCountry(byC3.get('KEN'), true)"); check("the night and the icon step aside for a country", p.locator("#awakebtn").evaluate("e=>e.hidden") and p.locator(".nightfall").evaluate("e=>getComputedStyle(e).display") == "none")
+    p.evaluate("foldNotes(true)"); p.clock.run_for(600); where = p.locator("#awakebtn").bounding_box(); p.evaluate("selectCountry(byC3.get('KEN'), true)"); p.clock.run_for(1500); p.evaluate("foldNotes()"); p.clock.run_for(600)
+    check("it stays in the same place when you choose a country", p.locator("#awakebtn").bounding_box() is not None and abs(p.locator("#awakebtn").bounding_box()["x"] - where["x"]) < 2 and abs(p.locator("#awakebtn").bounding_box()["y"] - where["y"]) < 2, [where, p.locator("#awakebtn").bounding_box()])
+    for w, h in ((320, 640), (375, 667), (390, 844), (844, 390), (1280, 800)):
+        p.set_viewport_size({"width": w, "height": h}); p.clock.run_for(500)
+        check(f"Spin, Who’s up and zoom don’t touch at {w}", p.evaluate("(()=>{const r=['#spinbtn','#awakebtn','.zoom'].map(s=>document.querySelector(s).getBoundingClientRect()),hit=(a,b)=>a.left<b.right+4&&b.left<a.right+4&&a.top<b.bottom&&b.top<a.bottom;return r.every(x=>x.width>=42)&&!hit(r[0],r[1])&&!hit(r[1],r[2])&&!hit(r[0],r[2])})()"))
+    p.set_viewport_size({"width": 390, "height": 844})
     p.evaluate("setMode('learn')"); p.click("#panel [data-mode-go=awake]"); check("the time zones lesson leads here", p.locator(".sky-view").count() == 1)
     p.evaluate("setMode('explore')"); p.fill("#q", "awake"); p.clock.run_for(300); check("search finds it", "Who’s awake right now?" in p.inner_text("#results"))
     check("no trouble getting in", not errors, errors); ctx.close()
@@ -153,6 +157,16 @@ with sync_playwright() as pw:
             ctx, p, errors = app(browser, "2027-02-13T18:05:00Z", w, 760, people=[HOU, TYO]); p.evaluate("f=>{document.documentElement.style.setProperty('--sans',f);skyRibbon()}", f"'{font}', sans-serif" if font != "monospace" else font)
             m = p.evaluate("(()=>{const t=[...document.querySelectorAll('.sky-marks b')].map(e=>e.getBoundingClientRect());return [t.length, t.some((a,i)=>t.some((c,j)=>j>i&&a.right>c.left&&c.right>a.left)), t.some(a=>a.left<-1||a.right>innerWidth+1)]})()")
             check(f"names keep apart in {font} at {w}", m[0] >= 2 and not m[1] and not m[2] and not errors, [m, errors]); ctx.close()
+
+    # It belongs to the atlas: the same bar and tabs, and a globe that keeps its size and place while the day moves.
+    for at, w in (("2026-12-31T17:20:00Z", 390), ("2027-02-13T12:00:00Z", 390), ("2026-12-31T17:20:00Z", 320)):
+        ctx, p, errors = app(browser, at, w, 797)
+        check("the atlas stays around it", all(p.locator(s).evaluate("e=>getComputedStyle(e).visibility") == "visible" for s in (".brand", ".actions", "nav.primary")) and p.evaluate("(()=>{const v=document.querySelector('#side').getBoundingClientRect(),n=document.querySelector('nav.primary').getBoundingClientRect(),b=document.querySelector('.brand').getBoundingClientRect();return Math.abs(v.top-b.bottom)<2&&Math.abs(v.bottom-n.top)<2})()"))
+        sizes = p.evaluate("(()=>{const o=new Set();for(let h=-23;h<=23;h++){skyShift(h*36e5);const b=document.querySelector('.sky-globe').getBoundingClientRect(),q=document.querySelector('.sky-foot').getBoundingClientRect();o.add([b.top,b.height,q.top].map(Math.round).join())}return [...o]})()")
+        check("nothing jumps while you slide through the day", len(sizes) == 1, sizes)
+        p.evaluate("skyShift(0)"); p.locator("nav.primary button", has_text="Play").first.click(); p.clock.run_for(300); check("a tab takes you straight there", p.evaluate("S.mode") != "awake" and not p.evaluate("!!sky") and not errors, [p.evaluate("S.mode"), errors]); ctx.close()
+    ctx, p, errors = app(browser, "2027-02-13T18:05:00Z", hash="", motion="no-preference"); ball = p.locator("#map .sphere").first.bounding_box(); p.click("#awakebtn"); first = p.evaluate("(()=>{const b=sky.canvas.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2,b.width*.91]})()"); p.wait_for_timeout(100); p.clock.run_for(3000); p.wait_for_timeout(900)
+    check("the globe you were looking at becomes this one", abs(first[0] - ball["x"] - ball["width"] / 2) < 25 and abs(first[1] - ball["y"] - ball["height"] / 2) < 60 and first[2] > ball["width"] * .75 and p.locator("#panel .sky-pin.me").count() == 1 and not errors, [first, ball, errors]); ctx.close()
 
     # Smooth on a slow phone: four times slower than this machine.
     ctx, p, errors = app(browser, "2027-02-13T18:05:00Z", people=[HOU, TYO]); cdp = ctx.new_cdp_session(p); cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})

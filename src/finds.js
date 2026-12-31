@@ -100,7 +100,7 @@ function findSettle() {
   for (const t of texts) { if (!t.closest(".countrylabels, .countries, .histlabels")) continue; t.removeAttribute("dy"); const r = t.getBoundingClientRect(); if (!r.width) continue;
     const q = dots.find(q => q[0] > r.left - rect.left - 5 && q[0] < r.right - rect.left + 5 && q[1] > r.top - rect.top - 4 && q[1] < r.bottom - rect.top + 4);
     if (q) t.setAttribute("dy", q[1] > (r.top + r.bottom) / 2 - rect.top ? "-.95em" : ".95em"); }
-  const names = [...texts, ...document.querySelectorAll(".mapwrap .zoom, #spinbtn, #banner, #timebar, .mapwrap .legend")].map(t => t.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - rect.left, r.top - rect.top, r.right - rect.left, r.bottom - rect.top]);
+  const names = [...texts, ...document.querySelectorAll(".mapwrap .zoom, #spinbtn, #awakebtn, #banner, #timebar, .mapwrap .legend")].map(t => t.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - rect.left, r.top - rect.top, r.right - rect.left, r.bottom - rect.top]);
   const top = Math.max(0, ...[...document.querySelectorAll(".mapwrap .search")].map(e => e.getBoundingClientRect().bottom - rect.top)), line = [];
   G.routes.selectAll("path").each(function () { const n = this.getTotalLength(); for (let i = 0; i <= 30 && n; i++) { const q = this.getPointAtLength(n * i / 30); line.push(S.proj === "globe" ? [q.x, q.y] : S.t.apply([q.x, q.y])); } });
   const data = on.data().sort((a, b) => (b.id === findActive) - (a.id === findActive));
