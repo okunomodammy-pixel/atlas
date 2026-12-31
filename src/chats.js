@@ -117,15 +117,21 @@ async function talkPlay(steps) {
     else if (x.finish) return talkFinish();
   }
 }
-/* A real question, with no right answer and nothing riding on it. Your words stay on this phone, and the family can't pretend to have understood them. */
+/* A real question, with no right answer and nothing riding on it. Your words stay on this phone. */
 const talkTold = key => saved.told?.[key] || "";
 const talkQuestion = key => { const [id, k] = key.split("."), c = D.chats[id]; return c?.steps.find(x => x.say === k)?.q || c?.ends[k]?.ask; };
+/* They answer what you wrote about, if it's something they know; if not, they say what they always said. The first subject wins, except that a heavy one always does. */
+function talkHear(x, t) {
+  const said = norm(t).replace(/[’']s\b/g, ""), at = h => { const m = said.match(new RegExp(`(?<![a-z0-9])(?:${h.m})(?![a-z0-9])`)); return m ? m.index : -1; };
+  const all = (x.hear || []).map((h, i) => ({h, at: at(h), i})).filter(q => q.at >= 0).sort((a, b) => (b.h.k === "heavy") - (a.h.k === "heavy") || a.at - b.at || a.i - b.i);
+  return all.length ? all[0].h.r : x.r;
+}
 const talkBox = (key, ph, label) => `<div class="talk-box"><textarea aria-label="${esc(label)}" rows="2" maxlength="280" placeholder="${esc(ph)}">${esc(talkTold(key))}</textarea></div>`;
 function talkTell(key, box) { const t = box.value.replace(/\s+/g, " ").trim(); if (!t) { box.focus(); return ""; } saved.told = {...saved.told, [key]: t}; store.set(saved); return t; }
 async function talkWrite(x) {
   const s = talk, key = `${s.id}.${x.say}`; s.cut = null;
   const v = await talkTurn("w", `<div class="talk-write">${talkBox(key, x.ph, x.q)}<div class="talk-say two"><button data-act="talkPick" data-i="0">Not now</button><button class="go" data-act="talkSend" data-k="${key}">Send</button></div><small>This stays on your phone unless you share it.</small></div>`), t = v && talkTold(key);
-  if (t) { await talkMine(t); await talkPlay(x.r); } else { talkIdle(); await talkPlay(x.no); }
+  if (t) { await talkMine(t); await talkPlay(talkHear(x, t)); } else { talkIdle(); await talkPlay(x.no); }
 }
 ACT.talkSend = el => { if (talkTell(el.dataset.k, chatNow.tray.querySelector("textarea"))) talkWake(1); };
 /* The question at the end can be answered too, and answered differently next year. */
