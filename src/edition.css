@@ -71,7 +71,6 @@ nav.primary button[aria-current=page]{color:var(--rust)}
 .panel .lessons .num{color:var(--rust);background:var(--wash)}
 .panel .play-fav button{background:var(--wash);color:var(--print)}
 .panel .play-card{box-shadow:none;border-radius:16px 16px 16px 4px}
-.panel .play-card.summit{grid-column:1/-1}
 @media(min-width:861px) and (max-width:1060px){
   nav.primary button{font-size:13px;gap:4px;padding:7px}
   .app .brand{padding-right:8px;font-size:16px}

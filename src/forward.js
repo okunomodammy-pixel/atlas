@@ -80,15 +80,23 @@ const chatTicks = '<svg class="chat-ticks" viewBox="0 0 20 12" aria-hidden="true
 let chatNow = null;
 function chatOpen({title, faces, cls = "", day}) {
   setPanel(`<div class="chat-screen ${cls}"><header class="chat-head"><button class="chat-back" data-mode-go="quiz" aria-label="Back to games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="fwd-crew" aria-hidden="true">${faces}</div><b>${esc(title)}<small></small></b><div class="fwd-meters"></div></header>
-    <div class="fwd-chat chat-log" role="log" tabindex="-1">${day ? `<p class="chat-day">${esc(day)}</p>` : ""}</div><div class="chat-tray" tabindex="-1"></div></div>`);
+    <div class="fwd-chat chat-log" role="log" tabindex="-1">${day ? `<p class="chat-day">${esc(day)}</p>` : ""}</div><div class="chat-latest" hidden><button data-act="chatLatest">New messages</button></div><div class="chat-tray" tabindex="-1"></div></div>`);
   const $q = s => panel.querySelector(s); chatNow = {el: $q(".chat-screen"), log: $q(".chat-log"), tray: $q(".chat-tray"), sub: $q(".chat-head small"), meters: $q(".fwd-meters"), line: "", hurry: null};
-  chatNow.log.addEventListener("click", () => chatNow?.hurry?.());
+  const now = chatNow, {log} = now; let hand = false, was = 0;
+  log.addEventListener("click", () => { if (now.held) return now.held = false; chatNow?.hurry?.(); });
+  /* Somebody rereading is left where they are. Their own hand moves the page up; the chat only ever moves it down. */
+  for (const e of ["touchmove", "wheel", "pointerdown", "keydown"]) log.addEventListener(e, () => { hand = true; }, {passive: true});
+  log.addEventListener("scroll", () => { const left = log.scrollHeight - log.clientHeight - log.scrollTop; if (left < 60) chatFree(); else if (hand && log.scrollTop < was - 1) now.up = true; was = log.scrollTop; }, {passive: true});
+  now.tray.addEventListener("click", chatFree, true);
 }
+function chatFree() { if (!chatNow) return; chatNow.up = false; chatNow.el.querySelector(".chat-latest").hidden = true; }
+ACT.chatLatest = () => { chatFree(); chatNow.log.scrollTo({top: chatNow.log.scrollHeight, behavior: chatStill() ? "auto" : "smooth"}); };
 const chatSub = line => { chatNow.line = chatNow.sub.textContent = line; };
 const chatTray = (html, quiet) => { const t = chatNow.tray, had = t.contains(document.activeElement); t.innerHTML = html; t.inert = !!quiet; if (had && !quiet) t.focus({preventScroll: true}); };
 /* Adds to the end and follows it down, but never so far that the top of `from` leaves the screen. */
 function chatAdd(html, from) {
   const {log} = chatNow; log.insertAdjacentHTML("beforeend", html); const el = log.lastElementChild; if (!chatStill()) el.classList.add("pop");
+  if (chatNow.up) { if (!el.matches(".chat-typing")) chatNow.el.querySelector(".chat-latest").hidden = false; return el; }
   const start = from || el, top = Math.min(log.scrollHeight - log.clientHeight, start.offsetTop - 12); log.scrollTo({top, behavior: chatStill() ? "auto" : "smooth"}); return el;
 }
 /* Somebody is typing. Tapping the chat hurries them up, and people who have asked for less motion never wait. */

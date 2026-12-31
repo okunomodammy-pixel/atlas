@@ -319,38 +319,38 @@ function moreStart() {
 
 /* ---------- the game room ---------- */
 const playCard = id => { const g = PLAYS[id], found = id === "mystery" && saved.mystery?.d === DAY() && (saved.mystery.g.length >= 6 || saved.mystery.g.includes(mystToday())), done = id === "pin" && saved.pinDay?.d === DAY(), b = ["borehole", "mystery", "forwarded"].includes(id) ? 0 : saved.best["play:" + id];
-  return `<button class="play-card ${id}" data-act="play" data-p="${id}">${findIcon(g.art)}<span><b>${esc(g.n)}</b>${esc(g.line)}<small>${found ? "Done for today" : done ? `Today’s score: ${saved.pinDay.s.reduce((a, x) => a + x, 0)} of 500` : esc(g.feel) + (b ? ` · best ${b}` : "")}</small></span></button>`; };
-/* Older games the person actually plays come back to the top by themselves. */
-const playOld = {
-  "act:trails": ["Border trails", 'data-act="trails"'], "act:market": ["Market day", 'data-act="market"'], "act:qnb": ["Neighbour challenge", 'data-act="qnb"'], "act:qstates": ["Nigeria’s states", 'data-act="qstates"'],
-  "act:qloc:Africa": ["Find it in Africa", 'data-act="qloc" data-scope="Africa"'], "act:qloc:World": ["Find it in the world", 'data-act="qloc" data-scope="World"']};
-const playName = key => { if (playOld[key]) return playOld[key]; const [, id, scope] = /^game:(\w+):(\w+)$/.exec(key) || []; return GAMES[id] ? [`${GAMES[id].name}${GAMES[id].single || GAMES[id].only ? "" : ` · ${scope}`}`, `data-act="game" data-g="${id}" data-scope="${scope}"`] : null; };
-function playUsuals() {
-  const plays = {...saved.plays}; for (const k of Object.keys(saved.best)) if (/^\w+:(Africa|World)$/.test(k)) plays["game:" + k] ??= 1;
-  return Object.entries(plays).filter(([k]) => playName(k) && !/^game:(flags|capitals|ngstates):|^act:(qstates|market)$/.test(k)).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => playName(k));
-}
+  return `<button class="play-card ${id}" data-act="play" data-p="${id}">${id === "forwarded" ? `<span class="play-crew" aria-hidden="true">${["festus", "zainab"].map(fwdFace).join("")}</span>` : findIcon(g.art)}<span><b>${esc(g.n)}</b>${esc(g.line)}<small>${found ? "Done for today" : done ? `Today’s score: ${saved.pinDay.s.reduce((a, x) => a + x, 0)} of 500` : esc(g.feel) + (b ? ` · best ${b}` : "")}</small></span></button>`; };
 for (const name of ["trails", "market", "qnb", "qstates", "qloc", "game"]) { const old = ACT[name]; ACT[name] = el => { const d = el?.dataset || {}; if (el?.isConnected) playCount(name === "game" ? `game:${d.g}:${d.scope}` : `act:${name}${d.scope ? ":" + d.scope : ""}`); return old(el); }; }
-const playQuiz = (g, scope) => `data-act="game" data-g="${g}" data-scope="${scope}"`;
-const PLAY_FAVS = [
-  ["Flags", "flagart", [["Africa", playQuiz("flags", "Africa")], ["World", playQuiz("flags", "World")]]],
-  ["Capitals", "capart", [["Africa", playQuiz("capitals", "Africa")], ["World", playQuiz("capitals", "World")]]],
-  ["Nigerian states", "ngart", [["Find them", 'data-act="qstates"'], ["Which is higher?", playQuiz("ngstates", "World")], ["Market day", 'data-act="market"']]]];
+/* Every game is on this page once. A key is what playCount counts: "game:flags:Africa" or "act:qnb". */
+const playBoth = g => [["Africa", `game:${g}:Africa`], ["World", `game:${g}:World`]];
+const PLAY_ROWS = [
+  ["Flags", "flagart", playBoth("flags")], ["Capitals", "capart", playBoth("capitals")],
+  ["Nigerian states", "ngart", [["Find them", "act:qstates"], ["Which is higher?", "game:ngstates:World"], ["Market day", "act:market"]]],
+  ["Find the country", "findart", [["Africa", "act:qloc:Africa"], ["World", "act:qloc:World"]]],
+  ["Neighbours", "nextart", [["Next door", "act:qnb"], ["Border trails", "act:trails"]]],
+  ["Shapes", "shapeart", playBoth("shapes")], ["Who am I?", "whoart", playBoth("clues")],
+  ["Bigger or smaller", "bigart", playBoth("bigger")], ["Further north", "northart", playBoth("north")],
+  ["Where history happened", "placeart", [...playBoth("places"), ["Who ruled it in 1914?", "game:ruled:Africa"]]],
+  ["World politics", "blocart", [["Clubs in Africa", "game:blocs:Africa"], ["World clubs", "game:blocs:World"], ["Big ideas", "game:concepts:World"]]],
+  ["Lesson remix", "lessonart", [["Mix my lessons", "game:revision:World"]]]];
+const PLAY_FIRST = 3;
+const playRow = ([n, art, b]) => `<div class="play-fav" role="group" aria-label="${n}">${findIcon(art)}<b>${n}</b><div>${b.map(([t, key]) => { const [kind, id, scope] = key.split(":"), best = kind === "game" ? saved.best[`${id}:${scope}`] : null;
+  return `<button data-act="${kind === "game" ? "game" : id}"${kind === "game" ? ` data-g="${id}"` : ""}${scope ? ` data-scope="${scope}"` : ""}>${t}${best ? `<small>${best}/10</small>` : ""}</button>`; }).join("")}</div></div>`;
+/* The two others you play most move up beside your favourites. They move: nothing is listed twice. */
+function playRows() {
+  const plays = {...saved.plays}; for (const k of Object.keys(saved.best)) if (/^\w+:(Africa|World)$/.test(k)) plays["game:" + k] ??= 1;
+  const rest = PLAY_ROWS.slice(PLAY_FIRST), n = r => r[2].reduce((a, [, k]) => a + (plays[k] || 0), 0), up = rest.filter(n).sort((a, b) => n(b) - n(a)).slice(0, 2);
+  return [[...PLAY_ROWS.slice(0, PLAY_FIRST), ...up], rest.filter(r => !up.includes(r))];
+}
 const playOldHome = quizHome;
 quizHome = function () {
   playOldHome(); if (!D.play) return;
-  // The older room is kept whole: its lists move, unchanged, under one heading.
-  const cards = document.createElement("div"), banner = panel.querySelector(".atlas-banner"), usual = playUsuals();
-  cards.innerHTML = `<div><div class="play-favs">${PLAY_FAVS.map(([n, art, b]) => `<div class="play-fav">${findIcon(art)}<b>${n}</b><div>${b.map(([t, a]) => `<button ${a}>${t}</button>`).join("")}</div></div>`).join("")}</div>
-    <h3>Something with more to it</h3><div class="play-cards tiles">${Object.keys(PLAYS).map(playCard).join("")}<button class="play-card summit" data-act="summit">${findIcon("speech", "#7d5ba6")}<span><b>The negotiating table</b>Three choices to make. Both sides must sign.<small>${summits.filter((_, i) => saved.summits?.[i]).length} of 3 deals done</small></span></button></div></div>`;
-  panel.querySelector(".summit-card")?.remove();
-  banner.querySelector("h2").textContent = "Come and play"; banner.after(...cards.firstElementChild.children);
-  const old = document.createElement("details"); old.className = "play-old"; old.innerHTML = `<summary><b>The older games</b><small>Border trails, neighbours, shapes and more</small></summary>`;
-  const from = [...panel.querySelectorAll(":scope > h3")].find(h => h.textContent === "Play on the map"); let n = from;
-  while (n) { const next = n.nextSibling; old.append(n); n = next; }
-  const trail = old.querySelector('[data-act="trails"]'), market = panel.querySelector(':scope > [data-act="market"]');
-  market?.remove(); // it sits with the Nigerian states now
-  panel.append(old);
-  if (usual.length) old.insertAdjacentHTML("beforebegin", `<h3>Your usuals</h3><div class="chips play-usuals">${usual.map(([t, a]) => `<button class="chip" ${a}>${esc(t)}</button>`).join("")}</div>`);
+  const banner = panel.querySelector(".atlas-banner"), review = [...panel.children].slice([...panel.children].indexOf(banner) + 1).filter(e => /^Daily review/.test(e.textContent.trim())), [top, rest] = playRows();
+  while (banner.nextSibling) banner.nextSibling.remove();
+  banner.querySelector("h2").textContent = "Come and play"; banner.after(...review);
+  panel.insertAdjacentHTML("beforeend", `<div class="play-favs">${top.map(playRow).join("")}</div>
+    <h3>Stories, puzzles &amp; decisions</h3><div class="play-cards tiles">${["forwarded", ...Object.keys(PLAYS).filter(id => id !== "forwarded")].map(playCard).join("")}<button class="play-card summit" data-act="summit">${findIcon("speech", "#7d5ba6")}<span><b>The negotiating table</b>Three choices to make. Both sides must sign.<small>${summits.filter((_, i) => saved.summits?.[i]).length} of 3 deals done</small></span></button></div>
+    <details class="play-old"><summary><b>More map games</b><small>${rest.slice(0, 3).map(r => r[0]).join(", ")} and more</small></summary><div class="play-favs">${rest.map(playRow).join("")}</div></details>`);
 };
 MODES.quiz = () => quizHome();
 

@@ -35,13 +35,18 @@ with sync_playwright() as pw:
 
     # the game room
     p.evaluate("setMode('quiz')")
-    check("flags, capitals and Nigerian states come first, then the new games", p.locator(".play-fav button").all_inner_texts() == ["Africa", "World", "Africa", "World", "Find them", "Which is higher?", "Market day"] and p.locator(".play-cards .play-card").count() == 7 and p.locator(".play-usuals").count() == 0)
+    check("flags, capitals and Nigerian states come first, then the new games", p.locator(".play-favs").first.locator("button").all_inner_texts() == ["Africa", "World", "Africa", "World", "Find them", "Which is higher?", "Market day"] and p.locator(".play-cards .play-card").count() == 7 and p.locator(".play-card").first.get_attribute("data-p") == "forwarded")
     for i in range(7): p.locator(".play-fav button").nth(i).tap(); check(f"favourite {i + 1} starts at once", p.locator(".round .opts button, #banner:visible, #market-choices button").count() >= 1); p.evaluate("setMode('quiz')")
-    check("favourites stay put instead of repeating as usuals", p.locator(".play-usuals").count() == 0)
-    check("nothing old is lost", p.evaluate("['trails','market','qnb','summit'].every(a=>panel.querySelectorAll(`[data-act=${a}]`).length===1)&&panel.querySelectorAll('[data-act=qloc]').length===2&&Object.keys(GAMES).every(g=>panel.querySelector(`[data-act=game][data-g=${g}]`))"))
-    p.locator(".play-old > summary").tap(); p.locator(".play-old [data-g=shapes][data-scope=World]").tap(); check("an old quiz still plays", p.locator(".round .opts button").count() == 4)
-    p.evaluate("setMode('quiz')"); check("and comes back as one of your usuals", p.locator(".play-usuals .chip").all_inner_texts() == ["Shapes · World"])
-    p.locator(".play-usuals .chip").tap(); check("which opens it", p.locator(".round").count() == 1)
+    GAMES_ONCE = """()=>{const b=[...panel.querySelectorAll('.play-favs button, .play-cards button')],k=b.map(e=>[e.dataset.act,e.dataset.g||e.dataset.p||'',e.dataset.scope||''].join(':')),scopes=g=>GAMES[g].single?['World']:GAMES[g].only?['Africa']:['Africa','World'];
+      const want=[...Object.keys(GAMES).flatMap(g=>scopes(g).map(s=>`game:${g}:${s}`)),...Object.keys(PLAYS).map(p=>`play:${p}:`),'act','trails::','market::','qnb::','qstates::','qloc::Africa','qloc::World','summit::'].filter(x=>x!=='act');return {twice:k.filter((x,i)=>k.indexOf(x)!==i),missing:want.filter(x=>!k.includes(x)),names:[...panel.querySelectorAll('.play-fav > b, .play-card b')].map(e=>e.textContent).filter((x,i,a)=>a.indexOf(x)!==i),bare:panel.querySelectorAll('.play-fav:not(:has(.find-icon))').length}}"""
+    none = {"twice": [], "missing": [], "names": [], "bare": 0}
+    p.evaluate("()=>{saved.plays={};saved.best={};setMode('quiz')}"); got = p.evaluate(GAMES_ONCE); check("every game is on the page, and only once", got == none, got)
+    p.locator(".play-old > summary").tap(); p.locator(".play-old [data-g=shapes][data-scope=World]").tap(); check("a game further down still plays", p.locator(".round .opts button").count() == 4)
+    p.evaluate("setMode('quiz')"); names = p.locator(".play-favs").first.locator(".play-fav > b").all_inner_texts(); check("a game you play moves up beside your favourites", names == ["Flags", "Capitals", "Nigerian states", "Shapes"], names)
+    got = p.evaluate(GAMES_ONCE); check("and it moves rather than appearing twice", got == none, got)
+    gaps = p.evaluate("(()=>{const g=panel.querySelector('.play-cards.tiles').getBoundingClientRect(),rows={};for(const c of panel.querySelectorAll('.play-cards .play-card')){const r=c.getBoundingClientRect();rows[Math.round(r.top)]=Math.max(rows[Math.round(r.top)]||0,r.right)}return Object.values(rows).filter(x=>x<g.right-2).length})()"); check("the cards leave no holes", gaps == 0, gaps)
+    p.evaluate("saved.best['flags:Africa']=8;setMode('quiz')"); check("your best score sits on its button", "8/10" in p.locator(".play-fav button").first.inner_text())
+    p.locator(".play-fav [data-g=shapes][data-scope=World]").tap(); check("which opens it", p.locator(".round").count() == 1)
     p.evaluate("setMode('explore')"); p.fill("#q", "borehole"); check("search finds the games", p.locator("#results button", has_text="Game").count() >= 1); p.fill("#q", "")
 
     # drop the pin, by really tapping the globe
@@ -131,7 +136,7 @@ with sync_playwright() as pw:
 
     for width, height, dark in ((320, 640, False), (390, 844, True), (1280, 800, False)):
         ctx, p, errors = app(b, width, height, dark=dark)
-        bad = p.evaluate("""()=>{const bad=[],look=(n,go)=>{go();panel.querySelectorAll('details').forEach(d=>d.open=true);const small=[...panel.querySelectorAll('.play-page button, .play-page select, .play-card, .play-fav button, .play-usuals button')].filter(e=>e.offsetParent&&(r=>r.height<43.5||r.left<-1||r.right>innerWidth+1)(e.getBoundingClientRect())).map(e=>e.textContent.slice(0,20));if(panel.scrollWidth>panel.clientWidth+1||small.length)bad.push([n,small,panel.scrollWidth-panel.clientWidth])};
+        bad = p.evaluate("""()=>{const bad=[],look=(n,go)=>{go();panel.querySelectorAll('details').forEach(d=>d.open=true);const small=[...panel.querySelectorAll('.play-page button, .play-page select, .play-card, .play-fav button')].filter(e=>e.offsetParent&&(r=>r.height<43.5||r.left<-1||r.right>innerWidth+1)(e.getBoundingClientRect())).map(e=>e.textContent.slice(0,20));if(panel.scrollWidth>panel.clientWidth+1||small.length)bad.push([n,small,panel.scrollWidth-panel.clientWidth])};
           look('room',()=>{saved.plays={'game:shapes:World':3,'act:qloc:Africa':1};setMode('quiz')});look('pin',()=>playStart('pin'));look('locked',()=>{pinTap=[10,10];S.quiz.onSea();document.querySelector('#pin-lock').click()});look('first',()=>playStart('first'));look('mystery',()=>playStart('mystery'));look('mystery end',()=>{S.quiz.onClick(mystToday());document.querySelector('#myst-go').click()});look('more',()=>playStart('more'));look('more end',()=>panel.querySelector('.more-pair button').click());look('streets',()=>playStart('borehole'));look('street',()=>ACT.bore({dataset:{s:1}}));look('word',()=>ACT.boreAsk({dataset:{w:'word'}}));look('end',()=>{boreDraw();while(!bore.over)ACT.boreTake({dataset:{n:4}})});return bad}""")
         check(f"{width}px{' dark' if dark else ''}: everything fits and is big enough to tap", not bad and not errors, (bad, errors)); ctx.close()
 

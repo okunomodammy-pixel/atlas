@@ -8,7 +8,6 @@
 .play-card .find-icon { width: 72px; height: 72px; flex: none; }
 .play-card b { display: block; font: 600 22px/1.2 var(--serif); margin-bottom: 4px; }
 .play-card small { display: block; margin-top: 6px; color: #ffd081; font: 600 13px/1.4 var(--sans); }
-.play-usuals .chip { min-height: 44px; }
 .play-old { margin: 20px 0 0; border-top: 1px solid var(--line); }
 .play-old > summary { list-style: none; min-height: 60px; display: grid; align-content: center; padding: 12px 34px 12px 0; cursor: pointer; position: relative; }
 .play-old > summary::-webkit-details-marker { display: none; }
@@ -98,6 +97,7 @@ button, summary, .panel, .side, nav { touch-action: manipulation; }
 .play-fav { display: grid; grid-template-columns: 52px 1fr; gap: 4px 14px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
 .play-fav .find-icon { width: 52px; height: 52px; grid-row: span 2; }
 .play-fav b { font: 600 18px/1.2 var(--serif); }
+.play-fav button small { margin-left: 7px; color: var(--muted); font: 600 13px/1 var(--sans); }
 .play-fav div { display: flex; gap: 8px; flex-wrap: wrap; }
 .play-fav button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: var(--tag); color: var(--accent); font: 600 14px/1.2 var(--sans); cursor: pointer; }
 .play-cards.tiles { grid-template-columns: 1fr 1fr; gap: 10px; }

@@ -74,11 +74,4 @@ const TALK_ART = [
   '<path fill="#d9cbe6" d="M0 0h96v72H0z"/><path fill="#fff" stroke="#16232a" stroke-width="1.5" transform="rotate(-5 40 36)" d="M16 8h48v56H16z"/><g transform="rotate(-5 40 36)"><path stroke="#94a5a6" stroke-width="3" d="M23 18h34M23 26h34M23 34h24"/><path stroke="#0d6070" stroke-width="2.5" fill="none" d="M22 48q5-8 8 0t8-2"/><path stroke="#c2412d" stroke-width="2" stroke-dasharray="3 3" d="M44 50h16"/></g><path fill="#ffd081" stroke="#16232a" stroke-width="1.5" d="M86 12L62 46l-3 10 9-6L92 17Z"/>'];
 const talkArt = i => `<svg class="talk-art" viewBox="0 0 96 72" aria-hidden="true">${TALK_ART[i] || ""}</svg>`;
 
-/* ---------- the older games, each with its own picture ---------- */
-const artRoom = quizHome;
-quizHome = function () {
-  artRoom(); const old = panel.querySelector(".play-old"); if (!old) return;
-  for (const b of old.querySelectorAll(".opts > button[data-act]")) { b.classList.add("old-row"); b.innerHTML = `${findIcon(GAME_ART[b.dataset.act])}<span>${b.innerHTML.replace(/<br>/, "")}</span>`; }
-  for (const a of old.querySelectorAll(".game-list article")) { const id = a.querySelector("[data-g]")?.dataset.g; if (GAME_ART[id]) a.insertAdjacentHTML("afterbegin", findIcon(GAME_ART[id])); }
-};
 ACT.drillState = el => statePanel(el.dataset.k);

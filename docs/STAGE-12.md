@@ -11,3 +11,7 @@ One place for every conversation with the family. Forwarded Many Times sits insi
 - A chat marked `private` saves nothing at all, shows that it doesn’t, and never says what is true about the person being talked about. The owner has approved Zainab’s story being public. New sensitive stories need the same yes first.
 
 **How they talk.** Short messages in bursts, the way people text. Teasing sits next to the serious part, but not on top of it: `mood: "low"` slows everything down and nobody jokes until `mood: "easy"`. `hes` is somebody starting to type and stopping. `land` explains one idea as a picture, a sum or a story for as long as the reader wants another. Every reply has to be answered with something worth knowing. Each chat ends with what is true whoever you agree with (`facts`), what people can still argue about (`still`), and a question.
+
+**Rereading.** The chat never moves somebody who has scrolled up; a "New messages" button brings them back. Holding a message leaves a heart. The ending waits behind "How it ended", so it can't cover the last thing somebody said.
+
+**The game room.** Every game is on the page once (`PLAY_ROWS` in `src/play.js`). The two that are played most, beyond the first three, move up beside them.

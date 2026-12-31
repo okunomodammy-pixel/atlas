@@ -24,7 +24,7 @@ with sync_playwright() as pw:
 
     p = opened(); games = p.evaluate("Object.keys(GAMES)")
     check("every old game has an icon", p.evaluate("[...Object.keys(GAMES),'trails','qloc','qnb'].every(k=>FIND_ART[GAME_ART[k]])"))
-    check("each one shows it in the list", p.evaluate("panel.querySelectorAll('.play-old .find-icon').length === panel.querySelectorAll('.play-old .game-list article, .play-old .opts > button').length"))
+    check("each one shows it in the list", p.evaluate("panel.querySelectorAll('.play-old .play-fav').length >= 7 && [...panel.querySelectorAll('.play-fav')].every(e=>e.querySelectorAll('.find-icon').length === 1)"))
     bare, told = [], []
     for g in games:
         for _ in range(8):

@@ -27,8 +27,6 @@
 .drill-say { min-height: 26px; margin: 10px 0; font-size: 16px; } .drill-say b.yes { color: #22704a; } .drill-say b.no { color: #c2412d; }
 :root[data-theme="dark"] .drill-say b.yes { color: #6fd39a; } :root[data-theme="dark"] .drill-say b.no { color: #ff9a80; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .drill-say b.yes { color: #6fd39a; } :root:not([data-theme="light"]) .drill-say b.no { color: #ff9a80; } }
 
-.play-old h3:first-of-type { margin-top: 8px; } .play-old .opts { display: grid; gap: 10px; } .play-old .old-row { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 18px; text-align: left; } .play-old .find-icon { width: 56px; height: 56px; } .old-row b { display: block; font: 600 18px/1.25 var(--serif); }
-.play-old .game-list article { display: grid; grid-template-columns: 56px 1fr; gap: 2px 14px; align-items: start; background: var(--panel); } .play-old .game-list .find-icon { grid-row: span 3; } .play-old .game-list article p { margin: 2px 0 10px; }
 
 .market-head { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 22px 22px 22px 6px; background: #ffe2a8; color: #3a2508; } .market-head .food { width: 92px; flex: none; } .market-head h2 { margin: 0; color: inherit; } .market-head p { margin: 4px 0 0; font-size: 16px; line-height: 1.4; }
 #market-choices { grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; } #market-choices:not([hidden]) { display: grid; } #market-choices button { min-height: 64px; text-align: center; font: 600 20px/1.2 var(--serif); border-radius: 18px; border: 0; background: #f8a04d; color: #2c1d12; box-shadow: 0 4px 0 #b9661d; }

@@ -170,9 +170,5 @@ quizHome=function(){
   const banner=panel.querySelector(".atlas-banner");
   if(!banner)return;
   banner.outerHTML=editionTitle("The game room","Come and","play.");
-  const old=panel.querySelector(".play-old summary b");
-  if(old)old.textContent="More map games & quizzes";
-  const h=[...panel.querySelectorAll("h3")].find(t=>t.textContent==="Something with more to it");
-  if(h)h.textContent="Stories, puzzles & decisions";
   focusPanel();
 };

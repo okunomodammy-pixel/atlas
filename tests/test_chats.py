@@ -88,6 +88,21 @@ with sync_playwright() as pw:
     hurry(".talk-ping"); p.locator(".talk-ping").tap(); hurry(".dm .talk-say"); check("a private message can be opened while the group carries on", p.locator(".dm .talk-say").count() == 1)
     p.locator(".chat-back").tap(); p.wait_for_timeout(1500); check("leaving in the middle is safe", p.locator(".chat-lines").count() == 2 and not errors, errors); ctx.close()
 
+    # a real thumb: rereading, holding, and the last message
+    ctx, p, errors = app(b, still=False); p.evaluate("playStart('forwarded');void talkStart('oil')"); cdp = ctx.new_cdp_session(p); touch = lambda kind, y, x=180: cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [] if kind == "touchEnd" else [{"x": x, "y": y}]})
+    def drag(a, z):
+        touch("touchStart", a)
+        for i in range(1, 9): touch("touchMove", a + (z - a) * i / 8); p.wait_for_timeout(16)
+        touch("touchEnd", z); p.wait_for_timeout(500)
+    where = lambda: p.evaluate("chatNow.log.scrollTop")
+    hurry(".talk-say"); p.locator(".talk-say button").first.tap(); hurry(".fwd-row.me"); hurry(".fwd-row.me ~ .fwd-row:not(.chat-typing)"); p.wait_for_timeout(500); drag(250, 600); at = where(); n = p.locator(".fwd-row:not(.chat-typing)").count(); p.wait_for_function("n=>panel.querySelectorAll('.fwd-row:not(.chat-typing)').length>n+1", arg=n, timeout=20000); p.wait_for_timeout(400)
+    check("rereading is never interrupted", abs(where() - at) < 2 and p.locator(".chat-latest button").is_visible() and (lambda r: r["x"] > 60 and r["x"] + r["width"] < 330 and r["height"] >= 44)(p.locator(".chat-latest button").bounding_box()), (at, where()))
+    p.locator(".chat-latest button").tap(); p.wait_for_timeout(700); check("one tap brings you back to the newest message", p.evaluate("(l=>l.scrollHeight-l.clientHeight-l.scrollTop)(chatNow.log)") < 60 and p.locator(".chat-latest button").is_hidden())
+    hurry(".talk-guess"); p.wait_for_timeout(600); box = p.locator(".fwd-row:not(.me) .fwd-bubble").last.bounding_box(); hold = lambda ms: (touch("touchStart", box["y"] + 12, box["x"] + 20), p.wait_for_timeout(ms), touch("touchEnd", 0), p.wait_for_timeout(100)); mine = p.locator(".talk-mark[aria-label^='You reacted']")
+    hold(600); one = mine.count(); clear = p.evaluate("(()=>{const m=panel.querySelector('.talk-mark[aria-label^=\"You\"]'),t=m.parentNode.querySelector('time').getBoundingClientRect(),r=m.getBoundingClientRect();return r.top>=t.bottom-3})()"); check("a heart never covers the time", clear); hold(600); check("holding a message leaves a heart, and holding again takes it back", one == 1 and mine.count() == 0, one); hold(80); check("a tap doesn't", mine.count() == 0)
+    end = p.evaluate("""async()=>{for(let i=0;i<9000;i++){chatNow?.hurry?.();const g=s=>panel.querySelector(s);if(g('.talk-on')?.textContent==='How it ended')break;if(g('.talk-on'))ACT.talkMore();else if(g('.talk-say'))[...panel.querySelectorAll('.talk-say button')].at(-1).click();else if(g('.talk-guess'))ACT.talkGuessed();else if(g('.talk-place')){g('.talk-place path[data-n=Bayelsa]').dispatchEvent(new MouseEvent('click',{bubbles:true}));g('.talk-place .btn').click()}await new Promise(r=>setTimeout(r,3))}return panel.querySelector('.talk-on')?.textContent}"""); p.wait_for_timeout(1500)
+    check("the last message stays until you ask how it ended", end == "How it ended" and p.locator(".talk-end").count() == 0, end); p.locator(".talk-on").tap(); p.wait_for_selector(".talk-end"); check("no script errors with a thumb", not errors, errors); ctx.close()
+
     for width, height, dark in ((320, 568, False), (390, 844, True), (1280, 800, False)):
         ctx, p, errors = app(b, width, height, dark=dark); bad = []
         for i, icon in enumerate(icons[:3]):
