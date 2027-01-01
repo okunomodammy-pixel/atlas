@@ -97,6 +97,23 @@ try:
     check('an atlas from before this change shows the new version after one refresh, with its progress',p.evaluate("saved.seen.includes('566')"))
     p.goto('about:blank');p.wait_for_timeout(1500);p.goto(URL,wait_until='commit');p.wait_for_function("typeof offlineState!=='undefined' && offlineState.ready",timeout=20000);p.wait_for_function("caches.keys().then(k=>k.filter(n=>n.startsWith('atlas:')).length===1)",timeout=20000)
     check('closing the atlas lets the new worker take over and clear the old copy',p.evaluate("D.journeys.title.includes('edition two') && !offlineState.registration.waiting"))
-    ctx.close();b.close()
+    ctx.close()
+    # Left open, put away and picked up again: how most people come back to it on a phone.
+    AWAY="""ms=>{const real=Date.now,show=v=>Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>v});show('hidden');document.dispatchEvent(new Event('visibilitychange'));Date.now=()=>real()+ms;show('visible');document.dispatchEvent(new Event('visibilitychange'));}"""
+    def left_open(where,ms,late=False,tap=False):
+        Site.version=1;ctx=b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce');p=ctx.new_page();p.route('**/fonts.g*/*',lambda r:r.abort())
+        p.goto(URL);p.wait_for_selector('#loading',state='hidden');p.evaluate('closeOverlay()');p.wait_for_function('offlineState.ready',timeout=30000);p.mouse.click(5,300);p.evaluate(where);Site.version=2
+        if not late:p.evaluate('void offlineState.registration.update()');p.wait_for_function('offlineState.update',timeout=30000)
+        p.evaluate(AWAY,ms)
+        if tap:p.mouse.click(5,300)
+        try:p.wait_for_function("typeof D!=='undefined' && !!D.journeys && D.journeys.title.includes('edition two')",timeout=15000 if not tap and ms>=3600000 or 'awake' in where and not tap else 4000);new=True
+        except Exception:new=False
+        at=p.evaluate('location.hash');ctx.close();return new,at
+    new,at=left_open("setMode('awake')",120000);check('left on Who’s up, it comes back new, and still on Who’s up',new and at=='#awake',(new,at))
+    check('a version found on the way back is taken up at once',left_open("setMode('awake')",120000,late=True)[0])
+    check('but not once somebody has started again',not left_open("setMode('explore')",120000,late=True,tap=True)[0])
+    check('a game put down for two minutes is still there',not left_open("playStart('forwarded')",120000)[0])
+    check('a game put down for hours gives way to the new version',left_open("playStart('forwarded')",4*3600000)[0])
+    b.close()
 finally:server.shutdown()
 failed=[n for n,ok in results if not ok];print(f'\n{len(results)-len(failed)}/{len(results)} offline-update checks passed',flush=True);raise SystemExit(1 if failed else 0)

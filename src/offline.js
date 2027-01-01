@@ -17,17 +17,21 @@ function paintOfflineStatus() {
   const inline=$("#offline-inline");if(inline)inline.textContent=location.protocol==="file:" ? "Standalone · available offline" : offlineState.ready ? "Ready offline" : "Offline copy: open Explorers to check";
 }
 /* New versions switch themselves on. A saved new version is what the next refresh opens; the page
-   reloads by itself if nobody has started, or when somebody comes back to it. It never cuts into a game. */
-let atlasTouched=false,atlasLooked=0,atlasLeft=0;
-for(const type of ["pointerdown","keydown"])window.addEventListener(type,()=>{atlasTouched=true;},{capture:true,once:true});
-function atlasFresh(back) {
-  if(!offlineState.update || offlineState.applying || (atlasTouched && !back) || $(".app").classList.contains("playing"))return;
+   reloads by itself if nobody has started, or when somebody comes back to it. It never cuts into a game,
+   unless the game was put down an hour ago or more. Looking at who's up is not a game: it opens again where it was. */
+let atlasTouched=false,atlasLooked=0,atlasLeft=0,atlasAway=0;
+for(const type of ["pointerdown","keydown"])window.addEventListener(type,()=>{atlasTouched=true;},{capture:true});
+const atlasBusy=()=>$(".app").classList.contains("playing") && !document.querySelector("#panel .sky-view");
+function atlasFresh(back,away=0) {
+  if(!offlineState.update || offlineState.applying || (atlasTouched && !back) || (atlasBusy() && away<36e5))return;
   if(!store.set(saved))return;
   offlineState.applying=true;location.reload();
 }
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState!=="visible"){atlasLeft=Date.now();return;}
-  if(Date.now()-atlasLeft>60000)atlasFresh(true);
+  const away=atlasLeft ? Date.now()-atlasLeft : 0;
+  // Coming back is a fresh start: a version found now is taken up too, until they touch something.
+  if(away>60000){atlasTouched=false;atlasAway=away;atlasFresh(true,away);}
   if(Date.now()-atlasLooked>60000){atlasLooked=Date.now();offlineState.registration?.update().catch(()=>{});}
 });
 function workerStatus(worker) {
@@ -50,7 +54,7 @@ async function startOfflineSupport() {
     navigator.serviceWorker.addEventListener("controllerchange",()=>{checkOfflineState();});
     const reg=await navigator.serviceWorker.register("sw.js");offlineState.registration=reg;
     const watch=worker=>{if(!worker)return;worker.addEventListener("statechange",()=>{
-      if(worker.state==="installed" && navigator.serviceWorker.controller){offlineState.update=true;offlineState.error="";atlasFresh();}
+      if(worker.state==="installed" && navigator.serviceWorker.controller){offlineState.update=true;offlineState.error="";atlasFresh(false,atlasAway);}
       if(worker.state==="installed" || worker.state==="activated")checkOfflineState();
       if(worker.state==="redundant"){offlineState.error="The new offline copy could not be saved. Keep using this version and retry when connected.";paintOfflineStatus();}
     });};
