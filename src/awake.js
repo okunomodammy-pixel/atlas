@@ -66,16 +66,17 @@ function goodTime(p, t) {
 }
 
 /* ---------- what is happening there ---------- */
+/* New Year is the news from the first midnight on Earth until six in the morning at home. After that, the day is. */
 function yearTurn(t) {
-  const y = new Date(t + 14 * HOUR).getUTCFullYear(), last = new Date(t - 13 * HOUR).getUTCFullYear();
-  return y === last ? null : {y, at: Date.UTC(y, 0, 1)};
+  const y = new Date(t + 14 * HOUR).getUTCFullYear(), last = new Date(t - 13 * HOUR).getUTCFullYear(), at = Date.UTC(y, 0, 1);
+  return y === last || localDate(homePlace(), t) - at >= 6 * HOUR ? null : {y, at};
 }
 const inHours = (h, spans) => spans.some(([a, b]) => h >= a && h < b);
 function lineFor(p, t) {
   const own = D.awake.lines.find(l => l.n === p.n && l.c === p.c); if (!own) return null;
   const d = localDate(p, t), h = d.getUTCHours() + d.getUTCMinutes() / 60, m = d.getUTCMonth(), day = d.getUTCDate(), wd = d.getUTCDay();
   const turn = (m === 11 && day === 31) || (m === 0 && day === 1), rest = (m === 11 && day > 23) || (m === 0 && day < 5);
-  const hit = l => inHours(h, l.t) && (!l.ny || (turn && (l.t.length < 2 || (h >= 12) === (m === 11)))) && (!l.w || (wd > 0 && wd < 6 && !rest)) && (!l.dark || sunCross(t, p.x, p.y) === null && sunHeight(sunAt(t), p.x, p.y) < 0);
+  const hit = l => inHours(h, l.t) && (!l.ny || (turn && yearTurn(t) && (l.t.length < 2 || (h >= 12) === (m === 11)))) && (!l.w || (wd > 0 && wd < 6 && !rest)) && (!l.dark || sunCross(t, p.x, p.y) === null && sunHeight(sunAt(t), p.x, p.y) < 0);
   const l = own.at.find(l => l.ny && hit(l)) || own.at.find(l => !l.ny && hit(l)); if (!l) return null;
   const e = Math.round(h * 60) % 720, eh = Math.floor(((e + 360) % 720) / 60) || 12;
   return {x: (l.y && m === 0 ? l.y : l.x).replace("{eth}", `${eh}:${String(e % 60).padStart(2, "0")}`), src: l.s || own.src, ref: l.ref, ny: l.ny};
@@ -94,6 +95,20 @@ function bigPlaces(test, n = 3) {
 const listOf = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1);
 function countdown(ms) { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h} h ${m} min` : m ? `${m} min ${s % 60} s` : `${s} seconds`; }
 
+/* How much of the world is probably up: everybody in the atlas's cities, by the hour where they live. */
+let zonePeople = null;
+function shareUp(t) {
+  if (!zonePeople) { zonePeople = new Map(); for (const p of places()) { const z = zonePeople.get(p.z) || {p, n: 0}; z.n += p.p; zonePeople.set(p.z, z); } }
+  let up = 0, all = 0; for (const {p, n} of zonePeople.values()) { all += n; if (isUp(localHour(p, t))) up += n; } return up / all;
+}
+const worldUp = s => s >= .9 ? "Nearly the whole world is up." : s >= .6 ? "Most of the world is up." : s > .4 ? "About half the world is up." : "Most of the world is asleep.";
+/* The two big cities whose day is least like yours. */
+const partOf = h => h < 5 || h >= 23 ? "night" : h < 12 ? "morning" : h < 17 ? "afternoon" : "evening";
+function elsewhere(t, h) {
+  const out = []; for (const part of ["night", "evening", "morning", "afternoon"]) { if (part === partOf(h) || out.length === 2) continue; const p = bigPlaces(p => partOf(localHour(p, t)) === part, 1)[0]; if (p) out.push(`${part} in ${p.n}`); }
+  const x = out.join(", "); return x && x[0].toUpperCase() + x.slice(1) + ".";
+}
+
 /* One headline and one line under it, for this place at this minute. */
 function awakeWords(t) {
   const home = homePlace(), d = localDate(home, t), h = d.getUTCHours() + d.getUTCMinutes() / 60, turn = yearTurn(t);
@@ -106,13 +121,10 @@ function awakeWords(t) {
     if (left > 0) return {small, h: left < HOUR ? `${home.n} is nearly in ${turn.y}.` : last ? `It’s ${turn.y} in ${last.n}.` : `${turn.y} is about to begin.`, sub: `${home.n} gets there in ${countdown(left)}.`, p: last};
     return {small, h: -left < 3 * HOUR ? `Happy New Year, ${home.n}.` : `Welcome to ${turn.y}.`, sub: next ? `Next is ${next[1].n}, in ${countdown(turn.at - next[0] - t)}.` : "Everywhere is there now."};
   }
-  const a = sunHeight(sunAt(t), home.x, home.y), rising = sunHeight(sunAt(t + 10 * MINUTE), home.x, home.y) > a, today = dayNumber(d);
-  const evening = bigPlaces(p => { const x = localHour(p, t); return x >= 17 && x < 22; }, 1), ahead = bigPlaces(p => dayNumber(localDate(p, t)) > today, 1)[0], behind = bigPlaces(p => dayNumber(localDate(p, t)) < today, 1)[0];
-  const night = bigPlaces(p => { const x = localHour(p, t); return x < 5; }, 1);
-  const other = ahead ? `In ${ahead.n} it’s already ${DAYS[localDate(ahead, t).getUTCDay()]}.` : behind ? `In ${behind.n} it’s still ${DAYS[localDate(behind, t).getUTCDay()]}.` : night.length ? `It’s the middle of the night in ${listOf(night.map(p => p.n))}.` : "";
-  if (h >= 23 || h < 5) return {small, h: "You’re not the only one up.", sub: evening.length ? `It’s evening in ${listOf(evening.map(p => p.n))}.` : other};
-  const head = a > SUNRISE && a < 8 ? rising ? `The sun is up in ${home.n}.` : `The sun is leaving ${home.n}.` : a <= SUNRISE && a > -7 ? rising ? `Almost sunrise in ${home.n}.` : `The sun has set in ${home.n}.` : a > 0 ? `It’s daytime in ${home.n}.` : `It’s dark in ${home.n}.`;
-  return {small, h: head, sub: other};
+  const a = sunHeight(sunAt(t), home.x, home.y), rising = sunHeight(sunAt(t + 10 * MINUTE), home.x, home.y) > a, sub = elsewhere(t, h);
+  if (h >= 23 || h < 5) return {small, h: "You’re not the only one up.", sub};
+  const head = a > -7 && a < 8 ? a > SUNRISE ? rising ? `The sun is up in ${home.n}.` : `The sun is leaving ${home.n}.` : rising ? `Almost sunrise in ${home.n}.` : `The sun has set in ${home.n}.` : worldUp(shareUp(t));
+  return {small, h: head, sub};
 }
 
 /* ---------- the colours of the sky ---------- */
@@ -179,6 +191,8 @@ function skyGlobe(v, quick) {
   }
   x.globalCompositeOperation = "source-over";
 }
+/* Facing home, with a little of the east. */
+const skyHomeAt = () => { const home = homePlace(); return [home.x + 8, Math.max(-25, Math.min(25, home.y + 4))]; };
 const skyPoint = (v, p) => { const la = p.y * RAD, lo = (p.x - v.at[0]) * RAD, cp = v.at[1] * RAD, r = v.size * .455, c = v.size / 2; return [c + r * Math.cos(la) * Math.sin(lo), c - r * (Math.sin(la) * Math.cos(cp) - Math.cos(la) * Math.cos(lo) * Math.sin(cp)), Math.sin(la) * Math.sin(cp) + Math.cos(la) * Math.cos(lo) * Math.cos(cp)]; };
 
 /* ---------- the screen ---------- */
@@ -196,7 +210,7 @@ MODES.awake = () => {
       <div class="sky-shift"><span>Slide to another time of day</span><button data-act="skyNow" hidden>Back to now</button><button data-act="skyPeople">${people().length ? "Your people" : "Add your people"}</button></div></div>
     <canvas class="sky-party" aria-hidden="true"></canvas></div>`);
   const q = s => panel.querySelector(s), el = q(".sky-view");
-  const v = sky = {el, canvas: q(".sky-globe canvas"), box: q(".sky-globe"), pins: q(".sky-pins"), at: skyFrom?.at || [home.x + 8, Math.max(-25, Math.min(25, home.y + 4))], shift: 0, t: Date.now(), size: 0, pick: null, held: false};
+  const v = sky = {el, canvas: q(".sky-globe canvas"), box: q(".sky-globe"), pins: q(".sky-pins"), at: skyFrom?.at || skyHomeAt(), shift: 0, t: Date.now(), size: 0, pick: null, held: false};
   S.quiz.stop = () => { clearInterval(v.timer); cancelAnimationFrame(v.frame); cancelAnimationFrame(v.party); v.watch.disconnect(); if (sky === v) sky = null; stop(); };
   let wide = 0;
   v.watch = new ResizeObserver(() => { if (el.clientWidth !== wide) { wide = el.clientWidth; skyRoom(); } const b = v.box.getBoundingClientRect(), n = Math.floor(Math.min(b.width, b.height)); if (n !== v.size) { v.size = n; v.canvas.style.width = v.canvas.style.height = v.pins.style.width = v.pins.style.height = n + "px"; skyStars(v); skyDraw(); if (from) { skyArrive(v, from); from = null; } } }); v.watch.observe(v.box);
@@ -206,7 +220,9 @@ MODES.awake = () => {
     if (minute !== v.last) { v.last = minute; skyAll(); } else if (yearTurn(v.t)) skyWords();
     const y = localDate(home, Date.now()).getUTCFullYear(); if (v.was && y > v.was) skyParty(v); v.was = y;
   }, 1000);
-  skyFrom = null; skyTouch(v); v.pick = skyNext(v); skyAll();
+  skyFrom = null; skyTouch(v); 
+  // Somebody of yours who would be glad of a call now comes before anywhere else.
+  const call = people().findIndex(q => { const at = goodTime(personPlace(q), v.t); return at !== null && at - v.t <= 16 * MINUTE; }); v.pick = call < 0 ? skyNext(v) : {i: call}; skyAll();
   const turn = yearTurn(v.t); if (turn) { const since = v.t - (turn.at - zoneOffset(home.z, v.t, home.x) * MINUTE); if (since >= 0 && since < HOUR) skyParty(v); }
 };
 /* The globe on the front screen becomes this one: it slides from where it was, and turns to you. */
@@ -215,7 +231,7 @@ function skyLeave() {
   const b = $("#map .sphere")?.getBoundingClientRect(), r = projection.rotate?.(); skyFrom = S.mode === "explore" && S.proj === "globe" && r && b?.width > 60 && b.width < innerWidth * 1.1 ? {x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width, at: [-r[0], -r[1]]} : null;
 }
 function skyArrive(v, from) {
-  const home = homePlace(), to = [home.x + 8, Math.max(-25, Math.min(25, home.y + 4))]; if (awakeStill() || !v.box.animate) { v.at = to; return skyDraw(); }
+  const to = skyHomeAt(); if (awakeStill() || !v.box.animate) { v.at = to; return skyDraw(); }
   const b = v.canvas.getBoundingClientRect(), k = from.w / (b.width * .91), ease = "cubic-bezier(.3,.1,.2,1)";
   v.canvas.animate([{transform: `translate(${from.x - b.x - b.width / 2}px,${from.y - b.y - b.height / 2}px) scale(${k})`}, {transform: "none"}], {duration: 700, easing: ease});
   for (const s of [".sky-words", ".sky-foot", ".sky-pins", ".sky-stars", ".sky-back"]) v.el.querySelector(s).animate([{opacity: 0}, {opacity: 0, offset: .35}, {opacity: s === ".sky-stars" ? getComputedStyle(v.el.querySelector(s)).opacity : 1}], {duration: 800});
@@ -223,7 +239,7 @@ function skyArrive(v, from) {
 }
 /* Room for the longest thing the words will say, so that nothing moves while you slide. */
 function skyRoom() {
-  const box = sky.el.querySelector(".sky-words"), n = homePlace().n, all = [[`The sun is leaving ${n}.`, "It’s the middle of the night in Los Angeles."], ["You’re not the only one up.", "It’s evening in Los Angeles."]]; if (yearTurn(sky.t)) all.push(["It’s 2027 in Los Angeles.", `${n} gets there in 12 h 59 min.`], [`Happy New Year, ${n}.`, "Next is Los Angeles, in 59 min 59 s."]);
+  const box = sky.el.querySelector(".sky-words"), n = homePlace().n, sub = "Night in Mexico City, morning in Los Angeles.", all = [[`The sun is leaving ${n}.`, sub], ["Nearly the whole world is up.", sub], ["You’re not the only one up.", sub]]; if (yearTurn(sky.t)) all.push(["It’s 2027 in Los Angeles.", `${n} gets there in 12 h 59 min.`], [`Happy New Year, ${n}.`, "Next is Los Angeles, in 59 min 59 s."]);
   const test = box.cloneNode(true); test.style.cssText = `position:absolute;visibility:hidden;min-height:0;box-sizing:border-box;width:${box.offsetWidth}px`; test.setAttribute("aria-hidden", "true"); sky.el.append(test); let most = 0;
   for (const [h, p] of all) { test.querySelector("small").textContent = "Lagos"; test.querySelector("h2").textContent = h; test.querySelector("p").textContent = p; most = Math.max(most, test.offsetHeight); }
   test.remove(); box.style.minHeight = most + "px";
@@ -250,9 +266,9 @@ const personPlace = p => ({n: p.c, x: p.x, y: p.y, z: p.z});
 function skyDraw(quick) {
   if (!sky?.size) return; skyGlobe(sky, quick);
   const home = homePlace(), all = [{html: myFace(), p: home, act: "skyHome", label: `You, in ${home.n}`, me: 1}, ...people().map((q, i) => ({html: awakeFace(q.w), p: personPlace(q), act: "skyPerson", i, label: `${q.n}, in ${q.c}`}))];
-  const used = [], names = D.awake.lines.map(l => placeOf(l.n, l.c)).filter(p => lineFor(p, sky.t));
-  if (sky.pick?.p && !names.includes(sky.pick.p)) names.unshift(sky.pick.p);
-  const turn = yearTurn(sky.t); if (sky.first && !names.includes(sky.first)) names.unshift(sky.first);
+  const used = []; let names = D.awake.lines.map(l => placeOf(l.n, l.c)).filter(p => lineFor(p, sky.t));
+  if (sky.pick?.p) names = [sky.pick.p, ...names.filter(p => p !== sky.pick.p)];
+  const turn = yearTurn(sky.t); if (sky.first && !names.includes(sky.first)) names.splice(1, 0, sky.first);
   let out = "";
   for (const m of all.reverse()) { let [x, y, z] = skyPoint(sky, m.p); if (z < .12) continue; let turn = 0; while (used.some(u => Math.hypot(u[0] - x, u[1] - y) < 38) && turn++ < 8) x += 40; used.push([x, y, 26]); out += `<button class="sky-pin${m.me ? " me" : ""}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-act="${m.act}" ${m.i === undefined ? "" : `data-i="${m.i}"`} aria-label="${esc(m.label)}">${m.html}</button>`; }
   for (const p of names) { const [x, y, z] = skyPoint(sky, p), on = sky.pick?.p === p; if (z < .4 || y < 30 || used.some(u => Math.abs(u[0] - x) < u[2] + 26 && Math.abs(u[1] - y) < u[2] + 6)) continue; used.push([x, y, 22]); out += `<button class="sky-name${on ? " on" : ""}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-act="skyPlace" data-n="${esc(p.n)}" data-c="${p.c}"><span>${esc(p.n)}${p === sky.first && turn ? ` <b>${turn.y}</b>` : ""}</span></button>`; }
@@ -267,8 +283,8 @@ function skyCard() {
     const wait = call !== null && call - sky.t > 16 * MINUTE, a = wait && localDate(home, call), same = wait && dayNumber(a) === dayNumber(localDate(home, sky.t));
     html = `<h3>${esc(q.n)} is probably ${s}.</h3><p>It’s ${clockText(d)} in ${esc(q.c)}. ${wait ? `Try from ${clockText(a)} ${same ? "today" : "tomorrow"}. It’ll be ${clockText(localDate(p, call))} there.` : call === null ? "" : "A good time to say hello."}</p>`;
   } else {
-    const p = k.p, d = localDate(p, sky.t), h = localHour(p, sky.t), l = lineFor(p, sky.t), here = localDate(homePlace(), sky.t), far = dayNumber(d) !== dayNumber(here), turn = yearTurn(sky.t), year = d.getUTCFullYear();
-    html = `<h3>${esc(p.n)}, ${clockText(d)}${turn ? ` <small>${year < turn.y ? "still" : "already"} ${year}</small>` : far ? ` <small>${DAYS[d.getUTCDay()]}</small>` : ""}</h3><p>${l ? esc(l.x) : esc([peopleThere(h), sunLine(p, sky.t)].filter(Boolean).join(" "))}</p>`;
+    const p = k.p, d = localDate(p, sky.t), h = localHour(p, sky.t), l = lineFor(p, sky.t), here = localDate(homePlace(), sky.t), far = dayNumber(d) !== dayNumber(here), year = d.getUTCFullYear(), turn = yearTurn(sky.t)?.y || (year !== here.getUTCFullYear() && Math.max(year, here.getUTCFullYear()));
+    html = `<h3>${esc(p.n)}, ${clockText(d)}${turn ? ` <small>${year < turn ? "still" : "already"} ${year}</small>` : far ? ` <small>${DAYS[d.getUTCDay()]}</small>` : ""}</h3><p>${l ? esc(l.x) : esc([peopleThere(h), sunLine(p, sky.t)].filter(Boolean).join(" "))}</p>`;
     links = `${l?.ref ? `<button data-act="storyOpen" data-ref="${l.ref}">Read the story</button>` : p.k ? `<button data-act="skyCountry" data-c="${p.c}">See ${esc(p.k)}</button>` : ""}${l ? `<a href="${esc(l.src[1])}" target="_blank" rel="noopener" aria-label="Source: ${esc(l.src[0])}">Source ↗</a>` : ""}`;
   }
   html += `<div class="sky-links">${links}<button class="sky-next" data-act="skyNext">Next place</button></div>`;
@@ -277,6 +293,8 @@ function skyCard() {
 /* Goes round the places with something to say first, then big cities that are up. */
 function skyNext(v) {
   const seen = v.seen ||= new Set(), home = homePlace(), said = D.awake.lines.map(l => placeOf(l.n, l.c)).filter(p => p !== home && lineFor(p, v.t)), up = bigPlaces(p => p !== home && isUp(localHour(p, v.t)), 12), first = Math.floor(v.t / HOUR) % (said.length || 1), list = [...new Set([...said.slice(first), ...said.slice(0, first), ...up])];
+  // The first card is about somewhere you can already see.
+  if (!seen.size) list.sort((a, b) => (skyPoint({at: skyHomeAt(), size: 1}, b)[2] > .4) - (skyPoint({at: skyHomeAt(), size: 1}, a)[2] > .4));
   // On the last night of the year, the places that are celebrating come first.
   if (yearTurn(v.t)) { const party = p => { const l = lineFor(p, v.t); return l?.ny ? p.c === "ETH" ? 1 : 2 : 0; }; list.sort((a, b) => party(b) - party(a)); }
   let p = list.find(p => !seen.has(p.n)); if (!p) { seen.clear(); p = list[0]; } seen.add(p.n); return {p};
@@ -392,7 +410,7 @@ $("#awakebtn").addEventListener("click", () => setMode("awake"));
 /* The same thing in the notes: a plain row, with the globe as it is this minute for a picture. */
 function awakeCard() {
   if (!D.awake) return "";
-  const t = Date.now(), home = homePlace(), w = awakeWords(t), turn = yearTurn(t), line = turn ? `${w.h} ${w.sub}` : `It’s ${clockText(localDate(home, t))} in ${home.n}. ${w.sub}`;
+  const t = Date.now(), w = awakeWords(t), turn = yearTurn(t), line = `${w.h} ${w.sub}`;
   return `<button class="awake-card" data-mode-go="awake"><canvas width="112" height="112" aria-hidden="true"></canvas><span><b>${turn ? `Who’s in ${turn.y}?` : "Who’s awake right now?"}</b><small>${esc(line)}</small></span></button>`;
 }
 function awakeThumb() {

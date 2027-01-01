@@ -50,7 +50,7 @@ with sync_playwright() as pw:
     gone = p.evaluate("sunCross(+new Date('2027-02-13T12:00:00Z'), 3.39, 6.45)"); up = p.evaluate("sunCross(+new Date('2027-06-21T00:00:00Z'), -.12, 51.5)")
     check("sunset in Lagos and sunrise in London land within five minutes of the published times", abs(gone - 355) <= 6 and abs(up - 223) <= 6, [gone, up])
     check("the headline knows the sun has just gone", "The sun has set in Lagos." in p.inner_text(".sky-words") and "Lagos, 7:05 in the evening" in p.inner_text(".sky-words"))
-    check("tomorrow is named where it is already tomorrow", "In Tokyo it’s already Sunday." in p.inner_text(".sky-words p"))
+    check("tomorrow is named where it is already tomorrow", "Night in Tokyo" in p.inner_text(".sky-words p") and "Sunday" in p.evaluate("(()=>{skyShow({p:placeOf('Tokyo','JPN')},false);const x=document.querySelector('.sky-card h3').textContent;skyShow({p:homePlace()},false);return x})()"))
     check("everybody is on the day ribbon with their own time", all(x in p.inner_text(".sky-marks") for x in ["Lagos 7:05pm", "Zainab 12:05pm", "Chidi 3:05am"]), p.inner_text(".sky-marks"))
     check("dots are explained in words, not only colour", re.sub(r"\s+", " ", p.inner_text(".sky-key")).strip() == "Probably up asleep")
     p.evaluate("skyShow({i: 1})")
@@ -123,17 +123,28 @@ with sync_playwright() as pw:
     check("midnight arrives by itself, with fireworks", "Happy New Year, Lagos." in p.inner_text(".sky-words") and "Next is London" in p.inner_text(".sky-words p") and p.evaluate("document.querySelector('.sky-party').dataset.on||''") == "1", p.inner_text(".sky-words"))
     p.clock.run_for(12000); check("and they end", not p.evaluate("document.querySelector('.sky-party').dataset.on||''"))
     check("no trouble at midnight", not errors, errors); ctx.close()
-    for tz, at, want in [("Pacific/Auckland", "2026-12-31T11:05:00Z", "Happy New Year, Auckland."), ("America/New_York", "2027-01-01T03:00:00Z", "New York"), ("Pacific/Pago_Pago", "2027-01-01T11:20:00Z", "Everywhere is there now."), ("Africa/Lagos", "2027-01-01T13:00:00Z", "It’s daytime in Lagos."), ("Asia/Calcutta", "2026-12-31T19:00:00Z", "Happy New Year, Mumbai.")]:
+    for tz, at, want in [("Pacific/Auckland", "2026-12-31T11:05:00Z", "Happy New Year, Auckland."), ("America/New_York", "2027-01-01T03:00:00Z", "New York"), ("Pacific/Pago_Pago", "2027-01-01T11:20:00Z", "Everywhere is there now."), ("Africa/Lagos", "2027-01-01T04:30:00Z", "Welcome to 2027."), ("Africa/Lagos", "2027-01-01T08:56:00Z", "Most of the world is up.\nNight in New York, evening in Tokyo."), ("Africa/Lagos", "2027-01-06T12:10:00Z", "Nearly the whole world is up."), ("Asia/Calcutta", "2026-12-31T19:00:00Z", "Happy New Year, Mumbai.")]:
         ctx, p, errors = app(browser, at, tz=tz); said = p.inner_text(".sky-words")
-        check(f"right in {tz}", want in said and not errors, [said.replace("\n", " "), errors]); ctx.close()
+        check(f"right in {tz}", want in re.sub(r"\n+", "\n", said) and not errors, [said.replace("\n", " "), errors]); ctx.close()
+
+    # The morning after: New Year is over at home, so the screen is about the day again.
+    ctx, p, errors = app(browser, "2027-01-01T08:56:00Z"); all_ = p.inner_text(".sky-view")
+    check("by breakfast New Year is no longer the news", "2027" not in all_ and "New Year" not in all_, all_)
+    check("only a place still in the old year says so", "still 2026" in p.evaluate("(()=>{skyShow({p:placeOf('Honolulu','USA')||places().find(p=>p.z==='Pacific/Honolulu')},false);return document.querySelector('.sky-card h3').textContent})()"))
+    check("nothing broke that morning", not errors, errors); ctx.close()
+    ctx, p, errors = app(browser, "2027-01-06T12:10:00Z")
+    check("the first card is about a place you can see, named on the globe", p.evaluate("document.querySelector('.sky-card h3').textContent.startsWith(document.querySelector('.sky-name.on span')?.textContent||'?')"), p.inner_text(".sky-card h3"))
+    up = p.evaluate("[...Array(24)].map((_,k)=>shareUp(+new Date('2027-01-06T00:10:00Z')+k*36e5))"); check("how much of the world is up is counted from its cities", max(up) < 1 and min(up) < .5 and up.index(max(up)) in (12, 13, 14), [round(x, 2) for x in up]); ctx.close()
+    ctx, p, errors = app(browser, "2027-02-14T15:05:00Z", people=[HOU, TYO])
+    check("somebody of yours who is up comes first", "A good time to say hello." in p.inner_text(".sky-card"), p.inner_text(".sky-card")); ctx.close()
 
     # The way in, and out.
     ctx, p, errors = app(browser, "2027-02-14T00:30:00Z", hash="")
     check("the main map stays the map, by night too", p.locator(".nightfall").count() == 0 and p.locator("#map .lit").count() == 0)
     check("the way in says what it is", p.inner_text("#awakebtn").strip() == "Who’s up?" and p.locator("#awakebtn").bounding_box()["height"] >= 44)
-    p.click("#awakebtn"); p.clock.run_for(300); check("one tap opens the sky", p.locator(".sky-view").count() == 1 and p.evaluate("location.hash") == "#awake" and "It’s evening in New York." in p.inner_text(".sky-words"), p.inner_text(".sky-words"))
+    p.click("#awakebtn"); p.clock.run_for(300); check("one tap opens the sky", p.locator(".sky-view").count() == 1 and p.evaluate("location.hash") == "#awake" and "Evening in New York, morning in Tokyo." in p.inner_text(".sky-words"), p.inner_text(".sky-words"))
     p.click(".sky-back"); p.clock.run_for(300); check("and one tap goes home", p.evaluate("S.mode") == "explore" and p.is_visible("#awakebtn") and not p.evaluate("!!sky"))
-    p.click("#map-return"); p.clock.run_for(200); check("the notes have a row for it, with a picture of this minute", "It’s 1:30 am in Lagos." in p.inner_text(".awake-card") and p.evaluate("(()=>{const c=panel.querySelector('.awake-card canvas');return c.getContext('2d').getImageData(56,56,1,1).data[3]})()") == 255)
+    p.click("#map-return"); p.clock.run_for(200); check("the notes have a row for it, with a picture of this minute", "Evening in New York, morning in Tokyo." in p.inner_text(".awake-card") and p.evaluate("(()=>{const c=panel.querySelector('.awake-card canvas');return c.getContext('2d').getImageData(56,56,1,1).data[3]})()") == 255)
     p.evaluate("foldNotes(true)"); p.clock.run_for(600); where = p.locator("#awakebtn").bounding_box(); p.evaluate("selectCountry(byC3.get('KEN'), true)"); p.clock.run_for(1500); p.evaluate("foldNotes()"); p.clock.run_for(600)
     check("it stays in the same place when you choose a country", p.locator("#awakebtn").bounding_box() is not None and abs(p.locator("#awakebtn").bounding_box()["x"] - where["x"]) < 2 and abs(p.locator("#awakebtn").bounding_box()["y"] - where["y"]) < 2, [where, p.locator("#awakebtn").bounding_box()])
     for w, h in ((320, 640), (375, 667), (390, 844), (844, 390), (1280, 800)):
